@@ -2,11 +2,12 @@
 
 A framework pack teaches Opencomplai a framework it can assess next to the EU AI Act.
 A pack is one directory of JSON files and its tests: there are no plugins, entry points,
-base classes or registry tables to edit. Packs are discovered from the directories.
+base classes or registry tables to edit. Packs are discovered from the directories. (To add a pack to your own installation without
+changing this repository, see [Custom pack format](../reference/custom-pack-format.md).)
 
 This page walks through a native pack: a requirements map that `build_gap_report`
 evaluates from evidence Opencomplai already gathers. The EU AI Act is native. NIST AI RMF
-is derived: it re-projects the EU AI Act gap report; see
+is a hybrid pack: it re-projects the EU AI Act gap report and adds rows of its own; see
 [NIST AI RMF](../concepts/nist-ai-rmf.md). The design is recorded in
 `docs/adr/ADR-framework-packs.md`.
 
@@ -17,7 +18,7 @@ is the registry key (`ACME_AI` in the examples below).
 
 | File | Required | Purpose |
 |---|---|---|
-| `pack.json` | yes | The pack's identity: key, name, kind, caveat, disclaimer reference and the data files it reads |
+| `pack.json` | yes | The pack's identity: key, name, kind, caveat, status, disclaimer reference, copyright class, row count and the data files it reads |
 | `requirements.json` | yes | The requirements map: one entry per requirement |
 | `applicability.json` | no | Yes/no scope questions and the outcomes their answers give (see [scope](../cli/scope.md)) |
 | `probes.json` | no | Documentation probes of the pack's own, which an `artifact` source can name |
@@ -37,16 +38,29 @@ Create `requirements.json`. Every key is a requirement id prefixed with the pack
 {
   "ACME_AI:REQ-1": {
     "title": "Risk register maintained",
+    "note": "Evidence that a risk register exists and is kept current.",
     "default_ttl_days": 180,
-    "evidence_class": "hybrid",
-    "sources": [{ "kind": "artifact", "ref": "risk_register" }]
+    "sources": [
+      { "kind": "attestation", "ref": "ACME_AI:REQ-1" },
+      { "kind": "artifact", "ref": "risk_register", "role": "corroborating" }
+    ],
+    "eu_ai_act": ["Art. 9"],
+    "source": "ACME AI Standard 1.0, clause 1; the note is the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "evidence_class": "hybrid"
   },
   "ACME_AI:REQ-2": {
     "title": "Governance policy approved",
-    "default_ttl_days": null,
-    "evidence_class": "organisational",
+    "note": "Evidence that a person has confirmed the governance policy is approved.",
+    "default_ttl_days": 365,
     "sources": [{ "kind": "attestation", "ref": "ACME_AI:REQ-2" }],
-    "note": "Evidence that a person has confirmed the governance policy is approved."
+    "eu_ai_act": [],
+    "source": "ACME AI Standard 1.0, clause 2; the note is the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Approval is a decision by a person, which no file in the repository shows."
   }
 }
 ```
@@ -54,10 +68,13 @@ Create `requirements.json`. Every key is a requirement id prefixed with the pack
 | Field | Rule |
 |---|---|
 | key | `<KEY>:<id>`. The prefix keeps requirement and control ids from colliding with other frameworks'. Clause ids are hyphenated (`early-warning`), never underscored. |
-| `title` | Non-empty. Shown in the `gaps` table and used as the control title. |
-| `default_ttl_days` | A positive integer, or `null` for evidence that does not go stale. Used as the control's TTL. |
-| `evidence_class` | `machine`, `hybrid` or `organisational`: how much of the row the tool can check without a person. |
-| `sources` | At least one. When several resolve, the worst status wins (Missing, then Partial, then Unverified, then Met). A source can carry a `role` (see below). |
+| `title` | Non-empty, at most 80 characters unless the pack is `public_domain`. Shown in the `gaps` table and used as the control title. |
+| `note` | One non-empty line: your own wording. In a `restricted` pack it starts `Evidence that` (or the row sets `own_wording: true`). |
+| `default_ttl_days` | One of 30, 90, 180, 365 or 730. Used as the control's TTL. |
+| `evidence_class` | `machine`, `hybrid` or `organisational`: how much of the row the tool can check without a person. An `organisational` row also has a one-line `why_attestation` of at most 160 characters. |
+| `sources` | Exactly one `attestation` source whose `ref` is the row's own id, plus any others. When several resolve, the worst status wins (Missing, then Partial, then Unverified, then Met). A source can carry a `role` (see below). A `machine` or `hybrid` row needs at least one source that is neither the attestation nor `supporting`. |
+| `eu_ai_act`, `source`, `confidence`, `needs_founder_review` | Required. `eu_ai_act` lists the EU AI Act rows this requirement links to (may be empty). `source` says where the id and title come from. `confidence` is `low`, `medium` or `high`, and above `low` it needs a `review_ref`. `needs_founder_review` stays `true`: never clear a review flag. |
+| `jtc21` | Optional (0.18.0). A list of ids from the harmonised standards catalogue (`data/harmonised_standards.json`, the CEN-CENELEC JTC 21 work items) the row belongs to. Leave it empty unless you have the draft's text: the validator checks only that each id is in the catalogue. |
 | `scope_out` | Optional. A list of groups of answer keys from `framework_inputs.<KEY>.scope`. When every answer in any one group is `false`, the row leaves the report and is listed under `excluded` with a generated reason. An explicit exclusion keeps its own reason, and a row with a recorded attestation stays. |
 
 Source kinds a pack may use:
@@ -93,7 +110,8 @@ combines with an attestation:
 | `corroborating` | A probe that checks an attestation. When the attestation is valid and a probe finds evidence, the row stays Met and is marked corroborated. When no probe finds evidence, the row drops to Partial and the rationale says it was attested with no supporting evidence found. Without a valid attestation, the probe decides the row. |
 
 `test_framework_packs.py` checks that a role appears only next to at least one source
-without one. Keep the attestation source first.
+without one. Keep the attestation source first. `validate_pack.py` allows `corroborating` only on
+`artifact`, `evaluator` and `scan` sources.
 
 ## Step 2: Describe the pack
 
@@ -107,18 +125,38 @@ Create `pack.json`:
   "name": "ACME AI Standard 1.0",
   "short_name": "ACME AI",
   "caveat": "a draft estimate, not an assurance",
+  "status": "attestation-led",
   "disclaimer_ref": "DISCLAIMER_V2",
   "requirements": "requirements.json",
-  "data_files": ["applicability.json", "probes.json"]
+  "legacy_file": "acme_ai.json",
+  "data_files": [],
+  "copyright": "restricted",
+  "row_count": 2,
+  "target_machine_share": 50,
+  "timeline": "none",
+  "timeline_reason": "a voluntary standard without legal application dates",
+  "catalogue": false
 }
 ```
 
+The loader refuses a pack whose `pack.json` lacks any of `id`, `order`, `kind`, `name`,
+`short_name`, `status`, `disclaimer_ref`, `requirements`, `data_files`, `legacy_file`, `copyright`,
+`row_count`, `target_machine_share`, `timeline` or `catalogue`; the error names the missing ones.
+`kind` is `native`, `derived` or `hybrid`. `copyright` is `restricted`, `agency`, `eu_law` or
+`public_domain`; for `restricted` material you write ids and your own wording only.
+`timeline` is `file` (a `timeline.json` of dates) or `none` with a `timeline_reason`.
+`target_machine_share` is the percentage of rows you expect to be machine or hybrid. Copy a
+shipped pack's `pack.json`, such as `packs/ISO_IEC_42005/pack.json`, and change the values.
+
 - The directory name, the pack `id` and the requirement id prefix are the same string.
+- Start with `"status": "attestation-led"`. Never type `evaluated` yourself: `parity_check.py
+  --write-status` sets it when the pack earns it.
 - `name` is what `gaps`, `report` and the framework reports show.
 - Leave `disclaimer_ref` at the framework-neutral `DISCLAIMER_V2`. `DISCLAIMER_V1` names
   the EU AI Act and belongs to it alone.
-- List every data file the pack reads in `data_files`, so `data_version` changes when
-  they do.
+- List every data file the pack reads in `data_files` (the example has none yet), so
+  `data_version` changes when they do. Add `applicability.json`, `probes.json` and `timeline.json`
+  to the list when you create them.
 - A derived pack sets `kind` to `derived` and names the function that re-projects the EU AI
   Act report; its rows carry the prefix too.
 
@@ -158,8 +196,29 @@ From the repository root:
     uv run python tools/packs/parity_check.py ACME_AI
     ```
 
-`validate_pack.py` checks the data shape. `parity_check.py` compares the pack with the
-rest of the product and writes the pack's status word; never type that word into a file.
+`validate_pack.py` checks the data shape. With the two rows above it prints `OK ACME_AI (strict)`
+and exits `0`; on a problem it lists every one and exits `1`. Fix the data until it passes before
+you go on. Once it passes, `uv run python -c "from opencomplai_core.frameworks import FRAMEWORKS;
+print('ACME_AI' in FRAMEWORKS)"` prints `True`, and `opencomplai gaps --target ACME_AI` shows the pack.
+
+`parity_check.py` is the bar for calling a pack finished, and a new pack fails most of it on
+purpose. It prints one line `P1` to `P15` per capability and exits `0` only when all fifteen
+pass. For the two-row example it reports `P1` (no `applicability.json`), `P4` (the machine share
+is below the floor), `P5` to `P9` and `P13` to `P14` (no golden snapshots or fixtures),
+`P10` (no templates), `P11` (no scaffolds) and `P15` (no docs page). The capabilities and what each
+wants are in `tools/packs/README.md`. To reach them, add:
+
+- `applicability.json`, `templates/` with a `template_map.json` and `scaffolds/scaffolds.json`,
+  as described under *Optional files*;
+- fixtures at `packages/core/tests/fixtures/packs/<KEY>/` (a `manifest.json` and the `empty`,
+  `scaffolded` and `evidenced` repositories) and the golden files at
+  `packages/cli/tests/golden/packs/<KEY>/`. Generate the goldens on purpose with
+  `OPENCOMPLAI_UPDATE_PACK_GOLDEN=<KEY> uv run pytest packages/cli/tests/test_pack_goldens.py -k <KEY>`
+  (set the variable with `$env:` on PowerShell), and read each one before you commit it;
+- the docs page (Step 4), whose row table `uv run python tools/packs/pack_doc.py <KEY>` writes.
+
+Last, `parity_check.py <KEY> --write-status` writes the pack's status word into `pack.json`. Never
+type that word into a file. A maintainer reviews the result before the pack ships.
 
 `test_framework_packs.py` runs every discovered pack through its conformance checks
 without any change on your side: prefixed ids, non-empty titles, valid TTLs, known source

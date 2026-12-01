@@ -21,10 +21,10 @@ with your adviser.
 
 ## How rows are decided
 
-Every row reads `Unverified` until you record an attestation. Fifteen rows are `hybrid`: a
-file or a section of the risk management scaffold gives supporting evidence next to the
-attestation. Evidence found gives Met, Partial or Missing. It never lowers a row and never
-makes an unattested row Met.
+Every row takes a provider attestation. The 8 `organisational` rows read `Unverified` until you
+record one. Fifteen rows are `hybrid`: they also look for a file or for a section of the risk
+management scaffold. Such a row reads `Missing` with neither, `Partial` with only one of the two,
+and `Met` only with both. See [What moves a row to Met](#what-moves-a-row-to-met).
 
 ## Requirements
 
@@ -66,11 +66,73 @@ register with one section per risk process clause. Fill in the `_fill in_` cells
 
 None: a standard without legal application dates.
 
+## Run it
+
+`ISO_IEC_23894` is an `evaluated` pack: its rows are decided from your repository and your manifest. That is not a certification. To see where a system stands, name the pack with `--target` (it replaces the manifest's `compliance_targets` for that run) and read the gap report:
+
+```sh
+opencomplai gaps --manifest system-manifest.json --target ISO_IEC_23894
+```
+
+To assess it on every run, list it in the manifest instead:
+
+```json
+{
+  "system_id": "loan-decision-model",
+  "intended_purpose": "automated credit scoring for retail lending",
+  "compliance_targets": ["EU_AI_ACT", "ISO_IEC_23894"]
+}
+```
+
+`gaps` prints one row per requirement with its status, source, evidence and rationale, and exits `0`: it reports and never fails the build. On a repository with no evidence yet, a row that only a person can vouch for reads `Unverified`, and a row that looks for a file reads `Missing`. The rationale of a `Missing` row names the file or construct to add.
+
+## What moves a row to Met
+
+An attestation is your statement that a requirement is met, recorded as you write it under `framework_inputs.ISO_IEC_23894.attested`. Nothing checks it. For a row that also looks for a file in the repository (a `hybrid` row), the two together decide:
+
+| You have | The row reads |
+|---|---|
+| Neither | `Missing` |
+| An attestation, no usable file | `Partial` |
+| A usable file, no attestation | `Partial` |
+| Both | `Met` |
+
+A row that only an attestation can decide (`organisational`) reads `Unverified` until you record one, then `Met`. A file does not count while it still holds `_fill in_` placeholders or lacks the content the check looks for. An attestation can carry `valid_until`; from the next day the row falls back.
+
+Worked example, `ISO_IEC_23894:Clause 6.2` (Communication and consultation):
+
+1. `opencomplai scaffold ISO_IEC_23894 ai_risk_management` writes `AI_RISK_MANAGEMENT.md`.
+2. Replace the `_fill in_` in section 6.2 with real text. The check reads that section by its `<!-- clause: ... -->` marker (keep it) and looks for communication or consultation and a word such as stakeholders or recorded.
+3. Record the attestation in the manifest:
+
+    ```json
+    {
+      "system_id": "loan-decision-model",
+      "intended_purpose": "automated credit scoring for retail lending",
+      "compliance_targets": ["EU_AI_ACT", "ISO_IEC_23894"],
+      "framework_inputs": {
+        "ISO_IEC_23894": {
+          "attested": {
+            "ISO_IEC_23894:Clause 6.2": {
+              "statement": "Reviewed and approved by the system owner.",
+              "attested_by": "Jane Doe",
+              "attested_at": "2026-12-01"
+            }
+          }
+        }
+      }
+    }
+    ```
+
+4. Run `gaps` again. The row reads `Met`, and its rationale ends `Corroborated by AI_RISK_MANAGEMENT.md (iso_iec_23894.risk_process#6.2).` With the attestation but no filled file it reads `Partial`, and the rationale says what is missing.
+
 ## Gate in CI
 
 ```sh
-opencomplai check --target ISO_IEC_23894 --gate ISO_IEC_23894 --gate-fail-on missing --repo-root .
+opencomplai check --manifest system-manifest.json --target ISO_IEC_23894 --gate ISO_IEC_23894 --gate-fail-on missing --scan --with-gaps --scan-mode ci
 ```
+
+`--scan` runs the code scan and `--with-gaps` writes the per-row report into `compliance-artifact.json`. `--scan-mode ci` only sets the exit-code policy; it never scans. `check` also applies the EU AI Act gate, so `failed_controls` can list EU AI Act controls (for example `EU_AIA_ART6_HIGH_RISK`, see [Control codes](../concepts/control-codes.md)) next to the `ISO_IEC_23894:` ids. Run `opencomplai gaps --target ISO_IEC_23894` for the per-row detail and `opencomplai recommend` for next steps.
 
 The gate exits 1 when a requirement it lists is Missing.
 

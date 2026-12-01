@@ -94,7 +94,9 @@ feature. Staleness is computed **at read time**, by two pure detectors:
   default for its article, else no TTL.
 - **Manifest change** — a stable fingerprint (`sha256` over a fixed subset of
   manifest fields: `intended_purpose`, `model_architecture`,
-  `high_risk_presumption`, `training_data_description`, `operator_role`) is
+  `high_risk_presumption`, `training_data_description`, `operator_role`,
+  `operator_roles` (skipped when empty), `human_oversight`, and the checker
+  session's `derogation_grounds` when it has any) is
   compared against the last stored fingerprint for the system. If it
   changed, every `satisfied` control whose evidence predates this
   assessment run is flagged `evidence_stale`.
@@ -107,10 +109,13 @@ time, never a cached value that could silently drift.
 
 | Article(s) | Default TTL |
 |---|---|
-| Art. 9, Art. 10 | 90 days |
+| Art. 9, Art. 10, Art. 72 | 90 days |
 | Art. 12 | 30 days |
-| Art. 43, Art. 47, Art. 48 | 365 days |
+| Art. 20, Art. 43, Art. 47, Art. 48, Art. 49 | 365 days |
 | Everything else in the catalog | 180 days |
+
+The windows for Art. 20, 26, 49, 72 and 73 are placeholders: the catalog flags them low confidence and
+for review. A requirement of another framework takes its `default_ttl_days` from that framework's data.
 
 Override per control with `opencomplai controls assign ... --ttl-days N`.
 

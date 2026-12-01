@@ -1,0 +1,20 @@
+{
+  "id": "UK_FCA_AI_CONTROLS",
+  "order": 24,
+  "kind": "native",
+  "name": "UK FCA AI control library, twelve control domains",
+  "caveat": "not an audit, certification or legal assessment",
+  "status": "beta",
+  "short_name": "UK FCA AI controls",
+  "disclaimer_ref": "DISCLAIMER_V2",
+  "docs_page": "frameworks/uk-fca-ai-controls.md",
+  "requirements": "requirements.json",
+  "legacy_file": "uk_fca_ai_controls.json",
+  "data_files": ["applicability.json"],
+  "copyright": "agency",
+  "row_count": 20,
+  "target_machine_share": 11,
+  "timeline": "none",
+  "timeline_reason": "a control library of the project's own, anchored to FCA Handbook rules; it sets no application dates",
+  "catalogue": true
+}

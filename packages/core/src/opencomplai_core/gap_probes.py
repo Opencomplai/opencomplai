@@ -13,9 +13,11 @@ import os
 import re
 from collections.abc import Iterable
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 from typing import NamedTuple
 
+from opencomplai_core import report_evidence
 from opencomplai_core.models import (
     ArticleGapSource,
     ArticleGapStatus,
@@ -146,6 +148,11 @@ class _ClauseDocument:
 # Filled by _register_probe_files(); keyed by probe ref.
 _CLAUSE_DOCUMENTS: dict[str, _ClauseDocument] = {}
 
+# Report probes (an SBOM or a scan report read as data): ref -> {"kind", "rule",
+# "max_age_days"}. Judged by report_evidence.py, never by marker regexes.
+_REPORT_PROBES: dict[str, dict] = {}
+_REPORT_CANDIDATE_LIMIT = 50
+
 # The probe definitions live in probes/eu_ai_act.json and probes/ai_security.json,
 # read by _register_probe_files(). Notes that sat on the literals:
 # - provenance entries marked heuristic: no legal source, low confidence, needs
@@ -201,6 +208,8 @@ def _add_probe(probe: ProbeDef) -> None:
         _CODE_HINTS[probe.ref] = re.compile(pattern, flags_to_int(flags))
     if probe.provenance is not None:
         PROBE_PROVENANCE[probe.ref] = dict(probe.provenance)
+    if probe.report is not None:
+        _REPORT_PROBES[probe.ref] = dict(probe.report)
     if probe.clauses is not None:
         _CLAUSE_DOCUMENTS[probe.ref] = _ClauseDocument(
             noun=probe.noun or "",
@@ -251,6 +260,10 @@ def registry_snapshot() -> dict:
             else [hint.pattern, flags_to_letters(hint.flags)],
             "provenance": None if provenance is None else dict(provenance),
         }
+        report = _REPORT_PROBES.get(ref)
+        if report is not None:
+            out[ref]["type"] = "report"
+            out[ref]["report"] = dict(report)
         doc = _CLAUSE_DOCUMENTS.get(ref)
         if doc is not None:
             out[ref]["type"] = "clause_document"
@@ -275,6 +288,8 @@ class ProbeResult:
     code_hits: int = 0
     content_markers_met: bool | None = None
     scaffold_hits: int = 0
+    # Report probes only: what the report check found, in one line.
+    detail: str = ""
 
 
 _SKIP_DIRS = frozenset({".venv", "node_modules", ".git"})
@@ -695,7 +710,38 @@ def _bare_clause_row(ref: str, repo_root: Path | None) -> ArticleGapStatus:
     )
 
 
-def run_artifact_probe(ref: str, repo_root: Path | None) -> ProbeResult:
+def _run_report_probe(
+    ref: str, repo_root: Path | None, today: date | None
+) -> ProbeResult:
+    """Collect the files the patterns match and let report_evidence judge them."""
+    spec = _REPORT_PROBES[ref]
+    if repo_root is None or not repo_root.is_dir():
+        return ProbeResult(found_paths=[])
+    rxs = [_glob_to_regex(p) for p in _PROBE_PATTERNS[ref]]
+    files = [
+        (rel, repo_root / rel)
+        for rel in _walk_files(repo_root)
+        if _VENDORED_DIR not in rel.split("/") and any(rx.fullmatch(rel) for rx in rxs)
+    ][:_REPORT_CANDIDATE_LIMIT]
+    if not files:
+        return ProbeResult(found_paths=[])
+    verdict = report_evidence.assess(
+        spec["kind"], spec["rule"], spec["max_age_days"], files, today
+    )
+    return ProbeResult(
+        found_paths=verdict.paths[:5],
+        content_markers_met=verdict.evidenced,
+        detail=verdict.detail,
+    )
+
+
+def run_artifact_probe(
+    ref: str, repo_root: Path | None, today: date | None = None
+) -> ProbeResult:
+    """Run one probe. `today` only matters to a report probe (its freshness test);
+    it defaults to the OPENCOMPLAI_NOW date, else the UTC date."""
+    if ref in _REPORT_PROBES:
+        return _run_report_probe(ref, repo_root, today)
     base, clause = split_clause_ref(ref)
     if base in _CLAUSE_DOCUMENTS:
         rel = None if repo_root is None else _clause_document_path(base, repo_root)
@@ -764,6 +810,24 @@ def _probe_row(
         )
     if result is None:
         result = run_artifact_probe(ref, repo_root)
+    if ref in _REPORT_PROBES and result.found_paths:
+        evidenced = result.content_markers_met is True
+        return ArticleGapStatus(
+            article="",
+            status=GapStatus.PARTIAL,
+            source=ArticleGapSource.ARTIFACT,
+            evidence_ref=result.found_paths[0],
+            rationale=(
+                f"Found {result.found_paths[0]} for '{ref}': {result.detail}. "
+                + (
+                    "Heuristic only — not a full obligation assessment."
+                    if evidenced
+                    else "Not evidence as it stands."
+                )
+            ),
+            confidence=0.6 if evidenced else 0.35,
+            confidence_label=ConfidenceLabel.HEURISTIC_ESTIMATE,
+        )
     spec = _CONTENT_MARKERS.get(ref)
     if result.found_paths or result.code_hits:
         evidence = result.found_paths[0] if result.found_paths else f"code_hint:{ref}"
@@ -949,7 +1013,7 @@ def supporting_gap_status(ref: str, repo_root: Path | None) -> ArticleGapStatus 
 
 
 def corroboration_status(
-    ref: str, repo_root: Path | None
+    ref: str, repo_root: Path | None, today: date | None = None
 ) -> tuple[ArticleGapStatus, bool] | None:
     """The probe's row for a ``"role": "corroborating"`` artifact source.
 
@@ -959,7 +1023,7 @@ def corroboration_status(
     """
     if repo_root is None:
         return None
-    result = run_artifact_probe(ref, repo_root)
+    result = run_artifact_probe(ref, repo_root, today)
     row = _probe_row(ref, repo_root, result)
     return row, result.content_markers_met is True
 

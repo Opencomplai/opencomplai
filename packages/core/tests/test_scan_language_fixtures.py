@@ -40,6 +40,11 @@ class Case:
     #: One of them is a near-miss: its name holds the ``replicate`` / ``cohere``
     #: token only inside a longer word, which a looser matcher would flag.
     plain: dict[str, str]
+    #: Source imports are read (Java and Go), but there are no call sites.
+    imports_only: bool = False
+    #: Token the source import resolves to when it differs from ``token`` (the
+    #: manifest and the source name the same SDK by different package names).
+    import_token: str = ""
 
 
 CASES = [
@@ -49,6 +54,7 @@ CASES = [
         manifest="go.mod",
         source="cmd/app/main.go",
         source_extractor=False,
+        imports_only=True,
         ai={
             "go.mod": (
                 "module example.com/app\n\ngo 1.22\n\n"
@@ -124,6 +130,7 @@ CASES = [
         manifest="pom.xml",
         source="src/main/java/App.java",
         source_extractor=False,
+        imports_only=True,
         ai={
             "pom.xml": (
                 "<project>\n"
@@ -188,6 +195,8 @@ CASES = [
         manifest="build.gradle",
         source="src/main/java/App.java",
         source_extractor=False,
+        imports_only=True,
+        import_token="vertexai",
         ai={
             "build.gradle": (
                 "plugins { id 'java' }\n\n"
@@ -292,21 +301,14 @@ def _xfail(reason: str):
     return pytest.mark.xfail(strict=True, raises=AssertionError, reason=reason)
 
 
-#: The scanner extracts source-level imports/callsites for Python and JS/TS only
-#: (``extractors/ast.py`` -> ``_parse_python`` + ``collect_js``). Go, Rust and
-#: Java sources are inventoried but never parsed, so only their manifests can
-#: produce evidence. When a Go/Rust/Java extractor lands these XPASS and fail,
-#: which is the prompt to delete the marker.
+#: The scanner extracts source-level imports for Python, JS/TS, Java and Go, and
+#: call sites for Python, JS/TS and, in a file with an SDK import, Java and Go
+#: (``extractors/ast.py`` -> ``_parse_python``, ``collect_js``, ``collect_java_go``). Rust sources are inventoried but never
+#: parsed, so only its manifest can produce evidence. When a Rust extractor lands
+#: this XPASSes and fails, which is the prompt to delete the marker.
 _NO_SOURCE_EXTRACTOR = (
     "no source-level import extractor for this language: "
-    "scanner/extractors/ast.py handles Python and JS/TS only"
-)
-#: The gradle case has a second, independent reason to fail: it keeps failing
-#: after a Java extractor lands (maven flips, gradle does not).
-_VERTEX_JAVA_UNMAPPED = (
-    "; and the Vertex AI Java packages (com.google.cloud.vertexai.*) match no "
-    "ai_sdks token in ai_signals.json (the declared artifact maps to "
-    "google-cloud-aiplatform), so it still fails once a Java extractor exists"
+    "scanner/extractors/ast.py handles Python, JS/TS, Java and Go only"
 )
 _TS_CALLSITE_GAP = (
     "TS/JS call sites never become AI_SDK evidence: extractors/javascript.py "
@@ -468,11 +470,8 @@ def test_manifest_dependency_reaches_the_report(case: Case, tmp_path: Path):
             c,
             id=c.ecosystem,
             marks=()
-            if c.source_extractor
-            else _xfail(
-                _NO_SOURCE_EXTRACTOR
-                + (_VERTEX_JAVA_UNMAPPED if c.ecosystem == "gradle" else "")
-            ),
+            if c.source_extractor or c.imports_only
+            else _xfail(_NO_SOURCE_EXTRACTOR),
         )
         for c in CASES
     ],
@@ -481,7 +480,7 @@ def test_source_import_reaches_the_report(case: Case, tmp_path: Path):
     report = _scan(tmp_path, case.ai)
 
     assert _ai_sdk_labels(report, EvidenceKind.IMPORT, f"{case.source}:") == {
-        case.token
+        case.import_token or case.token
     }, f"{case.ecosystem}: no import evidence\n{report.evidence}"
 
 

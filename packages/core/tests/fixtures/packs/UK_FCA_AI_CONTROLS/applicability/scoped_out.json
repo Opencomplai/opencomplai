@@ -1,0 +1,22 @@
+{
+  "system_id": "pack-golden-sys",
+  "intended_purpose": "internal drafting assistant for the Example Ltd operations team",
+  "compliance_target": "EU_AI_ACT",
+  "compliance_targets": [
+    "UK_FCA_AI_CONTROLS"
+  ],
+  "high_risk_presumption": false,
+  "commit_ref": "HEAD",
+  "framework_inputs": {
+    "UK_FCA_AI_CONTROLS": {
+      "scope": {
+        "customer_facing": false,
+        "moves_money": false,
+        "financial_promotions": false,
+        "outsourced_ai": false,
+        "important_business_service": false,
+        "holds_customer_data": false
+      }
+    }
+  }
+}

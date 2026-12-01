@@ -12,6 +12,7 @@
     "not_covered": {
       "Art. 47": "No DORA/EBA counterpart identified for the EU declaration of conformity.",
       "Art. 48": "No DORA/EBA counterpart identified for CE marking.",
+      "Art. 15 (EBA)": "No EBA row for accuracy, robustness and cybersecurity. EBA/GL/2025/02 deleted sections 3.1-3.7 of EBA/GL/2019/04 now that DORA applies, so the guideline no longer covers ICT security risk; the DORA column is the counterpart.",
       "Art. 72/73": "Art. 72 and Art. 73 are in control_catalog. No DORA/EBA row is mapped yet: DORA Chapter III (ICT-related incident management) is a plausible counterpart for Art. 73 serious-incident reporting but is unverified, so it needs founder review before a low-confidence row is added."
     }
   },
@@ -62,16 +63,6 @@
       "citation": "DORA Chapter V (Arts 28-44)",
       "topic": "ICT third-party risk",
       "source": "Regulation (EU) 2022/2554 (DORA)",
-      "confidence": "low",
-      "needs_founder_review": true,
-      "notes": "Unverified identifier from general knowledge, not checked against the primary text."
-    },
-    {
-      "eu_ai_act_article": "Art. 15",
-      "regime": "EBA",
-      "citation": "EBA/GL/2019/04",
-      "topic": "Guidelines on ICT and security risk management",
-      "source": "EBA Guidelines on ICT and security risk management (EBA/GL/2019/04)",
       "confidence": "low",
       "needs_founder_review": true,
       "notes": "Unverified identifier from general knowledge, not checked against the primary text."

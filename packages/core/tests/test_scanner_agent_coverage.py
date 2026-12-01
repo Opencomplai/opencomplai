@@ -57,6 +57,65 @@ def test_mcp_json_inventory_names(tmp_path: Path):
         assert secret not in text
 
 
+@pytest.mark.parametrize(
+    ("rel", "body", "key"),
+    [
+        (".cursor/mcp.json", {"mcpServers": {"c1": {"command": "x"}}}, "mcpServers"),
+        (".vscode/mcp.json", {"servers": {"v1": {"url": "https://h/S"}}}, "servers"),
+        (".vscode/mcp.json", {"mcpServers": {"v2": {}}}, "mcpServers"),
+        (
+            "claude_desktop_config.json",
+            {"mcpServers": {"d1": {"command": "x"}}, "theme": "dark"},
+            "mcpServers",
+        ),
+        ("sub/claude_desktop_config.json", {"mcpServers": {"d2": {}}}, "mcpServers"),
+    ],
+)
+def test_client_config_files_are_inventoried(tmp_path: Path, rel, body, key):
+    _write(tmp_path, rel, json.dumps(body))
+    refs = _features(tmp_path).mcp_servers
+    (name,) = body[key]
+    assert [(r.name, r.location) for r in refs] == [(name, f"{rel}:{key}.{name}")]
+
+
+def test_servers_key_is_only_read_in_vscode_mcp_json(tmp_path: Path):
+    _write(tmp_path, "tools/mcp.json", json.dumps({"servers": {"x": {}}}))
+    _write(tmp_path, ".vscode/settings.json", json.dumps({"mcpServers": {"y": {}}}))
+    assert _features(tmp_path).mcp_servers == []
+
+
+def test_client_config_secrets_never_reach_evidence(tmp_path: Path):
+    _write(
+        tmp_path,
+        "claude_desktop_config.json",
+        json.dumps(
+            {
+                "mcpServers": {
+                    "gh": {
+                        "command": "npx",
+                        "args": ["--token", "ARGSECRET"],
+                        "env": {"GITHUB_TOKEN": "ENVSECRET"},
+                    }
+                }
+            }
+        ),
+    )
+    features = _features(tmp_path)
+    ev = _run("DET_AGENTS_MCP_V1", features)
+    text = repr(features.mcp_servers) + repr([e.model_dump() for e in ev])
+    assert "mcp_server:gh" in text
+    for secret in ("ARGSECRET", "ENVSECRET", "GITHUB_TOKEN"):
+        assert secret not in text
+
+
+def test_default_ocignore_does_not_hide_client_config_dirs():
+    from opencomplai_core.scanner.ocignore import DEFAULT_OCIGNORE_TEMPLATE
+
+    lines = DEFAULT_OCIGNORE_TEMPLATE.splitlines()
+    assert ".vscode/" not in lines
+    assert ".cursor/" not in lines
+
+
 @pytest.mark.parametrize("body", ["{not json", "[1, 2]", '{"mcpServers": []}'])
 def test_mcp_json_malformed_is_ignored(tmp_path: Path, body: str):
     _write(tmp_path, ".mcp.json", body)

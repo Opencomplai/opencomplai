@@ -1,0 +1,84 @@
+
+California CCPA as amended by the CPRA, business duties relevant to AI systems (beta, not an audit, certification or legal assessment) — pack-golden-sys
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Requirement                      ┃ Title                                          ┃ Status     ┃ Source      ┃ Evidence                   ┃ Rationale                                                ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ US_CCPA:1798.100(a), 7012        │ Notice at collection                           │ PARTIAL    │ artifact    │ PRIVACY.md                 │ Found candidate artifact/signal for 'privacy_notice' (1  │
+│                                  │                                                │            │             │                            │ path(s), 0 code hint(s)) with content markers found (a   │
+│                                  │                                                │            │             │                            │ controller or contact, a purpose or legal basis and      │
+│                                  │                                                │            │             │                            │ rights). Heuristic only — not a full obligation          │
+│                                  │                                                │            │             │                            │ assessment.                                              │
+│ US_CCPA:7011                     │ Privacy policy                                 │ PARTIAL    │ artifact    │ PRIVACY.md                 │ Found candidate artifact/signal for 'privacy_notice' (1  │
+│                                  │                                                │            │             │                            │ path(s), 0 code hint(s)) with content markers found (a   │
+│                                  │                                                │            │             │                            │ controller or contact, a purpose or legal basis and      │
+│                                  │                                                │            │             │                            │ rights). Heuristic only — not a full obligation          │
+│                                  │                                                │            │             │                            │ assessment.                                              │
+│ US_CCPA:1798.100(c), 7002        │ Collection and use necessary and proportionate │ PARTIAL    │ artifact    │ DPIA.md                    │ Found 'DPIA.md' but it has no section for clause         │
+│                                  │                                                │            │             │                            │ 'necessity' (expected a '<!-- clause: necessity -->'     │
+│                                  │                                                │            │             │                            │ line).                                                   │
+│ US_CCPA:1798.100(a)(3)           │ Retention periods disclosed and kept to        │ UNVERIFIED │ attestation │ none                       │ No attestation recorded. Add one under                   │
+│                                  │                                                │            │             │                            │ framework_inputs.US_CCPA.attested in the manifest.       │
+│ US_CCPA:1798.121, 7027           │ Sensitive personal information limited         │ UNVERIFIED │ attestation │ none                       │ No attestation recorded. Add one under                   │
+│                                  │                                                │            │             │                            │ framework_inputs.US_CCPA.attested in the manifest.       │
+│ US_CCPA:1798.120, 7013, 7026     │ Opt-out of sale or sharing                     │ UNVERIFIED │ attestation │ none                       │ No attestation recorded. Add one under                   │
+│                                  │                                                │            │             │                            │ framework_inputs.US_CCPA.attested in the manifest.       │
+│ US_CCPA:7025                     │ Opt-out preference signals honoured            │ UNVERIFIED │ attestation │ none                       │ No attestation recorded. Add one under                   │
+│                                  │                                                │            │             │                            │ framework_inputs.US_CCPA.attested in the manifest.       │
+│ US_CCPA:1798.120(c), 7070-7072   │ Opt-in for consumers under 16                  │ UNVERIFIED │ attestation │ none                       │ No attestation recorded. Add one under                   │
+│                                  │                                                │            │             │                            │ framework_inputs.US_CCPA.attested in the manifest.       │
+│ US_CCPA:1798.105, 7022           │ Requests to delete                             │ PARTIAL    │ artifact    │ docs/dsar.md               │ Found candidate artifact/signal for                      │
+│                                  │                                                │            │             │                            │ 'data_subject_request_procedure' (1 path(s), 0 code      │
+│                                  │                                                │            │             │                            │ hint(s)) with content markers found (a request type, a   │
+│                                  │                                                │            │             │                            │ response time and an identity check). Heuristic only —   │
+│                                  │                                                │            │             │                            │ not a full obligation assessment.                        │
+│ US_CCPA:1798.106, 7023           │ Requests to correct                            │ PARTIAL    │ artifact    │ docs/dsar.md               │ Found candidate artifact/signal for                      │
+│                                  │                                                │            │             │                            │ 'data_subject_request_procedure' (1 path(s), 0 code      │
+│                                  │                                                │            │             │                            │ hint(s)) with content markers found (a request type, a   │
+│                                  │                                                │            │             │                            │ response time and an identity check). Heuristic only —   │
+│                                  │                                                │            │             │                            │ not a full obligation assessment.                        │
+│ US_CCPA:1798.110, 1798.115, 7024 │ Requests to know                               │ PARTIAL    │ artifact    │ docs/dsar.md               │ Found candidate artifact/signal for                      │
+│                                  │                                                │            │             │                            │ 'data_subject_request_procedure' (1 path(s), 0 code      │
+│                                  │                                                │            │             │                            │ hint(s)) with content markers found (a request type, a   │
+│                                  │                                                │            │             │                            │ response time and an identity check). Heuristic only —   │
+│                                  │                                                │            │             │                            │ not a full obligation assessment.                        │
+│ US_CCPA:1798.130, 7020, 7021     │ Request methods and response times             │ PARTIAL    │ artifact    │ docs/dsar.md               │ Found candidate artifact/signal for                      │
+│                                  │                                                │            │             │                            │ 'data_subject_request_procedure' (1 path(s), 0 code      │
+│                                  │                                                │            │             │                            │ hint(s)) with content markers found (a request type, a   │
+│                                  │                                                │            │             │                            │ response time and an identity check). Heuristic only —   │
+│                                  │                                                │            │             │                            │ not a full obligation assessment.                        │
+│ US_CCPA:7060-7063                │ Verification and authorised agents             │ UNVERIFIED │ attestation │ none                       │ No attestation recorded. Add one under                   │
+│                                  │                                                │            │             │                            │ framework_inputs.US_CCPA.attested in the manifest.       │
+│ US_CCPA:7101                     │ Request records kept for 24 months             │ UNVERIFIED │ attestation │ none                       │ No attestation recorded. Add one under                   │
+│                                  │                                                │            │             │                            │ framework_inputs.US_CCPA.attested in the manifest.       │
+│ US_CCPA:7100                     │ Training for staff who handle requests         │ PARTIAL    │ artifact    │ docs/training-record.md    │ Found candidate artifact/signal for                      │
+│                                  │                                                │            │             │                            │ 'competence_training_record' (1 path(s), 0 code hint(s)) │
+│                                  │                                                │            │             │                            │ with content markers found (training or competence with  │
+│                                  │                                                │            │             │                            │ a completion date and a role or attendee). Heuristic     │
+│                                  │                                                │            │             │                            │ only — not a full obligation assessment.                 │
+│ US_CCPA:1798.100(d), 7051        │ Service provider and contractor contracts      │ PARTIAL    │ artifact    │ docs/processor-register.md │ Found candidate artifact/signal for 'processor_register' │
+│                                  │                                                │            │             │                            │ (1 path(s), 0 code hint(s)) with content markers found   │
+│                                  │                                                │            │             │                            │ (a processor, an agreement and a location or transfer).  │
+│                                  │                                                │            │             │                            │ Heuristic only — not a full obligation assessment.       │
+│ US_CCPA:1798.100(d), 7053        │ Third-party contracts                          │ UNVERIFIED │ attestation │ none                       │ No attestation recorded. Add one under                   │
+│                                  │                                                │            │             │                            │ framework_inputs.US_CCPA.attested in the manifest.       │
+│ US_CCPA:1798.100(e)              │ Reasonable security procedures and practices   │ PARTIAL    │ artifact    │ SECURITY.md                │ Found candidate artifact/signal for                      │
+│                                  │                                                │            │             │                            │ 'security_policy_file' (1 path(s), 0 code hint(s)) with  │
+│                                  │                                                │            │             │                            │ content markers found (a how-to-report section and a     │
+│                                  │                                                │            │             │                            │ contact or advisory link). Heuristic only — not a full   │
+│                                  │                                                │            │             │                            │ obligation assessment.                                   │
+│ US_CCPA:1798.150                 │ Breach readiness                               │ PARTIAL    │ artifact    │ INCIDENT_RESPONSE.md       │ Found candidate artifact/signal for                      │
+│                                  │                                                │            │             │                            │ 'incident_response_plan' (1 path(s), 0 code hint(s))     │
+│                                  │                                                │            │             │                            │ with content markers found (detection, containment and   │
+│                                  │                                                │            │             │                            │ roles or escalation topics). Heuristic only — not a full │
+│                                  │                                                │            │             │                            │ obligation assessment.                                   │
+│ US_CCPA:7120-7121                │ Cybersecurity audit                            │ UNVERIFIED │ attestation │ none                       │ No attestation recorded. Add one under                   │
+│                                  │                                                │            │             │                            │ framework_inputs.US_CCPA.attested in the manifest.       │
+│ US_CCPA:1798.125, 7080           │ No retaliation for exercising rights           │ UNVERIFIED │ attestation │ none                       │ No attestation recorded. Add one under                   │
+│                                  │                                                │            │             │                            │ framework_inputs.US_CCPA.attested in the manifest.       │
+│ US_CCPA:7004                     │ Request and consent methods easy and symmetric │ UNVERIFIED │ attestation │ none                       │ No attestation recorded. Add one under                   │
+│                                  │                                                │            │             │                            │ framework_inputs.US_CCPA.attested in the manifest.       │
+└──────────────────────────────────┴────────────────────────────────────────────────┴────────────┴─────────────┴────────────────────────────┴──────────────────────────────────────────────────────────┘
+
+OpenComplAI produces structured compliance evidence and heuristics. It does not certify compliance with any law, regulation or framework, or constitute legal advice.
+

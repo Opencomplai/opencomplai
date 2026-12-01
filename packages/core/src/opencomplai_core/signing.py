@@ -57,6 +57,7 @@ class SigningDomain(StrEnum):
     OVERSIGHT_LOG = "oversight-log"
     AGENT_LOG = "agent-log"
     INCIDENT_LOG = "incident-log"
+    AGENT_CHANGE_LOG = "agent-change-log"
     ATTESTATION = "agent-attestation"
     DEPLOYER_PACK = "deployer-pack"
     # Committed classification-acceptance and trap-approval records.
@@ -65,6 +66,8 @@ class SigningDomain(StrEnum):
     EVIDENCE_PACKAGE = "evidence-package"
     # The hex SHA-256 of an attestation bundle (`attestation_bundle.py`).
     ATTESTATION_BUNDLE = "attestation-bundle"
+    # The agentic resilience test results file (`opencomplai.resilience`).
+    RESILIENCE_RESULTS = "resilience-results"
 
 
 def domain_separated(domain: SigningDomain, payload: bytes) -> bytes:

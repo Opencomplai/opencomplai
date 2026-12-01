@@ -64,5 +64,37 @@
   [
     "UK_AGENTIC",
     "DISCLAIMER_V2"
+  ],
+  [
+    "OWASP_LLM_TOP10",
+    "DISCLAIMER_V2"
+  ],
+  [
+    "OWASP_AGENTIC_TOP10",
+    "DISCLAIMER_V2"
+  ],
+  [
+    "US_COLORADO_ADMT",
+    "DISCLAIMER_V2"
+  ],
+  [
+    "US_NYC_LL144",
+    "DISCLAIMER_V2"
+  ],
+  [
+    "US_CCPA_ADMT",
+    "DISCLAIMER_V2"
+  ],
+  [
+    "ISO_27701",
+    "DISCLAIMER_V2"
+  ],
+  [
+    "US_CCPA",
+    "DISCLAIMER_V2"
+  ],
+  [
+    "UK_FCA_AI_CONTROLS",
+    "DISCLAIMER_V2"
   ]
 ]

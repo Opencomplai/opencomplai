@@ -46,11 +46,14 @@ Have an idea? [Open a discussion](https://github.com/Opencomplai/opencomplai/dis
 
 ---
 
-## JS/TS repository scanning (regex extractor; real parser is a design spike)
+## Regex scanning of non-Python source (JS/TS, Java, Go; real parser is a design spike)
 
 `opencomplai scan` extracts imports and model-call sites from `.js`, `.jsx`, `.ts` and
 `.tsx` files with a regex extractor (static `import`, `export ... from`, literal
-`require()` and `import()`). Computed imports are invisible, and it is not a parser. A
+`require()` and `import()`). It also reads `import` statements in `.java` files and
+`import` lines and blocks in `.go` files. For those two it also reads call sites, but only in a file
+that has an AI SDK import.
+Computed imports are invisible, and none of this is a parser. A
 design spike for a real parser exists at `docs/design/js-ts-scanning-spike.md` — it
 documents an architecture direction, not a shipped feature. If you're interested in
 contributing the parser work, start there.

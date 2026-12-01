@@ -32,13 +32,16 @@ steps:
     inputs:
       versionSpec: "3.11"
 
-  - script: pip install --quiet "opencomplai==0.17.0"
+  - script: pip install --quiet "opencomplai==0.18.0"
     displayName: Install OpenComplAI CLI
 
   - script: |
       set +e
       opencomplai check \
         --manifest system-manifest.json \
+        --scan \
+        --with-gaps \
+        --scan-mode ci \
         --sign-if-available \
         --report-junit opencomplai-report.xml \
         --summary-md opencomplai-summary.md

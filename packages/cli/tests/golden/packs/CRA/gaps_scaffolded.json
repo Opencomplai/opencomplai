@@ -327,7 +327,7 @@
       "CRA": {
         "framework": "CRA",
         "label": "Cyber Resilience Act Regulation (EU) 2024/2847 (evaluated, not an audit, certification or legal assessment)",
-        "data_version": "d564389f1bff",
+        "data_version": "0edbadf9e77b",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,
@@ -772,11 +772,11 @@
             },
             {
               "article": "CRA:Annex I Part II (2)",
-              "status": "partial",
+              "status": "missing",
               "source": "artifact",
-              "evidence_ref": "docs/vulnerability-handling.md",
-              "rationale": "Found 'docs/vulnerability-handling.md' but it still contains 5 unfilled scaffold placeholder(s) ('_fill in_') — a scaffold is not a filled vulnerability handling policy.",
-              "confidence": 0.35,
+              "evidence_ref": "vuln_scan_fixed",
+              "rationale": "No conventional documentation/code probe matched for 'vuln_scan_fixed'. Add the expected file or construct, then re-run gaps.",
+              "confidence": 0.4,
               "confidence_label": "heuristic_estimate",
               "disclaimer_ref": "DISCLAIMER_V2",
               "evidence_class": "hybrid"

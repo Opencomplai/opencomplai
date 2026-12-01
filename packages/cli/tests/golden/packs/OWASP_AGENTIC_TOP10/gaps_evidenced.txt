@@ -1,0 +1,40 @@
+
+OWASP Top 10 for Agentic Applications (2026) (beta, not an audit, certification or legal assessment) — pack-golden-sys
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Requirement               ┃ Title                                 ┃ Status     ┃ Source      ┃ Evidence                        ┃ Rationale                                                           ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ OWASP_AGENTIC_TOP10:ASI01 │ Agent goal hijack defences            │ PARTIAL    │ artifact    │ docs/red-team-report.md         │ Found candidate artifact/signal for 'ai_red_team_report' (1         │
+│                           │                                       │            │             │                                 │ path(s), 0 code hint(s)) with content markers found (an AI-specific │
+│                           │                                       │            │             │                                 │ attack term and a test-result marker). Heuristic only — not a full  │
+│                           │                                       │            │             │                                 │ obligation assessment.                                              │
+│ OWASP_AGENTIC_TOP10:ASI02 │ Tool use limits and logging           │ PARTIAL    │ artifact    │ app/limits.py                   │ Found candidate artifact/signal for 'rate_limiting_config' (1       │
+│                           │                                       │            │             │                                 │ path(s), 0 code hint(s)) with content markers found (a rate-limit   │
+│                           │                                       │            │             │                                 │ library import or directive). Heuristic only — not a full           │
+│                           │                                       │            │             │                                 │ obligation assessment.                                              │
+│ OWASP_AGENTIC_TOP10:ASI03 │ Agent identity and privilege controls │ PARTIAL    │ artifact    │ docs/policies/access-control.md │ Found candidate artifact/signal for 'policy_access_control' (1      │
+│                           │                                       │            │             │                                 │ path(s), 0 code hint(s)) with content markers found (an access      │
+│                           │                                       │            │             │                                 │ control, least privilege or authorisation term). Heuristic only —   │
+│                           │                                       │            │             │                                 │ not a full obligation assessment.                                   │
+│ OWASP_AGENTIC_TOP10:ASI04 │ Agentic supply chain integrity        │ PARTIAL    │ artifact    │ sbom.json                       │ Found candidate artifact/signal for 'ai_supply_chain_pins' (2       │
+│                           │                                       │            │             │                                 │ path(s), 0 code hint(s)) with content markers found (an SBOM        │
+│                           │                                       │            │             │                                 │ header, a hash pin or a hub revision pinned to a commit). Heuristic │
+│                           │                                       │            │             │                                 │ only — not a full obligation assessment.                            │
+│ OWASP_AGENTIC_TOP10:ASI05 │ Code execution containment            │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                              │
+│                           │                                       │            │             │                                 │ framework_inputs.OWASP_AGENTIC_TOP10.attested in the manifest.      │
+│ OWASP_AGENTIC_TOP10:ASI06 │ Memory and context poisoning defences │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                              │
+│                           │                                       │            │             │                                 │ framework_inputs.OWASP_AGENTIC_TOP10.attested in the manifest.      │
+│ OWASP_AGENTIC_TOP10:ASI07 │ Inter-agent communication security    │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                              │
+│                           │                                       │            │             │                                 │ framework_inputs.OWASP_AGENTIC_TOP10.attested in the manifest.      │
+│ OWASP_AGENTIC_TOP10:ASI08 │ Cascading failure containment         │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                              │
+│                           │                                       │            │             │                                 │ framework_inputs.OWASP_AGENTIC_TOP10.attested in the manifest.      │
+│ OWASP_AGENTIC_TOP10:ASI09 │ Human-agent trust safeguards          │ PARTIAL    │ artifact    │ oversight-log.json              │ Found candidate artifact/signal for 'human_oversight_construct' (1  │
+│                           │                                       │            │             │                                 │ path(s), 0 code hint(s)). Heuristic only — not a full obligation    │
+│                           │                                       │            │             │                                 │ assessment.                                                         │
+│ OWASP_AGENTIC_TOP10:ASI10 │ Rogue agent detection and shutdown    │ PARTIAL    │ artifact    │ oversight-log.json              │ Found candidate artifact/signal for 'event_log_evidence' (1         │
+│                           │                                       │            │             │                                 │ path(s), 0 code hint(s)). Heuristic only — not a full obligation    │
+│                           │                                       │            │             │                                 │ assessment.                                                         │
+└───────────────────────────┴───────────────────────────────────────┴────────────┴─────────────┴─────────────────────────────────┴─────────────────────────────────────────────────────────────────────┘
+
+OpenComplAI produces structured compliance evidence and heuristics. It does not certify compliance with any law, regulation or framework, or constitute legal advice.
+

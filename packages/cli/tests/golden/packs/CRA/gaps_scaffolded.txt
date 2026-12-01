@@ -139,10 +139,9 @@ Cyber Resilience Act Regulation (EU) 2024/2847 (evaluated, not an audit, certifi
 │ CRA:Annex I Part II (1)   │ Vulnerabilities and components documented,    │ MISSING    │ artifact    │ ai_supply_chain_pins                          │ No conventional documentation/code probe      │
 │                           │ SBOM                                          │            │             │                                               │ matched for 'ai_supply_chain_pins'. Add the   │
 │                           │                                               │            │             │                                               │ expected file or construct, then re-run gaps. │
-│ CRA:Annex I Part II (2)   │ Vulnerabilities remediated without delay      │ PARTIAL    │ artifact    │ docs/vulnerability-handling.md                │ Found 'docs/vulnerability-handling.md' but it │
-│                           │                                               │            │             │                                               │ still contains 5 unfilled scaffold            │
-│                           │                                               │            │             │                                               │ placeholder(s) ('_fill in_') — a scaffold is  │
-│                           │                                               │            │             │                                               │ not a filled vulnerability handling policy.   │
+│ CRA:Annex I Part II (2)   │ Vulnerabilities remediated without delay      │ MISSING    │ artifact    │ vuln_scan_fixed                               │ No conventional documentation/code probe      │
+│                           │                                               │            │             │                                               │ matched for 'vuln_scan_fixed'. Add the        │
+│                           │                                               │            │             │                                               │ expected file or construct, then re-run gaps. │
 │ CRA:Annex I Part II (3)   │ Regular security tests and reviews            │ MISSING    │ artifact    │ sast_config                                   │ No conventional documentation/code probe      │
 │                           │                                               │            │             │                                               │ matched for 'sast_config'. Add the expected   │
 │                           │                                               │            │             │                                               │ file or construct, then re-run gaps.          │

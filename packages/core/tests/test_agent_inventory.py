@@ -154,3 +154,34 @@ def test_fingerprint_ignores_inventory():
     base = SystemManifest.model_validate(_LEGACY_MANIFEST)
     with_inv = base.model_copy(update={"agent_inventory": _inv(_a("a"))})
     assert fingerprint_manifest(with_inv) == fingerprint_manifest(base)
+
+
+# --- A016: prompt identity (hash and reference, never the text) ---------------
+
+_HASH = "a" * 64
+
+
+def test_prompt_hash_and_ref_round_trip_and_stay_out_of_a_dump_while_unset():
+    plain = _inv(_a("root")).agents[0].model_dump()
+    assert "prompt_sha256" not in plain
+    assert "prompt_ref" not in plain
+    agent = _inv(
+        _a("root", prompt_sha256=_HASH, prompt_ref="prompts/support.md")
+    ).agents[0]
+    assert agent.model_dump()["prompt_sha256"] == _HASH
+    assert agent.model_dump()["prompt_ref"] == "prompts/support.md"
+
+
+@pytest.mark.parametrize(
+    "bad",
+    ["a" * 63, "a" * 65, "g" * 64, "A" * 64, "You are a helpful assistant.", ""],
+)
+def test_prompt_hash_must_be_64_lowercase_hex(bad):
+    with pytest.raises(ValidationError):
+        _inv(_a("root", prompt_sha256=bad))
+
+
+@pytest.mark.parametrize("bad", ["", "   ", "line one\nline two", "x" * 301])
+def test_prompt_ref_is_one_short_line_not_prompt_text(bad):
+    with pytest.raises(ValidationError):
+        _inv(_a("root", prompt_ref=bad))

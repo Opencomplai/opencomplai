@@ -1,6 +1,8 @@
 # Contributor Licence Agreement
 
-Thank you for your interest in contributing to Opencomplai ("we", "us"). This Contributor
+Thank you for your interest in contributing to Opencomplai. "Opencomplai", "we" and "us"
+mean OpencomplAI Ltd, a company registered in England and Wales (company number 17546179),
+the licensor of the project. This Contributor
 Licence Agreement ("Agreement") sets out the terms under which you contribute. It protects
 you, Opencomplai, and users of the project. By signing (via the CLA Assistant bot on your
 first pull request, or by submitting a contribution), you accept these terms.

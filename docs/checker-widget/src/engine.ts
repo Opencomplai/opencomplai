@@ -242,6 +242,10 @@ export function evaluate(answers: Record<string, unknown>): CheckerResult {
   }
 
   const isHighRisk = determineHighRisk(answers);
+  // Art. 25(2) covers a high-risk system only; the answer stays in the path.
+  if (!isHighRisk && statusIds.includes("handover")) {
+    statusIds.splice(statusIds.indexOf("handover"), 1);
+  }
   if (isHighRisk) {
     statusIds.push("high_risk");
     path.push("hr:high_risk");

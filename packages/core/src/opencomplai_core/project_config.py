@@ -39,6 +39,10 @@ class ProjectConfig:
     scan_framework_detectors: bool | None = None
     eval_threshold_overrides: dict[str, float] = field(default_factory=dict)
     allowlisted_categories: list[str] = field(default_factory=list)
+    # Opt-in unapproved-AI-endpoint check. None: off. A list (possibly empty):
+    # the providers approved for public API use; every other public AI vendor
+    # SDK or API host in shipping code is reported and fails `scan`.
+    approved_ai_providers: list[str] | None = None
     # Non-EU frameworks whose Missing (or Partial) rows fail `check`.
     gate_frameworks: list[str] = field(default_factory=list)
     gate_fail_on: str | None = None
@@ -118,6 +122,17 @@ def load_project_config(path: Path) -> ProjectConfig:
         raise ValueError(
             f"{path.name}: scan.allowlisted_categories must be a list of strings"
         )
+    approved_ai_providers = None
+    if scan_section.get("ai_endpoint_policy") is not None:
+        policy = _section(scan_section, "ai_endpoint_policy", path)
+        approved_ai_providers = policy.get("approved_providers") or []
+        if not isinstance(approved_ai_providers, list) or not all(
+            isinstance(p, str) for p in approved_ai_providers
+        ):
+            raise ValueError(
+                f"{path.name}: scan.ai_endpoint_policy.approved_providers "
+                "must be a list of strings"
+            )
     overrides = eval_section.get("threshold_overrides") or {}
     if not isinstance(overrides, dict) or not all(
         isinstance(k, str) and isinstance(v, (int, float)) and not isinstance(v, bool)
@@ -132,6 +147,7 @@ def load_project_config(path: Path) -> ProjectConfig:
         scan_framework_detectors=framework_detectors,
         eval_threshold_overrides=dict(overrides),
         allowlisted_categories=list(allowlisted),
+        approved_ai_providers=approved_ai_providers,
         gate_frameworks=gate_frameworks,
         gate_fail_on=gate_fail_on,
         attestations_source=attestations_source,

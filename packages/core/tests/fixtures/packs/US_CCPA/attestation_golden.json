@@ -1,0 +1,52 @@
+{
+  "_meta": {
+    "description": "Statuses the engine gives a fixed set of recorded attestations, and the requirement ids only an attestation can decide. Generated; do not edit.",
+    "regenerate": "python scripts/generate_attestation_golden.py",
+    "bundle": "the bundle an issuer ships for the system on bundle_issued_on; key_id and signature are placeholders (the CLI copies them without checking)",
+    "ids": "requirement_id is the catalogue spelling (EU AI Act articles prefixed with EU_AI_ACT:); bundle_id and the id lists use the engine's spelling"
+  },
+  "today": "2026-11-03",
+  "bundle_issued_on": "2026-11-01",
+  "system_id": "golden-system",
+  "attestation_only": {
+    "US_CCPA": [
+      "US_CCPA:1798.100(a)(3)",
+      "US_CCPA:1798.100(d), 7053",
+      "US_CCPA:1798.120(c), 7070-7072",
+      "US_CCPA:1798.120, 7013, 7026",
+      "US_CCPA:1798.121, 7027",
+      "US_CCPA:1798.125, 7080",
+      "US_CCPA:7004",
+      "US_CCPA:7025",
+      "US_CCPA:7060-7063",
+      "US_CCPA:7101",
+      "US_CCPA:7120-7121"
+    ]
+  },
+  "mixed_attestable": {
+    "US_CCPA": [
+      "US_CCPA:1798.100(a), 7012",
+      "US_CCPA:1798.100(c), 7002",
+      "US_CCPA:1798.100(d), 7051",
+      "US_CCPA:1798.100(e)",
+      "US_CCPA:1798.105, 7022",
+      "US_CCPA:1798.106, 7023",
+      "US_CCPA:1798.110, 1798.115, 7024",
+      "US_CCPA:1798.130, 7020, 7021",
+      "US_CCPA:1798.150",
+      "US_CCPA:7011",
+      "US_CCPA:7100"
+    ]
+  },
+  "records": [],
+  "bundle": {
+    "schema_version": "attestation_bundle/v1",
+    "system_id": "golden-system",
+    "issued_at": "2026-11-01T09:30:00+00:00",
+    "attestations": {},
+    "excluded": {},
+    "key_id": "golden-key",
+    "signature": "AAAA"
+  },
+  "rows": []
+}

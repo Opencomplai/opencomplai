@@ -1,7 +1,7 @@
 [project]
 name = "opencomplai-core"
-version = "0.17.0"
-description = "Opencomplai core engine for AI compliance: the EU AI Act, and NIST AI RMF derived from the same evidence"
+version = "0.18.0"
+description = "Opencomplai core engine for AI compliance: the EU AI Act, and NIST AI RMF evaluated from the same evidence, mapping pending external review"
 readme = "README.md"
 license = { text = "AGPL-3.0-only" }
 authors = [{ name = "Opencomplai", email = "hello@opencomplai.com" }]
@@ -22,6 +22,7 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Security",
     "Topic :: Software Development :: Quality Assurance",
     "Typing :: Typed",

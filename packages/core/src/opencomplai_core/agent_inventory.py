@@ -72,6 +72,9 @@ ActionClass = Literal[
     "other",
 ]
 Autonomy = Literal["assistive", "supervised", "autonomous"]
+# Where a model runs (0.17.0, optional on a model reference). A record of the
+# provider's own declaration; no rule treats a value as a legal position.
+ModelHosting = Literal["self_hosted", "private_cloud", "third_party_api"]
 
 
 class AgentTool(_OmitNew):
@@ -94,12 +97,13 @@ class AgentModelFallback(_Strict):
 
 
 class AgentModelRef(_OmitNew):
-    _NEW = ("fallback",)
+    _NEW = ("fallback", "hosting")
 
     provider: _Str
     model: _Str
     via: str | None = None
     fallback: AgentModelFallback | None = None
+    hosting: ModelHosting | None = None
 
 
 class AgentMandate(_Strict):
@@ -173,6 +177,11 @@ class AgentSpec(_OmitNew):
         "stop_control",
         "disclosures",
         "accountability",
+        "purpose",
+        "data_scope",
+        "human_checkpoints",
+        "prompt_sha256",
+        "prompt_ref",
     )
 
     id: _Str
@@ -190,6 +199,18 @@ class AgentSpec(_OmitNew):
     stop_control: AgentStopControl | None = None
     disclosures: AgentDisclosures | None = None
     accountability: AgentAccountability | None = None
+    # Autonomy register (optional, omitted from a dump while unset): what the
+    # agent is for, the data it may touch and the points where a person steps in.
+    purpose: Annotated[str, Field(min_length=1, max_length=500)] | None = None
+    data_scope: list[_Str] | None = None
+    human_checkpoints: list[_Str] | None = None
+    # Prompt identity (optional, omitted from a dump while unset): the SHA-256 of
+    # the agent's system prompt (lowercase hex) and where the prompt lives. The
+    # prompt text is never stored; a reference is one line, so pasted text is refused.
+    prompt_sha256: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")] | None = None
+    prompt_ref: (
+        Annotated[str, Field(max_length=300, pattern=r"^[^\r\n]*\S[^\r\n]*$")] | None
+    ) = None
 
     @model_validator(mode="after")
     def _unique_tool_names(self) -> AgentSpec:

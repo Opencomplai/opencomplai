@@ -7,7 +7,10 @@ from dataclasses import dataclass, replace
 from enum import StrEnum
 
 from opencomplai_core.models import EvidenceScope
-from opencomplai_core.scanner.detectors._signals import match_token_identifier
+from opencomplai_core.scanner.detectors._signals import (
+    match_token_identifier,
+    tokenize_identifier,
+)
 from opencomplai_core.scanner.feature_types import CallsiteRef, FeatureStore, ImportRef
 from opencomplai_core.scanner.file_ai_context import FileAiContext
 from opencomplai_core.scanner.snippet_cache import SnippetCache
@@ -136,8 +139,12 @@ def _file_of(ref) -> str:
     return ref.location.rpartition(":")[0]
 
 
+def _raw_token(ref) -> str:
+    return getattr(ref, "name", None) or getattr(ref, "module", "") or ""
+
+
 def _token(ref) -> str:
-    return (getattr(ref, "name", None) or getattr(ref, "module", "") or "").lower()
+    return _raw_token(ref).lower()
 
 
 def _token_base_name(token: str) -> str:
@@ -189,9 +196,12 @@ def _matches_pack_code_signal(token: str) -> bool:
     return False
 
 
-def _has_inference_verb(token: str, snippet: str) -> bool:
+def _has_inference_verb(token: str, snippet: str, raw: str = "") -> bool:
     combined = f"{token} {snippet}".lower()
     tokens = set(re.split(r"[^a-z0-9_]", combined))
+    # `generateContent` is one word once lower-cased; split it as written.
+    if raw != raw.lower():
+        tokens |= tokenize_identifier(raw)
     return bool(tokens & _INFERENCE_VERBS)
 
 
@@ -211,6 +221,9 @@ def is_ai_usage_callsite(
     token = _token(ref)
     if not token:
         return None
+    # Signal matching splits camelCase (`creditScore`), which the lower-cased `token`
+    # has already lost; the denylist and the library tokens go on using `token`.
+    raw = _raw_token(ref)
 
     if _is_denied(token):
         return None
@@ -238,7 +251,7 @@ def is_ai_usage_callsite(
         matched, usage = lib
         return AiUsageMatch(usage_type=usage, token=matched, reason="ai_callsite")
 
-    if _matches_pack_code_signal(token):
+    if _matches_pack_code_signal(raw):
         if ctx.has_ml_sdk or ctx.artifact_refs or ctx.has_lexical_ai_evidence:
             return AiUsageMatch(
                 usage_type=AiUsageType.SCORING,
@@ -246,8 +259,8 @@ def is_ai_usage_callsite(
                 reason="pack_code_signal",
             )
 
-    if _matches_scoring(token, ctx):
-        matched = match_token_identifier(token, _SCORING_CATEGORY) or token
+    if _matches_scoring(raw, ctx):
+        matched = match_token_identifier(raw, _SCORING_CATEGORY) or token
         return AiUsageMatch(
             usage_type=AiUsageType.SCORING,
             token=matched,
@@ -255,7 +268,7 @@ def is_ai_usage_callsite(
         )
 
     if ctx.has_ml_sdk or ctx.artifact_refs or ctx.has_lexical_ai_evidence:
-        if _has_inference_verb(token, snippet):
+        if _has_inference_verb(token, snippet, raw):
             usage = AiUsageType.ML_INFERENCE
             if any(match_token_identifier(t, "ai_sdks") for t in ctx.ai_imports):
                 usage = AiUsageType.LLM_INFERENCE

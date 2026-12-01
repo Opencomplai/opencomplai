@@ -99,10 +99,85 @@ assessment). Art. 43 sits in Chapter III, Section 5, and Art. 113, third paragra
 point (c), as amended by Regulation (EU) 2026/1744 names Sections 1, 2 and 3 only.
 When Art. 43 applies to those systems is pending legal review.
 
+## Run it
+
+`EU_AI_ACT` is an `evaluated` pack and the default target, so no `--target` is needed. It is
+also always computed, even when you target another framework, because other packs re-use its
+evidence. The manifest needs only the system's identity and purpose:
+
+```json
+{
+  "system_id": "loan-decision-model",
+  "intended_purpose": "automated credit scoring for retail lending",
+  "high_risk_presumption": false,
+  "commit_ref": "HEAD"
+}
+```
+
+```sh
+opencomplai gaps --manifest system-manifest.json
+```
+
+`gaps` prints one row per article with its status, source, evidence and rationale, and exits `0`:
+it reports and never fails the build. For the example above, Art. 6 reads `Missing` with the
+rationale that the use case matches an Annex III category (`essential_services`). That is a
+classification, not a missing file: the system is treated as high-risk, so the high-risk rows
+below it apply. Add `--scan` to `check`, or pass a scan with `--scan-report`, for the rows that
+read the code. Pass `--sample-set` for the rows that read an evaluation (Art. 10 and Art. 15 read
+`Unverified` without it).
+
+## What moves a row to Met
+
+A row takes the worst status of its sources, so every source of the row has to be satisfied:
+
+| Source | What satisfies it |
+| --- | --- |
+| rule | The manifest's intended purpose and answers pass the rule. |
+| artifact | A file with real content is found at a conventional path. This is a heuristic: a filled risk register moves Art. 9 from `Missing` to `Partial`, because the tool cannot tell that the document is true. |
+| evaluator | An evaluation sample set is supplied and the evaluator passes. |
+| scan | The code scan finds the construct the row looks for. |
+| manifest | The manifest declares what the row asks for. |
+| obligation, record | A recorded checker session, or the signed Art. 6(3) exemption record. |
+| attestation | You record a statement (Art. 4 and Art. 20 only). |
+
+Worked example, Art. 4 (AI literacy). Record the attestation in the manifest:
+
+```json
+{
+  "system_id": "loan-decision-model",
+  "intended_purpose": "automated credit scoring for retail lending",
+  "commit_ref": "HEAD",
+  "framework_inputs": {
+    "EU_AI_ACT": {
+      "attested": {
+        "Art. 4": {
+          "statement": "All staff completed AI literacy training in Q4 2026.",
+          "attested_by": "Jane Doe",
+          "attested_at": "2026-12-01"
+        }
+      }
+    }
+  }
+}
+```
+
+Run `gaps` again: Art. 4 reads `Met` with source `attestation`. Without the attestation it reads
+`Unverified`. The statement is recorded as you wrote it; nothing checks it. For the rows that read
+documents, [`opencomplai recommend`](../cli/recommend.md) writes a template for each `Missing` or
+`Partial` row.
+
 ## Gate in CI
 
-`opencomplai check` can fail a build. For this framework alone the gate has risk tiers
-and two dedicated exit codes:
+`opencomplai check` can fail a build. Run it with the scan and the per-article report so the
+failure comes with detail:
+
+```sh
+opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci
+```
+
+`--scan-mode` only sets the exit-code policy; it never scans. Then `opencomplai gaps` shows
+each article and `opencomplai recommend` writes next steps. For this framework alone the gate
+has risk tiers and two dedicated exit codes:
 
 | Exit code | Meaning |
 | --- | --- |

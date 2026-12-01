@@ -98,11 +98,73 @@ From 0.17.0 it also writes a risk register (`docs/risk-register.md`). An unfille
 
 This pack has no timeline: a standard without legal application dates.
 
+## Run it
+
+`SOC_2` is an `evaluated` pack: its rows are decided from your repository and your manifest. That is not a certification. To see where a system stands, name the pack with `--target` (it replaces the manifest's `compliance_targets` for that run) and read the gap report:
+
+```sh
+opencomplai gaps --manifest system-manifest.json --target SOC_2
+```
+
+To assess it on every run, list it in the manifest instead:
+
+```json
+{
+  "system_id": "loan-decision-model",
+  "intended_purpose": "automated credit scoring for retail lending",
+  "compliance_targets": ["EU_AI_ACT", "SOC_2"]
+}
+```
+
+`gaps` prints one row per requirement with its status, source, evidence and rationale, and exits `0`: it reports and never fails the build. On a repository with no evidence yet, a row that only a person can vouch for reads `Unverified`, and a row that looks for a file reads `Missing`. The rationale of a `Missing` row names the file or construct to add.
+
+## What moves a row to Met
+
+An attestation is your statement that a requirement is met, recorded as you write it under `framework_inputs.SOC_2.attested`. Nothing checks it. For a row that also looks for a file in the repository (a `hybrid` row), the two together decide:
+
+| You have | The row reads |
+|---|---|
+| Neither | `Missing` |
+| An attestation, no usable file | `Partial` |
+| A usable file, no attestation | `Partial` |
+| Both | `Met` |
+
+A row that only an attestation can decide (`organisational`) reads `Unverified` until you record one, then `Met`. A file does not count while it still holds `_fill in_` placeholders or lacks the content the check looks for. An attestation can carry `valid_until`; from the next day the row falls back.
+
+Worked example, `SOC_2:CC2.1` (Quality information to support internal control):
+
+1. `opencomplai scaffold SOC_2 system_description` writes `docs/assurance/system-description.md`.
+2. Replace the `_fill in_` in the commitments section with your own text. The check reads that section by its `<!-- clause: ... -->` marker, so keep the marker.
+3. Record the attestation in the manifest:
+
+    ```json
+    {
+      "system_id": "loan-decision-model",
+      "intended_purpose": "automated credit scoring for retail lending",
+      "compliance_targets": ["EU_AI_ACT", "SOC_2"],
+      "framework_inputs": {
+        "SOC_2": {
+          "attested": {
+            "SOC_2:CC2.1": {
+              "statement": "Reviewed and approved by the system owner.",
+              "attested_by": "Jane Doe",
+              "attested_at": "2026-12-01"
+            }
+          }
+        }
+      }
+    }
+    ```
+
+4. Run `gaps` again. The row reads `Met`, and its rationale ends `Corroborated by docs/assurance/system-description.md (soc_2.system_description#commitments).` With the attestation but no filled file it reads `Partial`, and the rationale says what is missing.
+
 ## Gate in CI
 
 ```sh
-opencomplai check --target SOC_2 --gate SOC_2 --gate-fail-on missing --repo-root .
+opencomplai check --manifest system-manifest.json --target SOC_2 --gate SOC_2 --gate-fail-on missing --scan --with-gaps --scan-mode ci
 ```
+
+`--scan` runs the code scan and `--with-gaps` writes the per-row report into `compliance-artifact.json`. `--scan-mode ci` only sets the exit-code policy; it never scans. `check` also applies the EU AI Act gate, so `failed_controls` can list EU AI Act controls (for example `EU_AIA_ART6_HIGH_RISK`, see [Control codes](../concepts/control-codes.md)) next to the `SOC_2:` ids. Run `opencomplai gaps --target SOC_2` for the per-row detail and `opencomplai recommend` for next steps.
 
 The command exits 1 and lists the requirement ids when a row at the chosen level is found.
 

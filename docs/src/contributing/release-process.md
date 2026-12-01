@@ -1,5 +1,7 @@
 # Release Process
 
+This page is for maintainers. As a contributor you never bump a version, tag or publish: send a pull request (see [CONTRIBUTING.md](https://github.com/Opencomplai/opencomplai/blob/main/CONTRIBUTING.md)) and a maintainer ships it in the next release. The release workflow that publishes to PyPI runs in the maintainers' release repository (`Opencomplai/opencomplai-enterprise`, whose runs are not public), not in this one, so this page describes it for reference rather than as something you can trigger.
+
 Opencomplai follows [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`).
 Four Python packages ship from this repo, all published to PyPI:
 `opencomplai-core`, `opencomplai-cli`, `opencomplai-ai`, and the `opencomplai`
@@ -49,9 +51,9 @@ cd docs/checker-widget && npm ci && npm run build
 This generates `packages/cli/src/opencomplai_cli/data/checker-local.html`, a
 git-ignored asset that `packages/cli/pyproject.toml` force-includes into the
 wheel. Skip this step and the `opencomplai-cli` build fails with "Forced
-include not found." `.github/workflows/publish-pypi.yml` runs this build
-automatically before building any of the four distributions, so a tag-push
-release never needs it done by hand.
+include not found." The release workflow (`publish-pypi.yml` in the release
+repository) runs this build automatically before building any of the four
+distributions, so a tag-push release never needs it done by hand.
 
 ---
 
@@ -65,13 +67,15 @@ release never needs it done by hand.
    - `packages/sdk-python/pyproject.toml`
 3. **Update `CHANGELOG.md`** — move items from `Unreleased` to the new version heading.
 4. **Run the full test suite**: `uv run pytest packages/` for the four
-   Python packages, plus `cd services/gateway-api && pnpm test` for the
-   gateway API.
+   Python packages, `uv run pytest services/risk-engine services/evidence-vault services/doc-generator services/egress-proxy`
+   for the services, plus `cd services/gateway-api && pnpm test` for the
+   gateway API. Then run `bash scripts/smoke_wheel_install.sh` (see [Testing](testing.md#ci-matrix)).
 5. **Open a release PR** targeting `main`, get it reviewed, and merge it.
 6. **Tag the merge commit** `vX.Y.Z` and push the tag.
-7. **Pushing the tag triggers `.github/workflows/publish-pypi.yml`** — its
-   `build` job first checks the tag against the four manifest versions and
-   fails on any mismatch, builds the checker widget and all four
+7. **Pushing the tag triggers the release workflow**, `publish-pypi.yml` in the
+   release repository (it is not in this repository). Its `build` job first
+   checks the tag against the four manifest versions and fails on any
+   mismatch, builds the checker widget and all four
    distributions, runs the wheel smoke test and generates a CycloneDX SBOM
    per package (kept as a workflow-run artifact). Only then does the
    `publish` job upload the tested distributions to PyPI in the dependency
@@ -81,6 +85,10 @@ release never needs it done by hand.
    A manual `workflow_dispatch` run is a dry run: it builds, smoke tests
    and produces SBOMs, and publishes nothing.
 8. **Create a GitHub Release** from the tag with the CHANGELOG section as the body.
+   Attach `install.sh`, `install.ps1` and `opencomplai-X.Y.Z-windows.zip` from the
+   workflow run's `release-install-files` artifact. The Scoop and winget manifests
+   in that artifact point at those attached files; they are templates for the
+   maintainers and are not submitted anywhere by the workflow.
 9. **Bump the GitHub Action.** Once the four packages are on PyPI, in a checkout
    of `Opencomplai/opencomplai-action` run `scripts/bump-cli-version.sh X.Y.Z`,
    add a CHANGELOG entry, commit, publish a release `vMAJOR.MINOR.PATCH` with
@@ -106,7 +114,7 @@ Nothing in the release tag workflow creates a repository or a secret.
 5. Copy the copy to `Formula/opencomplai.rb` in the tap repository and push it with `git push`. On a Windows machine the push can open a Git Credential Manager "Select an account" window: choose the account that has write access to the organisation.
 6. In a clean container, run `brew tap Opencomplai/tap` and then `brew install Opencomplai/tap/opencomplai` once, and run `brew test` on it.
 
-**What flips planned to live**: only after the tap is pushed (step 5) and step 6 works on the platforms the page names (on 8 Nov 2026 it was proven on Linux only; macOS is untested), edit the "Homebrew (planned)" block in `docs/src/getting-started/installation.md` and the matching assertion in `packages/cli/tests/test_homebrew_formula.py` in one commit. Until then the installation page stays "planned".
+**Where the tap stands**: the tap is published and its formula installs the latest release. The installation page still carries a "Homebrew (planned)" block, because `brew install` was proven on Linux only (on 8 Nov 2026; macOS is untested). When it works on the platforms the page names, edit that block in `docs/src/getting-started/installation.md` and the matching assertion in `packages/cli/tests/test_homebrew_formula.py` in one commit.
 
 **Signing secret** (independent of the tap, and may be done at any time)
 
@@ -117,10 +125,9 @@ For how the secret is used in CI, see [Attach the artifact to a release](../guid
 **Order of steps**
 
 1. Release on PyPI through the tag workflow.
-2. The tap repository exists (created 8 Nov 2026).
-3. Run the Homebrew steps above (`scripts/homebrew-release.sh`, the resource blocks, the container test), then push the tap.
-4. Flip the installation page to live after `brew install` works from a clean machine.
-5. Create the signing secret with `scripts/signing-secret.sh` (independent of the tap).
+2. Run the Homebrew steps above (`scripts/homebrew-release.sh`, the resource blocks, the container test), then push the tap.
+3. Flip the installation page to live after `brew install` works from a clean machine, once.
+4. Create the signing secret with `scripts/signing-secret.sh` (independent of the tap, once).
 
 ---
 

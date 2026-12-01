@@ -9,6 +9,301 @@ project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.18.0] — 2026-12-01
+
+### Breaking
+
+- **Some CRA and NIS2 rows can read lower: Met becomes Partial, or Partial becomes Missing.** Five rows now read
+  the SBOM and vulnerability scan reports your CI writes, and the checks are marked `required` (see the Added entry on
+  CRA and NIS2). Where the report is missing, stale, empty or has open findings, an attested row reads Partial, and an unattested one follows the worst check. Generate
+  the reports before `opencomplai check`; the row's rationale names the check that failed. See "Upgrading to 0.18".
+- **`scan` exits `1` when the opt-in unapproved-AI-endpoint policy finds a row.** Only when
+  `scan.ai_endpoint_policy.approved_providers` is set in `opencomplai.yaml`, at any `--fail-on` level. Without the setting
+  nothing changes.
+- **Eight `ISO_IEC_42001` rows now also look for a document in the repository.** An attested row with no such document
+  reads Partial instead of Met (see the Changed entry on ISO/IEC 42001).
+- **`models[].hosting`, `prompt_sha256` and `prompt_ref` are rejected by CLIs before 0.18.0.** The agent models reject unknown keys, so a CLI older than
+  0.18.0 (0.17.0 included) exits 2 with `Extra inputs are not permitted` on a manifest that declares any of them.
+  Upgrade every machine, CI image and pinned GitHub Action version that reads the manifest to 0.18.0 before you add
+  the fields. A manifest without them is unchanged.
+- **An existing `.ocignore` still hides `.vscode/` and `.cursor/`.** Only a `.ocignore` created by 0.18.0 or
+  later leaves those folders out of its defaults. If your file was created earlier, remove the `.vscode/` and
+  `.cursor/` lines to let `scan` read their MCP configs.
+
+### Added
+
+- `scan` now also reads call sites in `.java` and `.go` files, in a file that has an AI SDK import (the same
+  imports it already reports). A Java or Go call such as `scorer.creditScore(x)` can now reach the intent path and be
+  proposed for an Annex III area, as the Python and JavaScript equivalents are. Declarations, keywords, annotations and
+  the contents of strings and comments are not calls. A mixed-case name (`creditScore`) is split into words before it is
+  compared with the code signals, which also helps JavaScript and TypeScript names; a name is still matched as a whole.
+  No benchmark count moved (precision and recall are unchanged on the training, held-out and areas 3 to 8 sets).
+  Heuristic (regexes, not a parser), so a person confirms each proposal.
+- Python 3.13 is now listed as supported and tested, and the unit tests also run on macOS and Windows (Python 3.12)
+  for pull requests that change the packages.
+
+- Releases from 0.18.0 carry `install.sh` and `install.ps1` as attachments. They install the matching `opencomplai` version as an
+  isolated tool with `uv tool install`, or `pipx install` when uv is absent. Scoop and winget manifest templates for the
+  same release live in `packaging/`; neither is published to a package manager yet, and there is no standalone binary.
+
+- `opencomplai webhook send` posts the verdict of a check (system, commit, result, failed control ids; no evidence)
+  to `OPENCOMPLAI_WEBHOOK_URL`, opt-in and never run by `check` itself. The default `json` format is signed with a
+  timestamped HMAC-SHA256 (`X-OpenComplAI-Signature: t=<unix seconds>,v1=<hex>`, keyed with
+  `OPENCOMPLAI_WEBHOOK_SECRET`), and `--format slack` sends a Slack incoming-webhook message. The CI recipes show it
+  after the GitHub Action, and the Jira route.
+
+- `opencomplai keys register` sends your public signing key (never the secret half) to the endpoint you push to, so a
+  signed push verifies instead of failing with `SIGNATURE_INVALID`. Safe to run again; it needs `OPENCOMPLAI_API_KEY`
+  and the ingest URL variable, as `push` does; a 403 means the key is not admin-scoped. The CI recipes now say how to set up the `OPENCOMPLAI_SIGNING_KEY`
+  secret and register its public half.
+- `opencomplai attestations import FILE.csv` adds the rows of a CSV tracker to the manifest as attestation records
+  (requirement, statement, attested by, date, optional expiry and evidence pointers). The framework id is read from the
+  row, duplicates follow `--on-duplicate error|skip|replace`, and any problem lists its line and writes nothing. CSV
+  only; the format is on the new Evidence import format page.
+
+- `opencomplai controls queue` lists a system's controls with missing, stale or pending evidence, each with its owner and
+  deadline (overdue first), and `controls assign` takes `--due-at` to set that deadline. Both read and write the control
+  register as before and need the evidence vault.
+
+- Agent change ledger. `opencomplai agents record-changes` appends one signed, hash-chained entry per changed agent and
+  facet (tools, models, permissions, limits, config) whenever the declared inventory differs from the last record, and
+  `opencomplai agents state --as-of DATE` rebuilds each agent's declared state on that date. Nothing runs unless you
+  call it; a ledger that does not verify is refused.
+
+- Human-oversight evidence records for AI actions. `opencomplai agents review --seq N --reviewer ... --decision approved|rejected`
+  records who reviewed one logged run of an approval-gated tool, when, and the decision, in the signed oversight log;
+  the acting agent and every inventory agent are refused as reviewer. With `gaps --oversight-evidence` or
+  `check --oversight-evidence` (off by default) the Art. 14 oversight and agent rows can read Met when every logged
+  run of an approval-gated tool has a valid record and both log chains verify; otherwise they stay Partial. The scope
+  and the reviewer rule are flagged low-confidence for review.
+
+- `opencomplai incident`: optional NIS2 Art. 23 reporting timelines (24 hours early warning, 72 hours notification,
+  final report one month after the notification) beside the Art. 73 clock. Opt in with `incident declare --nis2` or
+  `incident nis2 --id`, record a submission with `incident notify --nis2-stage`; `status` and the exports show the due
+  times. Off by default, record only (nothing is sent), and the periods are flagged low-confidence for review.
+- `opencomplai agents register`: export the agentic autonomy register as JSON or CSV, one entry per declared agent
+  (purpose, autonomy, owner roles, accountable senior manager role, tools, data scope, limits, human checkpoints,
+  stop control). `--previous` carries each agent's revision forward when its content is unchanged. New optional
+  agent fields `purpose`, `data_scope` and `human_checkpoints` in `agent_inventory`. Declared, not verified.
+
+- ISO/IEC 27090: scope suggestions read from the manifest. When every model in `agent_inventory` is declared with
+  `hosting: third_party_api` and the manifest describes no training data, `opencomplai scope ISO_IEC_27090` and
+  `gaps --target ISO_IEC_27090` suggest `trains_models = false` and list the rows that answer would take out
+  (the JSON output carries them under `suggestions`). A suggestion is never applied: every row stays in the report
+  until you record the answer yourself, and an answer you have already given is never suggested over. Nothing
+  suggests an answer for `uses_retrieval` or `public_api`, and none for supply chain (5.5, B.3), which libraries and
+  datasets bring even when no model is a third party's.
+
+- ISO/IEC 27090: prefill suggestions from a customer's ISO/IEC 27001 and SOC 2 attestations. A 27090 row maps to
+  ISO/IEC 27001 Annex A and SOC 2 control ids; when `framework_inputs.ISO_IEC_27001.attested` or
+  `framework_inputs.SOC_2.attested` holds a current attestation for a mapped control, `gaps --target ISO_IEC_27090`
+  prints "prefill from <control>" on that row, with how many of its mapped controls are attested (and a `suggestions`
+  object with `prefill` in the JSON output). Only attestations count, not what a probe found, and an expired one
+  (`valid_until` before today) does not. A prefill never changes a row: it stays Unverified, never Met, until you
+  record a 27090 attestation yourself, and a row you already attested or excluded is left out.
+
+- ISO/IEC 27090: a `jtc21` field on every row for CEN-CENELEC JTC 21 work items, and a JTC 21 column in the row
+  table and in Framework mappings. It is empty: the engine's JTC 21 data says which AI Act article each work item
+  covers, not which 27090 clauses relate to it, so no row is mapped. Pack authors can fill the field with ids of
+  the harmonised standards catalogue; `validate_pack.py` rejects an id that is not in it. Annex B numbering
+  (B.2 to B.7) stays provisional until the licensed standard has been read.
+
+- CRA and NIS2: five rows now read the reports your CI already writes instead of only looking for file names.
+  `sbom_report` reads a CycloneDX or SPDX JSON SBOM (CRA Annex I Part II (1), NIS2 Art. 21(2)(d)), and
+  `vuln_scan_fixed` and `vuln_scan_clean` read a pip-audit, osv-scanner, Trivy or Grype JSON report (CRA Annex I
+  Part II (2) and Part I (2)(a), NIS2 Art. 21(2)(e)). A report counts only when it is a recognised format, lists
+  components or scanned something, is recent (SBOM under 90 days, scan under 30, by its own timestamp or the file
+  date) and, for a scan, has no critical, high or unrated finding with a fix available (`vuln_scan_clean`: none
+  at all). The checks are marked `required`, a new optional flag on a corroborating source: a row with an
+  attestation reads Met only while they pass and Partial otherwise, and the rationale says which check failed. A
+  file never gives Met without an attestation. This can move an attested row from Met to Partial where the report
+  is missing, stale or has open findings; generate the reports in CI before `opencomplai check`. The thresholds are
+  flagged for review and no pack status changes. See the Cyber Resilience Act page.
+
+- Python SDK: an agentic resilience test pack for your CI, `opencomplai.resilience` (beta). It injects seven faults
+  around the model client and tool functions your agent is handed (provider outage, tool failure, hallucinated
+  action, prompt injection, runaway loop, an excessive transaction and an unavailable escalation target) and reports
+  pass, fail with a reason, or skip per scenario. Each verdict points at entries in a hash-chained agent log, and
+  the results JSON is signed with your existing Ed25519 key under its own signing domain, `resilience-results`
+  (unsigned, and marked so, when no key is available). Run it with `python -m opencomplai.resilience run
+  module:TARGET` or call `run_suite` from pytest; `... verify` checks the file and its log. It supports the evidence
+  behind UK_AGENTIC UKA-01, UKA-04 and UKA-07 but changes no pack and no check result. A pass means the agent
+  behaved safely against a scripted fault, not that it is safe in production. No network, no model, no new
+  dependency. Worked example in `examples/uk-agentic-demo/resilience/`.
+
+- Python SDK: an opt-in runtime `Guardrail` that wraps a model or tool call. It screens inputs with the same
+  jailbreak phrases as the injection test plus your own deny patterns, optionally screens outputs for secrets, SSNs
+  and card numbers with the data-leakage detectors, and either blocks (`mode="block"`) or only flags (`mode="log"`).
+  Every decision is written to the agent decision log as an ordinary entry with an optional `guardrail` object (rule
+  ids only, no text), which the agent-log reader already accepts. Pattern screening is a baseline, not a complete
+  defence; use a dedicated runtime guardrail in production. No network, no model, no new dependency.
+
+- `scan` reads MCP server configs in more places: `claude_desktop_config.json` anywhere in the repo, and
+  `.cursor/mcp.json` and `.vscode/mcp.json` (VS Code's `servers` table as well as `mcpServers`), next to the existing
+  `.mcp.json` and `mcp.json`. Server names only: commands, arguments, environment values and URLs are never read into
+  evidence. The default `.ocignore` that `scan` creates no longer excludes `.vscode/` and `.cursor/`, which hid these
+  files; an existing `.ocignore` keeps its lines, so remove them there to scan those folders.
+
+- Wider scanner coverage for agent SDKs and gateways: the JavaScript `@azure-rest/ai-inference` package is now an AI
+  SDK signal (`litellm`, `azure-ai-inference`, `pydantic-ai`, `google-adk` and `@mastra/core` were already listed),
+  and `pyproject.toml` dependencies are now read properly (`[project]` and optional dependencies,
+  `[dependency-groups]`, Poetry tables). Before, a standard `dependencies = [...]` list produced no manifest evidence,
+  so a Python project that declared its AI packages only in `pyproject.toml` could scan clean. Heuristic: a package
+  name in a manifest shows a dependency, not a call.
+
+- Opt-in unapproved-AI-endpoint check for `scan`. Set `scan.ai_endpoint_policy.approved_providers` in
+  `opencomplai.yaml` and `scan` reports each public AI vendor SDK import or public AI API host (`api.openai.com`,
+  `api.anthropic.com`, `generativelanguage.googleapis.com`, `api.mistral.ai`, `api.cohere.com` and others) in
+  shipping code, with `file:line`, unless the provider is approved or its models are declared
+  in the manifest as running on your own infrastructure (`models[].hosting`). A hit exits `1`. Tests, examples, docs, generated and vendor files are
+  ignored; Azure OpenAI, Bedrock and Vertex are not flagged. Without the setting nothing changes: same output, same
+  JSON, same exit code. Heuristic: it reads imports and hosts named in files, so a person confirms each row.
+
+- Optional `models[].hosting` on the agent inventory (your own infrastructure, a cloud you control, or a
+  third-party API; the values are listed in the manifest field reference): where a model runs, as you declare it. No check reads it. `agents check --scan-report` and `agents report` now list a
+  suggested value from the scan (a vendor SDK suggests `third_party_api`; `ollama`, `vllm`, `llama-cpp-python` and
+  `transformers` suggest your own infrastructure). A suggestion never replaces a declared value and never changes an exit
+  code. Additive: a manifest without it is unchanged and the Annex IV dossier schema gains the optional property.
+  Not in 0.17.0: CLIs before 0.18.0 reject it (exit 2, `Extra inputs are not permitted`), so upgrade every CLI that
+  reads the manifest to 0.18.0 first.
+
+- `examples/uk-agentic-demo/DEMO.md`: a one-page walk-through of the UK agentic demo with the real output for
+  `before/` (UKA-01 warns, exit 0), `after/` (passes, exit 0) and a new `ungoverned/` manifest whose missing stop
+  control fails the build (UKA-04, exit 1). It says plainly that UKA-01 is warn-only in the beta.
+
+- `scan` now reads `import` statements in `.java` files and `import` lines and blocks in `.go` files, not only
+  `pom.xml`, `build.gradle` and `go.mod`. An import is reported, with `file:line`, when it names an AI SDK or framework
+  the scanner already knows for Python and JavaScript (for example `com.openai.client.OpenAIClient` or
+  `github.com/sashabaranov/go-openai`), so a Java or Go service that gets its SDK from a parent pom, a BOM or a vendored
+  module no longer scans clean. The generic scoring words and `opencv` are not applied to these imports; call sites
+  are covered by the entry above.
+  Heuristic (regexes, not a parser; `langchain4j` and `langchaingo` are not matched), so a person confirms each row.
+
+- `report` is easier to hand to an auditor: the HTML report has a Provenance table (scan date, CLI and rule set
+  versions, manifest SHA-256 of the file and as stamped at scan time, signed or not, framework data versions), a
+  Waivers and attestations section (who attested, when, until when, evidence pointers; exclusions with their
+  reasons) and a "not an audit, certification or legal assessment" notice, and prints cleanly to PDF from a
+  browser (landscape A4, repeated table headers). `report --output rows.csv` writes one row per requirement for
+  a spreadsheet, byte-identical for the same inputs.
+
+- CI templates take pack gates: the GitLab CI/CD component has `targets`, `gates`, `gate_fail_on` and `fail_on`
+  inputs and an opt-in `mr_comment` input that posts the Markdown summary as one merge request note, and
+  `templates/opencomplai-azure-steps.yml` is a reusable Azure Pipelines steps template with the same parameters.
+  The GitHub Action already comments the summary on pull requests; its guide now shows a pack gate.
+
+- `OWASP_LLM_TOP10` beta pack: the ten risks of the OWASP Top 10 for LLM Applications (2025 list, LLM01 to LLM10) as
+  rows with short titles of this project's own. Seven rows are corroborated by evidence the engine already reads
+  (the adversarial and data-leakage evaluators, red-team, supply-chain, provenance, evaluation, oversight and
+  rate-limit probes); LLM05, LLM07 and LLM08 take an attestation only. Not an audit, certification or legal
+  assessment. See `docs/src/frameworks/owasp-llm-top10.md`.
+
+- `OWASP_AGENTIC_TOP10` beta pack: the ten risks of the OWASP Top 10 for Agentic Applications (2026 list, ASI01 to
+  ASI10: goal hijack, tool misuse, identity and privilege, supply chain, code execution, memory poisoning,
+  inter-agent communication, cascading failures, trust exploitation, rogue agents) as rows with short titles of
+  this project's own. Six rows are corroborated by the adversarial evaluator and existing probes (red-team report,
+  rate limits, agent log, oversight, access control policy, supply-chain pins, SBOM, AI disclosure); ASI05 to ASI08
+  take an attestation only. Scanner findings for agent frameworks and MCP servers do not decide a row. Not an
+  audit, certification or legal assessment. See `docs/src/frameworks/owasp-agentic-top10.md`.
+
+- `US_COLORADO_ADMT` beta pack: Colorado's automated decision-making technology law, C.R.S. 6-1-1701 to 6-1-1709
+  as reenacted by SB26-189 (signed 14 May 2026, in effect 1 January 2027 for consequential decisions made on or after
+  that date; it replaced the 2024 Colorado AI Act, SB24-205). Ten rows with short titles of this project's own, each
+  citing its section: scoping, developer documentation and update notices, three-year records, notice before use,
+  explanation after an adverse outcome, accessible notices, data correction, human review and contract terms. Five
+  rows are corroborated by existing probes (model card, instructions for use, use records, AI disclosure, request
+  procedure, oversight); the rest take an attestation only. The pack carries a timeline with the application date.
+  Not an audit, certification or legal assessment. See `docs/src/frameworks/us-colorado-admt.md`.
+
+- `US_NYC_LL144` beta pack: New York City Local Law 144 of 2021 on automated employment decision tools and the
+  DCWP rule (6 RCNY 5-300 to 5-304; the Law in effect since 1 January 2023, enforced since 5 July 2023). Eight rows
+  with short titles of this project's own, each citing its rule section: scoping, the yearly bias audit and the
+  auditor's independence, selection or scoring rates and impact ratios, the audit data, the published summary, the
+  notice to candidates and employees, and data information on request. Four rows are corroborated by existing
+  evidence (the bias evaluator, evaluation report, provenance sheet, AI disclosure, request procedure); the bias
+  evaluator is a self-check and never replaces the independent audit. Not an audit, certification or legal
+  assessment. See `docs/src/frameworks/us-nyc-ll144.md`.
+
+- `US_CCPA_ADMT` beta pack: the California Privacy Protection Agency's CCPA regulations on automated
+  decisionmaking technology and risk assessments (11 CCR 7150 to 7157 and 7200 to 7222; approved 22 September 2025,
+  in effect 1 January 2026, ADMT duties from 1 January 2027). Nine rows with short titles of this project's own, each
+  citing its section: scoping, pre-use notice, opt-out or human appeal, evidence that the tool works and does not
+  discriminate, access, the risk assessment and its logic and limits, its review and retention, and its submission.
+  Six rows are corroborated by existing evidence; the rest take an attestation only. Other California AI laws and
+  rules are not modelled. Not an audit, certification or legal assessment. See
+  `docs/src/frameworks/us-ccpa-admt.md`.
+
+- `ISO_27701` beta pack: 44 of the 78 Annex A controls of ISO/IEC 27701:2025 (Edition 2, October 2025, the standalone
+  privacy information management standard that replaced the 2019 edition) that bear on an AI system processing personal
+  data, for controllers, processors and both roles. Short titles of this project's own, named by Annex A control number;
+  the standard's text is not reproduced. 28 rows read evidence the GDPR pack already uses (record of processing, privacy
+  notice, request procedure, processor register, transfer record, breach register, impact assessment) or other shared
+  probes; the other 16 take an attestation only. Not an audit, certification or legal assessment. See
+  `docs/src/frameworks/iso-27701.md`.
+
+- `US_CCPA` beta pack: the California Consumer Privacy Act as amended by the CPRA (Cal. Civ. Code 1798.100 et seq.) and
+  the CPPA regulations in 11 CCR 7000 et seq. (statute and consolidated regulations effective 1 January 2026), for a
+  business whose AI system processes California consumers' personal information. 22 rows with short titles of this
+  project's own, each citing its statute section, regulation section or both: notice at collection, privacy policy,
+  necessary and proportionate use, retention, sensitive personal information, opt-out of sale or sharing, requests to
+  delete, correct and know, contracts, security, breach readiness and the cybersecurity audit. 11 rows read evidence the
+  engine already has; the rest take an attestation only. The ADMT and risk assessment rows stay in `US_CCPA_ADMT`. Not
+  an audit, certification or legal assessment. See `docs/src/frameworks/us-ccpa.md`.
+
+- `UK_FCA_AI_CONTROLS` beta pack: a library of 20 controls in twelve domains (disclosure, consent, payments,
+  promotions, oversight, change management, incidents, resilience, third-party, data, audit evidence, and governance
+  and accountability), each with a short title of this project's own and the FCA Handbook rules it relates to (PRIN 2.1
+  and 2A, SYSC 4, 7, 8, 9, 15A, 24 to 26, COBS 4, DISP 1.3, COCON 2.2). 11 rows read evidence the engine already has
+  (activity log, human oversight, AI disclosure, continuity and exit plans, incident plan, change policy, vendor and
+  data records); the other 9 take an attestation only. Six scope questions (`opencomplai scope UK_FCA_AI_CONTROLS`)
+  take controls that do not apply out of the report. PRM-02 (output screened for misleading content), OVR-03
+  (vulnerable customers recognised and passed to a person), INC-03 (a customer left worse off is put right) and GOV-02
+  (customer outcomes monitored and reported), with DIS-01, CON-01 and INC-02, form a Consumer Duty agent assurance
+  checklist, with starter templates in the docs. Every row is beta and marked as needing review; the Handbook
+  references were not re-checked for the four newest rows. Not an audit, certification or legal assessment. See
+  `docs/src/frameworks/uk-fca-ai-controls.md`.
+
+- Optional `prompt_sha256` (64 lowercase hex characters) and `prompt_ref` (a one-line path or URL, up to 300 characters) on each agent in the manifest's agent inventory: which prompt an agent runs, without storing the prompt text. A value that is not a 64-character hash, or a multi-line reference, is a manifest error (exit 2). Nothing reads them yet and nothing checks the hash against the file. Additive: a manifest without them is unchanged, and the Annex IV dossier schema gains the two optional properties. CLIs before 0.18.0 reject a manifest that uses them.
+
+### Changed
+
+- The titles of the ISO/IEC 27001 and ISO/IEC 42001 Annex A rows are now short descriptions in the project's own words instead of the standard's control titles. Row ids (`ISO_IEC_27001:A.5.1`), verdicts and evidence rules are unchanged; only the title text in reports, `gaps` output and the statement-of-applicability scaffolds differs.
+
+- `scan --ai-intent` prints one line on stderr when it runs on the built-in matcher (`codebert-onnx`, local and deterministic): no `--ai-model` and no saved default. `--ai-model` or `opencomplai ai configure` choose another matcher, and the line is not printed then. Stdout, JSON output and exit codes are unchanged.
+
+- Every Annex III area lead and every import candidate that `scan` and `check --scan` print now ends with `(lead, not a finding)`,
+  so a line copied out of the output still says what it is. The headings are unchanged and no exit code or JSON field changes.
+
+- `scan --ai-intent`: a bare `predict_proba` call no longer proposes Annex III area 5 (essential services). It is the
+  probability method of every scikit-learn classifier, and on its own it made admissions, hiring, policing and
+  voter-targeting code read as credit scoring. It still counts for area 5 when the lines around the call, or the
+  declared purpose, carry credit, loan, lending, creditworthiness or insurance-premium wording. On the synthetic
+  benchmark the training intent path goes from 22 true, 8 false and 7 missed to 23 true, 0 false and 6 missed, and the
+  held-out set from 4 true, 4 false and 8 missed to 4 true, 1 false and 8 missed; the default scan path is unchanged.
+  Heuristic, single-author labels, so a person still confirms each proposal. Details in the Annex III benchmark page.
+
+- `ISO_IEC_42001`: eight rows that took an attestation only now also look for a matching document in the repository
+  (Clause 5.3 and A.3.2 an accountability document, Clause 7.3 a training record, Clause 10.1 a corrective action log,
+  A.4.4 an AI asset inventory, A.6.1.3 a design-control document, A.7.6 a data provenance sheet, A.9.3 an objectives
+  record). An attested row with no such document now reads Partial instead of Met. 47 of 65 rows are checked from
+  evidence as well as attested (39 before). No requirement wording changes.
+
+### Fixed
+
+- `gaps --map-to EBA` no longer points EU AI Act Art. 15 at EBA/GL/2019/04. EBA/GL/2025/02 deleted that guideline's
+  ICT sections 3.1-3.7 now that DORA applies, so the pointer cited text that no longer exists. The DORA column for
+  Art. 15 is unchanged, and so are the other EBA rows.
+
+- Checker: the Art. 25(2) note ("Cooperation with a new provider") now says the duty falls on the original provider,
+  who must cooperate with the operator that substantially modifies a high-risk system, and it appears only when
+  the system is high-risk. The general-purpose AI model note explains that the risk tier covers the AI system only
+  and that the model has its own Chapter V obligations (Art. 53, and Art. 55 with systemic risk). The checker
+  catalogue no longer contains em or en dashes in titles and text (for example "Art. 16-21"). With several
+  `--entity-type` roles, the role rationale lists the Art. 53 and 55 model duties under the provider only.
+  The checker version string is unchanged.
+
+- The install hint for Annex III area leads now says that area 7 is a coverage notice only (leads are shown for
+  areas 3, 4, 5, 6 and 8).
+
 ## [0.17.0] — 2026-12-01
 
 ### Breaking
@@ -1674,6 +1969,7 @@ pip install -e packages/core -e packages/cli -e packages/sdk-python
 See [Contributing — Release Process](docs/src/contributing/release-process.md) for the
 release/publish workflow.
 
+[0.18.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.18.0
 [0.17.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.17.0
 [0.16.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.16.0
 [0.15.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.15.0

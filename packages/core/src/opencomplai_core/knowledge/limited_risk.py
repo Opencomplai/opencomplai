@@ -118,6 +118,8 @@ LIMITED_RISK: list[LimitedRiskEntry] = [
             "assistive function for standard editing that does not substantially alter the input",
             "authorised by law for criminal offences",
         ),
+        # Transition: Art. 111(4), added by Reg. (EU) 2026/1744, gives generative systems
+        # placed on the market before 2 Aug 2026 until 2 Dec 2026 to comply with Art. 50(2).
         applies_from="2026-08-02",
         actor="provider",
         source=_SOURCE,

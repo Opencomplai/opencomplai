@@ -1,0 +1,37 @@
+
+California CCPA regulations on ADMT and risk assessments (CPPA) (beta, not an audit, certification or legal assessment) — pack-golden-sys
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Requirement                 ┃ Title                                             ┃ Status     ┃ Source      ┃ Evidence                       ┃ Rationale                                              ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ US_CCPA_ADMT:7200           │ Significant decision and ADMT scoping             │ UNVERIFIED │ attestation │ none                           │ No attestation recorded. Add one under                 │
+│                             │                                                   │            │             │                                │ framework_inputs.US_CCPA_ADMT.attested in the          │
+│                             │                                                   │            │             │                                │ manifest.                                              │
+│ US_CCPA_ADMT:7220           │ Pre-use notice                                    │ MISSING    │ artifact    │ transparency_notice_evidence   │ No conventional documentation/code probe matched for   │
+│                             │                                                   │            │             │                                │ 'transparency_notice_evidence'. Add the expected file  │
+│                             │                                                   │            │             │                                │ or construct, then re-run gaps.                        │
+│ US_CCPA_ADMT:7221(a)-(b)(1) │ Opt-out or human appeal route                     │ MISSING    │ artifact    │ human_oversight_construct      │ No conventional documentation/code probe matched for   │
+│                             │                                                   │            │             │                                │ 'human_oversight_construct'. Add the expected file or  │
+│                             │                                                   │            │             │                                │ construct, then re-run gaps.                           │
+│ US_CCPA_ADMT:7221(b)(2)-(3) │ Evidence the tool works and does not discriminate │ MISSING    │ artifact    │ evaluation_evidence            │ No conventional documentation/code probe matched for   │
+│                             │                                                   │            │             │                                │ 'evaluation_evidence'. Add the expected file or        │
+│                             │                                                   │            │             │                                │ construct, then re-run gaps.                           │
+│ US_CCPA_ADMT:7222           │ Access to ADMT information                        │ MISSING    │ artifact    │ data_subject_request_procedure │ No conventional documentation/code probe matched for   │
+│                             │                                                   │            │             │                                │ 'data_subject_request_procedure'. Add the expected     │
+│                             │                                                   │            │             │                                │ file or construct, then re-run gaps.                   │
+│ US_CCPA_ADMT:7150(b)(3)     │ Risk assessment before ADMT use                   │ MISSING    │ artifact    │ ai_impact_assessment           │ No conventional documentation/code probe matched for   │
+│                             │                                                   │            │             │                                │ 'ai_impact_assessment'. Add the expected file or       │
+│                             │                                                   │            │             │                                │ construct, then re-run gaps.                           │
+│ US_CCPA_ADMT:7152(a)(3)(G)  │ ADMT logic, output and limits recorded            │ MISSING    │ artifact    │ model_card                     │ No conventional documentation/code probe matched for   │
+│                             │                                                   │            │             │                                │ 'model_card'. Add the expected file or construct, then │
+│                             │                                                   │            │             │                                │ re-run gaps.                                           │
+│ US_CCPA_ADMT:7155           │ Risk assessment review, update and retention      │ UNVERIFIED │ attestation │ none                           │ No attestation recorded. Add one under                 │
+│                             │                                                   │            │             │                                │ framework_inputs.US_CCPA_ADMT.attested in the          │
+│                             │                                                   │            │             │                                │ manifest.                                              │
+│ US_CCPA_ADMT:7157           │ Risk assessment submission to the Agency          │ UNVERIFIED │ attestation │ none                           │ No attestation recorded. Add one under                 │
+│                             │                                                   │            │             │                                │ framework_inputs.US_CCPA_ADMT.attested in the          │
+│                             │                                                   │            │             │                                │ manifest.                                              │
+└─────────────────────────────┴───────────────────────────────────────────────────┴────────────┴─────────────┴────────────────────────────────┴────────────────────────────────────────────────────────┘
+
+OpenComplAI produces structured compliance evidence and heuristics. It does not certify compliance with any law, regulation or framework, or constitute legal advice.
+

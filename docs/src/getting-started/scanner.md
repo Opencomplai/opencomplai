@@ -4,12 +4,38 @@ The `opencomplai scan` command cross-checks your manifest's declared
 `intended_purpose` against the AI capability signals actually present in the
 repository — dependencies, imports, model artifacts, API endpoints.
 
-AI-SDK detection recognizes 22 provider SDKs, including `openai`, `anthropic`,
-`google-genai`, `azure-ai-openai`, `cohere`, `mistralai`, `groq`, `together`,
-`replicate`, `huggingface_hub`, `fireworks-ai`, `perplexityai`, `ai21`,
-`stability-sdk`, `elevenlabs`, `deepgram`, `assemblyai`, `google-cloud-aiplatform`,
-and `ibm-watsonx-ai` — this list is pure signature data
+AI-SDK detection recognizes 25 signatures in 0.18.0 (24 in 0.17.0), including `openai`, `anthropic`,
+`google-genai`, `google-generativeai`, `litellm`, `azure-ai-inference` (Python) and `@azure-rest/ai-inference`
+(JavaScript, new in 0.18.0), `cohere`,
+`mistralai`, `groq`, `together`, `replicate`, `huggingface_hub`, `transformers`,
+`sentence-transformers`, `fireworks-ai`, `perplexityai`, `ai21`, `stability-sdk`,
+`elevenlabs`, `deepgram`, `assemblyai`, `google-cloud-aiplatform`, `ibm-watsonx-ai`
+and `vertexai` — this list is pure signature data
 (`scanner/data/ai_signals.json`) and grows independently of CLI flags or behavior.
+
+Agent frameworks are a separate category: `langgraph`, `openai-agents`, `pydantic-ai`
+(`pydantic_ai`), `smolagents`, `google-adk` (`google.adk`), `@mastra/core`, `crewai` and
+`autogen`. LiteLLM is listed as an SDK, not an agent framework, because it routes model
+calls and does not run agents.
+
+Each of these is found in three places: import statements (Python, JavaScript and
+TypeScript), and the dependency manifests `requirements*.txt`, `pyproject.toml`
+(`[project]` dependencies and optional dependencies, `[dependency-groups]`, and Poetry
+tables; read properly from 0.18.0, before which a standard `dependencies = [...]` list
+produced no evidence) and `package.json`. A package name found only in a manifest says it is a
+dependency, not that the code calls it.
+
+From 0.18.0 the scan also reads `.java` and `.go` files. An `import` in a `.java` file, or an
+import line or block in a `.go` file, is reported with `file:line` when it names an AI SDK
+or framework known for Python and JavaScript (for example `com.openai.client.OpenAIClient`
+or `github.com/sashabaranov/go-openai`), so a service that gets its SDK from a parent pom, a
+BOM or a vendored module no longer scans clean. Before 0.18.0 only `pom.xml`, `build.gradle`
+and `go.mod` were read. With `--ai-intent`, a call such as `scorer.creditScore(x)` in a Java
+or Go file that has such an import can also be proposed for an Annex III area, as the Python and
+JavaScript equivalents are; a mixed-case name is split into words before it is compared with
+the code signals. Declarations, keywords, annotations and the contents of strings and comments
+are not calls. This is pattern matching, not a parser (`langchain4j` and `langchaingo` are not
+matched), so a person confirms each row.
 
 ## Two honesty rules
 
@@ -102,8 +128,8 @@ Progress output summarizes skips, e.g. `673 files inventoried (18 ignored, 5 ove
 
 ## The under-declared fixtures
 
-The repo ships three deliberately under-declared example systems under
-`examples/sample-system/`. Each has a manifest that understates the actual
+The repository (clone it to use them) ships three deliberately under-declared example
+systems under `examples/sample-system/`. Each has a manifest that understates the actual
 AI capability in the code:
 
 | Fixture | Declares | Scanner detects | Why |
@@ -127,7 +153,8 @@ Run the chatbot fixture:
     opencomplai scan --manifest examples/sample-system/under-declared-chatbot/system-manifest.json --repo-root examples/sample-system/under-declared-chatbot --no-emit-evidence
     ```
 
-Expected output:
+Expected output (shortened; the real output also lists the matched line under each
+evidence entry and ends with the default-scan coverage note):
 
 ```
 Code Corroboration Scan
@@ -135,9 +162,11 @@ Code Corroboration Scan
   declared:     (none)
   detected:     biometric
   discrepancies: biometric
-    - requirements.txt:1
-    - requirements.txt:2
-    - src/face.py:1
+  evidence:
+    - requirements.txt:1  token: "face_recognition"  category: biometric  confidence: 0.70
+    - requirements.txt:2  token: "openai"  category: ai_sdk  confidence: 0.70
+    - src/face.py:1  token: "face_recognition"  category: biometric  confidence: 0.75
+    ...
 
   Declaration is authoritative; confirm or update intended_purpose.
 ```
@@ -149,8 +178,13 @@ Code Corroboration Scan
   severity:     none
   declared:     (none)
   detected:     (none)
+  discrepancies: (none)
   No local AI signals detected — not a compliance verdict.
 ```
+
+An AI SDK on its own (for example `openai`) shows up as an `ai_sdk` evidence line but
+is not an Annex III area, so `detected` can read `(none)` for a repo that plainly calls
+a model. Read the evidence list, not only the `detected` line.
 
 ## Local AI intent analysis (`--ai-intent`)
 
@@ -390,6 +424,11 @@ The scanner is **opt-in** and never changes exit codes unless you set `--fail-on
     opencomplai check --scan --fail-on new-major
     ```
 
+`--scan` is what makes `check` look at your code. `--scan-mode ci` does not: it only
+sets the exit-code policy. The CI command is therefore
+`opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci`;
+see the [Quick Start](quick-start.md#use-in-ci) for the GitHub Action form.
+
 ## Severity levels
 
 | Severity | Meaning |
@@ -432,8 +471,13 @@ Use a baseline file to suppress already-accepted gaps:
 
 **What:** the scanner can flag MCP server imports/config and multi-agent patterns
 (`DET_AGENTS_MCP_V1` → `mcp_server` / `agent_framework`).
-MCP servers declared in `.mcp.json` or `mcp.json` are inventoried by name only (commands,
-arguments, environment values and URLs are never read into evidence). The agent-framework
+MCP servers declared in `.mcp.json`, `mcp.json` (including `.cursor/mcp.json` and
+`.vscode/mcp.json`) or `claude_desktop_config.json` are inventoried by name only
+(commands, arguments, environment values and URLs are never read into evidence). The
+key read is `mcpServers`, or `servers` in `.vscode/mcp.json`. Other client config files
+are not read. A `.ocignore` that lists `.vscode/` or `.cursor/` hides these files; the
+default `.ocignore` written by `scan` no longer lists them, so remove those two lines
+from an older one. The agent-framework
 package list lives in `ai_signals.json`; a package listed in two categories reports both.
 
 **When:** repos that use Model Context Protocol tools or multi-agent frameworks.

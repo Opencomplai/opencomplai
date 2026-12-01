@@ -58,6 +58,8 @@ def test_sdk_exports_and_pep561():
     }
     expected_exports = {
         "AgentDecisionLog",
+        "Guardrail",
+        "GuardrailBlockedError",
         "AssessmentInput",
         "ModelMetadata",
         "RiskLevel",

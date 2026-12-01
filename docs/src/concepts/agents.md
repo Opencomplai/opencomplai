@@ -10,18 +10,25 @@ The inventory is the provider's own declaration. Each agent has an `id` and a `n
 
 | Part | What it records |
 |---|---|
-| Tools | Tool names with a kind (`mcp`, `function` or `api`), scope, whether it has side effects and whether it needs approval. |
-| Models | The provider and model the agent calls. |
-| Mandate | What the agent may and may not do (`permitted_actions`, `prohibited_actions`, `limits`), who granted it, and an optional expiry and review cadence. |
-| Delegation | Which agents it may hand work to, and how deep. |
+| Tools | Tool names with a kind (`mcp`, `function` or `api`), scope, whether it has side effects and whether it needs approval. From 0.17.0 also an `action_class` (`payment`, `credit`, `investment`, `transfer`, `promotion`, `advice`, `information` or `other`). |
+| Models | The provider and model the agent calls, an optional `via` host, from 0.17.0 an optional `fallback` model, and from 0.18.0 optionally where it runs (`hosting`: `self_hosted`, `private_cloud` or `third_party_api`). |
+| Mandate | What the agent may and may not do (`permitted_actions`, `prohibited_actions`, `limits`), who granted it (`granted_by`, `granted_at`), and an optional expiry (`expires_at`) and review cadence (`review_cadence`). |
+| Delegation | Which agents it may hand work to (`may_delegate_to`), and how deep (`max_depth`). |
+| Autonomy register (0.18.0) | Optional `purpose` (what the agent is for), `data_scope` (the data it may touch) and `human_checkpoints` (where a person steps in). No check reads them; [`agents register`](../cli/agents.md#agents-register) exports them. |
+| Prompt identity (0.18.0) | Optionally the SHA-256 of the agent's system prompt (`prompt_sha256`) and where it lives (`prompt_ref`). The prompt text is never stored. |
 | Guardrails | A list of guardrail kinds, each with an optional evidence reference. |
 | Logging | Where the agent's decision log lives and whether it captures intent. The reference is checked as a file inside the repository; an optional `#anchor` is matched literally in the file or by heading slug. An anchor that is not found keeps the row `partial` with a note. |
+| UK agentic fields (0.17.0) | Optional `autonomy` (`assistive`, `supervised`, `autonomous`), `consumer_facing`, `stop_control`, `disclosures` and `accountability` on the agent. They are read by the [UK agentic pack](../frameworks/uk-agentic.md) and described on [UK agentic manifest fields](../reference/uk-agentic-manifest-fields.md). |
+
+Every agent needs a unique `id`, and the inventory needs at least one agent. A key the inventory does not define
+is rejected, so a manifest with a misspelt agent field exits `2` instead of being quietly ignored.
 
 A tool in a mandate is written `tool:<name>` and must name a tool declared by the same agent. The block can
 also carry a `responsibility_map`, which is free text the provider writes and the tool records verbatim.
 
 [`opencomplai agents`](../cli/agents.md) lists the inventory, validates it (dangling parents, cycles,
-dangling delegates, unknown tool references), cross-checks it against a scan report, and renders a report.
+dangling delegates, a delegation chain deeper than `max_depth`, unknown tool references), cross-checks it
+against a scan report, and renders a report.
 Every findings line is labelled `declared` or `detected`; the scan side is heuristic, so a finding is a
 prompt to look, not a result.
 

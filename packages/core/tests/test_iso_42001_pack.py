@@ -155,7 +155,7 @@ def test_exclusion_moves_row_to_excluded_and_creates_waived_control():
 
 def test_catalog_has_iso_entries():
     catalog = get_catalog()
-    assert catalog[f"{ISO}:A.2.2"].title == "AI policy"
+    assert catalog[f"{ISO}:A.2.2"].title == "Written AI policy"
     assert catalog[f"{ISO}:A.2.2"].default_ttl_days == 365
     assert "Art. 9" in catalog
 

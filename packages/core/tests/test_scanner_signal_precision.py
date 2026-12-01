@@ -82,7 +82,7 @@ def test_moved_audio_models_stay_ai_present(text: str):
 
 
 def test_signals_version_is_bumped():
-    assert load_signals()["version"] == "1.6.0"
+    assert load_signals()["version"] == "1.7.0"
 
 
 @pytest.mark.parametrize(

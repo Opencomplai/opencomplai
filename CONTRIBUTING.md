@@ -34,6 +34,7 @@ If you get stuck at any step, say so in the issue. That is useful information fo
 - `mentor-available` means a maintainer will answer questions while you work on it.
 - `framework-pack` marks work on compliance framework packs; start with [adding framework packs](docs/src/contributing/adding-framework-packs.md).
 - For anything larger than an issue describes, open an issue or an Ideas discussion first and wait for a reply, so no effort is wasted.
+- [ROADMAP.md](ROADMAP.md) shows what is planned next and links the issues behind it.
 - Claiming: comment on the issue. If there is no activity for 7 days it is released again. See [GOVERNANCE.md](GOVERNANCE.md).
 
 ## 5. Development setup
@@ -45,6 +46,10 @@ cd opencomplai
 ```
 
 `bootstrap.sh` installs all Python and Node.js dependencies, configures pre-commit hooks, and runs a doctor check.
+
+Supported platforms: Linux, macOS and Windows, with Python 3.11, 3.12 and 3.13. The unit tests for the engine, the CLI and the SDK run on Linux (3.11 to 3.13), macOS and Windows (3.12) on every pull request that touches the packages; the services, Docker and type checks run on Linux only.
+
+No local toolchain? Open the repository in a dev container (VS Code "Reopen in Container", or GitHub Codespaces). `.devcontainer/devcontainer.json` provides Python 3.11, uv and Node.js 24, and runs the same bootstrap.
 
 `packages/cli/src/opencomplai_cli/data/checker-local.html` is a committed build artifact
 (the offline EU AI Act Checker page), not hand-written source. Regenerate it after changing
@@ -64,6 +69,13 @@ stale after an edit to
 
 ```bash
 python scripts/generate_principle_docs.py --check
+```
+
+Pull requests that touch `docs/` run a strict docs build and a link check. Run the same two checks locally:
+
+```bash
+pip install -r requirements-docs.txt
+(cd docs && mkdocs build --strict) && python sync/check-links.py
 ```
 
 ## 6. Branch naming
@@ -159,5 +171,7 @@ OpenComplAI is currently maintained by [@OpenComplaiCTO](https://github.com/Open
 who reviews and applies all pull requests. We expect a first response within 48 hours on working
 days; if a pull request or issue has gone quiet for over a week, a bump comment or a note in
 [GitHub Discussions](https://github.com/Opencomplai/opencomplai/discussions) is welcome.
+
+People who contributed are credited in the changelog and on the [contributors page](docs/src/community/contributors.md).
 
 We are actively looking to grow the reviewer pool. [GOVERNANCE.md](GOVERNANCE.md) describes the roles and how to reach them: triage rights are offered after three merged changes, and reviewer rights are discussed after about eight.

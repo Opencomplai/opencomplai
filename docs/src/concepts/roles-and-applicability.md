@@ -36,6 +36,21 @@ that are not applicable to the session; `gaps --output json` carries the map.
 
 Only obligation ids decide. Roles are named in the reason text and are never used to decide.
 
+The articles that carry a condition, and the checker obligation ids that keep each one:
+
+| Articles | Stay in the report when the session lists any of |
+|---|---|
+| Art. 9, 10, 11, 16, 17, 20, 43, 72, 73 | `provider_high_risk` |
+| Art. 24 | `distributor` |
+| Art. 26 | `deployer_high_risk` |
+| Art. 27 | `fria` |
+| Art. 49 | `provider_high_risk`, `deployer_high_risk` or `provider_art_6_4_registration` |
+| Art. 50 | `transparency`, `transparency_interaction`, `transparency_synthetic`, `transparency_emotion_biometric`, `transparency_deepfake` or `transparency_public_text` |
+| Art. 53 | `gpai_provider` |
+| Art. 55 | `gpai_systemic_risk` |
+
+Art. 4, 5, 6, 12, 13, 14, 15 and 25 have no condition and always have a row.
+
 ## Without a session
 
 With no checker session, or a session with no recorded obligation ids (a legacy session), nothing moves.

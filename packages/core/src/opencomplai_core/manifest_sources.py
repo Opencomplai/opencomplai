@@ -1,7 +1,9 @@
 """Gap candidates read from declarations in the manifest (no I/O).
 
 A declaration is the provider's own statement, never verified here, so a
-manifest row is PARTIAL at most and is never MET.
+manifest row is PARTIAL at most and is never MET. The one exception is the Art. 14
+oversight declaration when the caller supplies complete human review records
+(`oversight_evidence.py`).
 """
 
 from __future__ import annotations
@@ -14,6 +16,7 @@ from opencomplai_core.models import (
     ImportedPackEvidence,
     SystemManifest,
 )
+from opencomplai_core.oversight_evidence import OversightCoverage
 
 MANIFEST_SOURCE_REFS: frozenset[str] = frozenset(
     {
@@ -65,7 +68,9 @@ NEEDS_REVIEW_NOTES: dict[str, dict] = {
 }
 
 
-def _oversight_row(manifest: SystemManifest) -> ArticleGapStatus | None:
+def _oversight_row(
+    manifest: SystemManifest, oversight: OversightCoverage | None = None
+) -> ArticleGapStatus | None:
     block = manifest.human_oversight
     if block is None:
         return None  # the legacy human_oversight_measures list is never read
@@ -80,6 +85,20 @@ def _oversight_row(manifest: SystemManifest) -> ArticleGapStatus | None:
     )
     if not can:
         rationale += " No declared role can intervene."
+    if can and oversight is not None and oversight.complete:
+        # The one MET: signed human review records for every approval-gated action.
+        return ArticleGapStatus(  # type: ignore[call-arg]
+            article="",
+            status=GapStatus.MET,
+            source=ArticleGapSource.MANIFEST,
+            evidence_ref="oversight_log:action_reviewed",
+            rationale=(
+                f"{rationale} Review records: {oversight.reviewed} of "
+                f"{oversight.gated_actions} logged approval-gated action(s) reviewed "
+                "by a human other than the acting agent."
+            ),
+            confidence_label=ConfidenceLabel.ATTESTED,
+        )
     return ArticleGapStatus(
         article="",
         status=GapStatus.PARTIAL,  # never MET: a declaration is not evidence
@@ -115,14 +134,18 @@ def _imported_pack_row(manifest: SystemManifest) -> ArticleGapStatus | None:
     )
 
 
-def manifest_gap_status(ref: str, manifest: SystemManifest) -> ArticleGapStatus | None:
-    """The row for a manifest source ref, or None (unknown ref or not declared)."""
+def manifest_gap_status(
+    ref: str, manifest: SystemManifest, oversight: OversightCoverage | None = None
+) -> ArticleGapStatus | None:
+    """The row for a manifest source ref, or None (unknown ref or not declared).
+
+    `oversight` (off unless supplied) lets the Art. 14 declaration read MET."""
     if ref == "record_keeping_declaration":
         from opencomplai_core.dossier_generator import record_keeping_gap_status
 
         return record_keeping_gap_status(manifest)
     if ref == "human_oversight_declaration":
-        return _oversight_row(manifest)
+        return _oversight_row(manifest, oversight)
     if ref == "imported_provider_pack":
         return _imported_pack_row(manifest)
     return None

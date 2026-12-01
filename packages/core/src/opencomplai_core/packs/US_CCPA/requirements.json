@@ -1,0 +1,472 @@
+{
+  "US_CCPA:1798.100(a), 7012": {
+    "title": "Notice at collection",
+    "note": "Evidence that, at or before the point of collection, consumers are told which categories of personal information the AI system collects, why, whether it is sold or shared, and how long it is kept.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:1798.100(a), 7012"
+      },
+      {
+        "kind": "artifact",
+        "ref": "privacy_notice",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 13", "Art. 50"],
+    "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.100(a) (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7012 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_CCPA:7011": {
+    "title": "Privacy policy",
+    "note": "Evidence that a privacy policy covers the AI system's personal information, tells consumers their rights and how to use them, and is kept current.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:7011"
+      },
+      {
+        "kind": "artifact",
+        "ref": "privacy_notice",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 13"],
+    "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.130 (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7011 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_CCPA:1798.100(c), 7002": {
+    "title": "Collection and use necessary and proportionate",
+    "note": "Evidence that what the AI system collects, uses, keeps and shares is reasonably necessary and proportionate to the purposes disclosed, or to a compatible purpose the consumer would expect.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:1798.100(c), 7002"
+      },
+      {
+        "kind": "artifact",
+        "ref": "gdpr.dpia#necessity",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "record_of_processing",
+        "role": "corroborating"
+      },
+      {
+        "kind": "scan",
+        "ref": "pii_dataflow",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 10"],
+    "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.100(c) (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7002 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_CCPA:1798.100(a)(3)": {
+    "title": "Retention periods disclosed and kept to",
+    "note": "Evidence that a retention period or criteria is set for each category of personal information, including data in training sets, and that data is not kept longer than reasonably necessary.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:1798.100(a)(3)"
+      }
+    ],
+    "eu_ai_act": ["Art. 10"],
+    "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.100(a)(3) (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article= (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "A retention schedule is a business decision; no file in the repository settles it."
+  },
+  "US_CCPA:1798.121, 7027": {
+    "title": "Sensitive personal information limited",
+    "note": "Evidence that sensitive personal information used by the AI system is identified, used without a right to limit only for the purposes the law lists, and that consumers can limit any other use.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:1798.121, 7027"
+      }
+    ],
+    "eu_ai_act": ["Art. 10"],
+    "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.121 (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7027 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Which data counts as sensitive and which uses are permitted is a legal judgement."
+  },
+  "US_CCPA:1798.120, 7013, 7026": {
+    "title": "Opt-out of sale or sharing",
+    "note": "Evidence that, where personal information is sold or shared, consumers get a notice and at least two ways to opt out, and the opt-out is honoured and passed to recipients.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:1798.120, 7013, 7026"
+      }
+    ],
+    "eu_ai_act": ["Art. 50"],
+    "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.120, 1798.135 (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7013 and 7026 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Whether the opt-out works is shown in the live site and systems, not in a file."
+  },
+  "US_CCPA:7025": {
+    "title": "Opt-out preference signals honoured",
+    "note": "Evidence that an opt-out preference signal sent by a browser or device is treated as a valid request to opt out of sale or sharing.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:7025"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "CPPA regulations, 11 CCR 7025 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Signal handling is shown in running systems, not in a repository file."
+  },
+  "US_CCPA:1798.120(c), 7070-7072": {
+    "title": "Opt-in for consumers under 16",
+    "note": "Evidence that personal information of consumers the business knows are under 16 is not sold or shared without opt-in consent, from the consumer aged 13 to 15 or from a parent or guardian below 13.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:1798.120(c), 7070-7072"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.120(c) (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7070 to 7072 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Knowing a consumer's age and recording consent are operational facts no file shows."
+  },
+  "US_CCPA:1798.105, 7022": {
+    "title": "Requests to delete",
+    "note": "Evidence that a deletion request is handled by a defined procedure that erases or de-identifies the data, including copies in training and evaluation sets, and tells service providers and third parties to do the same.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:1798.105, 7022"
+      },
+      {
+        "kind": "artifact",
+        "ref": "data_subject_request_procedure",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 10"],
+    "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.105 (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7022 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_CCPA:1798.106, 7023": {
+    "title": "Requests to correct",
+    "note": "Evidence that a request to correct inaccurate personal information is handled by a defined procedure and the correction reaches the AI system's copies of the data.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:1798.106, 7023"
+      },
+      {
+        "kind": "artifact",
+        "ref": "data_subject_request_procedure",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 10"],
+    "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.106 (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7023 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_CCPA:1798.110, 1798.115, 7024": {
+    "title": "Requests to know",
+    "note": "Evidence that a request to know what personal information is collected, sold or shared, and with whom, is answered by a defined procedure that can find the data held in the AI system.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:1798.110, 1798.115, 7024"
+      },
+      {
+        "kind": "artifact",
+        "ref": "data_subject_request_procedure",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 13"],
+    "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.110, 1798.115 (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7024 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_CCPA:1798.130, 7020, 7021": {
+    "title": "Request methods and response times",
+    "note": "Evidence that consumers have the required methods to submit requests, receipt is confirmed within 10 business days, and a response is given within 45 days, extendable once by 45 days with notice.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:1798.130, 7020, 7021"
+      },
+      {
+        "kind": "artifact",
+        "ref": "data_subject_request_procedure",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 12"],
+    "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.130 (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7020 and 7021 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_CCPA:7060-7063": {
+    "title": "Verification and authorised agents",
+    "note": "Evidence that the identity of a requester is verified to a level that fits the request, and that requests from an authorised agent are accepted on proof of authority.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:7060-7063"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "CPPA regulations, 11 CCR 7060 to 7063 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Whether verification is adequate is a judgement made against the data at risk."
+  },
+  "US_CCPA:7101": {
+    "title": "Request records kept for 24 months",
+    "note": "Evidence that requests and the responses to them are logged with the dates, nature, manner and outcome, kept at least 24 months and secured.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:7101"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "CPPA regulations, 11 CCR 7101 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "The request log lives in a ticketing system, not in a repository file."
+  },
+  "US_CCPA:7100": {
+    "title": "Training for staff who handle requests",
+    "note": "Evidence that the people who handle consumer requests or answer questions about privacy practices are trained on the CCPA and the regulations and know how to direct consumers to their rights.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:7100"
+      },
+      {
+        "kind": "artifact",
+        "ref": "competence_training_record",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "CPPA regulations, 11 CCR 7100 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_CCPA:1798.100(d), 7051": {
+    "title": "Service provider and contractor contracts",
+    "note": "Evidence that each service provider or contractor that receives personal information for the AI system, such as a model host, is bound by a written contract with the terms the CCPA requires and is listed in a register.",
+    "default_ttl_days": 730,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:1798.100(d), 7051"
+      },
+      {
+        "kind": "artifact",
+        "ref": "processor_register",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "contract_checklist",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 25"],
+    "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.100(d) (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7051 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_CCPA:1798.100(d), 7053": {
+    "title": "Third-party contracts",
+    "note": "Evidence that, where personal information is sold or shared with a third party, a written agreement limits the purposes, binds the third party to the same level of privacy protection and lets the business stop and remediate misuse.",
+    "default_ttl_days": 730,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:1798.100(d), 7053"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.100(d) (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7053 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Whether a recipient is a third party and the contract is adequate is a legal judgement."
+  },
+  "US_CCPA:1798.100(e)": {
+    "title": "Reasonable security procedures and practices",
+    "note": "Evidence that security procedures suited to the nature of the AI system's personal information protect it from unauthorised access, destruction, use, modification or disclosure.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:1798.100(e)"
+      },
+      {
+        "kind": "artifact",
+        "ref": "security_policy_file",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "policy_access_control",
+        "role": "corroborating"
+      },
+      {
+        "kind": "evaluator",
+        "ref": "EVAL_DATA_LEAKAGE_V1",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 15"],
+    "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.100(e) (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article= (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_CCPA:1798.150": {
+    "title": "Breach readiness",
+    "note": "Evidence that an incident response plan and a breach register are in place, because a breach of certain personal information caused by a lack of reasonable security exposes the business to consumer lawsuits.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:1798.150"
+      },
+      {
+        "kind": "artifact",
+        "ref": "incident_response_plan",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "breach_register",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 73"],
+    "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.150 (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article= (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_CCPA:7120-7121": {
+    "title": "Cybersecurity audit",
+    "note": "Evidence that the business has worked out whether its processing carries significant risk to security under the regulations and, if so, has an independent audit planned or completed by the due date for its size.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:7120-7121"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "CPPA regulations, 11 CCR 7120 and 7121 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Whether the audit duty applies depends on revenue and volume thresholds the business must work out."
+  },
+  "US_CCPA:1798.125, 7080": {
+    "title": "No retaliation for exercising rights",
+    "note": "Evidence that consumers who exercise a CCPA right are not denied service, charged different prices or given a lower quality of service because they did.",
+    "default_ttl_days": 730,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:1798.125, 7080"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.125 (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7080 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Whether a price or service difference is lawful is a legal judgement."
+  },
+  "US_CCPA:7004": {
+    "title": "Request and consent methods easy and symmetric",
+    "note": "Evidence that the methods for submitting requests and giving consent are easy to understand and no harder to use for the privacy-protective choice than for the other, with no misleading design.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_CCPA:7004"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "CPPA regulations, 11 CCR 7004 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "The design of a consent or request flow is judged on the live product."
+  }
+}

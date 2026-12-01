@@ -8,8 +8,12 @@ For a **local** scan UI on your laptop (no SaaS), see [`opencomplai serve`](serv
 
 | Subcommand | Description |
 |---|---|
-| `dashboard enroll` | Enroll this install in the Premium Dashboard. |
+| `dashboard enroll` | Enroll this install in the Premium Dashboard. Hidden from `--help`; it needs a one-time bootstrap token, which most installs never have. |
 | `dashboard withdraw` | Remove dashboard enrollment for this install. |
+
+`dashboard enroll` does not appear in `opencomplai dashboard --help` (only `withdraw` does) but it
+works when called by name. Publishing a signed artifact does not need it: set `OPENCOMPLAI_API_KEY` and
+`OPENCOMPLAI_DASHBOARD_URL` and use [`push`](push.md).
 
 ---
 
@@ -103,7 +107,11 @@ Re-running `enroll` with the same tenant and install returns the existing enroll
     opencomplai dashboard withdraw --tenant <id> [OPTIONS]
     ```
 
-Revokes dashboard enrollment for this install. Emits a `consent_revoked` ledger event and removes the egress allowlist entry within the same command run.
+Withdraws this install. It always clears local state: it writes a `consent_revoked` ledger event and
+removes the egress allowlist entry in the same run. It also tells the dashboard, but only when a bearer
+token can be produced for the request (`OPENCOMPLAI_AUTH_TOKEN`, or the client credentials saved by
+`enroll` plus `OPENCOMPLAI_TOKEN_ENDPOINT`) and `--local-only` is not given. Without a token the remote
+call is skipped, and the remote consent must be revoked in the dashboard itself.
 
 ### Options
 
@@ -126,16 +134,30 @@ Revokes dashboard enrollment for this install. Emits a `consent_revoked` ledger 
     opencomplai dashboard withdraw --tenant "t_abc123"
     ```
 
-**Output:**
+**Output.** One of these, depending on what happened:
 
 ```text
 Withdrawal complete. Egress allowlist entry removed for tenant t_abc123.
-  consent_revoked ledger event written.
 ```
+
+when the dashboard was notified;
+
+```text
+Local state cleared. Remote egress consent must be revoked from the dashboard (Projects → Archive project).
+```
+
+when the remote call was skipped (no token, `--local-only`, or no dashboard URL); and
+
+```text
+Local withdrawal complete — egress allowlist entry removed for tenant t_abc123, but the dashboard was not notified (see error above). Server-side egress consent likely remains active.
+```
+
+when a token was available but the dashboard rejected the request or could not be reached. In that
+case an error or warning line is printed first.
 
 ### Exit codes
 
 | Code | Meaning |
 |---|---|
-| 0 | Withdrawal complete (or install was not enrolled). |
+| 0 | Local state cleared, whether or not the dashboard was notified (a failed notification is non-fatal and is printed). |
 | 2 | `install_id` not found — run `opencomplai init` first. |

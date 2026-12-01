@@ -356,6 +356,23 @@
           ],
           "default": null
         },
+        "hosting": {
+          "anyOf": [
+            {
+              "enum": [
+                "self_hosted",
+                "private_cloud",
+                "third_party_api"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hosting"
+        },
         "model": {
           "minLength": 1,
           "title": "Model",
@@ -429,6 +446,22 @@
           "default": null,
           "title": "Consumer Facing"
         },
+        "data_scope": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Data Scope"
+        },
         "delegation": {
           "anyOf": [
             {
@@ -457,6 +490,22 @@
           },
           "title": "Guardrails",
           "type": "array"
+        },
+        "human_checkpoints": {
+          "anyOf": [
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Checkpoints"
         },
         "id": {
           "minLength": 1,
@@ -509,6 +558,47 @@
           ],
           "default": null,
           "title": "Parent Id"
+        },
+        "prompt_ref": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "pattern": "^[^\\r\\n]*\\S[^\\r\\n]*$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Ref"
+        },
+        "prompt_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Prompt Sha256"
+        },
+        "purpose": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purpose"
         },
         "stop_control": {
           "anyOf": [

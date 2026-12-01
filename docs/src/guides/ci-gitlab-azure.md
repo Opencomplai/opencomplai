@@ -15,6 +15,10 @@ natively, and both publish a JUnit result even when the check fails. They need a
 GitLab and Azure Pipelines fail the job on exits 1 to 4 without any extra step. The full table is in
 [Exit codes](../cli/exit-codes.md).
 
+Both templates run `opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci`, so a
+failed check carries a per-article `gap_report` and a scan summary in the artifact. See
+[What the check runs](#what-the-check-runs).
+
 ## GitLab CI component
 
 [`templates/opencomplai.yml`](https://github.com/Opencomplai/opencomplai/blob/main/templates/opencomplai.yml)
@@ -32,15 +36,55 @@ include:
 | --- | --- | --- |
 | `stage` | `test` | Pipeline stage that runs the job |
 | `image` | `python:3.11` | Container image |
-| `version` | `0.17.0` | Exact opencomplai release to install; empty installs the latest |
+| `version` | `0.18.0` | Exact opencomplai release to install; empty installs the latest |
 | `manifest` | `system-manifest.json` | Path to the system manifest |
-| `extra_args` | empty | Extra arguments for `opencomplai check` |
+| `targets` | empty | Frameworks to assess, space separated (`--target`); a gated framework must be listed here too |
+| `gates` | empty | Frameworks whose failing rows fail the job, space separated (`--gate`) |
+| `gate_fail_on` | empty | Which rows of a gated framework fail: `missing`, `partial` or `unverified` (`--gate-fail-on`); empty keeps the CLI default |
+| `fail_on` | empty | Discrepancy severity gate: `none`, `new-major`, `major` or `critical` (`--fail-on`); empty keeps the CLI default |
+| `extra_args` | empty | Extra arguments for `opencomplai check`, added after `--scan --with-gaps --scan-mode ci` |
 | `sarif` | `false` | Also write a SARIF file and keep it as a job artifact |
 | `push` | `false` | Run `opencomplai push` when `OPENCOMPLAI_API_KEY` is set |
+| `mr_comment` | `false` | Post the Markdown summary as one merge request note |
 
 To publish, add `OPENCOMPLAI_API_KEY` and `OPENCOMPLAI_DASHBOARD_URL` as masked CI/CD variables
 (Settings, CI/CD, Variables). The job keeps the JUnit report as a test report and the Markdown summary
 as an artifact for 30 days, whether the check passes or fails.
+
+To publish the component to the GitLab CI/CD catalog, copy `templates/opencomplai.yml` into a GitLab
+project under the same path (`templates/opencomplai.yml`), add a `README.md`, and release a tag; the
+`include:` line above then points at that project. The file needs no change to be published.
+
+### Pack gates and the merge request note
+
+The `targets`, `gates`, `gate_fail_on`, `fail_on` and `mr_comment` inputs are available from 0.18.0.
+
+Name the frameworks to assess with `targets` and the ones that fail the job with `gates`:
+
+```yaml
+include:
+  - component: $CI_SERVER_FQDN/<GITLAB-GROUP>/<PROJECT>/opencomplai@<VERSION>
+    inputs:
+      targets: "EU_AI_ACT NIST_AI_RMF"
+      gates: "NIST_AI_RMF"
+      gate_fail_on: missing
+      fail_on: major
+      mr_comment: true
+```
+
+These inputs become `--target`, `--gate`, `--gate-fail-on` and `--fail-on` of
+[`opencomplai check`](../cli/check.md); a gate that is not in `targets` is rejected with exit 2. The component always passes `--with-gaps`,
+so the failing pack rows are in the summary.
+
+`mr_comment` is off by default. When it is on, the job posts the Markdown summary written by
+`--summary-md` as one note on the merge request and updates that same note on the next run; the
+check verdict is the same either way. It needs two things:
+
+- a merge request pipeline, for example `workflow:rules` on `$CI_PIPELINE_SOURCE == "merge_request_event"`;
+- a masked CI/CD variable `OPENCOMPLAI_GITLAB_TOKEN`, a project access token with the `api` scope
+  (`CI_JOB_TOKEN` cannot post notes).
+
+Without either, the job prints one line saying no note was posted and carries on.
 
 ## Azure Pipelines
 
@@ -87,13 +131,16 @@ steps:
     inputs:
       versionSpec: "3.11"
 
-  - script: pip install --quiet "opencomplai==0.17.0"
+  - script: pip install --quiet "opencomplai==0.18.0"
     displayName: Install OpenComplAI CLI
 
   - script: |
       set +e
       opencomplai check \
         --manifest system-manifest.json \
+        --scan \
+        --with-gaps \
+        --scan-mode ci \
         --sign-if-available \
         --report-junit opencomplai-report.xml \
         --summary-md opencomplai-summary.md
@@ -124,6 +171,56 @@ steps:
     condition: succeededOrFailed()
 ```
 
+### Azure Pipelines step template
+
+The steps template is available from 0.18.0.
+
+[`templates/opencomplai-azure-steps.yml`](https://github.com/Opencomplai/opencomplai/blob/main/templates/opencomplai-azure-steps.yml)
+is the same job as the file above, as a reusable steps template with parameters. Copy it into your
+repository, or into a repository you list under `resources: repositories:`, and call it:
+
+```yaml
+steps:
+  - template: templates/opencomplai-azure-steps.yml
+    parameters:
+      manifest: system-manifest.json
+      targets: EU_AI_ACT NIST_AI_RMF
+      gates: NIST_AI_RMF
+      failOn: major
+```
+
+| Parameter | Default | Meaning |
+| --- | --- | --- |
+| `pythonVersion` | `3.11` | Python version for `UsePythonVersion@0` |
+| `version` | `0.18.0` | Exact opencomplai release to install; empty installs the latest |
+| `manifest` | `system-manifest.json` | Path to the system manifest |
+| `targets` | empty | Frameworks to assess, space separated (`--target`) |
+| `gates` | empty | Frameworks whose failing rows fail the job (`--gate`) |
+| `gateFailOn` | empty | `missing`, `partial` or `unverified` (`--gate-fail-on`) |
+| `failOn` | empty | `none`, `new-major`, `major` or `critical` (`--fail-on`) |
+| `extraArgs` | empty | Extra arguments for `opencomplai check`, added after `--scan --with-gaps --scan-mode ci` |
+| `push` | `false` | Run `opencomplai push` when the secret variable `OPENCOMPLAI_API_KEY` is set |
+| `dashboardUrl` | empty | Ingest endpoint used by `push`; not a secret |
+
+The template runs the same `check` flags as the pipeline file (`--scan --with-gaps --scan-mode ci`), publishes the JUnit result even when
+the check fails, and fails the job with the CLI exit code. It posts no pull request comment; the
+Markdown summary is attached to the run summary.
+
+## What the check runs
+
+Both templates run this check:
+
+```text
+opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci
+```
+
+`--scan` runs the code scan, `--with-gaps` adds the per-article gap report to the artifact, and `--scan-mode ci`
+only sets the exit-code policy (a degraded result exits `1`); it never runs the scan. The GitLab connector job
+(`docs/ci/gitlab-ci.yml`) gets the same flags from `OPENCOMPLAI_CHECK_ARGS` under `variables:`.
+
+After a failure, read the rows with `opencomplai gaps` and the next steps with `opencomplai recommend`; see
+[Fix a failed check](fix-a-failed-check.md). The [strict reading](#strict-reading) below is the stricter set.
+
 ## Strict reading
 
 By default `opencomplai check` has no severity gate and does not require an exemption record. The strict
@@ -148,7 +245,7 @@ OPENCOMPLAI_CHECK_ARGS="--with-gaps --scan --fail-on major --require-exemption-r
 
 The connector job in
 [`docs/ci/gitlab-ci.yml`](https://github.com/Opencomplai/opencomplai/blob/main/docs/ci/gitlab-ci.yml)
-reads `OPENCOMPLAI_CHECK_ARGS`. Set it under `variables:`:
+reads `OPENCOMPLAI_CHECK_ARGS`, which the template sets to `--scan --with-gaps --scan-mode ci`. Replace it under `variables:` with the strict set (the connector adds its own signing flag):
 
 ```yaml
 variables:
@@ -157,7 +254,7 @@ variables:
 
 ### GitLab component
 
-The component already passes `--sign-if-available`. Put the other four flags in the `extra_args` input:
+The component already passes `--scan`, `--with-gaps`, `--scan-mode ci` and `--sign-if-available`. Put the strict flags in the `extra_args` input (repeating a boolean flag is harmless):
 
 ```yaml
 include:
@@ -169,7 +266,8 @@ include:
 ### Azure Pipelines
 
 The Azure file does not read `OPENCOMPLAI_CHECK_ARGS`. In your own copy, add these continuation lines to the
-`opencomplai check` command, which already passes `--sign-if-available`:
+`opencomplai check` command, which already passes `--scan`, `--with-gaps`, `--scan-mode ci` and
+`--sign-if-available` (repeating a boolean flag is harmless):
 
 ```bash
   --with-gaps \

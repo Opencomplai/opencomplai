@@ -1,0 +1,153 @@
+
+ISO/IEC 27701:2025 privacy information management, controls relevant to AI systems (beta, not an audit, certification or legal assessment) — pack-golden-sys
+
+┏━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Requirement        ┃ Title                                              ┃ Status     ┃ Source      ┃ Evidence                        ┃ Rationale                                                     ┃
+┡━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ ISO_27701:A.1.2.2  │ Purposes of processing identified and documented   │ PARTIAL    │ artifact    │ docs/ropa.md                    │ Found candidate artifact/signal for 'record_of_processing' (1 │
+│                    │                                                    │            │             │                                 │ path(s), 0 code hint(s)) with content markers found (a        │
+│                    │                                                    │            │             │                                 │ purpose, data categories and recipients or retention).        │
+│                    │                                                    │            │             │                                 │ Heuristic only — not a full obligation assessment.            │
+│ ISO_27701:A.1.2.3  │ Lawful basis identified for each purpose           │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                        │
+│                    │                                                    │            │             │                                 │ framework_inputs.ISO_27701.attested in the manifest.          │
+│ ISO_27701:A.1.2.4  │ Decision on when and how consent is asked          │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                        │
+│                    │                                                    │            │             │                                 │ framework_inputs.ISO_27701.attested in the manifest.          │
+│ ISO_27701:A.1.2.5  │ Consent obtained and recorded                      │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                        │
+│                    │                                                    │            │             │                                 │ framework_inputs.ISO_27701.attested in the manifest.          │
+│ ISO_27701:A.1.2.6  │ Privacy impact assessment carried out              │ PARTIAL    │ artifact    │ DPIA.md                         │ Found 'DPIA.md' but it has no section for clause 'risks'      │
+│                    │                                                    │            │             │                                 │ (expected a '<!-- clause: risks -->' line).                   │
+│ ISO_27701:A.1.2.7  │ Contracts with processors in place                 │ PARTIAL    │ artifact    │ docs/processor-register.md      │ Found candidate artifact/signal for 'processor_register' (1   │
+│                    │                                                    │            │             │                                 │ path(s), 0 code hint(s)) with content markers found (a        │
+│                    │                                                    │            │             │                                 │ processor, an agreement and a location or transfer).          │
+│                    │                                                    │            │             │                                 │ Heuristic only — not a full obligation assessment.            │
+│ ISO_27701:A.1.2.8  │ Joint controller responsibilities agreed           │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                        │
+│                    │                                                    │            │             │                                 │ framework_inputs.ISO_27701.attested in the manifest.          │
+│ ISO_27701:A.1.2.9  │ Records of processing kept                         │ PARTIAL    │ artifact    │ docs/ropa.md                    │ Found candidate artifact/signal for 'record_of_processing' (1 │
+│                    │                                                    │            │             │                                 │ path(s), 0 code hint(s)) with content markers found (a        │
+│                    │                                                    │            │             │                                 │ purpose, data categories and recipients or retention).        │
+│                    │                                                    │            │             │                                 │ Heuristic only — not a full obligation assessment.            │
+│ ISO_27701:A.1.3.2  │ Obligations to individuals worked out and met      │ PARTIAL    │ artifact    │ docs/dsar.md                    │ Found candidate artifact/signal for                           │
+│                    │                                                    │            │             │                                 │ 'data_subject_request_procedure' (1 path(s), 0 code hint(s))  │
+│                    │                                                    │            │             │                                 │ with content markers found (a request type, a response time   │
+│                    │                                                    │            │             │                                 │ and an identity check). Heuristic only — not a full           │
+│                    │                                                    │            │             │                                 │ obligation assessment.                                        │
+│ ISO_27701:A.1.3.3  │ Information to give individuals decided            │ PARTIAL    │ artifact    │ PRIVACY.md                      │ Found candidate artifact/signal for 'privacy_notice' (1       │
+│                    │                                                    │            │             │                                 │ path(s), 0 code hint(s)) with content markers found (a        │
+│                    │                                                    │            │             │                                 │ controller or contact, a purpose or legal basis and rights).  │
+│                    │                                                    │            │             │                                 │ Heuristic only — not a full obligation assessment.            │
+│ ISO_27701:A.1.3.4  │ Information given to individuals                   │ PARTIAL    │ artifact    │ PRIVACY.md                      │ Found candidate artifact/signal for 'privacy_notice' (1       │
+│                    │                                                    │            │             │                                 │ path(s), 0 code hint(s)) with content markers found (a        │
+│                    │                                                    │            │             │                                 │ controller or contact, a purpose or legal basis and rights).  │
+│                    │                                                    │            │             │                                 │ Heuristic only — not a full obligation assessment.            │
+│ ISO_27701:A.1.3.5  │ Way to change or withdraw consent                  │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                        │
+│                    │                                                    │            │             │                                 │ framework_inputs.ISO_27701.attested in the manifest.          │
+│ ISO_27701:A.1.3.6  │ Way to object to processing                        │ PARTIAL    │ artifact    │ docs/dsar.md                    │ Found candidate artifact/signal for                           │
+│                    │                                                    │            │             │                                 │ 'data_subject_request_procedure' (1 path(s), 0 code hint(s))  │
+│                    │                                                    │            │             │                                 │ with content markers found (a request type, a response time   │
+│                    │                                                    │            │             │                                 │ and an identity check). Heuristic only — not a full           │
+│                    │                                                    │            │             │                                 │ obligation assessment.                                        │
+│ ISO_27701:A.1.3.7  │ Access, correction and erasure                     │ PARTIAL    │ artifact    │ docs/dsar.md                    │ Found candidate artifact/signal for                           │
+│                    │                                                    │            │             │                                 │ 'data_subject_request_procedure' (1 path(s), 0 code hint(s))  │
+│                    │                                                    │            │             │                                 │ with content markers found (a request type, a response time   │
+│                    │                                                    │            │             │                                 │ and an identity check). Heuristic only — not a full           │
+│                    │                                                    │            │             │                                 │ obligation assessment.                                        │
+│ ISO_27701:A.1.3.8  │ Third parties told of changes and erasures         │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                        │
+│                    │                                                    │            │             │                                 │ framework_inputs.ISO_27701.attested in the manifest.          │
+│ ISO_27701:A.1.3.9  │ Copy of the data provided on request               │ PARTIAL    │ artifact    │ docs/dsar.md                    │ Found candidate artifact/signal for                           │
+│                    │                                                    │            │             │                                 │ 'data_subject_request_procedure' (1 path(s), 0 code hint(s))  │
+│                    │                                                    │            │             │                                 │ with content markers found (a request type, a response time   │
+│                    │                                                    │            │             │                                 │ and an identity check). Heuristic only — not a full           │
+│                    │                                                    │            │             │                                 │ obligation assessment.                                        │
+│ ISO_27701:A.1.3.10 │ Requests from individuals handled                  │ PARTIAL    │ artifact    │ docs/dsar.md                    │ Found candidate artifact/signal for                           │
+│                    │                                                    │            │             │                                 │ 'data_subject_request_procedure' (1 path(s), 0 code hint(s))  │
+│                    │                                                    │            │             │                                 │ with content markers found (a request type, a response time   │
+│                    │                                                    │            │             │                                 │ and an identity check). Heuristic only — not a full           │
+│                    │                                                    │            │             │                                 │ obligation assessment.                                        │
+│ ISO_27701:A.1.3.11 │ Automated decision making                          │ PARTIAL    │ artifact    │ DPIA.md                         │ Found 'DPIA.md' but it has no section for clause              │
+│                    │                                                    │            │             │                                 │ 'automated-decisions' (expected a '<!-- clause:               │
+│                    │                                                    │            │             │                                 │ automated-decisions -->' line).                               │
+│ ISO_27701:A.1.4.2  │ Collection limited to what the purpose needs       │ PARTIAL    │ artifact    │ DPIA.md                         │ Found 'DPIA.md' but it has no section for clause 'necessity'  │
+│                    │                                                    │            │             │                                 │ (expected a '<!-- clause: necessity -->' line).               │
+│ ISO_27701:A.1.4.3  │ Processing limited to the stated purposes          │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                        │
+│                    │                                                    │            │             │                                 │ framework_inputs.ISO_27701.attested in the manifest.          │
+│ ISO_27701:A.1.4.4  │ Accuracy and quality of personal data              │ PARTIAL    │ artifact    │ docs/data-provenance.md         │ Found candidate artifact/signal for 'data_provenance_sheet'   │
+│                    │                                                    │            │             │                                 │ (1 path(s), 0 code hint(s)) with content markers found        │
+│                    │                                                    │            │             │                                 │ (source, licence or consent, and preparation sections).       │
+│                    │                                                    │            │             │                                 │ Heuristic only — not a full obligation assessment.            │
+│ ISO_27701:A.1.4.5  │ Data minimisation objectives set                   │ PARTIAL    │ artifact    │ DPIA.md                         │ Found 'DPIA.md' but it has no section for clause 'measures'   │
+│                    │                                                    │            │             │                                 │ (expected a '<!-- clause: measures -->' line).                │
+│ ISO_27701:A.1.4.6  │ De-identification or deletion when processing ends │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                        │
+│                    │                                                    │            │             │                                 │ framework_inputs.ISO_27701.attested in the manifest.          │
+│ ISO_27701:A.1.4.8  │ Retention periods set                              │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                        │
+│                    │                                                    │            │             │                                 │ framework_inputs.ISO_27701.attested in the manifest.          │
+│ ISO_27701:A.1.4.10 │ Personal data protected in transit                 │ PARTIAL    │ artifact    │ docs/policies/cryptography.md   │ Found candidate artifact/signal for 'policy_cryptography' (1  │
+│                    │                                                    │            │             │                                 │ path(s), 0 code hint(s)) with content markers found (an       │
+│                    │                                                    │            │             │                                 │ encryption or key management term). Heuristic only — not a    │
+│                    │                                                    │            │             │                                 │ full obligation assessment.                                   │
+│ ISO_27701:A.1.5.2  │ Basis for transfers between jurisdictions          │ PARTIAL    │ artifact    │ docs/transfer-impact.md         │ Found candidate artifact/signal for 'transfer_record' (1      │
+│                    │                                                    │            │             │                                 │ path(s), 0 code hint(s)) with content markers found (a        │
+│                    │                                                    │            │             │                                 │ transfer and a safeguard or adequacy decision). Heuristic     │
+│                    │                                                    │            │             │                                 │ only — not a full obligation assessment.                      │
+│ ISO_27701:A.1.5.4  │ Records of transfers kept                          │ PARTIAL    │ artifact    │ docs/transfer-impact.md         │ Found candidate artifact/signal for 'transfer_record' (1      │
+│                    │                                                    │            │             │                                 │ path(s), 0 code hint(s)) with content markers found (a        │
+│                    │                                                    │            │             │                                 │ transfer and a safeguard or adequacy decision). Heuristic     │
+│                    │                                                    │            │             │                                 │ only — not a full obligation assessment.                      │
+│ ISO_27701:A.1.5.5  │ Records of disclosures to third parties            │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                        │
+│                    │                                                    │            │             │                                 │ framework_inputs.ISO_27701.attested in the manifest.          │
+│ ISO_27701:A.2.2.2  │ Customer agreement covers the processing           │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                        │
+│                    │                                                    │            │             │                                 │ framework_inputs.ISO_27701.attested in the manifest.          │
+│ ISO_27701:A.2.2.3  │ Own purposes limited and documented                │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                        │
+│                    │                                                    │            │             │                                 │ framework_inputs.ISO_27701.attested in the manifest.          │
+│ ISO_27701:A.2.2.5  │ Infringing instructions flagged                    │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                        │
+│                    │                                                    │            │             │                                 │ framework_inputs.ISO_27701.attested in the manifest.          │
+│ ISO_27701:A.2.2.7  │ Records kept as processor                          │ PARTIAL    │ artifact    │ docs/ropa.md                    │ Found candidate artifact/signal for 'record_of_processing' (1 │
+│                    │                                                    │            │             │                                 │ path(s), 0 code hint(s)) with content markers found (a        │
+│                    │                                                    │            │             │                                 │ purpose, data categories and recipients or retention).        │
+│                    │                                                    │            │             │                                 │ Heuristic only — not a full obligation assessment.            │
+│ ISO_27701:A.2.3.2  │ Help to customers with individuals' requests       │ PARTIAL    │ artifact    │ docs/dsar.md                    │ Found candidate artifact/signal for                           │
+│                    │                                                    │            │             │                                 │ 'data_subject_request_procedure' (1 path(s), 0 code hint(s))  │
+│                    │                                                    │            │             │                                 │ with content markers found (a request type, a response time   │
+│                    │                                                    │            │             │                                 │ and an identity check). Heuristic only — not a full           │
+│                    │                                                    │            │             │                                 │ obligation assessment.                                        │
+│ ISO_27701:A.2.4.3  │ Return, transfer or disposal of customer data      │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                        │
+│                    │                                                    │            │             │                                 │ framework_inputs.ISO_27701.attested in the manifest.          │
+│ ISO_27701:A.2.5.7  │ Subcontractors disclosed to the customer           │ PARTIAL    │ artifact    │ docs/processor-register.md      │ Found candidate artifact/signal for 'processor_register' (1   │
+│                    │                                                    │            │             │                                 │ path(s), 0 code hint(s)) with content markers found (a        │
+│                    │                                                    │            │             │                                 │ processor, an agreement and a location or transfer).          │
+│                    │                                                    │            │             │                                 │ Heuristic only — not a full obligation assessment.            │
+│ ISO_27701:A.2.5.8  │ Subcontractor engagement authorised                │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                        │
+│                    │                                                    │            │             │                                 │ framework_inputs.ISO_27701.attested in the manifest.          │
+│ ISO_27701:A.3.9    │ Access to personal data controlled                 │ PARTIAL    │ artifact    │ docs/policies/access-control.md │ Found candidate artifact/signal for 'policy_access_control'   │
+│                    │                                                    │            │             │                                 │ (1 path(s), 0 code hint(s)) with content markers found (an    │
+│                    │                                                    │            │             │                                 │ access control, least privilege or authorisation term).       │
+│                    │                                                    │            │             │                                 │ Heuristic only — not a full obligation assessment.            │
+│ ISO_27701:A.3.10   │ Supplier agreements cover privacy and security     │ PARTIAL    │ artifact    │ docs/policies/supplier.md       │ Found candidate artifact/signal for 'policy_supplier' (1      │
+│                    │                                                    │            │             │                                 │ path(s), 0 code hint(s)) with content markers found (a        │
+│                    │                                                    │            │             │                                 │ supplier, vendor or third-party term). Heuristic only — not a │
+│                    │                                                    │            │             │                                 │ full obligation assessment.                                   │
+│ ISO_27701:A.3.12   │ Response to privacy and security incidents         │ PARTIAL    │ artifact    │ INCIDENT_RESPONSE.md            │ Found candidate artifact/signal for 'incident_response_plan'  │
+│                    │                                                    │            │             │                                 │ (1 path(s), 0 code hint(s)) with content markers found        │
+│                    │                                                    │            │             │                                 │ (detection, containment and roles or escalation topics).      │
+│                    │                                                    │            │             │                                 │ Heuristic only — not a full obligation assessment.            │
+│ ISO_27701:A.3.17   │ Privacy and security training                      │ PARTIAL    │ artifact    │ docs/training-record.md         │ Found candidate artifact/signal for                           │
+│                    │                                                    │            │             │                                 │ 'competence_training_record' (1 path(s), 0 code hint(s)) with │
+│                    │                                                    │            │             │                                 │ content markers found (training or competence with a          │
+│                    │                                                    │            │             │                                 │ completion date and a role or attendee). Heuristic only — not │
+│                    │                                                    │            │             │                                 │ a full obligation assessment.                                 │
+│ ISO_27701:A.3.25   │ Logging of activity on personal data               │ PARTIAL    │ artifact    │ oversight-log.json              │ Found candidate artifact/signal for 'event_log_evidence' (1   │
+│                    │                                                    │            │             │                                 │ path(s), 0 code hint(s)). Heuristic only — not a full         │
+│                    │                                                    │            │             │                                 │ obligation assessment.                                        │
+│ ISO_27701:A.3.26   │ Cryptography used to protect personal data         │ PARTIAL    │ artifact    │ docs/policies/cryptography.md   │ Found candidate artifact/signal for 'policy_cryptography' (1  │
+│                    │                                                    │            │             │                                 │ path(s), 0 code hint(s)) with content markers found (an       │
+│                    │                                                    │            │             │                                 │ encryption or key management term). Heuristic only — not a    │
+│                    │                                                    │            │             │                                 │ full obligation assessment.                                   │
+│ ISO_27701:A.3.27   │ Secure development covers privacy                  │ PARTIAL    │ artifact    │ .github/CODEOWNERS              │ Found candidate artifact/signal for 'code_review_rules' (1    │
+│                    │                                                    │            │             │                                 │ path(s), 0 code hint(s)) with content markers found (an owner │
+│                    │                                                    │            │             │                                 │ line or a required-review setting). Heuristic only — not a    │
+│                    │                                                    │            │             │                                 │ full obligation assessment.                                   │
+│ ISO_27701:A.3.31   │ Test data free of live personal data               │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under                        │
+│                    │                                                    │            │             │                                 │ framework_inputs.ISO_27701.attested in the manifest.          │
+└────────────────────┴────────────────────────────────────────────────────┴────────────┴─────────────┴─────────────────────────────────┴───────────────────────────────────────────────────────────────┘
+
+OpenComplAI produces structured compliance evidence and heuristics. It does not certify compliance with any law, regulation or framework, or constitute legal advice.
+

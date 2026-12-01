@@ -70,7 +70,10 @@ class SystemManifest(BaseModel):
     framework_inputs: dict[str, FrameworkInputs] = {}  # per-framework declarations
     high_risk_presumption: bool = False
     commit_ref: str = "HEAD"
-    # ... Annex IV fields, operator_role, checker_session
+    # ... plus many optional fields: the Annex IV inputs (training_data_description,
+    # model_architecture, performance_metrics, known_limitations, ...), operator_role(s),
+    # organisation_size, checker_session, human_oversight, record_keeping, agent_inventory,
+    # incident_contacts, imported_evidence
 
 class FrameworkInputs(BaseModel):  # rejects unknown keys and empty strings
     excluded: dict[str, str] = {}           # requirement id -> reason
@@ -97,8 +100,9 @@ dropped from the serialised form, so an attestation that uses none of the newer 
 exact bytes.
 
 `compliance_targets` lists framework registry keys (`EU_AI_ACT`, `NIST_AI_RMF`, `ISO_IEC_42001`,
-`ISO_IEC_27090` and the further packs on [More framework packs](../frameworks/more-packs.md)); when
-it is unset, the single `compliance_target` is the target. Both new fields are dropped
+`ISO_IEC_27090` and the further packs on [More framework packs](../frameworks/more-packs.md), 16
+keys in all); when
+it is unset, the single `compliance_target` is the target. Both fields are dropped
 from the serialised manifest when unset, so a manifest that does not use them keeps its
 exact bytes. See [Frameworks](../frameworks/index.md).
 
@@ -125,6 +129,17 @@ class ScanStatusArtifact(BaseModel):
     controls: ControlsSummary | None = None
     framework_reports: dict[str, FrameworkReport] | None = None  # omitted when None
     attestation_bundle: AttestationBundleRef | AttestationBundleUnavailable | None = None  # omitted when None
+    gates: list[GateResult] | None = None         # with --gate, one row per gated framework
+    summaries: ArtifactSummaries | None = None    # oversight, agent, incident and pack summaries
+    # Provenance, set by `check` just before signing:
+    rule_set_version: str | None = None
+    cli_version: str | None = None
+    schema_version: str | None = None
+    manifest_sha256: str | None = None
+    timestamp: str | None = None
+    policy_bundle_version: str | None = None
+    tree_sha256: str | None = None             # digest of the scanned source tree
+    tree_dirty: bool | None = None
 ```
 
 `gap_report` and `nist_rmf_report` are permanent: every `check --with-gaps` writes them
@@ -157,6 +172,7 @@ class FrameworkReport(BaseModel):
     disclaimer_ref: str          # "DISCLAIMER_V1" (EU AI Act) or "DISCLAIMER_V2"
     gated: bool = False          # True when this framework gated the run
     excluded: dict[str, str] = {}  # requirement id -> reason, from framework_inputs
+    applicability: dict[str, str] | None = None  # outcome + reason, for packs that ship one
     report: GapReport            # rows; ids other than the EU AI Act's are "<FW>:<id>"
 ```
 
@@ -205,6 +221,7 @@ class EvidenceObject(BaseModel):
     evidence_id: str
     content_hash: str   # SHA-256; also the storage key
     storage_uri: str    # Local file path or URI
+    # Optional provenance: source, source_version, collected_at, valid_until
 ```
 
 **Evidence objects are stored as plaintext.** Both CAS backends — the local
@@ -217,14 +234,8 @@ blob store's `access: private` is an access-control setting, not encryption.
 - **Confidentiality** is delegated to the deployment layer — an encrypted
   volume for the local backend, bucket-level encryption for object storage.
 
-This model previously declared `encryption_profile: str` documented as
-`"AES-256-GCM" | "none"`. Nothing ever wrote it, nothing ever read it, and no
-backend has ever encrypted anything, so the field's only effect was to tell a
-reader of this document — and of the generated OpenAPI, which carried the same
-description — that a control existed which did not. It was removed in
-EVID-CRYPTO. Encryption at rest, if built, requires a key-management decision
-this project has not yet made and changes what the content hash addresses; it
-will arrive as an explicit design rather than by reinstating the field.
+There is no encryption at rest in the evidence vault, and the model carries no field that
+suggests otherwise.
 
 ## Signature domain separation
 
@@ -234,10 +245,12 @@ Every Ed25519 signature this system produces covers domain-separated bytes:
 opencomplai.sig.v1 \0 <purpose> \0 <canonical payload>
 ```
 
-where `<purpose>` is one of `scan-status-artifact`, `annex-iv-dossier-bundle`
-or `compliance-badge`.
+where `<purpose>` is the `SigningDomain` of the message: `scan-status-artifact`,
+`annex-iv-dossier-bundle`, `compliance-badge`, `hitl-approval-token`, `oversight-log`,
+`agent-log`, `incident-log`, `agent-attestation`, `deployer-pack`,
+`classification-acceptance`, `evidence-package` or `attestation-bundle`.
 
-**Why.** One install keypair signs all three message formats, and nothing in
+**Why.** One install keypair signs several message formats, and nothing in
 the signed bytes said which was which. Because the artifact signer and the
 badge verifier both serialised with `json.dumps(..., sort_keys=True)`, their
 preimages were byte-identical: a signature produced by
@@ -246,9 +259,9 @@ signature for the same object. One attestation could stand in for another.
 Binding the purpose into the signed bytes is what makes a signature mean "this
 key attests *this kind of thing*".
 
-Separate keypairs per message type were considered and rejected: all three uses
-share the same trust semantics ("this install produced this"), so the tag is the
-complete answer and four keypairs would be four rotation problems.
+Separate keypairs per message type were considered and rejected: every use
+shares the same trust semantics ("this install produced this"), so the tag is the
+complete answer and one keypair per type would multiply the rotation problems.
 
 **Migration — this is a hard cutover.** Signatures produced before this change
 do not verify, and there is deliberately no flag to accept them. Nothing in this
@@ -259,20 +272,20 @@ window would therefore have protected nothing while continuing to accept exactly
 the confusable signatures the change removes. Anything you need to verify again
 must be re-signed.
 
-Both implementations of the framing — `opencomplai_core.signing` and the
-independent `dashboard_ingest.canonical` mirror — are held byte-identical by a
-parity test.
+`opencomplai_core.signing` is the reference for the framing, and an independent
+implementation used by a verifier outside this repository is held byte-identical
+to it by a parity test.
 
 ## Enumerations
 
 ```python
-class RiskLevel(str, Enum):
+class RiskLevel(StrEnum):
     UNACCEPTABLE = "unacceptable"
     HIGH = "high"
     LIMITED = "limited"
     MINIMAL = "minimal"
 
-class ScanResult(str, Enum):
+class ScanResult(StrEnum):
     PASS = "pass"
     CONTROL_FAIL = "control_fail"
     VALIDATION_FAIL = "validation_fail"
@@ -280,18 +293,18 @@ class ScanResult(str, Enum):
     TRAP_DETECTED = "trap_detected"
     DEGRADED_COMPLETE = "degraded_complete"
 
-class VerificationOutcome(str, Enum):
+class VerificationOutcome(StrEnum):
     VERIFIED = "verified"
     ALERTED = "alerted"
     PENDING = "pending"
 
-class AlertSeverity(str, Enum):
+class AlertSeverity(StrEnum):
     LOW = "low"
     MEDIUM = "medium"
     HIGH = "high"
     CRITICAL = "critical"
 
-class SystemState(str, Enum):
+class SystemState(StrEnum):
     RUNNING = "running"
     HALTED_PENDING_REVIEW = "halted_pending_review"
     INCIDENT_MODE = "incident_mode"

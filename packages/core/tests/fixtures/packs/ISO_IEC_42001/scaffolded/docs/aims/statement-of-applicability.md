@@ -7,41 +7,41 @@ One line per Annex A control row. Record whether each is included, why, and wher
 
 | Id | Title | Included (yes or no) | Justification | Evidence |
 |---|---|---|---|---|
-| A.2.2 | AI policy | _fill in_ | _fill in_ | _fill in_ |
-| A.2.3 | Alignment with other organizational policies | _fill in_ | _fill in_ | _fill in_ |
-| A.2.4 | Review of the AI policy | _fill in_ | _fill in_ | _fill in_ |
-| A.3.2 | AI roles and responsibilities | _fill in_ | _fill in_ | _fill in_ |
-| A.3.3 | Reporting of concerns | _fill in_ | _fill in_ | _fill in_ |
-| A.4.2 | Resource documentation | _fill in_ | _fill in_ | _fill in_ |
-| A.4.3 | Data resources | _fill in_ | _fill in_ | _fill in_ |
-| A.4.4 | Tooling resources | _fill in_ | _fill in_ | _fill in_ |
-| A.4.5 | System and computing resources | _fill in_ | _fill in_ | _fill in_ |
-| A.4.6 | Human resources | _fill in_ | _fill in_ | _fill in_ |
-| A.5.2 | AI system impact assessment process | _fill in_ | _fill in_ | _fill in_ |
-| A.5.3 | Documentation of AI system impact assessments | _fill in_ | _fill in_ | _fill in_ |
-| A.5.4 | Assessing AI system impact on individuals or groups of individuals | _fill in_ | _fill in_ | _fill in_ |
-| A.5.5 | Assessing societal impacts of AI systems | _fill in_ | _fill in_ | _fill in_ |
-| A.6.1.2 | Objectives for responsible development of AI system | _fill in_ | _fill in_ | _fill in_ |
-| A.6.1.3 | Processes for responsible AI system design and development | _fill in_ | _fill in_ | _fill in_ |
-| A.6.2.2 | AI system requirements and specification | _fill in_ | _fill in_ | _fill in_ |
-| A.6.2.3 | Documentation of AI system design and development | _fill in_ | _fill in_ | _fill in_ |
-| A.6.2.4 | AI system verification and validation | _fill in_ | _fill in_ | _fill in_ |
-| A.6.2.5 | AI system deployment | _fill in_ | _fill in_ | _fill in_ |
-| A.6.2.6 | AI system operation and monitoring | _fill in_ | _fill in_ | _fill in_ |
-| A.6.2.7 | AI system technical documentation | _fill in_ | _fill in_ | _fill in_ |
-| A.6.2.8 | AI system recording of event logs | _fill in_ | _fill in_ | _fill in_ |
-| A.7.2 | Data for development and enhancement of AI system | _fill in_ | _fill in_ | _fill in_ |
-| A.7.3 | Acquisition of data | _fill in_ | _fill in_ | _fill in_ |
-| A.7.4 | Quality of data for AI systems | _fill in_ | _fill in_ | _fill in_ |
-| A.7.5 | Data provenance | _fill in_ | _fill in_ | _fill in_ |
-| A.7.6 | Data preparation | _fill in_ | _fill in_ | _fill in_ |
-| A.8.2 | System documentation and information for users | _fill in_ | _fill in_ | _fill in_ |
-| A.8.3 | External reporting | _fill in_ | _fill in_ | _fill in_ |
-| A.8.4 | Communication of incidents | _fill in_ | _fill in_ | _fill in_ |
-| A.8.5 | Information for interested parties | _fill in_ | _fill in_ | _fill in_ |
-| A.9.2 | Processes for responsible use of AI systems | _fill in_ | _fill in_ | _fill in_ |
-| A.9.3 | Objectives for responsible use of AI system | _fill in_ | _fill in_ | _fill in_ |
-| A.9.4 | Intended use of the AI system | _fill in_ | _fill in_ | _fill in_ |
-| A.10.2 | Allocating responsibilities | _fill in_ | _fill in_ | _fill in_ |
-| A.10.3 | Suppliers | _fill in_ | _fill in_ | _fill in_ |
-| A.10.4 | Customers | _fill in_ | _fill in_ | _fill in_ |
+| A.2.2 | Written AI policy | _fill in_ | _fill in_ | _fill in_ |
+| A.2.3 | Fit with other policies | _fill in_ | _fill in_ | _fill in_ |
+| A.2.4 | Periodic AI policy review | _fill in_ | _fill in_ | _fill in_ |
+| A.3.2 | AI roles and duties | _fill in_ | _fill in_ | _fill in_ |
+| A.3.3 | Raising concerns about AI | _fill in_ | _fill in_ | _fill in_ |
+| A.4.2 | Documenting resources | _fill in_ | _fill in_ | _fill in_ |
+| A.4.3 | Data assets | _fill in_ | _fill in_ | _fill in_ |
+| A.4.4 | Tools and tooling | _fill in_ | _fill in_ | _fill in_ |
+| A.4.5 | Systems and compute | _fill in_ | _fill in_ | _fill in_ |
+| A.4.6 | People and skills | _fill in_ | _fill in_ | _fill in_ |
+| A.5.2 | Impact assessment process | _fill in_ | _fill in_ | _fill in_ |
+| A.5.3 | Recording impact assessments | _fill in_ | _fill in_ | _fill in_ |
+| A.5.4 | Impact on people and groups | _fill in_ | _fill in_ | _fill in_ |
+| A.5.5 | Impact on society | _fill in_ | _fill in_ | _fill in_ |
+| A.6.1.2 | Goals for responsible AI development | _fill in_ | _fill in_ | _fill in_ |
+| A.6.1.3 | Responsible design and development process | _fill in_ | _fill in_ | _fill in_ |
+| A.6.2.2 | Requirements and specifications | _fill in_ | _fill in_ | _fill in_ |
+| A.6.2.3 | Design and development records | _fill in_ | _fill in_ | _fill in_ |
+| A.6.2.4 | Verification and validation | _fill in_ | _fill in_ | _fill in_ |
+| A.6.2.5 | Releasing the system | _fill in_ | _fill in_ | _fill in_ |
+| A.6.2.6 | Running and monitoring the system | _fill in_ | _fill in_ | _fill in_ |
+| A.6.2.7 | Technical documentation | _fill in_ | _fill in_ | _fill in_ |
+| A.6.2.8 | Keeping event logs | _fill in_ | _fill in_ | _fill in_ |
+| A.7.2 | Data for building and improving the system | _fill in_ | _fill in_ | _fill in_ |
+| A.7.3 | Obtaining data | _fill in_ | _fill in_ | _fill in_ |
+| A.7.4 | Data quality | _fill in_ | _fill in_ | _fill in_ |
+| A.7.5 | Where the data came from | _fill in_ | _fill in_ | _fill in_ |
+| A.7.6 | Preparing data | _fill in_ | _fill in_ | _fill in_ |
+| A.8.2 | User-facing documentation and information | _fill in_ | _fill in_ | _fill in_ |
+| A.8.3 | Reporting to outside parties | _fill in_ | _fill in_ | _fill in_ |
+| A.8.4 | Telling others about incidents | _fill in_ | _fill in_ | _fill in_ |
+| A.8.5 | Information for stakeholders | _fill in_ | _fill in_ | _fill in_ |
+| A.9.2 | Responsible use process | _fill in_ | _fill in_ | _fill in_ |
+| A.9.3 | Goals for responsible use | _fill in_ | _fill in_ | _fill in_ |
+| A.9.4 | Intended-use boundaries | _fill in_ | _fill in_ | _fill in_ |
+| A.10.2 | Assigning responsibilities | _fill in_ | _fill in_ | _fill in_ |
+| A.10.3 | Supplier management | _fill in_ | _fill in_ | _fill in_ |
+| A.10.4 | Customer obligations | _fill in_ | _fill in_ | _fill in_ |

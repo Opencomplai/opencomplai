@@ -48,7 +48,9 @@ Key fields to inspect:
 | Field | What to look for |
 |---|---|
 | `result` | The terminal state (`pass`, `control_fail`, etc.) |
-| `failed_controls` | IDs of failing controls — look these up in `rules.py` |
+| `failed_controls` | IDs of failing controls. Look them up in [Control codes](../concepts/control-codes.md) |
+| `gap_report` | Per-article Met / Partial / Missing / Unverified rows. `null` unless the run used `--with-gaps`; see [My check failed but shows no details](common-issues.md#my-check-failed-but-shows-no-details-gap_report-is-null) |
+| `scan_summary` | The code scan summary. `null` unless the run used `--scan` |
 | `evidence_hashes` | Local mode: `sha256:` digests (LF-normalised) of the manifest and, with `--scan` or `--sample-set`, of `scan-report.json` / `eval-report.json`, plus the scan `report_hash`; hashes only, no content. Service-backed mode: ledger event ids |
 | `pending_verifications_count` | > 0 means the service stack has pending ground-truth tasks |
 | `signature` | `null` when unsigned, including `--sign-if-available` without a key (a warning is printed); base64 string when signed |
@@ -70,11 +72,14 @@ result = assess(AssessmentInput(
 ))
 
 for rule in result.rule_results:
-    status = "" if rule.passed else ""
+    status = "PASS" if rule.passed else "FAIL"
     print(f"{status} [{rule.rule_id}] {rule.rationale}")
 ```
 
-This runs entirely in-process without any network calls or Docker stack.
+For this input it prints `PASS` for all four rules, each with its reason, for example
+`PASS [EU_AIA_ART6_HIGH_RISK] Use case 'customer support chatbot' does not match any Annex III high-risk categories.`
+This runs entirely in-process without any network calls or Docker stack. To see what a rule looked
+for, read its `rationale`; to see what changed between releases, run `opencomplai rules changelog`.
 
 ---
 
@@ -212,17 +217,25 @@ for rule in RULE_REGISTRY:
 
 ## CI debugging
 
-### GitHub Actions — check exit code
+### GitHub Actions: see why a check failed
 
-Add `--output json` to capture the full artifact:
+The `check` step writes `compliance-artifact.json` itself, so you do not need to capture stdout.
+Ask for the details and keep the file:
 
 ```yaml
 - name: Compliance check
-  run: |
-    OPENCOMPLAI_API_URL=${{ vars.OPENCOMPLAI_API_URL }} \
-    opencomplai check --scan-mode ci --output json | tee compliance-artifact.json
-  continue-on-error: false
+  run: opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci --output json
 ```
+
+- `--scan` runs the code scan, `--with-gaps` adds the per-article `gap_report`. `--scan-mode ci` only
+  sets the exit-code policy (a degraded result exits `1`); it does not scan.
+- A run without `--with-gaps` leaves `gap_report` `null`, which is the usual reason a failed check
+  "shows nothing". See [Common Issues](common-issues.md#my-check-failed-but-shows-no-details-gap_report-is-null).
+- With `OPENCOMPLAI_API_URL` set the check runs against the service and exits `3` if it cannot be
+  reached. Leave it unset for a local run.
+- The [GitHub Action](../guides/github-action.md) does the same with `strict: "true"` and posts the summary on the pull request.
+
+Locally, the next steps after a failure are `opencomplai gaps` and `opencomplai recommend`.
 
 ### Upload compliance artifact
 

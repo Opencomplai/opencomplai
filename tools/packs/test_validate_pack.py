@@ -158,6 +158,19 @@ def test_source_roles():
     )
 
 
+def test_required_flag_is_true_and_only_on_a_corroborating_source():
+    art = {"kind": "artifact", "ref": "ai_threat_model"}
+    ok = {**art, "role": "corroborating", "required": True}
+    assert problems(row(sources=[dict(SOURCE), ok])) == []
+    for bad in (
+        {**art, "role": "corroborating", "required": False},
+        {**art, "role": "corroborating", "required": "yes"},
+        {**art, "role": "supporting", "required": True},
+        {**art, "required": True},
+    ):
+        fires("required must be true", row(sources=[dict(SOURCE), bad]))
+
+
 def test_artifact_and_evaluator_refs():
     fires(
         "not a known probe",
@@ -184,6 +197,14 @@ def test_links_resolve():
     fires("iso_42001 entries", row(iso_42001=["Nope"]))
     fires("duplicate", row(nist_ai_rmf=["a", "a"]))
     fires("list of strings", row(soc2="CC1.1"))
+
+
+def test_jtc21_ids_must_be_catalogue_ids():
+    assert problems(row(jtc21=[])) == []
+    assert problems(row(jtc21=["prEN-18282"])) == []
+    fires("jtc21 entries", row(jtc21=["prEN-99999"]))
+    fires("duplicate", row(jtc21=["prEN-18282", "prEN-18282"]))
+    fires("list of strings", row(jtc21="prEN-18282"))
 
 
 def test_review_flags_are_not_cleared():

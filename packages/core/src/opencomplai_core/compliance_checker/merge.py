@@ -12,6 +12,12 @@ from dataclasses import dataclass
 
 from opencomplai_core.compliance_checker.models import ComplianceCheckerResult
 
+#: Art. 53 and 55 bind the provider of the general-purpose AI model, whatever
+#: other roles were selected: the question asks whether you place the model on
+#: the market. The engine adds them to every role's run, so the rationale lists
+#: them under the provider only.
+GPAI_PROVIDER_ONLY = frozenset({"gpai_provider", "gpai_systemic_risk"})
+
 
 @dataclass(frozen=True)
 class MergedCheckerResult:
@@ -31,8 +37,13 @@ def _status(result: ComplianceCheckerResult) -> str:
 
 def _rationale_line(role: str, result: ComplianceCheckerResult) -> str:
     entity = result.effective_entity.value if result.effective_entity else "unknown"
-    ids = ", ".join(o.id for o in result.obligations) or "none"
-    return f"{role} (effective {entity}): {_status(result)}; obligations: {ids}"
+    all_ids = [o.id for o in result.obligations]
+    model = [i for i in all_ids if i in GPAI_PROVIDER_ONLY and role != "provider"]
+    ids = ", ".join(i for i in all_ids if i not in model) or "none"
+    line = f"{role} (effective {entity}): {_status(result)}; obligations: {ids}"
+    if model:
+        line += f"; general-purpose AI model duties (provider only): {', '.join(model)}"
+    return line
 
 
 def _union_by_id(lists: Sequence[Sequence]) -> list:

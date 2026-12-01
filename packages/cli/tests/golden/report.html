@@ -19,6 +19,19 @@
   .filters { margin: 0.75rem 0; display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
   .filters input, .filters select { padding: 0.3rem 0.5rem; }
   .hidden-row { display: none; }
+  .caveat { border: 1px solid #9a6700; background: #fff8c5; padding: 0.5rem 0.75rem; font-size: 0.9rem; }
+  td { overflow-wrap: anywhere; }
+  @page { size: A4 landscape; margin: 12mm; }
+  @media print {
+    body { margin: 0; color: #000; font-size: 10pt; }
+    .filters, script { display: none; }
+    th, td { font-size: 8.5pt; padding: 0.2rem 0.35rem; }
+    th { background: #eee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    thead { display: table-header-group; }
+    tr, h2 { break-inside: avoid; }
+    h2 { break-after: avoid; }
+    .caveat { background: none; }
+  }
 </style>
 </head>
 <body>
@@ -28,10 +41,12 @@
   Commit: HEAD &middot;
   Generated: <TIMESTAMP>
 </p>
-<p class="meta">
-  Heuristic aid only — not legal certification. The signed CI gate is
-  <code>compliance-artifact.json</code> from <code>opencomplai check</code>,
-  not this HTML file.
+<p class="caveat">
+  <strong>Not an audit, certification or legal assessment.</strong> Statuses are
+  heuristic readings of local files and recorded declarations; a person must
+  review them. The signed CI gate is <code>compliance-artifact.json</code> from
+  <code>opencomplai check</code>, not this HTML file. To keep a PDF, use your
+  browser's Print to PDF (landscape A4 is preset).
 </p>
 
 <div class="filters">
@@ -54,6 +69,23 @@
   <tr><td>intended_purpose</td><td>credit scoring for loan applications</td></tr>
   <tr><td>compliance_target</td><td>EU_AI_ACT</td></tr>
   <tr><td>high_risk_presumption</td><td>False</td></tr>
+</table>
+
+<h2>Provenance</h2>
+<table>
+  <tr><th>Field</th><th>Value</th></tr>
+  <tr><td>System</td><td>golden-sys</td></tr>
+  <tr><td>Commit</td><td>HEAD</td></tr>
+  <tr><td>Scan date</td><td><TIMESTAMP></td></tr>
+  <tr><td>Report engine version</td><td><VERSION></td></tr>
+  <tr><td>Scan produced by CLI version</td><td><VERSION></td></tr>
+  <tr><td>Rule set version</td><td>1.6.0</td></tr>
+  <tr><td>Manifest SHA-256 (this file)</td><td><SHA256></td></tr>
+  <tr><td>Manifest SHA-256 (at scan)</td><td><SHA256></td></tr>
+  <tr><td>Tree SHA-256 (at scan)</td><td>not recorded</td></tr>
+  <tr><td>Compliance artifact</td><td>not signed</td></tr>
+  <tr><td>Attestation bundle</td><td>not recorded</td></tr>
+  <tr><td>Framework data versions</td><td>EU_AI_ACT <DATA_VERSION></td></tr>
 </table>
 
 <h2>Rule / control results</h2>
@@ -104,6 +136,9 @@
 
 <h2>Scan corroboration summary</h2>
 <p><em>No scan summary supplied — run with <code>--scan</code>.</em></p>
+
+<h2>Waivers and attestations</h2>
+<p><em>None recorded in the manifest.</em></p>
 
 <script id="oc-envelope" type="application/json">{"schema_version":"1.0","tool_name":"opencomplai","tool_version":"<VERSION>","disclaimer":"OpenComplAI produces structured compliance evidence and heuristics. It does not certify EU AI Act compliance or constitute legal advice.","generated_at":"<TIMESTAMP>","scan_errors":[],"payload":{"system_id":"golden-sys","commit_ref":"HEAD","gap_report":{"system_id":"golden-sys","commit_ref":"unresolved","generated_at":"<TIMESTAMP>","articles":[{"article":"Art. 4","status":"unverified","source":"attestation","evidence_ref":"none","rationale":"No attestation recorded. Add one under framework_inputs.EU_AI_ACT.attested in the manifest.","confidence":null,"confidence_label":"not_assessed","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 5","status":"unverified","source":"obligation","evidence_ref":"prohibited","rationale":"Obligation 'Prohibited AI practices' applies; no automated verification run.","confidence":null,"confidence_label":"not_assessed","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 6","status":"missing","source":"rule","evidence_ref":"EU_AIA_ART6_HIGH_RISK","rationale":"Use case 'credit scoring for loan applications' matches Annex III categories: essential_services.","confidence":0.9,"confidence_label":"measured","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 9","status":"partial","source":"artifact","evidence_ref":"docs/risk_register.md","rationale":"Found candidate artifact/signal for 'risk_register' (1 path(s), 0 code hint(s)) with content markers found (risk identification + mitigation). Heuristic only — not a full obligation assessment.","confidence":0.6,"confidence_label":"heuristic_estimate","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 10","status":"unverified","source":"evaluator","evidence_ref":"none","rationale":"No source data supplied for this article in this run.","confidence":null,"confidence_label":"not_assessed","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 11","status":"missing","source":"artifact","evidence_ref":"technical_documentation_dossier","rationale":"No conventional documentation/code probe matched for 'technical_documentation_dossier'. Add the expected file or construct, then re-run gaps.","confidence":0.4,"confidence_label":"heuristic_estimate","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 12","status":"missing","source":"artifact","evidence_ref":"event_log_evidence","rationale":"No conventional documentation/code probe matched for 'event_log_evidence'. Add the expected file or construct, then re-run gaps.","confidence":0.4,"confidence_label":"heuristic_estimate","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 13","status":"partial","source":"artifact","evidence_ref":"INSTRUCTIONS.md","rationale":"Found 'INSTRUCTIONS.md' but it lacks Art. 13(3) topic content markers — a bare or empty file is not a set of instructions for use.","confidence":0.35,"confidence_label":"heuristic_estimate","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 14","status":"missing","source":"artifact","evidence_ref":"human_oversight_construct","rationale":"No conventional documentation/code probe matched for 'human_oversight_construct'. Add the expected file or construct, then re-run gaps.","confidence":0.4,"confidence_label":"heuristic_estimate","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 15","status":"unverified","source":"evaluator","evidence_ref":"none","rationale":"No source data supplied for this article in this run.","confidence":null,"confidence_label":"not_assessed","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 16","status":"missing","source":"artifact","evidence_ref":"provider_qms_bundle","rationale":"No conventional documentation/code probe matched for 'provider_qms_bundle'. Add the expected file or construct, then re-run gaps.","confidence":0.4,"confidence_label":"heuristic_estimate","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 17","status":"partial","source":"artifact","evidence_ref":"docs/qms.md","rationale":"Found candidate artifact/signal for 'provider_qms' (1 path(s), 0 code hint(s)). Heuristic only — not a full obligation assessment.","confidence":0.55,"confidence_label":"heuristic_estimate","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 20","status":"unverified","source":"attestation","evidence_ref":"none","rationale":"No attestation recorded. Add one under framework_inputs.EU_AI_ACT.attested in the manifest.","confidence":null,"confidence_label":"not_assessed","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 24","status":"missing","source":"artifact","evidence_ref":"distributor_conformity","rationale":"No conventional documentation/code probe matched for 'distributor_conformity'. Add the expected file or construct, then re-run gaps.","confidence":0.4,"confidence_label":"heuristic_estimate","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 25","status":"met","source":"rule","evidence_ref":"EU_AIA_ART25_MODIFICATION_TRAP","rationale":"No substantial modification declared in assessment answers.","confidence":0.9,"confidence_label":"measured","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 26","status":"missing","source":"artifact","evidence_ref":"deployer_use_records","rationale":"No conventional documentation/code probe matched for 'deployer_use_records'. Add the expected file or construct, then re-run gaps.","confidence":0.4,"confidence_label":"heuristic_estimate","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 27","status":"missing","source":"artifact","evidence_ref":"provider_fria","rationale":"No conventional documentation/code probe matched for 'provider_fria'. Add the expected file or construct, then re-run gaps.","confidence":0.4,"confidence_label":"heuristic_estimate","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 43","status":"missing","source":"artifact","evidence_ref":"conformity_assessment_docs","rationale":"No conventional documentation/code probe matched for 'conformity_assessment_docs'. Add the expected file or construct, then re-run gaps.","confidence":0.4,"confidence_label":"heuristic_estimate","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 49","status":"missing","source":"artifact","evidence_ref":"eu_database_registration_evidence","rationale":"No conventional documentation/code probe matched for 'eu_database_registration_evidence'. Add the expected file or construct, then re-run gaps.","confidence":0.4,"confidence_label":"heuristic_estimate","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 50","status":"missing","source":"artifact","evidence_ref":"transparency_notice_evidence","rationale":"No conventional documentation/code probe matched for 'transparency_notice_evidence'. Add the expected file or construct, then re-run gaps.","confidence":0.4,"confidence_label":"heuristic_estimate","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 53","status":"unverified","source":"obligation","evidence_ref":"gpai_provider","rationale":"Obligation 'General-purpose AI model provider obligations' applies; no automated verification run.","confidence":null,"confidence_label":"not_assessed","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 55","status":"unverified","source":"obligation","evidence_ref":"gpai_systemic_risk","rationale":"Obligation 'GPAI model with systemic risk obligations' applies; no automated verification run.","confidence":null,"confidence_label":"not_assessed","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 72","status":"missing","source":"artifact","evidence_ref":"post_market_monitoring_plan","rationale":"No conventional documentation/code probe matched for 'post_market_monitoring_plan'. Add the expected file or construct, then re-run gaps.","confidence":0.4,"confidence_label":"heuristic_estimate","disclaimer_ref":"DISCLAIMER_V1"},{"article":"Art. 73","status":"missing","source":"artifact","evidence_ref":"serious_incident_log","rationale":"No conventional documentation/code probe matched for 'serious_incident_log'. Add the expected file or construct, then re-run gaps.","confidence":0.4,"confidence_label":"heuristic_estimate","disclaimer_ref":"DISCLAIMER_V1"}],"evidence_hashes":[],"principle_summary":null},"eval_summary":null,"scan_summary":null}}</script>
 <script>

@@ -130,6 +130,20 @@ def test_demo_before_without_stop_control_is_a_sarif_error_and_exit_1(cli):
     assert _artifact()["gates"][0]["failed_controls"] == ["UK_AGENTIC:UKA-04"]
 
 
+def test_demo_ungoverned_fails_on_uka04_while_uka01_stays_a_warning(cli):
+    """DEMO.md section 3: a payment tool with no gate, no limit and no stop
+    control. UKA-01 is no_gate_no_limit but warn-only; UKA-04 fails the build."""
+    _demo("before")
+    shutil.copy(DEMO / "ungoverned" / "system-manifest.json", "system-manifest.json")
+    out = cli("check", "--gate", "UK_AGENTIC", "--scan", "--with-gaps", exit_code=1)
+    assert "UKA-01  WARN" in out
+    assert "(no_gate_no_limit)" in out
+    assert "UKA-04  FAIL  Stop control (no_stop_control)" in out
+    art = _artifact()
+    assert art["gates"][0]["failed_controls"] == ["UK_AGENTIC:UKA-04"]
+    assert _uk_rows(art)["UK_AGENTIC:UKA-01"]["status"] == "partial"
+
+
 def test_demo_after_exits_0_without_uka01_warning(cli):
     _demo("after")
     out = cli("check", "--gate", "UK_AGENTIC", "--scan", "--with-gaps", *REPORTS)

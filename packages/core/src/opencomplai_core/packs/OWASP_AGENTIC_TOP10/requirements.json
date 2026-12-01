@@ -1,0 +1,231 @@
+{
+  "OWASP_AGENTIC_TOP10:ASI01": {
+    "title": "Agent goal hijack defences",
+    "note": "Evidence that text from documents, web pages, tools and other agents cannot silently change an agent's goal, and that goal hijack has been tested.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_AGENTIC_TOP10:ASI01"
+      },
+      {
+        "kind": "evaluator",
+        "ref": "EVAL_ADVERSARIAL_V1",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "ai_red_team_report",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 14", "Art. 15"],
+    "source": "OWASP Top 10 for Agentic Applications 2026, ASI01 Agent Goal Hijack, https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "OWASP_AGENTIC_TOP10:ASI02": {
+    "title": "Tool use limits and logging",
+    "note": "Evidence that each tool an agent can call has a narrow scope, validated inputs and usage limits, and that what the agent did is logged.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_AGENTIC_TOP10:ASI02"
+      },
+      {
+        "kind": "artifact",
+        "ref": "rate_limiting_config",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "event_log_evidence",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 12", "Art. 15"],
+    "source": "OWASP Top 10 for Agentic Applications 2026, ASI02 Tool Misuse, https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "OWASP_AGENTIC_TOP10:ASI03": {
+    "title": "Agent identity and privilege controls",
+    "note": "Evidence that each agent runs under its own identity with least privilege and short-lived credentials, not a shared or inherited one.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_AGENTIC_TOP10:ASI03"
+      },
+      {
+        "kind": "artifact",
+        "ref": "policy_access_control",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 15", "Art. 26"],
+    "source": "OWASP Top 10 for Agentic Applications 2026, ASI03 Identity & Privilege Abuse, https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "OWASP_AGENTIC_TOP10:ASI04": {
+    "title": "Agentic supply chain integrity",
+    "note": "Evidence that the agent frameworks, tools, MCP servers, prompts and models an agent loads are inventoried, pinned and verified.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_AGENTIC_TOP10:ASI04"
+      },
+      {
+        "kind": "artifact",
+        "ref": "ai_supply_chain_pins",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "sbom_file",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 15", "Art. 25"],
+    "source": "OWASP Top 10 for Agentic Applications 2026, ASI04 Agentic Supply Chain Vulnerabilities, https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "OWASP_AGENTIC_TOP10:ASI05": {
+    "title": "Code execution containment",
+    "note": "Evidence that code an agent writes or runs executes in a sandbox, with no standing access to the host, secrets or network beyond what the task needs.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_AGENTIC_TOP10:ASI05"
+      }
+    ],
+    "eu_ai_act": ["Art. 15"],
+    "source": "OWASP Top 10 for Agentic Applications 2026, ASI05 Unexpected Code Execution, https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Sandbox and network isolation sit in infrastructure that no repository file proves; a person has to confirm them."
+  },
+  "OWASP_AGENTIC_TOP10:ASI06": {
+    "title": "Memory and context poisoning defences",
+    "note": "Evidence that agent memory, retrieved context and shared state are validated, scoped per user or task, and can be inspected and cleared.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_AGENTIC_TOP10:ASI06"
+      }
+    ],
+    "eu_ai_act": ["Art. 10", "Art. 15"],
+    "source": "OWASP Top 10 for Agentic Applications 2026, ASI06 Memory & Context Poisoning, https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "How memory and context are scoped and cleaned depends on the runtime, so a person has to confirm it."
+  },
+  "OWASP_AGENTIC_TOP10:ASI07": {
+    "title": "Inter-agent communication security",
+    "note": "Evidence that messages between agents are authenticated, protected against tampering and checked before an agent acts on them.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_AGENTIC_TOP10:ASI07"
+      }
+    ],
+    "eu_ai_act": ["Art. 15"],
+    "source": "OWASP Top 10 for Agentic Applications 2026, ASI07 Insecure Inter-Agent Communication, https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Agent-to-agent authentication happens in the runtime and the network, so a person has to confirm it."
+  },
+  "OWASP_AGENTIC_TOP10:ASI08": {
+    "title": "Cascading failure containment",
+    "note": "Evidence that one agent's error or compromise is contained by limits, circuit breakers and isolation, and that the chain can be stopped and rolled back.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_AGENTIC_TOP10:ASI08"
+      }
+    ],
+    "eu_ai_act": ["Art. 9", "Art. 15"],
+    "source": "OWASP Top 10 for Agentic Applications 2026, ASI08 Cascading Failures, https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Containment of a failure across agents depends on how they are wired together, so a person has to confirm it."
+  },
+  "OWASP_AGENTIC_TOP10:ASI09": {
+    "title": "Human-agent trust safeguards",
+    "note": "Evidence that users are told they are dealing with an agent, are shown what it will do, and that people approve high-impact actions on accurate information.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_AGENTIC_TOP10:ASI09"
+      },
+      {
+        "kind": "artifact",
+        "ref": "human_oversight_construct",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "transparency_notice_evidence",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 14", "Art. 50"],
+    "source": "OWASP Top 10 for Agentic Applications 2026, ASI09 Human-Agent Trust Exploitation, https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "OWASP_AGENTIC_TOP10:ASI10": {
+    "title": "Rogue agent detection and shutdown",
+    "note": "Evidence that agent behaviour is logged and watched against its mandate, and that an agent can be paused or stopped.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_AGENTIC_TOP10:ASI10"
+      },
+      {
+        "kind": "artifact",
+        "ref": "event_log_evidence",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "human_oversight_construct",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 12", "Art. 14"],
+    "source": "OWASP Top 10 for Agentic Applications 2026, ASI10 Rogue Agents, https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  }
+}

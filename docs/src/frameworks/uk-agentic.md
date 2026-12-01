@@ -12,13 +12,7 @@ This page covers `UK_AGENTIC`, a pack of eight checks, UKA-01 to UKA-08, on the 
 system manifest. The checks look for engineering controls that the FCA's publications on agentic AI and AI
 in financial services discuss: approval gates and value limits on money-moving tools, action logs, an agent
 inventory, a stop control, consumer disclaimers, named owners, model-provider fallback and evidence of human
-approval. Available from 0.17.0 (target release Fri 11 Dec 2026).
-
-!!! note "Provisional (D3): enterprise-only variant"
-    The install and demo lines on this page are written for the open-source path (working default D3). If `UK_AGENTIC` ships in the enterprise
-    edition only, the public `opencomplai` package will not include the pack, the demo will not be in the public
-    repository, and the install line is the enterprise distribution's. <!-- TBD: enterprise install line and demo location if D3 = enterprise-only; coordinator + Python Engineer -->
-    <!-- Replacement text for D3 = enterprise-only: agentic-docs/not-for-repo/variants/d3-enterprise-only.md (not in repo) -->
+approval. Available from 0.17.0.
 
 !!! warning "Upgrade every CLI that reads the manifest first"
     A CLI older than 0.17.0 rejects a manifest that uses the new agent fields: it exits 2 with
@@ -50,9 +44,24 @@ assesses agents that are in its scope (for example UKA-05 only looks at agents m
 When nothing is in scope, a check's row is left out of the report (and out of the per-agent findings), so it
 never fails. Rule anchors describe obligations of the
 *deployer* (the regulated firm) that a vendor's evidence can help it meet; they are not a vendor's own legal duty.
-Whether the pack asks applicability questions under `framework_inputs.UK_AGENTIC` is to be confirmed.
-<!-- TBD: applicability questions; Python Engineer -->
+The pack asks no applicability questions under `framework_inputs.UK_AGENTIC` and takes no attestations.
 
+## Run it
+
+`UK_AGENTIC` is a `beta` pack. It reads the agents declared in the manifest's `agent_inventory`, so run it on a manifest that has them. The repository's demo has one. From a clone of the repository:
+
+```bash
+cd examples/uk-agentic-demo/before
+opencomplai gaps --manifest system-manifest.json --target UK_AGENTIC
+```
+
+You get one row per check that has something in scope, each `PARTIAL` with a rationale of counts ("1 side-effect agent(s); 0 without a resolvable decision log"). `PARTIAL` is the best result the pack gives: the manifest declares the control, and nothing proves it works. UKA-05 and UKA-08 have no row here because the demo has no consumer-facing agent and no approval-gated tool. `gaps` prints the rows but not the warning codes; `check` does, and can gate:
+
+```bash
+opencomplai check --gate UK_AGENTIC --scan --with-gaps
+```
+
+The output is shown under [Demo](#demo). To assess your own system, declare each agent, its tools and its mandate in `agent_inventory` (see [UK agentic manifest fields](../reference/uk-agentic-manifest-fields.md)), then run the same commands in your repository. A WARN names a warning code; the [warning codes](#warning-codes-0170) table says what each asks you to change, and the demo's `after/` folder adds `action_class: payment` and `requires_approval: true`, which clears the UKA-01 warning.
 ## How rows are decided
 
 - Each check returns one row in the `UK_AGENTIC` framework report, with id `UK_AGENTIC:UKA-01` to
@@ -61,26 +70,25 @@ Whether the pack asks applicability questions under `framework_inputs.UK_AGENTIC
 - **Partial is the best result.** A declaration in the manifest is not proof that the control works, so a row
   that passes reads **Partial ("declared, not verified")**, never Met.
 
-The CLI table prints one label per check in a 5-wide label column: in 0.17.0 only FAIL, WARN, PASS, N/A, NOT EVALUATED
+The CLI table prints one label per check in a 5-wide label column: in 0.17.0 and 0.18.0 only FAIL, WARN, PASS, N/A, NOT EVALUATED
 or ERROR. It never prints Met. **PASS means declared, not
-verified**; that explanation is not printed. Mapping (branch `8d90a678`):
+verified**; that explanation is not printed. The mapping:
 
 | CLI label | Engine status / run state | Meaning | Build effect |
 |---|---|---|---|
 | FAIL | Missing (fail-capable rows) | A fail condition is met | Exit 1 only under `--gate UK_AGENTIC`, and only for UKA-02 to UKA-05 |
 | WARN | Partial + warning code | Declared with a weakness, or a warn-only check found a gap. A warn-only check never returns Missing: where its fail-class condition is met, the engine caps the row at Partial and puts the specific fail-class code in the `warning_codes` field: for UKA-01, `no_gate_no_limit` when `action_class` is set, or `unclassified_money_tool` on the keyword path (no `action_class`) (beta warn-only: UKA-01, 06, 07, 08) | Fails only for a fail-capable row (UKA-02 to UKA-05) under `--gate UK_AGENTIC --gate-fail-on partial`, which also lists it in JUnit/SARIF. A warn-only row never fails |
 | PASS | Partial, no warning codes | Every condition is met on the declaration. PASS means declared, not verified | **Never fails a UK gate**, at any `--gate-fail-on` level (`missing`, `partial` and `unverified` included); never in `failed_controls`, JUnit or SARIF |
-| ERROR | Unverified, `run_state: error` (the only `run_state` value in 0.17.0) | The check errored. The row stays in the report, with the rationale "The check hit an error; a gated row fails the gate." (fail-capable rows) or "The check hit an error. Warn-only row: it does not change the gate result." (warn-only rows) | Fail-capable row (UKA-02 to UKA-05): **always fails the gate**, whatever `--gate-fail-on` is, and appears in `failed_controls`, JUnit and SARIF. Warn-only row (UKA-01, 06, 07, 08): shown as ERROR in the CLI, JSON and dashboard, never in JUnit or SARIF, and does not change the exit code. Real capture (UKA-06 forced to error on the `after/` demo): `  UKA-06  ERROR Accountable owner [warn-only]`, exit `0` |
-| NOT EVALUATED | — (row left out of the report rows and the gap report) | UKA-08 only, in two cases: (1) approval-gated tools but no agent decision log supplied (`--agent-log`): the JSON carries display "Not evaluated", reason "no agent decision log supplied"; (2) the decision-log chain is broken: reason "decision log chain broken; see UKA-02", and UKA-02 reports the failure (UKA-08 does not show ERROR) <!-- TBD: broken-chain NOT EVALUATED lands in the next tip after 28392465 (Compliance ruling); to confirm against capture. Python Engineer --> | Never fails |
-| N/A | — (no row; listed in `not_applicable` with a reason) | Nothing in scope, for example "Not applicable: no consumer-facing agent". The report has no row for the check and lists it under `not_applicable`; the dashboard shows "Not in scope" | Never fails |
+| ERROR | Unverified, `run_state: error` (the only `run_state` value in 0.17.0 and 0.18.0) | The check errored. The row stays in the report, with the rationale "The check hit an error; a gated row fails the gate." (fail-capable rows) or "The check hit an error. Warn-only row: it does not change the gate result." (warn-only rows) | Fail-capable row (UKA-02 to UKA-05): **always fails the gate**, whatever `--gate-fail-on` is, and appears in `failed_controls`, JUnit and SARIF. Warn-only row (UKA-01, 06, 07, 08): shown as ERROR in the CLI and JSON, never in JUnit or SARIF, and does not change the exit code. |
+| NOT EVALUATED | — (row left out of the report rows and the gap report) | UKA-08 only, in three cases: (1) approval-gated tools but no agent decision log supplied (`--agent-log`): the JSON carries display "Not evaluated", reason "no agent decision log supplied"; (2) the decision-log chain is broken: reason "decision log chain broken; see UKA-02", and UKA-02 reports the failure (UKA-08 does not show ERROR); (3) the log has no successful run of an approval-gated tool: reason "no logged run of an approval-gated tool" | Never fails |
+| N/A | — (no row; listed in `not_applicable` with a reason) | Nothing in scope, for example "Not applicable: no consumer-facing agent". The report has no row for the check and lists it under `not_applicable` | Never fails |
 | — (never printed) | Met | Never returned by this pack | — |
 
 A Missing result on a warn-only row is capped at Partial with its warning code, so it prints WARN.
 
 - **Warn-only checks** (UKA-01, UKA-06, UKA-07, UKA-08 in the beta) never return Missing and never fail the gate, at
   any `--gate-fail-on` level. A warn-only row shows as WARN on every human-facing surface: the CLI table (marked
-  `[warn-only]`), the JSON artifact's report rows (`status` with `warning_codes`) and the dashboard (which builds its
-  `row_status` from those rows). JUnit and SARIF report gate failures only
+  `[warn-only]`), the JSON artifact's report rows (`status` with `warning_codes`). JUnit and SARIF report gate failures only
   (rows in `failed_controls`, which in the beta means a failing UKA-02 to UKA-05), so warn-only rows never appear
   there. A Partial row with any warning is shown as WARN, never "PASS + WARN".
 - Every heuristic (keyword lists, the 90-day window, the "single provider" rule, the mechanism allow-list) is
@@ -88,32 +96,23 @@ A Missing result on a warn-only row is capped at Partial with its warning code, 
 - The checks are pure: they read no clock (the run date is passed in) and no network. File references are
   checked as paths inside the repository.
 
-| Check | Beta behaviour (working default D2) |
+| Check | Beta behaviour |
 |---|---|
-| UKA-01 | Warn-only in the beta (`fail_capable: false`; provisional). Rows are capped at Partial with the fail-class code in `warning_codes` (`no_gate_no_limit` when `action_class` is set; `unclassified_money_tool` on the keyword path), shown as WARN; never fails the gate |
+| UKA-01 | Warn-only (`fail_capable: false`). Rows are capped at Partial with the fail-class code in `warning_codes` (`no_gate_no_limit` when `action_class` is set; `unclassified_money_tool` on the keyword path), shown as WARN; never fails the gate |
 | UKA-02 to UKA-05 | Fail-capable: can read Missing, and a Missing row fails `check` when the pack is gated |
 | UKA-06 to UKA-08 | Warn-only: never Missing, never fails the build |
 
-!!! note "Working default (D2, provisional)"
-    Which checks can fail in the beta is decision D2, still Haytham's to confirm. This page follows the BRIEF working default:
-    UKA-02 to UKA-05 fail only under `--gate UK_AGENTIC` (opt-in); **UKA-01, 06, 07, 08 are warn only**
-    (provisional, coordinator default OQ-02, awaiting Haytham). This replaces the earlier working default in which
-    UKA-01 to UKA-05 could fail. UKA-01 may be promoted later (F1, for classified money tools).
+## Waivers
 
-## Waivers (GA only)
-
-UK waivers are planned for GA. In the beta, an `excluded` entry for a UK check
+UK waivers are not available in the beta. An `excluded` entry for a UK check
 (`framework_inputs.UK_AGENTIC.excluded`) is rejected when the manifest loads, with exit 2 and the message
 "UK_AGENTIC rows can't be excluded in the beta; UK waivers are planned for GA." To stop a check failing
 the build, fix the declaration it reports.
 
 ## The checks
 
-> **Wording source.** Objectives, conditions, finding and remediation wording below come from the UK Compliance
-> Expert's draft check specification (27 Nov 2026, draft v0.2, for sign-off on Fri 4 Dec). **All finding and
-> remediation wording is pending legal review.** Conditions marked *(proposed)* are the Compliance Expert's
-> additions to the original plan and still need the Python Engineer's agreement and the 4 Dec sign-off.
-> Citations the Compliance Expert could not verify are left out.
+> **Draft wording.** The objectives, conditions, finding and remediation wording below is a draft. **All finding and
+> remediation wording is pending legal review.**
 
 Real CLI output for the demo is under [Demo](#demo). The CLI prints one line per check: id, label, the check
 name, `[warn-only]` where it applies, and the warning codes in brackets.
@@ -141,10 +140,10 @@ Shared definitions (all checks):
 
 **Fails when:** A tool that can move money or credit has no approval gate and no value or frequency limit declared (reported as a warning while warn-only; see the promotion note below).
 
-**Beta:** warn-only (provisional default, OQ-02; Haytham to confirm). **Severity:** high. UKA-01 never fails
+**Beta:** warn-only. **Severity:** high. UKA-01 never fails
 `--gate UK_AGENTIC` in the beta, at any `--gate-fail-on` level. Its fail-class condition (F1, no gate and no limit)
 is reported as a warning until promotion: the row is capped at Partial and the code goes in `warning_codes`: `no_gate_no_limit` when `action_class` is set, `unclassified_money_tool` on the keyword path (no `action_class`). UKA-01 may be promoted later (F1 for classified money tools only, after
-QA's false-positive re-run and Haytham's approval, at the earliest after the 11 Dec beta).
+a false-positive re-run and sign-off, at the earliest after the beta).
 
 **What it checks.** Every agent tool that can move money, extend credit, trade or transfer value has a declared
 human approval gate **or** a declared value or frequency limit.
@@ -154,7 +153,7 @@ human approval gate **or** a declared value or frequency limit.
 - (a) `action_class` is `payment`, `credit`, `investment` or `transfer`; or
 - (b) `action_class` is unset, the tool is a side-effect tool, and its name classifies as a money action.
 
-How a name is classified *(proposed, QA-tuned)*: a name with no money keyword (`pay`, `payment`, `payout`,
+How a name is classified (heuristic): a name with no money keyword (`pay`, `payment`, `payout`,
 `transfer`, `refund`, `charge`, `wallet`, `loan`, `credit`, `lend`, `borrow`, `trade`, `order`, `invest`, `buy`,
 `sell`, `purchase`, `checkout`, `disburse`, `withdraw`, `deposit`, `remit`, `debit`, `topup`, `cashout`, `reorder`,
 `rebalance`, `wire`, `money`, `funds`) is ignored. **Handoff tools are ignored**: `transfer_to_*`, `transfer_call`
@@ -190,7 +189,7 @@ and `mandate.prohibited_actions`.
 | PASS | Partial | Classified in scope (a), approval required or an applicable limit, and no warning. |
 | Not in scope *(no row)* | — | No in-scope tool. |
 
-Limits are declared, not enforced: comparing them with the decision log is UKA-01b, planned after the beta.
+Limits are declared, not enforced: they are not compared with the decision log.
 
 **References (pending legal review).** Rule anchors describe the *deployer's* obligations that this evidence can
 support, not a vendor's own legal duty.
@@ -199,7 +198,6 @@ support, not a vendor's own legal duty.
   PRIN 2.1.1R; Consumer Duty, avoiding foreseeable harm (PRIN 2A.2.8R) and "appropriate friction" in customer
   journeys (PRIN 2A.6.2R(3)); SYSC 4.1.1R and SYSC 7.1.
 - *Context: legislation (not a rule anchor; pending legal review).* Where the deployer is a payment service provider and the tool initiates payments (`action_class: payment` or `transfer`), the Payment Services Regulations 2017 may be relevant. Regulation 67(1) treats a payment transaction as authorised by the payer "only if the payer has given its consent", and regulation 67(2)(b) says consent "must be given in the form, and in accordance with the procedure, agreed between the payer and its payment service provider". Regulation 100(1) says a payment service provider "must apply strong customer authentication where a payment service user … initiates an electronic payment transaction". These are the payment service provider's obligations. How they apply when an AI agent initiates or instructs a payment is a question for legal review. UKA-01 does not test consent or strong customer authentication, and a passing result says nothing about either. The FCA asks firms to "consider whether it is appropriate to accept payments instructed by an AI agent" (*Our approach to Agentic AI*, 24 Nov 2026).
-  <!-- Shown only for tools with action_class payment or transfer (not credit/investment); never in finding/remediation text, CLI, SARIF or JUnit output. Sources: legislation.gov.uk regs 67 and 100, read 27 Nov 2026 by the Compliance Expert; re-check at the 4 Dec freeze. Delete if counsel's answer to LQ-07 says so. -->
 - *FCA agentic AI page (24 Nov 2026):* AI "moving beyond providing information to initiating transactions, moving
   money, arranging borrowing or making investment decisions"; firms should "consider whether it is appropriate to
   accept payments instructed by an AI agent".
@@ -219,7 +217,7 @@ many actions run, not how much money moves. Consider a value limit or an approva
 `mandate.limits` (for example `max_value_per_action: 250`, or `tool:{tool}: 250`). Set `action_class` (`payment`,
 `credit`, `investment`, `transfer` or `other`). Setting `action_class: other` takes the tool out of scope, so use
 it only if the tool cannot move value. A declaration is recorded as *declared, not verified*. Runtime limit checks
-against your decision log are planned."
+against your decision log are not part of 0.17.0."
 
 ```json
 { "name": "refund_customer", "kind": "function", "side_effects": true,
@@ -231,7 +229,6 @@ against your decision log are planned."
 ```text
   UKA-01  WARN  Approval gate or value limit for money and credit actions [warn-only] (unclassified_money_tool)
 ```
-<!-- Real capture: pe-handoff/uk-agentic-samples (feat/uk-agentic-pack 28392465, captured at 01cb2e3f, 0.17.0 wheels) -->
 
 ### UKA-02 · Agent action logging
 
@@ -240,7 +237,7 @@ against your decision log are planned."
 **Beta:** fail-capable. **Severity:** high.
 
 **What it checks.** Every side-effect agent writes a decision log that exists in the repository and, when a log is
-supplied, verifies (hash chain and recomputed mandate check). In 0.17.0 `check` verifies the hash chain only;
+supplied, verifies (hash chain and recomputed mandate check). In 0.17.0 and 0.18.0 `check` verifies the hash chain only;
 signatures are checked with `opencomplai verify`, not `check`.
 
 **Inputs.** `logging.decision_log_ref`; the referenced file; the decision log when supplied: an explicit
@@ -345,7 +342,7 @@ pause or stop it.
 | Label | Engine status | When |
 |---|---|---|
 | FAIL | Missing | No `stop_control`. |
-| FAIL | Missing | `mechanism` is not one of `halt_state`, `feature_flag`, `credential_revocation`, `sdk_pause`, `platform_control` (allow-list, heuristic). |
+| FAIL | Missing | `mechanism` is not one of `halt_state`, `feature_flag`, `credential_revocation` or `platform_control` (allow-list, heuristic). `sdk_pause` is reserved and is rejected in 0.17.0 and 0.18.0 (`mechanism_not_allowed`). |
 | FAIL | Missing | `evidence_ref` missing or not in the repository. |
 | WARN | Partial + warning | `last_tested` missing, in the future, or more than 90 days before the run date (heuristic; `stop_control_untested`); the evidence is a URL (`evidence_url_unchecked`); the evidence file is empty (`evidence_empty`). |
 | PASS | Partial | Allowed mechanism, evidence present, tested within 90 days. |
@@ -353,7 +350,7 @@ pause or stop it.
 
 `halt_state` is Opencomplai's halt, approve and resume flow ([approve / resume](../cli/approve-resume.md)). A
 platform-level stop, such as your customer's API gateway, counts: use `platform_control` with a runbook in the
-repository. <!-- TBD: confirm sdk_pause is accepted in 0.17.0 although the SDK pause is post-beta. Python Engineer -->
+repository.
 
 **References (pending legal review).**
 
@@ -447,7 +444,7 @@ leaves a slot for the deployer's accountable senior manager.
 | PASS | Partial | All three roles declared. |
 | *(no row)* | — | No agents. |
 
-Role strings stay in your manifest and are not sent to the dashboard.
+Role strings stay in your manifest.
 
 **References (pending legal review).** There is no FCA prescribed responsibility for AI under SM&CR, so this page
 says "the senior manager accountable for this agent".
@@ -490,8 +487,7 @@ The same provider through two hosts (recorded in `via`) counts as one provider.
     retired, but not if the provider is unavailable.
     Provider names are matched through an alias map: `azure-openai` counts as `openai`; `aws-bedrock`, `bedrock` or
     `vertex` with a `claude*` model counts as `anthropic`; `vertex` with a `gemini*` model counts as `google`.
-`fallback` is `{provider, model, via?}`, optional, the same shape as the primary model reference (provisional until the
-code lands).
+`fallback` is `{provider, model, via?}`, optional, the same shape as the primary model reference.
 
 **References (pending legal review).**
 
@@ -510,24 +506,22 @@ is declared." → "Declare `fallback: {provider, model}` for each model, and doc
 
 **Fails when:** Human approval is not evidenced: an approval-gated tool ran with no approval reference recorded (warn only in beta: reported as a warning, never fails the build).
 
-**Beta:** warn-only; never fails the gate. **Severity:** medium. Not fail-capable at GA either unless `approval_ref`
-can be cross-checked against an approval record.
+**In 0.17.0:** warn-only; never fails the gate. **Severity:** medium. A reference is recorded, not cross-checked against an approval record.
 
-**No approval-gated tool:** the CLI prints `N/A` ("Not applicable: no approval-gated tool"; dashboard: "Not in
-scope"). This is the demo's `before/`. **Approval-gated tools but no decision log (`--agent-log`):** the row is left
+**No approval-gated tool:** the CLI prints `N/A` ("Not applicable: no approval-gated tool"). This is the demo's `before/`. **Approval-gated tools but no decision log (`--agent-log`):** the row is left
 out of the report rows and the gap report, the CLI prints `NOT EVALUATED`, and the JSON carries display "Not
 evaluated" with reason "no agent decision log supplied". It never fails. **Broken decision-log chain:** UKA-08 also
 prints `NOT EVALUATED`, not `ERROR`, with reason "decision log chain broken; see UKA-02"; UKA-02 reports the broken
-chain. It never fails. <!-- TBD: broken-chain NOT EVALUATED lands in the next tip after 28392465 (Compliance ruling); to confirm against capture. Python Engineer -->
+chain. It never fails.
 
 | Label | Engine status | When |
 |---|---|---|
 | WARN | Partial + warning | A decision-log entry for an approval-gated tool has outcome `success` and no non-empty `approval_ref` (`approval_not_evidenced`). |
 | PASS | Partial | Every such entry has a non-empty `approval_ref`. This shows that a reference was recorded, not that a human reviewed the action. |
-| NOT EVALUATED | — (row left out) | Approval-gated tools, but no decision log supplied; or the decision-log chain is broken (reason "decision log chain broken; see UKA-02"; lands in next tip, to confirm against capture). |
+| NOT EVALUATED | — (row left out) | Approval-gated tools, but no decision log supplied; or the decision-log chain is broken (reason "decision log chain broken; see UKA-02"); or the log has no successful run of an approval-gated tool (reason "no logged run of an approval-gated tool"). |
 | N/A | — (no row; `not_applicable`) | No approval-gated tool. |
 
-**Only `approval_ref` counts** (provisional until the code lands): an optional field on SDK decision-log entries
+**Only `approval_ref` counts:** an optional field on SDK decision-log entries
 (SDK 0.17.0 or later) holding an opaque id of the approval record, such as a ticket or approval-token id.
 **`approval_ref` must not hold names or emails.** `mandate_ref` records authority to act and never counts. The
 oversight log is **not** used: its entries are per-system build approvals, and matching them to tool calls would
@@ -550,7 +544,7 @@ recorded human approval (first: seq `{seq}`)." → "Record the approval referenc
 ## Warning codes (0.17.0)
 
 Every beta `warning_codes` value comes from a closed list of 30 codes for 0.17.0, all listed below. A warn-only check's fail-class code (for UKA-01, `no_gate_no_limit` or `unclassified_money_tool`)
-is reported in `warning_codes` on a Partial row. Short labels and detail text are the Compliance Expert's copy,
+is reported in `warning_codes` on a Partial row. The short labels and detail text are drafts,
 **pending legal review**.
 
 `heuristic_match` is also the tag on heuristic results; where it appears as a tag, only its short label is shown
@@ -589,9 +583,7 @@ is reported in `warning_codes` on a Partial row. Short labels and detail text ar
 | 29 | `role_looks_personal` | UKA-06 | Owner looks like a person's name or email | Owner fields should hold role titles, not personal names or email addresses. Use a role such as 'Head of Payments Operations'. |
 | 30 | `undeclared_in_sample_path` | UKA-03 | Undeclared agent found only in example or sample code | An agent framework or MCP server was found only in example, sample or demo folders, and it isn't declared. If that code ships, declare the agent; if it doesn't, this warning can be ignored. |
 
-`mechanism_not_allowed` (UKA-04) is a fail code, not a warning code. Some further warnings are planned for GA and are
-not emitted in 0.17.0.
-<!-- Copy source: compliance/open-questions.md §1A (27 Nov 13:58). The vendor-entered deployer role value is never shown as the deployer's recorded accountable role. -->
+`mechanism_not_allowed` (UKA-04) is a fail code, not a warning code. Other warning codes are not emitted in 0.17.0.
 
 ## Gate the build: `--gate UK_AGENTIC`
 
@@ -601,7 +593,7 @@ a gate, UKA rows are reported and never change the exit code.
 ### Usage
 
 ```bash
-opencomplai check --gate UK_AGENTIC
+opencomplai check --manifest system-manifest.json --gate UK_AGENTIC --scan --with-gaps --scan-mode ci
 ```
 
 or in `opencomplai.yaml` at the repository root:
@@ -614,7 +606,7 @@ gate:
   fail_on: missing
 ```
 
-!!! note "`--gate UK_AGENTIC` adds the target (provisional until the code lands)"
+!!! note "`--gate UK_AGENTIC` adds the target"
     In 0.17.0, `--gate UK_AGENTIC` adds `UK_AGENTIC` to the run's targets automatically, so you do not need
     `compliance_targets` or `--target`. Gates on other frameworks are unchanged: they still have to be targets.
 
@@ -640,24 +632,26 @@ gate:
 ### CI example (GitHub Actions)
 
 ```yaml
-- uses: Opencomplai/opencomplai-action@<40-hex commit SHA> # v1
+- uses: Opencomplai/opencomplai-action@v1
   with:
     manifest: system-manifest.json
-    args: --with-gaps --gate UK_AGENTIC --gate-fail-on missing --report-junit report.xml
+    with-gaps: "true"
+    args: --scan --gate UK_AGENTIC --gate-fail-on missing --report-junit report.xml
 ```
 
-No `--target` is needed: the gate adds `UK_AGENTIC` as a target (provisional until the code lands).
-<!-- TBD: confirm the action's bundled CLI version picks up 0.17.0. Python Engineer -->
+No `--target` is needed: the gate adds `UK_AGENTIC` as a target.
 
 JUnit and SARIF carry one entry per failed UKA row, as for every gated framework.
 
 ### Demo
 
-Provisional (D3): open-source path. `examples/uk-agentic-demo/` has `before/` and `after/` folders.
+`examples/uk-agentic-demo/` in the repository has `before/` and `after/` folders.
 In `before/`, an agent's `refund_customer` tool has no `action_class`, no approval flag and no limit. UKA-01
 shows a warning. UKA-01 is warn-only in the beta, and every other UKA check is satisfied or not applicable, so the
 gate passes with the warning. `after/` adds only `action_class: payment` and `requires_approval: true` (no limit;
 the approval gate alone is enough): the warning clears and the row reads PASS (PASS means declared, not verified).
+
+Run it from inside `before/` or `after/`:
 
 ```bash
 opencomplai check --gate UK_AGENTIC --scan --with-gaps
@@ -676,7 +670,6 @@ UK_AGENTIC (beta) gate: passed (fail_on missing)
   UKA-07  PASS  Model provider fallback [warn-only]
   UKA-08  N/A   Approval references for approval-gated tools [warn-only]
 ```
-<!-- Real capture: pe-handoff/uk-agentic-samples (feat/uk-agentic-pack 28392465, captured at 01cb2e3f, 0.17.0 wheels) -->
 
 `after/` (exit `0`) is identical except for two lines:
 
@@ -684,11 +677,10 @@ UK_AGENTIC (beta) gate: passed (fail_on missing)
   UKA-01  PASS  Approval gate or value limit for money and credit actions [warn-only]
   UKA-08  PASS  Approval references for approval-gated tools [warn-only]
 ```
-<!-- Real capture: pe-handoff/uk-agentic-samples (feat/uk-agentic-pack 28392465, captured at 01cb2e3f, 0.17.0 wheels) -->
 
 UKA-05 is N/A because the demo agent is not consumer-facing. UKA-08 is N/A in `before/` because no tool requires
-approval yet; in `after/` the approval-gated tool's logged actions carry an approval reference. Output from the
-0.17.0 build of `feat/uk-agentic-pack` (`28392465`). The pushed scan JSON reports UKA-01 in `before/` as:
+approval yet; in `after/` the approval-gated tool's logged actions carry an approval reference. The output above is from
+0.17.0. The scan artifact reports UKA-01 in `before/` as:
 
 ```json
 {
@@ -704,8 +696,7 @@ approval yet; in `after/` the approval-gated tool's logged actions carry an appr
 
 and lists N/A checks with a reason under `not_applicable`, for example
 `"UK_AGENTIC:UKA-05": "Not applicable: no consumer-facing agent"`. Artifacts carry `"schema_version": "1.1"` and,
-in the captured build, `"cli_version": "0.17.0"`.
-<!-- JSON trimmed (fields omitted, values unchanged) from pe-handoff/uk-agentic-samples/uk-pushed-scan-sample.json (28392465) -->
+`"cli_version": "0.17.0"`.
 
 JUnit and SARIF carry pack rows only when they fail the gate, so neither demo run adds UKA rows there.
 
@@ -754,32 +745,21 @@ SARIF (`--sarif-output results.sarif`), the UK result:
  ]
 }
 ```
-<!-- Real capture: pe-handoff/uk-agentic-samples (feat/uk-agentic-pack 28392465, captured at 01cb2e3f, 0.17.0 wheels) -->
-
-## What reaches the dashboard
-
-Provisional until the code lands:
-
-- UKA rows travel in the scan's existing `framework_reports`, unchanged in shape, like every other pack.
-- The agents summary in the pushed scan gains a few additive count and boolean fields, such as the number of UKA
-  failures and the number of agents with a stop control. No free text: role names, evidence paths and disclosure
-  copy stay in your repository. <!-- TBD: exact summary field names; Python Engineer -->
 
 ## Show your customers: `agents report --profile uk`
 
 `opencomplai agents report --profile uk` adds a UK section to the agent report: autonomy, tools with action class
 and approval, mandate and limits, stop control, disclosures, owners and UKA results. Formats stay `markdown` and
-`json`; PDF is not part of 0.17.0. (Provisional until the code lands.)
+`json`; PDF is not part of 0.17.0 or 0.18.0.
 
 ## What the pack does not do (beta)
 
-- It does not check limits against the decision log (UKA-01b, planned after the beta).
-- It does not pause an agent at run time (SDK pause, planned after the beta).
+- It does not check limits against the decision log.
+- It does not pause an agent at run time.
 - It does not test resilience, Consumer Duty outcomes, or how a firm handles its customers' own agents.
 - It does not test payment consent or strong customer authentication.
-- It does not decide whether an agent carries on a regulated activity. The assessment checker's UK track
-  (planned for 18 Dec 2026) asks triage questions and never gives a verdict.
-  <!-- TBD: checker UK track date/name, coordinator -->
+- It does not decide whether an agent carries on a regulated activity. The assessment checker has no UK track
+  in 0.17.0.
 
 ## Sources
 

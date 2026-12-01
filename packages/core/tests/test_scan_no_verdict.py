@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
+import json
+from datetime import date
+from pathlib import Path
+
 import pytest
+from opencomplai_core import gap_report as gap_report_module
 from opencomplai_core.control_assessment import derive_controls
 from opencomplai_core.control_catalog import get_catalog
 from opencomplai_core.gap_report import (
@@ -11,6 +16,7 @@ from opencomplai_core.gap_report import (
     load_gap_article_map,
 )
 from opencomplai_core.models import (
+    Attestation,
     ControlState,
     CorroborationReport,
     GapStatus,
@@ -140,6 +146,63 @@ def test_scan_finding_partly_outside_declared_is_unverified():
         _scan_only_requirements("Art. 6"),
     )
     assert rows["Art. 6"].status == GapStatus.UNVERIFIED
+
+
+def _pack_row_with_scan(ref: str) -> dict:
+    return {
+        "GDPR:Art. 5": {
+            "title": "t",
+            "sources": [
+                {"kind": "attestation", "ref": "GDPR:Art. 5"},
+                {"kind": "scan", "ref": ref, "role": "corroborating"},
+            ],
+        }
+    }
+
+
+@pytest.mark.parametrize("attested", [False, True])
+def test_pack_row_never_reads_met_from_a_pii_scan_finding(attested):
+    """Regression for the false Met: one pii_dataflow finding, even inside a declared
+    area, does not evidence a pack requirement. Unattested it reads Unverified;
+    attested it reads Partial and is not corroborated."""
+    attestations = (
+        {
+            "GDPR:Art. 5": Attestation(
+                statement="Reviewed.",
+                attested_by="dpo@example.com",
+                attested_at="2026-11-02",
+            )
+        }
+        if attested
+        else {}
+    )
+    gap = build_gap_report(
+        "sys",
+        "HEAD",
+        corroboration_report=_report(
+            "pii_dataflow", ["employment"], declared=["employment"]
+        ),
+        requirements=_pack_row_with_scan("pii_dataflow"),
+        attestations=attestations,
+        today=date(2026, 11, 11),
+    )
+    row = gap.articles[0]
+    assert row.status == (GapStatus.PARTIAL if attested else GapStatus.UNVERIFIED)
+    assert row.status != GapStatus.MET
+    assert not row.corroborated
+
+
+def test_shipped_pack_scan_sources_cannot_decide_met_alone():
+    """Every `scan` source in a shipped pack is corroborating-only or a no-verdict
+    category, so a scanner finding alone can never be the whole basis of a Met."""
+    packs = Path(gap_report_module.__file__).parent / "packs"
+    for path in packs.glob("*/requirements.json"):
+        for rid, cfg in json.loads(path.read_text(encoding="utf-8")).items():
+            for s in cfg.get("sources", []):
+                if s["kind"] == "scan":
+                    assert (
+                        s.get("role") == "corroborating" or s["ref"] in SCAN_NO_VERDICT
+                    ), f"{path.parent.name} {rid}: {s}"
 
 
 def test_unverified_scan_row_does_not_satisfy_a_control():

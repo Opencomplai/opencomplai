@@ -1,0 +1,949 @@
+{
+  "ISO_27701:A.1.2.2": {
+    "title": "Purposes of processing identified and documented",
+    "note": "Evidence that each purpose for which the AI system processes personal data is identified and written down, the same record the GDPR pack reads for Art. 30.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.2.2"
+      },
+      {
+        "kind": "artifact",
+        "ref": "record_of_processing",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 10"],
+    "iso_27001": ["A.5.34"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.2.2; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.2.3": {
+    "title": "Lawful basis identified for each purpose",
+    "note": "Evidence that a lawful basis is chosen and recorded for each processing purpose before the AI system uses the data.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.2.3"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.2.3; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "A lawful basis is a legal judgement; no file shows it was chosen soundly."
+  },
+  "ISO_27701:A.1.2.4": {
+    "title": "Decision on when and how consent is asked",
+    "note": "Evidence that, where consent is the basis, the organisation has decided when and how it is asked for, in plain language and separately from other terms.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.2.4"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.2.4; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Only a person can vouch that the consent design is sound for the people affected."
+  },
+  "ISO_27701:A.1.2.5": {
+    "title": "Consent obtained and recorded",
+    "note": "Evidence that consent is collected before processing starts and each consent is kept as a record that can be shown later.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.2.5"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.2.5; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Consent records live in product systems, not in a repository file the tool can read."
+  },
+  "ISO_27701:A.1.2.6": {
+    "title": "Privacy impact assessment carried out",
+    "note": "Evidence that a privacy impact assessment of the AI system's processing exists and weighs the risks to people against the safeguards, the document the GDPR pack reads for Art. 35.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.2.6"
+      },
+      {
+        "kind": "artifact",
+        "ref": "gdpr.dpia#risks",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 9", "Art. 27"],
+    "iso_27001": ["A.5.34"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.2.6; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.2.7": {
+    "title": "Contracts with processors in place",
+    "note": "Evidence that every processor handling personal data for the AI system, such as a model host or labelling vendor, is bound by a written contract and listed in a register.",
+    "default_ttl_days": 730,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.2.7"
+      },
+      {
+        "kind": "artifact",
+        "ref": "processor_register",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 25"],
+    "iso_27001": ["A.5.19", "A.5.20"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.2.7; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.2.8": {
+    "title": "Joint controller responsibilities agreed",
+    "note": "Evidence that, where the organisation decides the purposes and means of processing together with another party, each party's responsibilities are agreed in writing.",
+    "default_ttl_days": 730,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.2.8"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.2.8; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Whether a joint controller relationship exists is a legal judgement for the organisation."
+  },
+  "ISO_27701:A.1.2.9": {
+    "title": "Records of processing kept",
+    "note": "Evidence that a record of processing covering the AI system's personal data is kept up to date and can be produced on request.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.2.9"
+      },
+      {
+        "kind": "artifact",
+        "ref": "record_of_processing",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 12"],
+    "iso_27001": ["A.5.34"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.2.9; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.3.2": {
+    "title": "Obligations to individuals worked out and met",
+    "note": "Evidence that the organisation has worked out which obligations it owes to the people whose data the AI system processes, and has a procedure to meet them.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.3.2"
+      },
+      {
+        "kind": "artifact",
+        "ref": "data_subject_request_procedure",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 13"],
+    "iso_27001": ["A.5.34"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.2; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.3.3": {
+    "title": "Information to give individuals decided",
+    "note": "Evidence that the organisation has decided what people are told about the AI system's use of their data, including any automated decisions, before they are told.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.3.3"
+      },
+      {
+        "kind": "artifact",
+        "ref": "privacy_notice",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 13", "Art. 50"],
+    "iso_27001": ["A.5.34"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.3; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.3.4": {
+    "title": "Information given to individuals",
+    "note": "Evidence that a privacy notice covering the AI system's processing is published where people meet it and is kept current.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.3.4"
+      },
+      {
+        "kind": "artifact",
+        "ref": "privacy_notice",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 13", "Art. 50"],
+    "iso_27001": ["A.5.34"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.4; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.3.5": {
+    "title": "Way to change or withdraw consent",
+    "note": "Evidence that people can change or withdraw consent as easily as they gave it and that processing stops when they do.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.3.5"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.5; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Whether withdrawal works in the product is shown in the live service, not in a file."
+  },
+  "ISO_27701:A.1.3.6": {
+    "title": "Way to object to processing",
+    "note": "Evidence that people can object to the AI system's processing of their data and that objections are logged and acted on.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.3.6"
+      },
+      {
+        "kind": "artifact",
+        "ref": "data_subject_request_procedure",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 14"],
+    "iso_27001": ["A.5.34"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.6; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.3.7": {
+    "title": "Access, correction and erasure",
+    "note": "Evidence that a request to see, correct or erase personal data used by the AI system is handled by a defined procedure that also reaches copies in training and evaluation sets.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.3.7"
+      },
+      {
+        "kind": "artifact",
+        "ref": "data_subject_request_procedure",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 10"],
+    "iso_27001": ["A.5.34"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.7; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.3.8": {
+    "title": "Third parties told of changes and erasures",
+    "note": "Evidence that recipients of personal data, including processors and model providers, are told when data is corrected, erased or restricted.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.3.8"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.8; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Recipient notification is an operational step with no repository evidence."
+  },
+  "ISO_27701:A.1.3.9": {
+    "title": "Copy of the data provided on request",
+    "note": "Evidence that the procedure for requests covers giving a person a copy of the personal data the AI system holds about them.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.3.9"
+      },
+      {
+        "kind": "artifact",
+        "ref": "data_subject_request_procedure",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 13"],
+    "iso_27001": ["A.5.34"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.9; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.3.10": {
+    "title": "Requests from individuals handled",
+    "note": "Evidence that requests from people are logged, answered within a set time and escalated when they cannot be met.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.3.10"
+      },
+      {
+        "kind": "artifact",
+        "ref": "data_subject_request_procedure",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 12"],
+    "iso_27001": ["A.5.34"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.10; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.3.11": {
+    "title": "Automated decision making",
+    "note": "Evidence that decisions the AI system takes about people without a person involved are identified, explained to them and open to human review; the CCPA ADMT rows sit in the US_CCPA_ADMT pack.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.3.11"
+      },
+      {
+        "kind": "artifact",
+        "ref": "gdpr.dpia#automated-decisions",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "human_oversight_construct",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 14"],
+    "iso_27001": ["A.5.34"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.11; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.4.2": {
+    "title": "Collection limited to what the purpose needs",
+    "note": "Evidence that the AI system collects only the personal data its purposes require, with fields traced from input to storage.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.4.2"
+      },
+      {
+        "kind": "artifact",
+        "ref": "gdpr.dpia#necessity",
+        "role": "corroborating"
+      },
+      {
+        "kind": "scan",
+        "ref": "pii_dataflow",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 10"],
+    "iso_27001": ["A.5.34", "A.8.11"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.4.2; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.4.3": {
+    "title": "Processing limited to the stated purposes",
+    "note": "Evidence that personal data is used by the AI system only for the purposes recorded and that a new use triggers a review first.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.4.3"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.4.3; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Purpose creep shows in how data is reused, which no repository file proves."
+  },
+  "ISO_27701:A.1.4.4": {
+    "title": "Accuracy and quality of personal data",
+    "note": "Evidence that personal data used for training and decisions is checked for accuracy and completeness, with its sources and known gaps recorded.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.4.4"
+      },
+      {
+        "kind": "artifact",
+        "ref": "data_provenance_sheet",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 10"],
+    "iso_27001": ["A.5.34"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.4.4; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.4.5": {
+    "title": "Data minimisation objectives set",
+    "note": "Evidence that minimisation goals, such as pseudonymisation, masking or shorter inputs, are set for the AI system and the safeguards that meet them are recorded.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.4.5"
+      },
+      {
+        "kind": "artifact",
+        "ref": "gdpr.dpia#measures",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 10", "Art. 15"],
+    "iso_27001": ["A.5.34", "A.8.11"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.4.5; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.4.6": {
+    "title": "De-identification or deletion when processing ends",
+    "note": "Evidence that personal data is deleted or irreversibly de-identified when its purpose ends, including in training sets, logs and backups.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.4.6"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.4.6; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Deletion happens in running systems; no repository file shows it took place."
+  },
+  "ISO_27701:A.1.4.8": {
+    "title": "Retention periods set",
+    "note": "Evidence that a retention period is set for each kind of personal data the AI system holds, with a named owner for the schedule.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.4.8"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.4.8; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "A retention schedule is a business decision no file in the repository settles."
+  },
+  "ISO_27701:A.1.4.10": {
+    "title": "Personal data protected in transit",
+    "note": "Evidence that personal data is protected when it moves between the AI system, its processors and users, under a written cryptography rule.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.4.10"
+      },
+      {
+        "kind": "artifact",
+        "ref": "policy_cryptography",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 15"],
+    "iso_27001": ["A.8.24"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.4.10; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.5.2": {
+    "title": "Basis for transfers between jurisdictions",
+    "note": "Evidence that each transfer of personal data to another country, such as to a model host, has a recorded legal basis; the GDPR pack reads the same record under Chapter V.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.5.2"
+      },
+      {
+        "kind": "artifact",
+        "ref": "transfer_record",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 25"],
+    "iso_27001": ["A.5.34"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.5.2; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.5.4": {
+    "title": "Records of transfers kept",
+    "note": "Evidence that a record lists each transfer of personal data across borders, with the recipient, the country and the safeguard used.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.5.4"
+      },
+      {
+        "kind": "artifact",
+        "ref": "transfer_record",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 12"],
+    "iso_27001": ["A.5.34"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.5.4; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.1.5.5": {
+    "title": "Records of disclosures to third parties",
+    "note": "Evidence that disclosures of personal data to third parties, including those required by law, are recorded with date, recipient and reason.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.1.5.5"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.5.5; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Disclosure logs sit in operational systems and are not visible in a repository."
+  },
+  "ISO_27701:A.2.2.2": {
+    "title": "Customer agreement covers the processing",
+    "note": "Evidence that, when acting as processor, a written agreement with the customer states the processing, the AI system's role and each party's duties.",
+    "default_ttl_days": 730,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.2.2.2"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.2.2.2; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Whether the agreement is adequate is a legal judgement for the organisation."
+  },
+  "ISO_27701:A.2.2.3": {
+    "title": "Own purposes limited and documented",
+    "note": "Evidence that, as processor, the organisation uses customer personal data only for the customer's purposes and documents any use for its own purposes.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.2.2.3"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.2.2.3; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Use beyond the customer's instructions shows in operations, not in a file."
+  },
+  "ISO_27701:A.2.2.5": {
+    "title": "Infringing instructions flagged",
+    "note": "Evidence that, as processor, the organisation tells the customer when an instruction about the AI system's processing appears to break privacy law.",
+    "default_ttl_days": 730,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.2.2.5"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.2.2.5; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "This is a judgement made case by case; no repository file records it."
+  },
+  "ISO_27701:A.2.2.7": {
+    "title": "Records kept as processor",
+    "note": "Evidence that, as processor, a record of the processing carried out for each customer is kept and can be produced on request.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.2.2.7"
+      },
+      {
+        "kind": "artifact",
+        "ref": "record_of_processing",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 12"],
+    "iso_27001": ["A.5.34"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.2.2.7; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.2.3.2": {
+    "title": "Help to customers with individuals' requests",
+    "note": "Evidence that, as processor, the organisation has a way to help customers meet requests from people about data held in the AI system.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.2.3.2"
+      },
+      {
+        "kind": "artifact",
+        "ref": "data_subject_request_procedure",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 13"],
+    "iso_27001": ["A.5.34"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.2.3.2; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.2.4.3": {
+    "title": "Return, transfer or disposal of customer data",
+    "note": "Evidence that, as processor, customer personal data is returned, handed over or securely disposed of when the service ends, including data in models and logs.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.2.4.3"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.2.4.3; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Disposal is carried out in live systems; no repository file proves it happened."
+  },
+  "ISO_27701:A.2.5.7": {
+    "title": "Subcontractors disclosed to the customer",
+    "note": "Evidence that, as processor, the subcontractors that handle customer personal data are listed and the list is available to the customer.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.2.5.7"
+      },
+      {
+        "kind": "artifact",
+        "ref": "processor_register",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 25"],
+    "iso_27001": ["A.5.19", "A.5.20"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.2.5.7; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.2.5.8": {
+    "title": "Subcontractor engagement authorised",
+    "note": "Evidence that, as processor, a subcontractor is engaged only on the customer's authorisation and under terms at least as strict as the customer's.",
+    "default_ttl_days": 730,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.2.5.8"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.2.5.8; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Authorisations are given in contracts and messages, not in a repository."
+  },
+  "ISO_27701:A.3.9": {
+    "title": "Access to personal data controlled",
+    "note": "Evidence that access to personal data held by the AI system is limited by an access control rule, granted by role and reviewed.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.3.9"
+      },
+      {
+        "kind": "artifact",
+        "ref": "policy_access_control",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 15"],
+    "iso_27001": ["A.5.15", "A.5.18"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.3.9; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.3.10": {
+    "title": "Supplier agreements cover privacy and security",
+    "note": "Evidence that agreements with suppliers handling personal data for the AI system state the privacy and security terms the supplier must meet.",
+    "default_ttl_days": 730,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.3.10"
+      },
+      {
+        "kind": "artifact",
+        "ref": "policy_supplier",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 25"],
+    "iso_27001": ["A.5.20", "A.5.22"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.3.10; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.3.12": {
+    "title": "Response to privacy and security incidents",
+    "note": "Evidence that an incident response plan covers personal data breaches involving the AI system and that breaches are logged in a register.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.3.12"
+      },
+      {
+        "kind": "artifact",
+        "ref": "incident_response_plan",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "breach_register",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 73"],
+    "iso_27001": ["A.5.26", "A.5.34"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.3.12; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.3.17": {
+    "title": "Privacy and security training",
+    "note": "Evidence that staff who handle personal data in the AI system are trained on privacy and security duties and the training is recorded.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.3.17"
+      },
+      {
+        "kind": "artifact",
+        "ref": "competence_training_record",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": [],
+    "iso_27001": ["A.6.3"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.3.17; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.3.25": {
+    "title": "Logging of activity on personal data",
+    "note": "Evidence that activity on the AI system's personal data is logged, with logs protected and kept for a set period.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.3.25"
+      },
+      {
+        "kind": "artifact",
+        "ref": "event_log_evidence",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 12"],
+    "iso_27001": ["A.8.15"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.3.25; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.3.26": {
+    "title": "Cryptography used to protect personal data",
+    "note": "Evidence that a written rule says where personal data is encrypted at rest and in transit and how keys are managed.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.3.26"
+      },
+      {
+        "kind": "artifact",
+        "ref": "policy_cryptography",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 15"],
+    "iso_27001": ["A.8.24"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.3.26; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.3.27": {
+    "title": "Secure development covers privacy",
+    "note": "Evidence that development of the AI system follows a secure process, with reviewers named for changes that touch personal data.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.3.27"
+      },
+      {
+        "kind": "artifact",
+        "ref": "code_review_rules",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 15"],
+    "iso_27001": ["A.8.25", "A.8.28"],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.3.27; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "ISO_27701:A.3.31": {
+    "title": "Test data free of live personal data",
+    "note": "Evidence that personal data is kept out of test and evaluation sets, or protected as strictly as live data when it cannot be.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "ISO_27701:A.3.31"
+      }
+    ],
+    "eu_ai_act": [],
+    "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.3.31; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "What goes into test sets is a data-handling practice no repository file shows."
+  }
+}

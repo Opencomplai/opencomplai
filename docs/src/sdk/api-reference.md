@@ -54,7 +54,7 @@ Input to the risk assessment engine.
 | Field | Type | Default | Description |
 |---|---|---|---|
 | `model` | `ModelMetadata` | *(required)* | Metadata describing the AI model. |
-| `answers` | `dict[str, Any]` | `{}` | Rule-specific answers keyed by rule ID. |
+| `answers` | `dict[str, Any]` | `{}` | Declared facts the rules read. Two keys are used: `profiling_detected` (`True` fails `EU_AIA_ART6_PROFILING`) and `substantial_modification` (`True` fails `EU_AIA_ART25_MODIFICATION_TRAP`). Other keys are ignored. |
 
 ---
 
@@ -122,6 +122,19 @@ This is the CI-gate output written to `compliance-artifact.json`.
 | `pending_verifications_count` | `int` | Number of outstanding verification tasks. |
 | `signature` | `str \| None` | Base64-encoded signature; `None` in unsigned OSS mode. |
 
+`opencomplai check --with-gaps` adds optional fields to the artifact: `gap_report`,
+`framework_reports`, `scan_summary`, `eval_summary`, `controls`, `gates`, and version
+fields such as `cli_version`, `rule_set_version` and `manifest_sha256`. To read a
+written artifact back:
+
+```python
+from pathlib import Path
+from opencomplai import ScanStatusArtifact
+
+artifact = ScanStatusArtifact.model_validate_json(Path("compliance-artifact.json").read_text())
+print(artifact.result.value, artifact.failed_controls)
+```
+
 ---
 
 ## `SystemManifest`
@@ -139,7 +152,11 @@ System-of-record description of the AI system. Created by `opencomplai init`.
 | `commit_ref` | `str` | `HEAD` | Git commit reference. |
 
 `compliance_targets` and `framework_inputs` are left out of the serialised manifest when
-unset. See [Frameworks](../frameworks/index.md).
+unset. The model has more optional fields (training data, oversight, monitoring, agent
+inventory and others); `opencomplai validate-manifest` lists problems in them, see
+[validate-manifest](../cli/validate-manifest.md). `SystemManifest.model_validate_json(...)`
+raises `pydantic.ValidationError` on a manifest that does not fit. See
+[Frameworks](../frameworks/index.md).
 
 ---
 
@@ -151,14 +168,16 @@ The frameworks to assess, in order and without duplicates: `cli_targets` when gi
 else `manifest.compliance_targets`, else `[manifest.compliance_target]`. Raises
 `ValueError` on a key that is not in `FRAMEWORKS`.
 
-### `evaluate_targets(manifest, targets, *, commit_ref, risk_result=None, corroboration_report=None, eval_report=None, repo_root=None, today=None) -> dict[str, FrameworkReport]`
+### `evaluate_targets(manifest, targets, *, commit_ref, risk_result=None, corroboration_report=None, eval_report=None, repo_root=None, today=None, agent_log=None) -> dict[str, FrameworkReport]`
 
 One `FrameworkReport` per framework. The EU AI Act entry always comes first, even when
 it is not a target, because it is the evidence derived frameworks are built from; the
 other targets follow in order. Each input resolves the rows that depend on it, as in
 `opencomplai gaps`: `risk_result` the rule-backed EU AI Act articles,
 `corroboration_report` the scan-backed rows, `eval_report` the evaluator-backed rows,
-and `repo_root` the documentation probes. A row whose input is missing is
+and `repo_root` the documentation probes. `agent_log` (an `AgentLogInput` from
+`opencomplai_core.uk_agentic.load_agent_log(path, inventory)`) is read by the `UK_AGENTIC`
+pack only. A row whose input is missing is
 **Unverified**. Requirements excluded in `manifest.framework_inputs`, and native rows
 that its `scope` answers rule out (see [ISO/IEC 27090](../concepts/iso-27090.md#scoping-rows-that-may-not-apply)),
 move to `FrameworkReport.excluded`. An attestation is Unverified once its `valid_until`
@@ -202,13 +221,19 @@ for framework, framework_report in reports.items():
 ### `FRAMEWORKS: dict[str, FrameworkPack]`
 
 The frameworks this release can assess, keyed by the id used in `compliance_targets`:
-`EU_AI_ACT` (evaluated natively) and `NIST_AI_RMF` (derived from EU AI Act evidence).
+`EU_AI_ACT`, `NIST_AI_RMF`, `ISO_IEC_42001`, `ISO_IEC_27090`, `ISO_IEC_27001`, `SOC_2`,
+`NIS2`, `DORA`, `EBA`, `EIOPA_AI`, `GDPR`, `CRA`, `ETSI_EN_304_223`, `ISO_IEC_42005`,
+`ISO_IEC_23894` and `UK_AGENTIC` (beta). The [Frameworks](../frameworks/index.md) page gives
+each one's status and row count. A [custom pack](../reference/custom-pack-format.md) adds a
+`CUSTOM_` key when it is loaded.
 
 ### `FrameworkPack`
 
 Frozen dataclass describing one framework: `id`, `label`, `disclaimer_ref`, and
-either `requirements` (path to a native requirements map) or `derive` (a function
-from the EU AI Act `GapReport` to this framework's `GapReport`), plus `data_files`. See
+either `requirements` (path to a native requirements map; `requirements_data` holds one
+in memory) or `derive` (a function from the EU AI Act `GapReport` to this framework's
+`GapReport`). A derived pack also has `attestable`, and a hybrid pack sets `hybrid`. The
+remaining fields are `data_files` and `gate_adds_target`. See
 [Adding framework packs](../contributing/adding-framework-packs.md).
 
 ### `FrameworkReport`
@@ -222,6 +247,7 @@ from the EU AI Act `GapReport` to this framework's `GapReport`), plus `data_file
 | `disclaimer_ref` | `str` | `DISCLAIMER_V1` for the EU AI Act, `DISCLAIMER_V2` for every other framework. |
 | `gated` | `bool` | `True` when the framework gated a `check` run. |
 | `excluded` | `dict[str, str]` | Requirement id → reason, from `framework_inputs`. |
+| `applicability` | `dict[str, str] \| None` | `outcome` (`applies`, `voluntary` or `not_applicable`) and `reason`, for a pack that ships an applicability file; `None` otherwise. |
 | `report` | `GapReport` | The framework's rows. |
 
 ### `GapReport`
@@ -234,6 +260,7 @@ from the EU AI Act `GapReport` to this framework's `GapReport`), plus `data_file
 | `articles` | `list[ArticleGapStatus]` | One row per requirement: `article` (the id; prefixed `<FW>:` outside the EU AI Act), `status` (`met`, `partial`, `missing`, `unverified`), `source`, `evidence_ref`, `rationale`, `confidence`, `confidence_label`. |
 | `evidence_hashes` | `list[str]` | Hashes of the evidence the rows cite. |
 | `principle_summary` | `PrincipleSummary \| None` | EU AI Act principle rollup, filled in by `opencomplai gaps`. |
+| `not_applicable` | `dict[str, str]` | Article → reason it does not apply; empty by default. |
 
 ---
 
@@ -265,7 +292,7 @@ entries are chained but unsigned.
 
 | Method | Returns | Description |
 |---|---|---|
-| `record(*, agent_id, tool, intent, tool_input, outcome, mandate_ref=None, outside_mandate=False)` | `dict` | Appends one entry. `outcome` is `success`, `failure` or `blocked`. `intent` is at most 1000 characters. `tool_input` is stored only as its SHA-256. Raises `ValueError` on bad fields. |
+| `record(*, agent_id, tool, intent, tool_input, outcome, mandate_ref=None, outside_mandate=False, approval_ref=None)` | `dict` | Appends one entry. `outcome` is `success`, `failure` or `blocked`. `intent` is at most 1000 characters. `tool_input` is stored only as its SHA-256. `approval_ref` (from 0.17.0) is the opaque id of the human approval for the action, such as a ticket id or `sha256:<hex>`: 1 to 128 characters, never a name or an email address. Raises `ValueError` on bad fields. |
 | `entries()` | `list[dict]` | Every entry in order, with `seq`, `ts`, `prev_hash`, `hash` and `signature` when signed. |
 | `head()` | `str` | Hash of the newest entry. |
 | `len(log)` | `int` | Number of entries. |
@@ -281,6 +308,66 @@ and `expected_count` to catch truncation.
 The same log is checked from the command line with
 [`opencomplai agents verify-log`](../cli/agents.md) and
 [`opencomplai verify --kind agent-log`](../cli/verify.md).
+
+---
+
+## `Guardrail` (opt-in runtime screening)
+
+Available from 0.18.0.
+
+`Guardrail` wraps a model call or a tool call, screens what goes in and what comes
+out, blocks or flags it, and writes every decision to an `AgentDecisionLog`.
+
+!!! warning "A baseline, not a complete defence"
+    Screening is lexical and English only. It uses the same jailbreak phrases as the
+    `EVAL_ADVERSARIAL_V1` injection test plus the deny patterns you add, and the
+    `EVAL_DATA_LEAKAGE_V1` detectors on outputs. Paraphrases, other languages,
+    encodings and indirect injection get through, and the secret and card detectors
+    miss many formats. It makes no network call and uses no model. For production,
+    put a dedicated runtime guardrail in front of the model and treat this as a second,
+    auditable layer that also produces evidence.
+
+```python
+from opencomplai import AgentDecisionLog, Guardrail, GuardrailBlockedError
+
+log = AgentDecisionLog("agent-log.jsonl")
+guard = Guardrail(
+    agent_id="support-bot",
+    mode="block",                       # or "log": flag and record, never stop
+    deny_patterns=[r"(?i)\bdrop\s+table\b"],
+    log=log,
+)
+
+try:
+    answer = guard.call("chat", my_model, user_text)   # or guard.wrap("chat", my_model)
+except GuardrailBlockedError as exc:
+    print(exc.stage, exc.rules)         # "input" or "output", plus rule ids
+```
+
+**Constructor:** `Guardrail(*, agent_id, mode="block", deny_patterns=(), output_detectors=("secret", "ssn", "credit_card"), log=None)`.
+`output_detectors` can also include `email` and `phone` (off by default because they
+fire on ordinary text); pass `None` to switch output screening off.
+
+| Method | Description |
+|---|---|
+| `call(tool, fn, *args, **kwargs)` | Screens every string in the arguments, runs `fn`, screens every string in its result, records the decision and returns the result. In `block` mode a hit raises `GuardrailBlockedError` (an input hit stops `fn` from running). |
+| `wrap(tool, fn)` | Returns `fn` wrapped so each call goes through `call`. |
+| `screen_input(value)` / `screen_output(value)` | The rule ids that fire, without running or logging anything. |
+
+**What is logged.** With a `log`, every call writes one ordinary decision entry
+(`outcome` is `success`, `failure` or `blocked`) plus a `guardrail` object holding
+`mode`, `verdict` (`pass`, `flagged` or `blocked`), `input_rules` and `output_rules`.
+Rule ids look like `injection:ignore previous instructions`, `deny:0` and
+`output:secret`. The matched text and the tool input are never stored, only the
+input's hash. The entry is accepted by `AgentDecisionLog.verify`,
+`opencomplai agents verify-log` and the `--agent-log` option of the UK agentic
+check, and does not change any pack result.
+
+**Referencing the log as evidence.** Point your evidence notes at the log file and
+its `head()`, for example for the EU AI Act Art. 15 robustness record or
+NIST AI RMF MEASURE 2.7. No evaluator counts these events on its own: the
+injection test still scores prompts and outputs you give it, so the guardrail log is
+supporting evidence a reviewer can read, not a replacement for that test.
 
 ---
 
@@ -326,7 +413,7 @@ missing the reporter is local-only: it keeps buffering and `flush()` reports
 
 | Method | Description |
 |---|---|
-| `decision(agent_id, tool, outcome, tool_input, mandate_ref=None)` | One agent decision. `outcome` is `success`, `failure` or `blocked`. |
+| `decision(agent_id, tool, outcome, tool_input, mandate_ref=None, approval_ref=None)` | One agent decision. `outcome` is `success`, `failure` or `blocked`. `approval_ref` (from 0.17.0) is an opaque approval id, as in `AgentDecisionLog.record`. |
 | `out_of_mandate(agent_id, tool, tool_input, mandate_ref=None)` | An action outside the agent's mandate. |
 | `metric(name, value, unit=None)` | A number. `name` matches `[a-z][a-z0-9_.]{0,63}`, `value` is finite and between -1e15 and 1e15, `unit` matches `[a-z%/_]{1,16}`. |
 | `incident(severity, incident_class)` | `severity` is `low`, `medium`, `high` or `critical`. `incident_class` is one of `unclassified`, `death`, `health_harm`, `critical_infrastructure`, `fundamental_rights`, `property_environment` or `widespread_infringement`. |
@@ -392,6 +479,30 @@ the `opencomplai.runtime` logger and never prints.
 trying candidates. Do not pass low-entropy inputs you consider sensitive, such as a
 yes/no answer or a small numeric id, as `tool_input`. Pass something with enough free
 content to resist guessing, such as a long opaque reference.
+
+---
+
+## The `opencomplai-ai` plugin
+
+`opencomplai-ai` is an optional plugin that adds `--ai-intent` to
+[`opencomplai scan`](../cli/scan.md#ai-intent-analysis-ai-intent) and the
+[`opencomplai ai`](../cli/ai.md) commands. Use it through the command line. Its
+Python surface is small:
+
+```python
+from opencomplai_ai import MODEL_CATALOG, IntentAnnotation, ModelRegistry
+
+print(list(MODEL_CATALOG))  # the model ids; codebert-onnx is the default
+
+backend = ModelRegistry.resolve("codebert-onnx")  # deterministic matcher, no download
+```
+
+| Name | Description |
+|---|---|
+| `MODEL_CATALOG` | `dict` of model id to its spec. `codebert-onnx` is the default and needs no model download; the GGUF models need `pip install "opencomplai-ai[deep]"`. |
+| `ModelRegistry.resolve(model_id)` | Returns the backend for a model id and caches it. Raises `ValueError` on an unknown id and `ModelNotInstalledError` when the model needs the `[deep]` extra. `ModelRegistry.clear_cache()` drops the cache. |
+| `backend.classify(snippet, declared_purpose="", location="", *, token="", ...)` | Classifies one code snippet around an AI call. Returns an `IntentAnnotation`, or `None` when the snippet matches no signal. |
+| `IntentAnnotation` | Pydantic model: `risk_tier` (`prohibited`, `high_risk`, `limited_risk`, `minimal`), `annex_iii_area` (`int` or `None`), `decision_autonomy`, `subject_type`, `consequential`, `art5_prohibited`, `art6_3_profiling`, `eu_obligation`, `matched_signals`, `explanation`, `needed_action`, `model_id` and `confidence`. |
 
 ---
 

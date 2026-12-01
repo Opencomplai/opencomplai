@@ -132,7 +132,7 @@ def info_cmd(
 
     summary = primary["summary"] or (
         "Opencomplai Python SDK for AI compliance: the EU AI Act, "
-        "and NIST AI RMF derived from the same evidence"
+        "and NIST AI RMF evaluated from the same evidence, mapping pending external review"
     )
     _field("Name:", primary["name"])
     _field("Version:", primary["version"])

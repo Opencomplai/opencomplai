@@ -50,8 +50,6 @@ htmlcov/
 .coverage
 .pnpm-store/
 .idea/
-.vscode/
-.cursor/
 compliance-artifact.json
 system-manifest.json
 docs/src/assets/js/checker-widget.js

@@ -1,7 +1,7 @@
 name: DCO
 
 # Every non-merge commit in a pull request must carry a Signed-off-by trailer
-# (git commit -s). See CONTRIBUTING.md section 11.
+# (git commit -s). See CONTRIBUTING.md section 13.
 
 on:
   pull_request:

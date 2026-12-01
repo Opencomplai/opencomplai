@@ -19,6 +19,19 @@
   .filters { margin: 0.75rem 0; display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
   .filters input, .filters select { padding: 0.3rem 0.5rem; }
   .hidden-row { display: none; }
+  .caveat { border: 1px solid #9a6700; background: #fff8c5; padding: 0.5rem 0.75rem; font-size: 0.9rem; }
+  td { overflow-wrap: anywhere; }
+  @page { size: A4 landscape; margin: 12mm; }
+  @media print {
+    body { margin: 0; color: #000; font-size: 10pt; }
+    .filters, script { display: none; }
+    th, td { font-size: 8.5pt; padding: 0.2rem 0.35rem; }
+    th { background: #eee; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    thead { display: table-header-group; }
+    tr, h2 { break-inside: avoid; }
+    h2 { break-after: avoid; }
+    .caveat { background: none; }
+  }
 </style>
 </head>
 <body>
@@ -28,10 +41,12 @@
   Commit: {{commit_ref}} &middot;
   Generated: {{generated_at}}
 </p>
-<p class="meta">
-  Heuristic aid only — not legal certification. The signed CI gate is
-  <code>compliance-artifact.json</code> from <code>opencomplai check</code>,
-  not this HTML file.
+<p class="caveat">
+  <strong>Not an audit, certification or legal assessment.</strong> Statuses are
+  heuristic readings of local files and recorded declarations; a person must
+  review them. The signed CI gate is <code>compliance-artifact.json</code> from
+  <code>opencomplai check</code>, not this HTML file. To keep a PDF, use your
+  browser's Print to PDF (landscape A4 is preset).
 </p>
 
 <div class="filters">
@@ -56,6 +71,9 @@
   <tr><td>high_risk_presumption</td><td>{{high_risk_presumption}}</td></tr>
 </table>
 
+<h2>Provenance</h2>
+{{provenance_block}}
+
 <h2>Rule / control results</h2>
 {{rule_results_table}}
 
@@ -67,7 +85,7 @@
 
 <h2>Scan corroboration summary</h2>
 {{scan_summary_block}}
-
+{{waivers_section}}
 <script id="oc-envelope" type="application/json">{{envelope_json}}</script>
 <script>
 (function () {

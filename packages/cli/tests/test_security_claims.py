@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tomllib
@@ -179,3 +180,84 @@ def test_publish_workflow_defines_cyclonedx_sbom() -> None:
     publish = jobs["publish"]
     assert publish["needs"] == "build"
     assert "github.event_name == 'push'" in publish["if"]
+
+
+# --- SBOM preflight (runs before anything is signed) ---------------------------
+
+SC_STEP_NAMES = (
+    "Generate SBOM (syft, SPDX-JSON)",
+    "Preflight - SBOM exists and is not empty",
+    "Sign image (cosign keyless)",
+)
+PYPI_PREFLIGHT = "Preflight - SBOMs exist and are not empty"
+needs_jq = pytest.mark.skipif(
+    shutil.which("jq") is None or shutil.which("bash") is None,
+    reason="needs bash and jq",
+)
+
+
+def _supply_chain_steps() -> list[dict]:
+    sc = WORKFLOWS / "supply-chain.yml"
+    return yaml.safe_load(_text(sc))["jobs"]["build-sign-attest"]["steps"]
+
+
+def _run_preflight(step: dict, cwd: Path, env_extra: dict[str, str]) -> int:
+    env = {**os.environ, **env_extra}
+    return subprocess.run(
+        [shutil.which("bash") or "bash", "-c", step["run"]],
+        cwd=cwd,
+        env=env,
+        capture_output=True,
+    ).returncode
+
+
+def test_publish_sbom_preflight_runs_before_upload_and_publish() -> None:
+    names = [s.get("name", "") for s in _flat_steps()]
+    assert (
+        names.index("Generate CycloneDX SBOMs")
+        < names.index(PYPI_PREFLIGHT)
+        < names.index("Upload SBOMs")
+    )
+
+
+def test_supply_chain_sbom_preflight_runs_before_signing() -> None:
+    names = [s.get("name", "") for s in _supply_chain_steps()]
+    gen, pre, sign = (names.index(n) for n in SC_STEP_NAMES)
+    assert gen < pre < sign
+    assert names.index("Attach SBOM as cosign attestation") > sign
+
+
+@needs_jq
+def test_supply_chain_preflight_rejects_missing_empty_and_hollow_sbom(
+    tmp_path: Path,
+) -> None:
+    step = next(s for s in _supply_chain_steps() if s["name"] == SC_STEP_NAMES[1])
+    env = {"SBOM": "sbom.json"}
+    assert _run_preflight(step, tmp_path, env) != 0  # missing
+    (tmp_path / "sbom.json").write_text("", encoding="utf-8")
+    assert _run_preflight(step, tmp_path, env) != 0  # empty
+    (tmp_path / "sbom.json").write_text('{"spdxVersion": "SPDX-2.3"}', encoding="utf-8")
+    assert _run_preflight(step, tmp_path, env) != 0  # no packages
+    (tmp_path / "sbom.json").write_text(
+        '{"spdxVersion": "SPDX-2.3", "packages": [{"name": "x"}]}', encoding="utf-8"
+    )
+    assert _run_preflight(step, tmp_path, env) == 0
+
+
+@needs_jq
+def test_publish_preflight_rejects_missing_empty_and_hollow_sbom(
+    tmp_path: Path,
+) -> None:
+    step = next(s for s in _steps("build") if s.get("name") == PYPI_PREFLIGHT)
+    good = '{"bomFormat": "CycloneDX", "components": [{"name": "x"}]}'
+    pkgs = ("opencomplai-core", "opencomplai-cli", "opencomplai-ai", "opencomplai")
+    for pkg in pkgs:
+        (tmp_path / f"sbom-{pkg}.cdx.json").write_text(good, encoding="utf-8")
+    assert _run_preflight(step, tmp_path, {}) == 0
+    target = tmp_path / "sbom-opencomplai-ai.cdx.json"
+    target.write_text("", encoding="utf-8")
+    assert _run_preflight(step, tmp_path, {}) != 0  # empty
+    target.write_text('{"bomFormat": "CycloneDX", "components": []}', encoding="utf-8")
+    assert _run_preflight(step, tmp_path, {}) != 0  # no components
+    target.unlink()
+    assert _run_preflight(step, tmp_path, {}) != 0  # missing

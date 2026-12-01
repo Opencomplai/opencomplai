@@ -87,6 +87,37 @@ or `code_hint`.
 - `registry_snapshot()` lists the probe under its ref with `type`, `noun` and
   `clauses`.
 
+## Report probes
+
+An SBOM or a scan report read as data, not by marker regexes. Set `"type": "report"`
+and give `patterns`, `noun`, `provenance` and `report`; there is no `markers` or
+`code_hint`.
+
+```json
+"vuln_scan_fixed": {
+  "type": "report",
+  "patterns": ["**/*trivy*.json"],
+  "noun": "vulnerability-scan report",
+  "report": {"kind": "vuln_scan", "rule": "no_fixable_high_critical", "max_age_days": 30},
+  "provenance": {"source": "heuristic (no legal source): ...", "confidence": "low"}
+}
+```
+
+- `report.kind` is `sbom` (CycloneDX or SPDX JSON that lists a component) or
+  `vuln_scan` (pip-audit, osv-scanner, Trivy or Grype JSON that scanned something).
+- `report.rule` is required for `vuln_scan` and not allowed for `sbom`:
+  `no_fixable_high_critical` or `no_high_critical`. Unrated findings count as severe.
+- `report.max_age_days` is 1 to 3650. Age is the report's own timestamp, else the
+  file's modification date; "today" is `OPENCOMPLAI_NOW` when set, else the UTC date.
+- A file that is none of the formats is skipped. With several recent scan reports every
+  one has to pass; a stale one is ignored once a recent one exists.
+- The row is Partial (0.6) when a recent report passes, Partial (0.35) when a file was
+  recognised but is stale, empty or fails the rule, Missing when no file matches. Never
+  Met on its own. Add `"required": true` to the pack source to make it gate an attested
+  row (see `docs/adr/ADR-framework-packs.md`).
+- `registry_snapshot()` lists it with `type` `report` and the `report` object.
+- Code: `report_evidence.py`.
+
 ## Names
 
 A shared ref matches `^[a-z][a-z0-9_]*$`. A pack-local ref is the pack key in

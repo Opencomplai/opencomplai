@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
+from opencomplai_core.scanner.extractors.java_go import collect_java_go
 from opencomplai_core.scanner.extractors.javascript import collect_js
 from opencomplai_core.scanner.feature_types import (
     CallsiteRef,
@@ -80,6 +81,11 @@ def _collect_ast(inventory: RepoInventory) -> tuple[list[ImportRef], list[Callsi
     js_imports, js_callsites = collect_js(inventory.entries)
     imports.extend(js_imports)
     callsites.extend(js_callsites)
+
+    # Java and Go: SDK/framework imports, and call sites of the files that hold one.
+    java_go_imports, java_go_callsites = collect_java_go(inventory.entries)
+    imports.extend(java_go_imports)
+    callsites.extend(java_go_callsites)
 
     return imports, callsites
 

@@ -1,0 +1,34 @@
+
+NYC Local Law 144 of 2021, automated employment decision tools (beta, not an audit, certification or legal assessment) — pack-golden-sys
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Requirement                ┃ Title                                        ┃ Status     ┃ Source      ┃ Evidence                  ┃ Rationale                                                         ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ US_NYC_LL144:5-300 scope   │ Automated employment decision tool scoping   │ UNVERIFIED │ attestation │ none                      │ No attestation recorded. Add one under                            │
+│                            │                                              │            │             │                           │ framework_inputs.US_NYC_LL144.attested in the manifest.           │
+│ US_NYC_LL144:5-301(a)      │ Bias audit within the last year              │ UNVERIFIED │ attestation │ none                      │ No attestation recorded. Add one under                            │
+│                            │                                              │            │             │                           │ framework_inputs.US_NYC_LL144.attested in the manifest.           │
+│ US_NYC_LL144:5-300 auditor │ Independent auditor                          │ UNVERIFIED │ attestation │ none                      │ No attestation recorded. Add one under                            │
+│                            │                                              │            │             │                           │ framework_inputs.US_NYC_LL144.attested in the manifest.           │
+│ US_NYC_LL144:5-301(b)      │ Selection or scoring rates and impact ratios │ PARTIAL    │ artifact    │ docs/evaluation-report.md │ Found candidate artifact/signal for 'evaluation_evidence' (1      │
+│                            │                                              │            │             │                           │ path(s), 0 code hint(s)) with content markers found (a metric, a  │
+│                            │                                              │            │             │                           │ dataset or benchmark, and a result). Heuristic only — not a full  │
+│                            │                                              │            │             │                           │ obligation assessment.                                            │
+│ US_NYC_LL144:5-302         │ Source of the audit data                     │ PARTIAL    │ artifact    │ docs/data-provenance.md   │ Found candidate artifact/signal for 'data_provenance_sheet' (1    │
+│                            │                                              │            │             │                           │ path(s), 0 code hint(s)) with content markers found (source,      │
+│                            │                                              │            │             │                           │ licence or consent, and preparation sections). Heuristic only —   │
+│                            │                                              │            │             │                           │ not a full obligation assessment.                                 │
+│ US_NYC_LL144:5-303         │ Published audit summary                      │ UNVERIFIED │ attestation │ none                      │ No attestation recorded. Add one under                            │
+│                            │                                              │            │             │                           │ framework_inputs.US_NYC_LL144.attested in the manifest.           │
+│ US_NYC_LL144:5-304(a)-(c)  │ Notice to candidates and employees           │ PARTIAL    │ artifact    │ AI_DISCLOSURE.md          │ Found candidate artifact/signal for                               │
+│                            │                                              │            │             │                           │ 'transparency_notice_evidence' (1 path(s), 0 code hint(s)).       │
+│                            │                                              │            │             │                           │ Heuristic only — not a full obligation assessment.                │
+│ US_NYC_LL144:5-304(d)      │ Data type, source and retention information  │ PARTIAL    │ artifact    │ docs/dsar.md              │ Found candidate artifact/signal for                               │
+│                            │                                              │            │             │                           │ 'data_subject_request_procedure' (1 path(s), 0 code hint(s)) with │
+│                            │                                              │            │             │                           │ content markers found (a request type, a response time and an     │
+│                            │                                              │            │             │                           │ identity check). Heuristic only — not a full obligation           │
+│                            │                                              │            │             │                           │ assessment.                                                       │
+└────────────────────────────┴──────────────────────────────────────────────┴────────────┴─────────────┴───────────────────────────┴───────────────────────────────────────────────────────────────────┘
+
+OpenComplAI produces structured compliance evidence and heuristics. It does not certify compliance with any law, regulation or framework, or constitute legal advice.
+

@@ -100,6 +100,7 @@ def scope_cmd(
         applicability_outcome,
         declared_scope_keys,
     )
+    from opencomplai_core.framework_suggestions import suggest_scope
     from opencomplai_core.frameworks import (
         EU_AI_ACT,
         FRAMEWORKS,
@@ -166,19 +167,18 @@ def scope_cmd(
 
     scoped_out = dict(report.excluded)
     total = len(report.report.articles) + len(scoped_out)
+    suggestions = suggest_scope(framework, model)
     if output == ScopeFormat.json:
-        typer.echo(
-            json.dumps(
-                {
-                    "framework": framework,
-                    "outcome": result[0] if result else None,
-                    "reason": result[1] if result else None,
-                    "scope": answers,
-                    "scoped_out": scoped_out,
-                },
-                indent=2,
-            )
-        )
+        payload = {
+            "framework": framework,
+            "outcome": result[0] if result else None,
+            "reason": result[1] if result else None,
+            "scope": answers,
+            "scoped_out": scoped_out,
+        }
+        if suggestions:
+            payload["suggestions"] = [s.as_dict(framework) for s in suggestions]
+        typer.echo(json.dumps(payload, indent=2))
         return
     if result:
         _main.console.print(
@@ -191,3 +191,7 @@ def scope_cmd(
     )
     for rid, reason in scoped_out.items():
         _main.console.print(f"  {escape(rid)}: {escape(reason)}")
+    for suggestion in suggestions:
+        _main.console.print(
+            f"Suggestion from the manifest: {escape(suggestion.describe(framework))}"
+        )

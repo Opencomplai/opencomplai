@@ -2,9 +2,9 @@
 
 Besides the EU AI Act, Opencomplai carries native packs: one row per requirement, article, control or
 criterion. Each pack has its own page, with the status and counts generated from the framework data.
-A row that takes a provider attestation reads **Unverified** until you record one, and a few rows also
-look for supporting evidence in the repository, which never lowers a row and never makes an
-unattested row Met.
+A row that only a provider attestation can decide reads **Unverified** until you record one. Most rows
+also look for a file in the repository: with neither the file nor an attestation such a row reads
+Missing, with one of the two Partial, and with both Met. Each pack page has a worked example.
 
 None of this is an audit, a certification, a SOC 2 report or a legal assessment. Every row is the
 project's own short description at low confidence, flagged for founder review. For copyrighted standards
@@ -26,6 +26,14 @@ project's own short description at low confidence, flagged for founder review. F
 - [ETSI EN 304 223 baseline cyber security for AI](etsi-en-304-223.md) (`ETSI_EN_304_223`), 72 rows
 - [ISO/IEC 42005:2025 AI system impact assessment](iso-iec-42005.md) (`ISO_IEC_42005`), 20 rows
 - [ISO/IEC 23894:2023 AI risk management guidance](iso-iec-23894.md) (`ISO_IEC_23894`), 23 rows
+- [OWASP Top 10 for LLM Applications (2025)](owasp-llm-top10.md) (`OWASP_LLM_TOP10`), 10 rows
+- [OWASP Top 10 for Agentic Applications (2026)](owasp-agentic-top10.md) (`OWASP_AGENTIC_TOP10`), 10 rows
+- [Colorado ADMT Act (SB 26-189)](us-colorado-admt.md) (`US_COLORADO_ADMT`), 10 rows
+- [NYC Local Law 144 (automated employment decision tools)](us-nyc-ll144.md) (`US_NYC_LL144`), 8 rows
+- [California ADMT regulations (CCPA)](us-ccpa-admt.md) (`US_CCPA_ADMT`), 9 rows
+- [ISO/IEC 27701 privacy controls](iso-27701.md) (`ISO_27701`), 44 rows
+- [California CCPA and CPRA](us-ccpa.md) (`US_CCPA`), 22 rows
+- [UK FCA AI control library](uk-fca-ai-controls.md) (`UK_FCA_AI_CONTROLS`), 16 rows
 
 Every row lists the EU AI Act articles it relates to. See [Framework mappings](mappings.md) for every
 row and link, including which frameworks point at each ISO/IEC 27001 control.
@@ -51,7 +59,9 @@ Target it like any other framework and record attestations under `framework_inpu
 ```
 
 `opencomplai gaps --target GDPR` prints the table; `check --with-gaps` writes it into `framework_reports`;
-`check --gate GDPR` gates CI on its Missing rows. An Unverified row fails a gate only if you ask for it
+`opencomplai check --manifest system-manifest.json --target GDPR --gate GDPR --scan --with-gaps --scan-mode ci`
+gates CI on its Missing rows. Run `opencomplai scaffold GDPR` to write the starting documents its
+file checks look for (`opencomplai scaffold GDPR --list` shows them). An Unverified row fails a gate only if you ask for it
 (see [Failing a build on unattested rows](#failing-a-build-on-unattested-rows)). A row that does
 not apply to you goes under `framework_inputs.<KEY>.excluded` with your reason.
 
@@ -134,8 +144,7 @@ than 2 MiB, before it is parsed.
   exclusions are dropped with a warning.
 - **One record per requirement.** `Art. 4` and `EU_AI_ACT:Art. 4` name the same requirement; if a bundle carries
   both, the first by id is kept and a warning names the other.
-- **The EU AI Act** takes only the articles that accept an attestation (Art. 4, and Art. 20 from the next
-  release). The bundle's `Art. 4` and `Art. 20` land under `framework_inputs.EU_AI_ACT.attested`.
+- **The EU AI Act** takes only the articles that accept an attestation (Art. 4 and Art. 20). The bundle's `Art. 4` and `Art. 20` land under `framework_inputs.EU_AI_ACT.attested`.
 - **Frameworks the run does not target are ignored.**
 
 A row attested from a bundle shows `attestation:<name>@<date>#<record_id>` as its `evidence_ref`.

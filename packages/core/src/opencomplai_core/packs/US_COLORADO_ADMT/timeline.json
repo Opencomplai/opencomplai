@@ -1,0 +1,46 @@
+{
+  "entries": [
+    {
+      "id": "us_colorado_admt.applies",
+      "title": "The Act takes effect and applies to consequential decisions",
+      "applies_from": "2027-01-01",
+      "requirements": ["US_COLORADO_ADMT:6-1-1701", "US_COLORADO_ADMT:6-1-1702(1)", "US_COLORADO_ADMT:6-1-1702(2)", "US_COLORADO_ADMT:6-1-1703", "US_COLORADO_ADMT:6-1-1704(1)", "US_COLORADO_ADMT:6-1-1704(3)", "US_COLORADO_ADMT:6-1-1704(8)", "US_COLORADO_ADMT:6-1-1705(1)(a)(I)", "US_COLORADO_ADMT:6-1-1705(1)(a)(II)", "US_COLORADO_ADMT:6-1-1707"],
+      "scope_note": "Takes effect on 1 January 2027 and applies to consequential decisions made on or after that date. It repeals and reenacts Part 17 as first enacted by SB24-205 in 2024, whose date SB25B-004 had moved to 30 June 2026.",
+      "source": "SB26-189 (Chapter 131, Session Laws 2026), section 5, https://leg.colorado.gov/bills/sb26-189 (signed act read on 30 Nov 2026)",
+      "confidence": "low",
+      "needs_founder_review": true
+    },
+    {
+      "id": "us_colorado_admt.ag_rules",
+      "title": "Attorney General rules due",
+      "applies_from": "2027-01-01",
+      "requirements": ["US_COLORADO_ADMT:6-1-1704(3)", "US_COLORADO_ADMT:6-1-1705(1)(a)(I)", "US_COLORADO_ADMT:6-1-1705(1)(a)(II)"],
+      "scope_note": "The Attorney General must adopt rules on adverse-outcome disclosures and consumer rights by this date (6-1-1704(4)(b), 6-1-1705(3)). Rules (4 CCR 904-6) were proposed on 11 Aug 2026; adoption was not confirmed on 30 Nov 2026.",
+      "source": "SB26-189 (Chapter 131, Session Laws 2026), section 5, https://leg.colorado.gov/bills/sb26-189 (signed act read on 30 Nov 2026)",
+      "confidence": "low",
+      "needs_founder_review": true
+    },
+    {
+      "id": "us_colorado_admt.adverse_outcome",
+      "title": "Explanation after an adverse outcome",
+      "applies_from": null,
+      "requirements": ["US_COLORADO_ADMT:6-1-1704(3)"],
+      "scope_note": "Period set by the Act for the deployer's explanation of an adverse outcome.",
+      "source": "C.R.S. 6-1-1704(3) (SB26-189, Chapter 131, Session Laws 2026)",
+      "confidence": "low",
+      "needs_founder_review": true,
+      "duration": "within 30 days after the decision"
+    },
+    {
+      "id": "us_colorado_admt.records",
+      "title": "Compliance records kept",
+      "applies_from": null,
+      "requirements": ["US_COLORADO_ADMT:6-1-1703"],
+      "scope_note": "Minimum retention period for developer and deployer compliance records.",
+      "source": "C.R.S. 6-1-1702(4) and 6-1-1703 (SB26-189, Chapter 131, Session Laws 2026)",
+      "confidence": "low",
+      "needs_founder_review": true,
+      "duration": "at least 3 years after the record is created (developer) or the decision is made (deployer)"
+    }
+  ]
+}

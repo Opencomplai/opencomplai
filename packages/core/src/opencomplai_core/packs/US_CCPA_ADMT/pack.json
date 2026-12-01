@@ -1,0 +1,19 @@
+{
+  "id": "US_CCPA_ADMT",
+  "order": 21,
+  "kind": "native",
+  "name": "California CCPA regulations on ADMT and risk assessments (CPPA)",
+  "caveat": "not an audit, certification or legal assessment",
+  "status": "beta",
+  "short_name": "California ADMT",
+  "disclaimer_ref": "DISCLAIMER_V2",
+  "docs_page": "frameworks/us-ccpa-admt.md",
+  "requirements": "requirements.json",
+  "legacy_file": "us_ccpa_admt.json",
+  "data_files": ["timeline.json"],
+  "copyright": "agency",
+  "row_count": 9,
+  "target_machine_share": 6,
+  "timeline": "file",
+  "catalogue": true
+}

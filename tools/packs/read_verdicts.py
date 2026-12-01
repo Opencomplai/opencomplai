@@ -18,7 +18,7 @@ Exit codes: 0 ok, 1 invalid (unreadable, unknown version, bad log, missing log e
 
 Sheets and columns are matched by header text, never by letter: a verdict in column H
 (v1 ISO 27090) or J (v4) reads the same. The version is detected by comparing the returned
-cells outside the 'Reviewer ...' columns with every sent file (v1-v4 and wave2, read from
+cells outside the 'Reviewer ...' columns with every sent file (v1-v4, wave2 and wave3, read from
 --sent-dir, default tools/packs/sent). v2 and v3 differ only in their creation time, so a file that
 matches both is reported as v3 with v2 under version.identical.
 
@@ -30,7 +30,7 @@ sheets_missing, sheets_extra, info_sheet_changes), cell_edits (every edited cell
 the reviewer columns, with link=true for the link columns).
 Flags: no_comment (change/drop without a comment), verdict_in_comment, invalid_verdict,
 comment_without_verdict, cell_edited. stale = the row changed between the returned
-version and the latest sent one (v4 / wave2), or no longer exists there.
+version and the latest sent one (v4 / wave3), or no longer exists there.
 
 Apply log (what --check-log reads): {"entries": [{"sheet": "NIST AI RMF", "id": "GOVERN 1.6",
 "status": "applied" | "declined" | "parked", "note": "..."}]} (a bare list works too). A row
@@ -68,12 +68,20 @@ def set_sent_dir(root: Path) -> None:
             "v3": root / "review/framework-mapping-review-v3.xlsx",
             "v4": root / "review/framework-mapping-review-v4.xlsx",
             "wave2": root / "wave2/review/framework-mapping-review-wave2.xlsx",
+            "wave3": root / "wave3/review/framework-mapping-review-wave3.xlsx",
         }
     )
 
 
 set_sent_dir(FWMAP)
-LATEST = {"v1": "v4", "v2": "v4", "v3": "v4", "v4": "v4", "wave2": "wave2"}
+LATEST = {
+    "v1": "v4",
+    "v2": "v4",
+    "v3": "v4",
+    "v4": "v4",
+    "wave2": "wave3",
+    "wave3": "wave3",
+}
 VERDICTS = ("ok", "change", "drop")
 STATUSES = ("applied", "declined", "parked")
 SKIP_SHEETS = {"summary"}  # COUNTIF formulas, derived from the review sheets
@@ -561,8 +569,16 @@ def selftest() -> int:
         return read(io.BytesIO(BASELINES[label].read_bytes()))
 
     # 1. Every sent file reads back as itself, untouched.
-    expect_rows = {"v1": 168, "v2": 168, "v3": 168, "v4": 168, "wave2": 469}
-    for label in BASELINES:
+    expect_rows = {
+        "v1": 168,
+        "v2": 168,
+        "v3": 168,
+        "v4": 168,
+        "wave2": 469,
+        "wave3": 626,
+    }
+    present = [label for label in BASELINES if BASELINES[label].is_file()]
+    for label in present:
         r = raw_read(label)
         t = r["totals"]
         check(
@@ -780,6 +796,27 @@ def selftest() -> int:
         "a finding decision must need a log entry",
     )
 
+    # 5b. wave3 is the latest: a filled wave3 copy is not stale, and a wave2 verdict is stale
+    # on a row whose cells changed between wave2 and wave3 (CRA Art. 13(2) did).
+    wb = load_workbook(BASELINES["wave3"])
+    _fill(wb, "UK Agentic", _ids(wb, "UK Agentic")[0], "ok")
+    _fill(wb, "DORA", _ids(wb, "DORA")[0], "drop", "z")
+    res = read(_bio(wb))
+    check(
+        res["version"]["label"] == "wave3"
+        and res["totals"]["rows"] == 626
+        and res["totals"]["reviewed"] == 2
+        and res["totals"]["stale"] == 0,
+        f"filled wave3: {res['version']['label']}, {res['totals']}",
+    )
+    wb = load_workbook(BASELINES["wave2"])
+    _fill(wb, "CRA", "Art. 13(2)", "ok")
+    res = read(_bio(wb))
+    check(
+        res["version"]["label"] == "wave2" and res["totals"]["stale"] == 1,
+        f"wave2 verdict on a changed row must be stale: {res['totals']}",
+    )
+
     # 6. Bad input.
     other = Workbook()
     other.active.append(["Id", "Reviewer verdict"])
@@ -795,7 +832,7 @@ def selftest() -> int:
             pass
 
     # 7. The command line, on the real sent files.
-    for label, rows_ in (("v4", 168), ("wave2", 469)):
+    for label, rows_ in (("v4", 168), ("wave2", 469), ("wave3", 626)):
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             rc = main([str(BASELINES[label])])

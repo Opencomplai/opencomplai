@@ -9,7 +9,7 @@ For JavaScript/TypeScript integration, call the [Gateway API REST Reference](../
 ```typescript
 // Health check (no authentication required)
 const health = await fetch('http://localhost:8080/health').then(r => r.json());
-// { status: 'ok', service: 'gateway-api', version: '0.17.0' }
+// { status: 'ok', service: 'gateway-api', version: '0.18.0' }
 
 // Risk classification (requires an API key)
 const risk = await fetch('http://localhost:8080/v1/risk/classify', {
@@ -23,7 +23,7 @@ const risk = await fetch('http://localhost:8080/v1/risk/classify', {
     intended_purpose: 'customer support chatbot',
   }),
 }).then(r => r.json());
-// { risk_class: 'limited', trap_detected: false, ... }
+// { risk_class: 'minimal', trap_detected: false, profiling_detected: false, score: 1, ... }
 ```
 
-A TypeScript SDK is on the roadmap. Watch the [GitHub repository](https://github.com/Opencomplai/opencomplai) for updates.
+The same calls work from any language. To start the gateway locally, see the [deployment quickstart](../../deployment/quickstart.md); the endpoint list is in the [REST reference](../rest-api.md).

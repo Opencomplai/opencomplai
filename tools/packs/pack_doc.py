@@ -60,6 +60,8 @@ def _sources(row: dict[str, Any]) -> str:
         if not isinstance(s, dict):
             continue
         role = s.get("role")
+        if role and s.get("required") is True:
+            role += ", required"
         parts.append(
             f"{s.get('kind', '')}: {s.get('ref', '')}" + (f" ({role})" if role else "")
         )
@@ -75,19 +77,28 @@ def render_rows(key: str) -> str:
         raise ValueError(f"{path}: cannot read requirements: {exc}") from exc
     if not isinstance(rows, dict):
         raise ValueError(f"{path}: requirements must be a JSON object")
-    lines: list[str] = list(HEADER)
+    # A pack whose rows carry `jtc21` (even empty) gets a JTC 21 column before Review.
+    jtc = any(isinstance(r, dict) and "jtc21" in r for r in rows.values())
+    head, rule = HEADER
+    lines: list[str] = (
+        [head.replace("| Review |", "| JTC 21 | Review |"), rule + " --- |"]
+        if jtc
+        else [head, rule]
+    )
     for rid, row in rows.items():
         if not isinstance(row, dict):
             continue
         review = UNREVIEWED if row.get("needs_founder_review") is True else ""
-        cells = (
+        cells = [
             rid,
             row.get("title"),
             row.get("evidence_class"),
             _sources(row),
             row.get("default_ttl_days"),
-            review,
-        )
+        ]
+        if jtc:
+            cells.append(", ".join(row.get("jtc21", [])))
+        cells.append(review)
         lines.append("| " + " | ".join(_cell(v) for v in cells) + " |")
     return "\n".join(lines)
 

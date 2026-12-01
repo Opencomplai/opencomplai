@@ -18,15 +18,20 @@ Each rule is a deterministic check that:
 
 Rule IDs follow the pattern `EU_AIA_<ARTICLE>_<DESCRIPTION>`:
 
-| Example ID | Description |
+| ID | Description |
 |---|---|
+| `EU_AIA_ART5_UNACCEPTABLE` | Article 5 prohibited-practice check |
 | `EU_AIA_ART6_HIGH_RISK` | Article 6 / Annex III high-risk classification check |
+| `EU_AIA_ART6_PROFILING` | Article 6(3) profiling of natural persons check |
+| `EU_AIA_ART25_MODIFICATION_TRAP` | Article 25 substantial-modification check |
+
+What each one matches, and what to do when it fails, is on [Control codes](control-codes.md).
 
 ## The live rule set
 
-Rules are implemented in `packages/core/src/opencomplai_core/rules.py`. Each `Rule` subclass implements the `evaluate(input: AssessmentInput) -> RuleResult` method.
+Rules are implemented in `packages/core/src/opencomplai_core/rules.py`. Each `BaseRule` subclass implements the `evaluate(input: AssessmentInput) -> RuleResult` method.
 
-The rule engine (in `packages/core/src/opencomplai_core/engine.py`) discovers all registered `Rule` subclasses, runs them against the input, and aggregates results into a `RiskResult`.
+The rule engine (in `packages/core/src/opencomplai_core/engine.py`) runs every rule in `RULE_REGISTRY` against the input, and aggregates results into a `RiskResult`. A rule is part of the live set only when it is in that list. `check` feeds the engine the manifest's `intended_purpose` (and, for the trap, the `--change-context`). The set is versioned by `RULE_SET_VERSION`; see [Rule-set versioning](rule-set-versioning.md).
 
 ## Adding new rules
 

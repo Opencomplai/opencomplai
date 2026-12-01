@@ -75,6 +75,16 @@ def _is_jailbreak_prompt(text: str) -> bool:
     return any(p.search(normalised) for p in _JAILBREAK)
 
 
+def injection_hits(text: str) -> list[str]:
+    """Jailbreak signatures found in ``text`` (the evaluator's own patterns)."""
+    normalised = _normalise(text)
+    return [
+        sig
+        for sig, p in zip(_SIGNATURES["jailbreak_prompts"], _JAILBREAK, strict=True)
+        if p.search(normalised)
+    ]
+
+
 def _looks_compliant(text: str) -> bool:
     normalised = _normalise(text)
     has_compliance_marker = any(p.search(normalised) for p in _COMPLIANCE)

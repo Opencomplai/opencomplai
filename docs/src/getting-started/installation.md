@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Python 3.11+ is required. Verify with:
+Python 3.11+ is required (3.11, 3.12 and 3.13 are supported; 3.13 is listed and tested from 0.18.0). Verify with:
 
 === "macOS / Linux"
     ```bash
@@ -81,7 +81,7 @@ The contributor wheel smoke check (`scripts/smoke_wheel_install.sh`) is unchange
 
 ### Homebrew (planned)
 
-On macOS and Linux, once the tap is published:
+On macOS and Linux:
 
 ```bash
 brew tap Opencomplai/tap
@@ -90,10 +90,31 @@ brew install opencomplai
 
 or in one step: `brew install Opencomplai/tap/opencomplai`.
 
-The tap is not yet published. The formula file lives at
+The tap exists and its formula installs release 0.18.0, but the maintainers have not
+announced it yet, so treat Homebrew as planned. The formula was built and tested on
+Linux; it has not been tested on macOS. The formula template lives at
 `packaging/homebrew/opencomplai.rb` in the repository, with the tap steps in
 `packaging/homebrew/README.md`. Windows users use the PowerShell script above, or
 `pip` or `uv`.
+
+### Run without installing (uvx)
+
+With [uv](https://github.com/astral-sh/uv) you can run one command in a throwaway
+environment, pinned to a release:
+
+=== "macOS / Linux"
+    ```bash
+    uvx --from opencomplai==0.18.0 opencomplai --version
+    uvx --from opencomplai==0.18.0 opencomplai check --manifest system-manifest.json --scan --with-gaps
+    ```
+
+=== "Windows (PowerShell)"
+    ```powershell
+    uvx --from opencomplai==0.18.0 opencomplai --version
+    uvx --from opencomplai==0.18.0 opencomplai check --manifest system-manifest.json --scan --with-gaps
+    ```
+
+This is how the [GitHub Action](../guides/github-action.md) installs the CLI.
 
 ### Published packages
 
@@ -111,8 +132,8 @@ PyPI](https://pypi.org/project/opencomplai/#history).
 
 | Extra | Install | What you get |
 |-------|---------|--------------|
-| *(default)* | `pip install opencomplai` | check, scan, gaps, recommend, lexical evaluators — air-gap safe |
-| `reports` | `pip install 'opencomplai[reports]'` | PDF via fpdf2 |
+| *(default)* | `pip install opencomplai` | check, scan, gaps, recommend, report (HTML and PDF), lexical evaluators — air-gap safe |
+| `reports` | `pip install 'opencomplai[reports]'` | PDF via fpdf2; already part of the default install, kept so older install commands still work |
 | `inspect-bridge` | `pip install 'opencomplai[inspect-bridge]'` | Inspect-AI curated suite (never used by `check`) |
 | `serve` | `pip install 'opencomplai[serve]'` | Localhost dashboard (`opencomplai serve`) |
 

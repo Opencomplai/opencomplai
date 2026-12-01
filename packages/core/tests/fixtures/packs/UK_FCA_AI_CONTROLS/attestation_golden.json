@@ -1,0 +1,50 @@
+{
+  "_meta": {
+    "description": "Statuses the engine gives a fixed set of recorded attestations, and the requirement ids only an attestation can decide. Generated; do not edit.",
+    "regenerate": "python scripts/generate_attestation_golden.py",
+    "bundle": "the bundle an issuer ships for the system on bundle_issued_on; key_id and signature are placeholders (the CLI copies them without checking)",
+    "ids": "requirement_id is the catalogue spelling (EU AI Act articles prefixed with EU_AI_ACT:); bundle_id and the id lists use the engine's spelling"
+  },
+  "today": "2026-11-03",
+  "bundle_issued_on": "2026-11-01",
+  "system_id": "golden-system",
+  "attestation_only": {
+    "UK_FCA_AI_CONTROLS": [
+      "UK_FCA_AI_CONTROLS:CON-01",
+      "UK_FCA_AI_CONTROLS:GOV-01",
+      "UK_FCA_AI_CONTROLS:GOV-02",
+      "UK_FCA_AI_CONTROLS:INC-02",
+      "UK_FCA_AI_CONTROLS:INC-03",
+      "UK_FCA_AI_CONTROLS:OVR-03",
+      "UK_FCA_AI_CONTROLS:PAY-01",
+      "UK_FCA_AI_CONTROLS:PRM-01",
+      "UK_FCA_AI_CONTROLS:PRM-02"
+    ]
+  },
+  "mixed_attestable": {
+    "UK_FCA_AI_CONTROLS": [
+      "UK_FCA_AI_CONTROLS:AUD-01",
+      "UK_FCA_AI_CONTROLS:AUD-02",
+      "UK_FCA_AI_CONTROLS:CHG-01",
+      "UK_FCA_AI_CONTROLS:DAT-01",
+      "UK_FCA_AI_CONTROLS:DIS-01",
+      "UK_FCA_AI_CONTROLS:INC-01",
+      "UK_FCA_AI_CONTROLS:OVR-01",
+      "UK_FCA_AI_CONTROLS:OVR-02",
+      "UK_FCA_AI_CONTROLS:RES-01",
+      "UK_FCA_AI_CONTROLS:RES-02",
+      "UK_FCA_AI_CONTROLS:TPR-01"
+    ]
+  },
+  "records": [],
+  "bundle": {
+    "schema_version": "attestation_bundle/v1",
+    "system_id": "golden-system",
+    "issued_at": "2026-11-01T09:30:00+00:00",
+    "attestations": {},
+    "excluded": {},
+    "key_id": "golden-key",
+    "signature": "AAAA"
+  },
+  "rows": []
+}

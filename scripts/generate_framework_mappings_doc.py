@@ -32,7 +32,7 @@ packs and their links to the EU AI Act, ISO/IEC 27001 and ISO/IEC 42001. This pa
 generated from the data files in `packages/core/src/opencomplai_core/data/`; do not edit
 it by hand.
 
-The tables below describe 0.16.0. Output from 0.15.0 differs: some rows,
+The tables below describe 0.18.0. Output from 0.15.0 differs: some rows,
 links and statuses here are not in 0.15.0.
 
 - **NIST AI RMF:** the EU AI Act column decides the verdict, except for an article that
@@ -166,7 +166,10 @@ def render() -> str:
                 "ISO/IEC 27001 Annex A and SOC 2 columns give control ids only, for teams"
                 " that already run one of those programmes. Checks lists the output"
                 " evaluators a row also reads and, marked probe, the file or code probes"
-                " that add supporting evidence to an attestation.",
+                " that add supporting evidence to an attestation. The CEN-CENELEC JTC 21"
+                " column names the JTC 21 work items (see the harmonised standards"
+                " catalogue) a row belongs to; it is empty until someone with the drafts'"
+                " text maps the rows.",
                 "",
             ]
             out += _table(
@@ -180,6 +183,7 @@ def render() -> str:
                     "ISO/IEC 42001",
                     "ISO/IEC 27001 Annex A",
                     "SOC 2",
+                    "CEN-CENELEC JTC 21",
                     *REVIEW_COLS,
                 ]
             )
@@ -194,6 +198,7 @@ def render() -> str:
                     f"| {_ids(checks)} | {_ids(row['eu_ai_act'])} "
                     f"| {_ids(row['nist_ai_rmf'])} | {_ids(row['iso_42001'])} "
                     f"| {_ids(row['iso_27001'])} | {_ids(row['soc2'])} "
+                    f"| {_ids(row.get('jtc21', []))} "
                     f"| {' | '.join(_review_cells(row))} |"
                 )
         else:

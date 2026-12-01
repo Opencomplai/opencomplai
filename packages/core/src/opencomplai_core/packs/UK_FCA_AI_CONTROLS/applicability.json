@@ -1,0 +1,36 @@
+{
+  "default": "applies",
+  "questions": [
+    {
+      "key": "customer_facing",
+      "text": "Does the system talk to customers or prospective customers?",
+      "false_means": "has no customer-facing use"
+    },
+    {
+      "key": "moves_money",
+      "text": "Can the system initiate, approve or influence payments, transfers, credit or trades?",
+      "false_means": "cannot move money or extend credit"
+    },
+    {
+      "key": "financial_promotions",
+      "text": "Does the system write, change or approve financial promotions?",
+      "false_means": "does not produce or approve financial promotions"
+    },
+    {
+      "key": "outsourced_ai",
+      "text": "Does a third party supply the model, platform or data the system relies on?",
+      "false_means": "uses no third-party model, platform or data"
+    },
+    {
+      "key": "important_business_service",
+      "text": "Does the system support an important business service of the firm?",
+      "false_means": "supports no important business service"
+    },
+    {
+      "key": "holds_customer_data",
+      "text": "Does the system read or store customer data?",
+      "false_means": "handles no customer data"
+    }
+  ],
+  "outcomes": []
+}

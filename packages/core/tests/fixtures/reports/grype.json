@@ -1,0 +1,1 @@
+{"matches": [{"vulnerability": {"id": "CVE-2023-0004", "severity": "High", "fix": {"versions": ["1.26.18"], "state": "fixed"}}, "artifact": {"name": "urllib3", "version": "1.26.5", "type": "python"}}], "source": {"type": "directory", "target": "."}, "distro": {}, "descriptor": {"name": "grype", "version": "0.80.0", "timestamp": "2026-11-20T09:30:00.123456Z"}}

@@ -2,22 +2,39 @@
 
 **Stop manual audits → Start shipping.**
 
-OpenComplAI brings AI compliance directly into your CI/CD pipeline, turning fragmented legal mandates into automated, machine-readable "Pre-Ship Checks." The EU AI Act is evaluated natively (a few rows still await external review of their mapping); NIST AI RMF 1.0 is derived from the same evidence.
+OpenComplAI brings AI compliance directly into your CI/CD pipeline, turning fragmented legal mandates into automated, machine-readable "Pre-Ship Checks." The EU AI Act is evaluated natively (a few rows still await external review of their mapping); NIST AI RMF 1.0 is evaluated from the same evidence, mapping pending external review.
 
-[![CI (Python)](https://github.com/Opencomplai/opencomplai/actions/workflows/ci-python.yml/badge.svg?branch=main)](https://github.com/Opencomplai/opencomplai/actions/workflows/ci-python.yml) [![CI (Node)](https://github.com/Opencomplai/opencomplai/actions/workflows/ci-node.yml/badge.svg?branch=main)](https://github.com/Opencomplai/opencomplai/actions/workflows/ci-node.yml) [![PyPI](https://img.shields.io/pypi/v/opencomplai)](https://pypi.org/project/opencomplai/) [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-OpenComplAI%20check-blue?logo=github)](https://github.com/marketplace/actions/opencomplai-check) [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE) [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/) [![Node.js 24+](https://img.shields.io/badge/node-24%2B-339933)](https://nodejs.org/) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Opencomplai/opencomplai/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Opencomplai/opencomplai)
+[![CI (Python)](https://github.com/Opencomplai/opencomplai/actions/workflows/ci-python.yml/badge.svg?branch=main)](https://github.com/Opencomplai/opencomplai/actions/workflows/ci-python.yml) [![CI (Node)](https://github.com/Opencomplai/opencomplai/actions/workflows/ci-node.yml/badge.svg?branch=main)](https://github.com/Opencomplai/opencomplai/actions/workflows/ci-node.yml) [![PyPI](https://img.shields.io/pypi/v/opencomplai)](https://pypi.org/project/opencomplai/) [![GitHub Marketplace](https://img.shields.io/badge/Marketplace-OpenComplAI%20check-blue?logo=github)](https://github.com/marketplace/actions/opencomplai-check) [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](LICENSE) [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)](https://www.python.org/) [![Node.js 24+](https://img.shields.io/badge/node-24%2B-339933)](https://nodejs.org/) [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Opencomplai/opencomplai/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Opencomplai/opencomplai) [![Good first issues](https://img.shields.io/github/issues/Opencomplai/opencomplai/good%20first%20issue?label=good%20first%20issues)](https://github.com/Opencomplai/opencomplai/labels/good%20first%20issue) [![Contributors](https://img.shields.io/github/contributors/Opencomplai/opencomplai)](https://github.com/Opencomplai/opencomplai/graphs/contributors)
 
 **Not sure whether the EU AI Act applies to your AI system?** [Try the free EU AI Act checker](https://opencomplai.com/resources/eu-ai-act-checker?utm_source=github&utm_medium=readme&utm_campaign=checker-launch): rules-based, a few minutes, not legal advice.
 
-### Demo
+## Quick Start
 
-![OpenComplAI quickstart — opencomplai scan --quick in action](assets/opencomplai-quickstart.gif)
+Get your first compliance check running in **under 15 minutes**:
 
-<video src="assets/opencomplai.mp4" controls width="100%">
-  Your browser does not support the video tag.
-</video>
+```bash
+pip install opencomplai
+```
 
-[Watch the full narrated walkthrough (MP4)](assets/opencomplai.mp4) — the GIF above is the
-30-second zero-setup scan; the MP4 is the deeper narrated tour.
+This installs the CLI, core rule engine, and SDK with a stable API contract (see
+[CHANGELOG](CHANGELOG.md) for exit-code and artifact-schema guarantees). Prefer an
+isolated install? `uv tool install opencomplai` or `pipx install opencomplai` work too.
+
+```bash
+opencomplai init --system-id my-model --intended-purpose "customer support chatbot"
+opencomplai check --scan --with-gaps
+opencomplai gaps
+```
+
+If your system may be high-risk, run the [applicability checker](docs/src/getting-started/quick-start.md#say-who-you-are-the-applicability-checker) first (`opencomplai checker --write-manifest system-manifest.json`), because `check` alone classifies only by the words in `intended_purpose`.
+
+`check --scan --with-gaps` reads your code and records each EU AI Act obligation; `gaps` prints them as Met, Partial, Missing or Unverified. Run `opencomplai recommend` for next steps, and see [Reading your result](docs/src/getting-started/quick-start.md#reading-your-result).
+
+`opencomplai scan --quick` needs no setup at all.
+
+That's the local loop. For the full path — CI gate, optional dashboard push, pre-commit
+hook, and self-hosted Docker Compose — see the
+[Deployment Journey](docs/src/getting-started/deployment-journey.md).
 
 ## Why OpenComplAI?
 
@@ -25,7 +42,22 @@ Traditional GRC tools are disconnected dashboards that create "velocity tax." We
 
 - **Prevent Non-Compliance:** Gate releases by blocking builds that violate safety rules.
 - **Automated Evidence:** `opencomplai check` writes `compliance-artifact.json` with evidence hashes for every run; it is signed only when you pass `--sign` and a local signing key exists.
-- **Frameworks Side by Side:** Assess one system against the EU AI Act and NIST AI RMF 1.0 side by side (`compliance_targets` in the manifest, or `opencomplai gaps --target EU_AI_ACT --target NIST_AI_RMF`). The EU AI Act is evaluated natively; NIST AI RMF is re-projected per subcategory from that same EU AI Act evidence, with no scanner of its own, and takes attestations where that evidence is silent (see [NIST AI RMF](docs/src/concepts/nist-ai-rmf.md)). ISO/IEC 42001 and ISO/IEC 27090 (AI security guidance) are native packs of attestation rows that read Unverified until you record an attestation under `framework_inputs` (`--target ISO_IEC_42001`, `--target ISO_IEC_27090`); see [Framework mappings](docs/src/frameworks/mappings.md) for how the three relate. Eleven more native packs work the same way: ISO/IEC 27001, SOC 2, NIS2, DORA, EBA, EIOPA, GDPR, the Cyber Resilience Act, ETSI EN 304 223, ISO/IEC 42005 and ISO/IEC 23894 (see [More framework packs](docs/src/frameworks/more-packs.md)); `gaps --map-to DORA|EBA` still adds a low-confidence citation per EU AI Act article (see [Mapped regimes](docs/src/concepts/mapped-regimes.md)). Standing line: 16 frameworks by status, evaluated: EU AI Act (5 rows: mapping not yet reviewed), NIST AI RMF 1.0 (9 rows: mapping not yet reviewed), ISO/IEC 42001:2023 AI management system (3 rows: mapping not yet reviewed), ISO/IEC 27090:2026 AI security guidance (4 rows: mapping not yet reviewed), ISO/IEC 27001:2022 information security management (118 rows: mapping not yet reviewed), SOC 2 Trust Services Criteria (not a SOC 2 report) (61 rows: mapping not yet reviewed), NIS2 Directive (EU) 2022/2555 cybersecurity measures (21 rows: mapping not yet reviewed), DORA Regulation (EU) 2022/2554 digital operational resilience (37 rows: mapping not yet reviewed), EBA Guidelines on ICT, outsourcing and loan origination (25 rows: mapping not yet reviewed), EIOPA Opinion on AI governance and risk management (8 rows: mapping not yet reviewed), GDPR Regulation (EU) 2016/679, duties relevant to AI systems (21 rows: mapping not yet reviewed), Cyber Resilience Act Regulation (EU) 2024/2847 (63 rows: mapping not yet reviewed), ETSI EN 304 223 baseline cyber security for AI (72 rows: mapping not yet reviewed), ISO/IEC 42005:2025 AI system impact assessment (20 rows: mapping not yet reviewed), ISO/IEC 23894:2023 AI risk management guidance (23 rows: mapping not yet reviewed); beta: UK agentic AI controls (FCA-aligned) (8 rows: mapping not yet reviewed). See [Frameworks](docs/src/frameworks/index.md).
+- **Frameworks Side by Side:** Assess one system against the EU AI Act and NIST AI RMF 1.0 side by side (`opencomplai gaps --target EU_AI_ACT --target NIST_AI_RMF`). The EU AI Act is evaluated natively; NIST AI RMF is re-projected from that same evidence; ISO/IEC 42001 and ISO/IEC 27090 are checked from evidence where the scan or a repository document supports it and read Unverified until you record an attestation, and further packs are evaluated or in beta. Every mapping is pending external review. The status of each framework is in [Frameworks](docs/src/frameworks/index.md) and [below](#frameworks).
+
+**Get involved:** [Roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Discussions](https://github.com/Opencomplai/opencomplai/discussions)
+
+## Demo
+
+![OpenComplAI quickstart — opencomplai scan --quick in action](assets/opencomplai-quickstart.gif)
+
+![OpenComplAI in 22 seconds: install, check, and the pass, fail and block exit codes](assets/opencomplai-launch.gif)
+
+<video src="assets/opencomplai.mp4" controls width="100%">
+  Your browser does not support the video tag.
+</video>
+
+[Watch the full narrated walkthrough (MP4)](assets/opencomplai.mp4) — the first GIF above is the
+30-second zero-setup scan; the MP4 is the deeper narrated tour.
 
 ## Who it is for
 
@@ -50,31 +82,17 @@ See [Works alongside other tools](docs/src/guides/works-alongside.md).
   `opencomplai-cli`, so a single `pip install opencomplai` pulls in the whole stack (rule
   engine, CLI, and SDK) in one go.
 
-## Quick Start
-
-Get your first compliance check running in **under 15 minutes**:
-
-```bash
-pip install opencomplai
-```
-
-This installs the CLI, core rule engine, and SDK with a stable API contract (see
-[CHANGELOG](CHANGELOG.md) for exit-code and artifact-schema guarantees).
-
-```bash
-opencomplai init --system-id my-model --intended-purpose "customer support chatbot"
-opencomplai check
-```
-
-That's the local loop. For the full path — CI gate, optional dashboard push, pre-commit
-hook, and self-hosted Docker Compose — see the
-[Deployment Journey](docs/src/getting-started/deployment-journey.md).
+## Scan configuration
 
 `opencomplai scan` inventories files via a repo-root `.ocignore` (not `.gitignore`),
 bootstrapped once from `.gitignore` on first scan unless you pass
 `--no-ocignore-bootstrap`. `opencomplai check --scan` bootstraps and uses it the same
 way; plain `opencomplai check` never touches it. See
 [`.ocignore` scan configuration](https://docs.opencomplai.com/getting-started/scanner/#ocignore).
+
+## Frameworks
+
+Assess one system against the EU AI Act and NIST AI RMF 1.0 side by side (`compliance_targets` in the manifest, or `opencomplai gaps --target EU_AI_ACT --target NIST_AI_RMF`). The EU AI Act is evaluated natively; NIST AI RMF is re-projected per subcategory from that same EU AI Act evidence, with no scanner of its own, and takes attestations where that evidence is silent (see [NIST AI RMF](docs/src/concepts/nist-ai-rmf.md)). ISO/IEC 42001 and ISO/IEC 27090 (AI security guidance) are evaluated packs, mapping pending external review: a row is checked from evidence where the scan or a repository document supports it, and reads Unverified until you record an attestation under `framework_inputs` where it does not (`--target ISO_IEC_42001`, `--target ISO_IEC_27090`); see [Framework mappings](docs/src/frameworks/mappings.md) for how the three relate. Eleven more native packs are evaluated the same way, mapping pending external review: ISO/IEC 27001, SOC 2, NIS2, DORA, EBA, EIOPA, GDPR, the Cyber Resilience Act, ETSI EN 304 223, ISO/IEC 42005 and ISO/IEC 23894 (see [More framework packs](docs/src/frameworks/more-packs.md)); `gaps --map-to DORA|EBA` still adds a low-confidence citation per EU AI Act article (see [Mapped regimes](docs/src/concepts/mapped-regimes.md)). Standing line: 24 frameworks by status, evaluated, mapping pending external review: EU AI Act (5 rows: mapping not yet reviewed), NIST AI RMF 1.0 (9 rows: mapping not yet reviewed), ISO/IEC 42001:2023 AI management system (3 rows: mapping not yet reviewed), ISO/IEC 27090:2026 AI security guidance (4 rows: mapping not yet reviewed), ISO/IEC 27001:2022 information security management (118 rows: mapping not yet reviewed), SOC 2 Trust Services Criteria (not a SOC 2 report) (61 rows: mapping not yet reviewed), NIS2 Directive (EU) 2022/2555 cybersecurity measures (21 rows: mapping not yet reviewed), DORA Regulation (EU) 2022/2554 digital operational resilience (37 rows: mapping not yet reviewed), EBA Guidelines on ICT, outsourcing and loan origination (25 rows: mapping not yet reviewed), EIOPA Opinion on AI governance and risk management (8 rows: mapping not yet reviewed), GDPR Regulation (EU) 2016/679, duties relevant to AI systems (21 rows: mapping not yet reviewed), Cyber Resilience Act Regulation (EU) 2024/2847 (63 rows: mapping not yet reviewed), ETSI EN 304 223 baseline cyber security for AI (72 rows: mapping not yet reviewed), ISO/IEC 42005:2025 AI system impact assessment (20 rows: mapping not yet reviewed), ISO/IEC 23894:2023 AI risk management guidance (23 rows: mapping not yet reviewed); beta: UK agentic AI controls (FCA-aligned) (8 rows: mapping not yet reviewed), OWASP Top 10 for LLM Applications (2025) (10 rows: mapping not yet reviewed), OWASP Top 10 for Agentic Applications (2026) (10 rows: mapping not yet reviewed), Colorado ADMT Act (SB 26-189, C.R.S. 6-1-1701 to 6-1-1709) (10 rows: mapping not yet reviewed), NYC Local Law 144 of 2021, automated employment decision tools (8 rows: mapping not yet reviewed), California CCPA regulations on ADMT and risk assessments (CPPA) (9 rows: mapping not yet reviewed), ISO/IEC 27701:2025 privacy information management, controls relevant to AI systems (44 rows: mapping not yet reviewed), California CCPA as amended by the CPRA, business duties relevant to AI systems (22 rows: mapping not yet reviewed), UK FCA AI control library, twelve control domains (20 rows: mapping not yet reviewed). See [Frameworks](docs/src/frameworks/index.md).
 
 ## Community & Feedback
 
@@ -200,7 +218,9 @@ the process for approving future AI dependencies.
 
 ## Licence
 
-Opencomplai Community Edition is licensed under the GNU Affero General Public Licence v3.0
-(AGPL-3.0) — see [LICENSE](LICENSE). For use cases that the AGPL does not fit, a commercial
+Copyright (C) OpencomplAI Ltd, a company registered in England and Wales (company number
+17546179), the licensor of Opencomplai. Opencomplai Community Edition is licensed under the
+GNU Affero General Public Licence v3.0 (AGPL-3.0) — see [LICENSE](LICENSE) and
+[NOTICE](NOTICE). For use cases that the AGPL does not fit, a commercial
 licence is available as part of the Enterprise Edition; contact us via
 [opencomplai.com](https://opencomplai.com).

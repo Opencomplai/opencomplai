@@ -48,7 +48,15 @@ Each of these rows is stored with:
   classified)
 
 An incident with no class has no deadline. The first `authority` notification decides whether the deadline
-was met.
+was met. The states are `no_clock`, `met`, `notified_late`, `open` (clock running), `due_soon` (within 24 hours of the
+deadline) and `overdue`.
+
+## Who to notify
+
+The manifest's optional `incident_contacts` lists the parties to tell. Each entry is `{kind, party, contact}`,
+with `kind` one of `authority`, `deployer`, `importer` or `distributor`, a required `party` and an optional
+`contact`. `incident` shows the contacts that have no notification recorded yet. A contact that does not parse is
+ignored with a warning. See [Manifest fields](../reference/manifest-fields.md#incident_contacts).
 
 ## No scheduler
 

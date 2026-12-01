@@ -128,3 +128,8 @@ class ScanConfig:
     cache_dir: Path | None = None
     use_cache: bool = True
     framework_detectors: bool = False  # opt-in: AST framework-object detection (1.4)
+    # Opt-in unapproved-AI-endpoint check: None is off; a set (possibly empty)
+    # is the providers approved for public API use. `self_hosted_ai_providers`
+    # (providers the manifest declares self_hosted) also approve their SDK imports.
+    approved_ai_providers: frozenset[str] | None = None
+    self_hosted_ai_providers: frozenset[str] = frozenset()

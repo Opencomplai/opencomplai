@@ -46,6 +46,13 @@ command then prints the framework outcome, if the pack has one, and the number o
 requirements that are out of scope with a reason for each. With `--output json` it prints
 `framework`, `outcome`, `reason`, `scope` and `scoped_out`.
 
+From 0.18.0, when the manifest makes an answer evident that you have not given, the command also prints it as a
+suggestion (`suggestions` in the JSON output) with the rows it would take out. A suggestion is
+not written to the manifest and no row leaves the report because of it; confirm it by running the
+command with that `--answer`. An answer you gave is never suggested over. Today the only suggestion
+is `trains_models=no`, when every model in `agent_inventory` is declared with
+`hosting: third_party_api` and the manifest describes no training data.
+
 ## Next step
 
 Run [gaps](gaps.md) to see the report without the rows the answers took out.

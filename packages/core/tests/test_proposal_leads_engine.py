@@ -265,16 +265,16 @@ _CLASSIFIED = [
 ]
 
 # Figures recorded for the 46-program training set on the intent path:
-# area -> (tp, fp, fn).
+# area -> (tp, fp, fn). Re-pinned when a bare predict_proba stopped proposing area 5.
 _INTENT_PINS = {
     1: (4, 0, 0),
     2: (1, 0, 2),
     3: (4, 0, 0),
     4: (3, 0, 1),
-    5: (5, 8, 0),
+    5: (5, 0, 0),
     6: (2, 0, 1),
     7: (1, 0, 2),
-    8: (2, 0, 1),
+    8: (3, 0, 0),
 }
 
 

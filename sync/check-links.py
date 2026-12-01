@@ -28,6 +28,10 @@ def check_internal_links():
         except Exception:
             continue
 
+        # Inline code is not a link: `ctx.tools[name](**args)` looks like one.
+        # Keep a placeholder so [`code`](path) links are still checked.
+        content = re.sub(r"`[^`\n]+`", "`code`", content)
+
         # Find all markdown links: [text](path)
         links = re.findall(r"\[([^\]]+)\]\(([^)]+)\)", content)
 

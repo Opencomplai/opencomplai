@@ -22,6 +22,7 @@ from opencomplai_core.models import (
     ScoreBreakdown,
 )
 from opencomplai_core.scanner._hashing import report_hash as compute_report_hash
+from opencomplai_core.scanner.ai_endpoint_policy import find_unapproved_ai_endpoints
 from opencomplai_core.scanner.cache import (
     FeatureCache,
     config_hash_from_dict,
@@ -765,6 +766,12 @@ def run_scan(
         generated_at=datetime.now(UTC).isoformat(),
         report_hash="",
         eu_ai_scan=eu_ai_scan,
+        # Opt-in and outside report_hash: a scan without the policy is unchanged.
+        unapproved_ai_endpoints=None
+        if config.approved_ai_providers is None
+        else find_unapproved_ai_endpoints(
+            features, config.approved_ai_providers, config.self_hosted_ai_providers
+        ),
         source_tree_sha256=tree,
         source_tree_sha256_legacy=tree_legacy,
     )

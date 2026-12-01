@@ -6,13 +6,14 @@
 
 ## Overview
 
-Opencomplai emits OpenTelemetry (OTel) traces and Prometheus metrics from every service. The Docker Compose stack bundles a full observability pipeline:
+The Docker Compose stack bundles a monitoring pipeline. Every service exposes Prometheus metrics, and Prometheus scrapes them directly:
 
 | Component | Role |
 |---|---|
-| `otel-collector` | Receives OTLP from all services; exports metrics to Prometheus |
-| `prometheus` | Stores time-series metrics; scraped by Grafana |
-| `grafana` | Visualises metrics; hosts the Opencomplai compliance health dashboard |
+| `prometheus` | Scrapes `/metrics` from `risk-engine`, `evidence-vault`, `doc-generator` and `egress-proxy`, and `gateway-api` on port 9464. |
+| `grafana` | Reads from Prometheus and hosts the provisioned `Opencomplai — Compliance Health` dashboard. |
+| `otel-collector` | Receives OTLP on ports 4317 and 4318. It writes traces to its own log and exposes metrics on port 8889, which Prometheus does not scrape. Nothing sends it data until you point a service at it (see [Environment Variables](#environment-variables)). |
+| `falco` | Runtime security monitoring of the containers (privileged). |
 
 ---
 
@@ -30,17 +31,13 @@ The Python services write logs to standard output as one JSON object per line. E
 
 ## Quick Start
 
-1. Copy the env template and enable OTel:
-
-   ```bash
-   cp infra/compose/.env.example infra/compose/.env
-   # OTEL_EXPORTER_OTLP_ENDPOINT and OTEL_SERVICE_NAME are enabled by default
-   ```
+1. Create `infra/compose/.env` and set the required secrets, as in the
+   [Deployment Quickstart](quickstart.md#clone-and-configure).
 
 2. Start the stack:
 
    ```bash
-   docker compose -f infra/compose/docker-compose.yml up -d
+   docker compose -f infra/compose/docker-compose.yml up --build -d
    ```
 
 3. Open Grafana at `http://localhost:3001`. Anonymous Viewer access is on, so no login is
@@ -53,13 +50,20 @@ The Python services write logs to standard output as one JSON object per line. E
 
 | Variable | Default | Description |
 |---|---|---|
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | `http://otel-collector:4317` | gRPC OTLP endpoint for trace/metric export |
-| `OTEL_SERVICE_NAME` | `opencomplai` | Service name tag on all telemetry |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | *(unset)* | gRPC OTLP endpoint the Python services send traces to, for example `http://otel-collector:4317`. Only effective once it is added to a service's `environment:` in `docker-compose.yml` (see below). |
+| `OTEL_SERVICE_NAME` | the service's own name | Service name on logs and telemetry. The compose file sets it for `gateway-api` only; the others default to `risk-engine`, `evidence-vault`, `doc-generator` and `egress-proxy`. |
 | `OBSERVABILITY_BIND_ADDR` | `127.0.0.1` | Host address the Prometheus and Grafana ports are published on. Loopback by default; `0.0.0.0` publishes on every IPv4 interface and `::` is the IPv6 equivalent (see [Network exposure](#network-exposure)) |
 | `PROMETHEUS_HOST_PORT` | `9090` | Host port for Prometheus UI |
 | `GRAFANA_HOST_PORT` | `3001` | Host port for Grafana UI |
 
-Leave `OTEL_EXPORTER_OTLP_ENDPOINT` unset to disable trace export. Prometheus metrics are always exposed via each service's `/metrics` endpoint regardless.
+`infra/compose/.env.example` contains an `OTEL_EXPORTER_OTLP_ENDPOINT` line, but Compose uses `.env` only to fill in `${VAR}` references, and `docker-compose.yml` does not pass this variable to any service. Setting it in `.env` therefore changes nothing. To export traces, add it under the `environment:` of each Python service you want traced, then recreate the containers:
+
+```yaml
+    environment:
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+```
+
+The collector writes the traces it receives to its own log (`docker compose logs otel-collector`). Prometheus metrics do not depend on any of this: they are always exposed at each service's `/metrics` endpoint.
 
 ### Network exposure
 
@@ -89,20 +93,27 @@ and recreate the containers. The setting covers both ports.
 
 ---
 
-## Instrumented Events
+## Metrics
 
-All services emit the following canonical events (PRD Section 11.1):
+Each service counts a few events and exposes them at `/metrics`. A counter appears in the output
+once it exists, and some only after their first event.
 
-| Event | Metric Counter | Meaning |
-|---|---|---|
-| `compliance_check_started` | `opencomplai_compliance_check_started_total` | A compliance scan was initiated |
-| `compliance_check_completed` | `opencomplai_compliance_check_completed_total` | A compliance scan finished (with `status` label) |
-| `trap_detected` | `opencomplai_trap_detected_total` | Substantial modification trap fired |
-| `override_submitted` | `opencomplai_override_submitted_total` | Break-glass / HITL override submitted |
-| `verification_failed` | `opencomplai_verification_failed_total` | Claim verification or auth failure |
-| `dossier_generated` | `opencomplai_dossier_generated_total` | Annex IV dossier produced |
-| `egress_blocked` | `opencomplai_egress_blocked_total` | Outbound request blocked by egress-proxy |
-| `badge_issued` | `opencomplai_badge_issued_total` | Compliance badge issued |
+| Metric | Service | Labels | Counts |
+|---|---|---|---|
+| `opencomplai_trap_detected_total` | risk-engine | `system_id` | Substantial-modification traps found by `POST /v1/risk/classify`. |
+| `opencomplai_override_submitted_total` | risk-engine | `decision` | Human overrides accepted. |
+| `opencomplai_hitl_audit_failures_total` | risk-engine | none | Human-review actions refused because the ledger write failed. |
+| `opencomplai_evals_failed_total` | risk-engine | `category` | Pipeline evaluators that failed. |
+| `opencomplai_compliance_check_completed_total` | evidence-vault | `status`, `system_id` | Status artifacts recorded with `POST /v1/pro/ingest/status-artifact`. |
+| `opencomplai_first_scan_completed_total` | evidence-vault | `system_id` | First scans recorded for a system. |
+| `opencomplai_badge_issued_total` | evidence-vault | `system_id` | Badges issued. |
+| `opencomplai_dossier_indexed_total` | evidence-vault | `system_id` | Dossiers added to the index. |
+| `opencomplai_dossier_generated_total` | doc-generator | `system_id` | Annex IV dossiers generated. |
+| `opencomplai_egress_blocked_total` | egress-proxy | `destination` | Outbound requests refused by the allowlist. |
+
+The canonical ledger event names, such as `compliance_check_started` and `trap_detected`, are
+events in the evidence ledger, not metrics; read them with the
+[evidence endpoints](../api/rest-api.md#post-v1evidenceevents).
 
 ---
 
@@ -110,14 +121,16 @@ All services emit the following canonical events (PRD Section 11.1):
 
 The provisioned `Opencomplai — Compliance Health` dashboard includes:
 
-- **Time to first scan (P95 ms)** — latency gauge
-- **Control pass rate** — percentage of scans that pass all controls
-- **Trap detection frequency** — rate of `trap_detected` events by system
-- **Override rate** — rate of `override_submitted` events
-- **Egress blocked events** — total `EGRESS_BLOCKED` count (red alert threshold: ≥10)
-- **BREAK_GLASS_ACTIVATED count** — total override activations (red alert threshold: ≥1)
-- **Audit Events Rate** — rate of audit events entering the ledger
-- **Auth Failure Rate** — rate of verification/auth failures (brute-force indicator)
+- **Control pass rate** — share of recorded status artifacts whose `status` is `pass`
+- **Trap detection frequency** — rate of `opencomplai_trap_detected_total` by system
+- **Override rate** — rate of `opencomplai_override_submitted_total`
+- **Egress blocked events** and **EGRESS_BLOCKED count** — total `opencomplai_egress_blocked_total`
+- **BREAK_GLASS_ACTIVATED count** — total `opencomplai_override_submitted_total`
+- **First scans completed**, **Dossiers generated** and **Badges issued** — totals of the matching counters
+- **Audit Events Rate** — rate of `opencomplai_compliance_check_completed_total`
+
+Two panels read series that no service exports in this release and stay empty (`No data`):
+**Time to first scan — P95 (ms)** and **Auth Failure Rate**. Do not build an alert on them.
 
 ---
 
@@ -143,7 +156,7 @@ backend on every request.
 {
   "status": "degraded",
   "service": "gateway-api",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "checked_at": "2026-07-30T20:35:00Z",
   "services": {
     "risk-engine":    { "status": "ok", "latency_ms": 12 },
@@ -194,10 +207,10 @@ For production deployments, configure alert routing in Grafana or your SIEM:
 
 | Alert | Threshold | Response |
 |---|---|---|
-| `EGRESS_BLOCKED` ≥ 10 in 5 min | High | Investigate potential exfiltration |
-| `BREAK_GLASS_ACTIVATED` ≥ 1 | Critical | Verify HITL approval exists |
-| Auth failures > 5/min | High | Potential brute-force — review source IP |
-| Compliance check error rate > 5% | Medium | Service degradation — check service health |
+| `opencomplai_egress_blocked_total` rises by 10 or more in 5 min | High | Investigate potential exfiltration |
+| `opencomplai_override_submitted_total` rises by 1 or more | Critical | Verify HITL approval exists |
+| Gateway answers `401` or `429` more than 5 times a minute | High | Potential brute-force — review source IP. Count them in the gateway log or at your load balancer; no metric exists for this. |
+| `GET /v1/status?strict=1` returns `503` | Medium | Service degradation — check service health |
 
 ---
 
@@ -205,8 +218,8 @@ For production deployments, configure alert routing in Grafana or your SIEM:
 
 In air-gapped environments where OTel export is not possible:
 
-1. Leave `OTEL_EXPORTER_OTLP_ENDPOINT` unset.
+1. Leave `OTEL_EXPORTER_OTLP_ENDPOINT` unset, which is the default.
 2. Prometheus still scrapes each service's `/metrics` endpoint directly.
-3. Traces are emitted locally but not forwarded to the collector.
+3. No traces leave the service.
 
 See [Air-Gap Deployment](airgap.md) for full configuration.

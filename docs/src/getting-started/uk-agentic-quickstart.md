@@ -1,10 +1,3 @@
-<!--
-DRAFT 0.1 · 27 Nov 2026 · Docs & DevRel
-Target path in the enterprise repo: docs/src/getting-started/uk-agentic-quickstart.md
-Deliverable 5 ("quickstart.md"). Commands use the existing 0.16.0 CLI surface plus the planned UK_AGENTIC key.
-Not runnable until 0.17.0 exists. Every TBD marker is in OPEN-QUESTIONS.md.
--->
-
 # Quick start: UK agentic checks (beta)
 
 Run the eight UK agentic checks on your own agents in about ten minutes. The pack reports what your manifest
@@ -13,23 +6,14 @@ review.
 
 ## 1. Install
 
-Provisional (D3): open-source path, 0.17.0 targeted for Fri 11 Dec 2026.
-
 ```bash
-pip install --upgrade "opencomplai==0.17.0"
+pip install --upgrade "opencomplai==0.18.0"
 opencomplai --version
 ```
 
-!!! note "Provisional (D3): enterprise-only variant"
-    This page is written for the open-source path (working default D3). If `UK_AGENTIC` ships in the enterprise
-    edition only, the public `opencomplai` package will not include the pack, the demo will not be in the public
-    repository, and the install line is the enterprise distribution's. <!-- TBD: enterprise install line and demo location if D3 = enterprise-only; coordinator + Python Engineer -->
-    <!-- Replacement text for D3 = enterprise-only: agentic-docs/not-for-repo/variants/d3-enterprise-only.md (not in repo) -->
-
-
 ## 2. Try the demo first
 
-Provisional (D3): the demo is in the public repository.
+The demo is in the public repository.
 
 ```bash
 git clone https://github.com/Opencomplai/opencomplai.git
@@ -54,7 +38,6 @@ UK_AGENTIC (beta) gate: passed (fail_on missing)
   UKA-07  PASS  Model provider fallback [warn-only]
   UKA-08  N/A   Approval references for approval-gated tools [warn-only]
 ```
-<!-- Real capture: pe-handoff/uk-agentic-samples (feat/uk-agentic-pack 28392465, captured at 01cb2e3f, 0.17.0 wheels) -->
 
 The demo agent's `refund_customer` tool has no `action_class`, no approval gate and no limit, so UKA-01 shows a
 warning. UKA-01 is warn-only in the beta, so the run still exits 0. The only change in `after/` is the UKA-01 fix:
@@ -63,8 +46,7 @@ clears the warning. In `after/`, UKA-01 reads `PASS`, and so does UKA-08 (the to
 logged actions carry an approval reference); the other lines are unchanged. `N/A` means nothing is in scope for that
 check. `PASS` means *declared, not verified*.
 
-`--gate UK_AGENTIC` adds `UK_AGENTIC` as a target by itself, so the demo needs no `compliance_targets` entry
-(provisional until the code lands).
+`--gate UK_AGENTIC` adds `UK_AGENTIC` as a target by itself, so the demo needs no `compliance_targets` entry.
 
 ## 3. Describe your agents
 
@@ -80,7 +62,7 @@ your agents need:
 
 Field details: [UK agentic manifest fields](../reference/uk-agentic-manifest-fields.md).
 
-All the new fields are optional (provisional until the code lands). You do not need to add `UK_AGENTIC` to
+All the new fields are optional. You do not need to add `UK_AGENTIC` to
 `compliance_targets` when you gate on it: `--gate UK_AGENTIC` adds it. To see UKA rows without a gate, add it to
 `compliance_targets` or pass `--target` (which replaces the manifest's targets, so list `EU_AI_ACT` too).
 
@@ -107,12 +89,25 @@ gate:
   fail_on: missing
 ```
 
+Then run the check with `--scan` and `--with-gaps`, in the GitHub Action or any CI:
+
+```yaml
+- uses: Opencomplai/opencomplai-action@v1
+  with:
+    manifest: system-manifest.json
+    with-gaps: "true"
+    args: --scan
+```
+
+or `opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci`. The gate reads
+`opencomplai.yaml`; `--scan` runs the code scan that UKA-03 uses, and `--scan-mode` only sets the exit-code policy.
+
 Keep the default `fail_on: missing` (recommended). With `partial`, a fail-capable check (UKA-02 to UKA-05) that
 shows WARN also fails the build; a check showing PASS never fails, at any level (PASS means declared, not verified). UKA-01
 (in the beta) and UKA-06 to UKA-08 never fail the gate.
 
-In the beta only UKA-02 to UKA-05 can fail the build. UKA-01, 06, 07 and 08 are warn only (provisional, awaiting
-Haytham); UKA-01 may be promoted later for classified money tools. UK waivers are GA only: in the beta an `excluded` entry for
+In the beta only UKA-02 to UKA-05 can fail the build. UKA-01, 06, 07 and 08 are warn only; UKA-01 may be promoted
+later for classified money tools. UK waivers are GA only: in the beta an `excluded` entry for
 a UK check is rejected when the manifest loads (exit 2).
 
 ## 6. Show your customers
@@ -121,8 +116,8 @@ a UK check is rejected when the manifest loads (exit 2).
 opencomplai agents report --profile uk --format markdown --output agents-uk.md
 ```
 
-Provisional until the code lands. `--profile uk` prints a one-page summary of each agent's autonomy, tools,
-limits, stop control, disclosures, owners and UKA results, for your customer's accountable executive. Formats are `markdown` and `json`; PDF is not in 0.17.0. Without
+`--profile uk` prints a one-page summary of each agent's autonomy, tools,
+limits, stop control, disclosures, owners and UKA results, for your customer's accountable executive. Formats are `markdown` and `json`; PDF is not in 0.17.0 or 0.18.0. Without
 `--scan-report`, UKA-03 in the report carries the warning `scan_not_run`.
 
 ## Next

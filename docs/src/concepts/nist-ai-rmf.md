@@ -3,7 +3,7 @@
 `NIST_AI_RMF` is the AI Risk Management Framework 1.0 (NIST AI 100-1) as a pack in
 Opencomplai. It is a **hybrid** target: most verdicts are re-projected from evidence
 Opencomplai already gathers for the EU AI Act, and where that evidence holds nothing for a
-subcategory, the provider's attestation stands in. The pack's status is `evaluated`, set by
+subcategory, the provider's attestation stands in. The pack's status is `evaluated`, mapping pending external review, set by
 the parity check (`tools/packs/parity_check.py`), not typed by hand. The framework is
 voluntary and nothing here is a certification.
 
@@ -114,10 +114,19 @@ One row per subcategory, generated from `requirements.json` by
 
 ## Scaffolds
 
-`opencomplai scaffold` writes one document for this pack: `AI_RMF_PROFILE.md`, an AI RMF
-profile. Its sections hold `_fill in_` text until you replace it, and an unfilled scaffold is
-not evidence: the probe `nist_ai_rmf.profile` counts the file only once the placeholders are
-gone.
+`opencomplai scaffold NIST_AI_RMF` writes four documents (`--list` shows them without writing):
+
+| Id | File |
+|---|---|
+| `ai_rmf_profile` | `AI_RMF_PROFILE.md`, an AI RMF profile |
+| `risk_register` | `docs/risk-register.md` |
+| `deployer_instructions` | `docs/instructions-for-use.md` |
+| `human_oversight` | `docs/human_oversight.md` |
+
+Their sections hold `_fill in_` text until you replace it, and an unfilled scaffold is
+not evidence: the probe `nist_ai_rmf.profile` counts `AI_RMF_PROFILE.md` only once the placeholders are
+gone. The other three are the files the EU AI Act probes for Art. 9, 13 and 14 look for, so filling them
+also moves those EU rows, and through them the NIST rows that read them.
 
 ## Timeline (none)
 
@@ -126,8 +135,11 @@ This pack has no timeline: a voluntary framework without legal dates.
 ## Gate in CI
 
 ```sh
-opencomplai check --target NIST_AI_RMF --gate NIST_AI_RMF --gate-fail-on missing --repo-root .
+opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci --target NIST_AI_RMF --gate NIST_AI_RMF --gate-fail-on missing --repo-root .
 ```
+
+`--with-gaps` builds the report the gate reads and `--scan` adds the code evidence behind it. `--scan-mode ci`
+only sets the exit-code policy.
 
 The command exits `1` when a row reads `Missing`. A row that reads `Unverified` does not fail
 it unless you set `--gate-fail-on unverified`. See
@@ -276,8 +288,10 @@ Then `gaps` prints the EU AI Act table and a NIST AI RMF requirement table, and
 (`frameworks` / `framework_reports`) next to `nist_rmf_report`. Its rows have ids
 prefixed `NIST_AI_RMF:`, source `crosswalk` (or `attestation` for an attested row), and
 `derived_from: "EU_AI_ACT"`. Any requirement can be excluded with a reason under
-`framework_inputs.NIST_AI_RMF.excluded`. Being derived, NIST AI RMF adds no controls
-and no `recommend` files. It gates `check` only if you opt in (see
+`framework_inputs.NIST_AI_RMF.excluded`. NIST AI RMF is a hybrid pack: its 72 requirements are in the
+control catalog, and `recommend` has an outcome template for each Govern, Map, Measure and Manage row it can
+write one for. It writes them for rows that read `Missing` or `Partial`; because a low-confidence link caps at
+`Unverified`, few rows qualify. It gates `check` only if you opt in (see
 [Gating other frameworks](../cli/check.md#gating-other-frameworks)).
 
 ### Honesty guarantees
@@ -323,7 +337,7 @@ tables before treating it as durable reference material.
 | RMF 1.0 subcategories and their mapping | `packages/core/src/opencomplai_core/data/nist_ai_rmf_subcategories.json` |
 | Loader | `packages/core/src/opencomplai_core/nist_ai_rmf_subcategories.py` |
 | Re-projection and attestations | `packages/core/src/opencomplai_core/nist_rmf_report.py` |
-| Registry entry (derived pack) | `packages/core/src/opencomplai_core/frameworks.py` |
+| Registry entry (hybrid pack: `packs/NIST_AI_RMF/pack.json`, caveat "own evidence plus EU AI Act evidence, not a certification") | `packages/core/src/opencomplai_core/frameworks.py` |
 | EU AI Act `Mapped` column summary | `packages/core/src/opencomplai_core/data/framework_crosswalk.json` |
 | CLI surface | `opencomplai gaps --target NIST_AI_RMF`, `opencomplai check --with-gaps` |
 

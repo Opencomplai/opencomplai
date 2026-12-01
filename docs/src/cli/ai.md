@@ -109,3 +109,4 @@ downloaded" line.
 ## See also
 
 - [scan](scan.md): `scan --ai-intent` uses the model chosen here.
+- [Air-gap deployment](../deployment/airgap.md#ai-plugin-pre-staged-models): staging a GGUF model by hand where there is no internet.

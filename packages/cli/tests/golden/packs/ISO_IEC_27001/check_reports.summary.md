@@ -23,35 +23,35 @@
 | ISO_IEC_27001:Clause 9.2 | Internal audit | missing | internal_audit_report |
 | ISO_IEC_27001:Clause 9.3 | Management review | missing | management_review_minutes |
 | ISO_IEC_27001:Clause 10.2 | Nonconformity and corrective action | missing | corrective_action_log |
-| ISO_IEC_27001:A.5.1 | Policies for information security | missing | policy_information_security |
-| ISO_IEC_27001:A.5.9 | Inventory of information and other associated assets | missing | iso_iec_27001.asset_inventory |
-| ISO_IEC_27001:A.5.10 | Acceptable use of information and other associated assets | missing | policy_acceptable_use |
-| ISO_IEC_27001:A.5.15 | Access control | missing | policy_access_control |
-| ISO_IEC_27001:A.5.19 | Information security in supplier relationships | missing | policy_supplier |
-| ISO_IEC_27001:A.5.20 | Addressing information security within supplier agreements | missing | contract_checklist |
-| ISO_IEC_27001:A.5.21 | Managing information security in the ICT supply chain | missing | ai_supply_chain_pins |
-| ISO_IEC_27001:A.5.22 | Monitoring, review and change management of supplier services | missing | vendor_register |
-| ISO_IEC_27001:A.5.23 | Information security for use of cloud services | missing | exit_plan |
-| ISO_IEC_27001:A.5.24 | Information security incident management planning and preparation | missing | incident_response_plan |
-| ISO_IEC_27001:A.5.26 | Response to information security incidents | missing | incident_response_plan |
-| ISO_IEC_27001:A.5.27 | Learning from information security incidents | missing | corrective_action_log |
-| ISO_IEC_27001:A.5.29 | Information security during disruption | missing | continuity_plan |
-| ISO_IEC_27001:A.5.30 | ICT readiness for business continuity | missing | continuity_plan |
-| ISO_IEC_27001:A.5.34 | Privacy and protection of PII | missing | record_of_processing |
-| ISO_IEC_27001:A.5.35 | Independent review of information security | missing | internal_audit_report |
-| ISO_IEC_27001:A.5.37 | Documented operating procedures | missing | iso_iec_27001.operating_procedures |
-| ISO_IEC_27001:A.6.3 | Information security awareness, education and training | missing | competence_training_record |
-| ISO_IEC_27001:A.6.8 | Information security event reporting | missing | incident_response_plan |
-| ISO_IEC_27001:A.8.4 | Access to source code | missing | code_review_rules |
-| ISO_IEC_27001:A.8.8 | Management of technical vulnerabilities | missing | vulnerability_handling_policy |
-| ISO_IEC_27001:A.8.9 | Configuration management | missing | iac_definitions |
-| ISO_IEC_27001:A.8.12 | Data leakage prevention | missing | secret_scanning_config |
-| ISO_IEC_27001:A.8.13 | Information backup | missing | policy_backup |
-| ISO_IEC_27001:A.8.15 | Logging | missing | event_log_evidence |
-| ISO_IEC_27001:A.8.16 | Monitoring activities | missing | event_log_evidence |
-| ISO_IEC_27001:A.8.24 | Use of cryptography | missing | policy_cryptography |
-| ISO_IEC_27001:A.8.25 | Secure development life cycle | missing | ci_test_workflow |
-| ISO_IEC_27001:A.8.28 | Secure coding | missing | sast_config |
-| ISO_IEC_27001:A.8.29 | Security testing in development and acceptance | missing | ci_test_workflow |
-| ISO_IEC_27001:A.8.31 | Separation of development, test and production environments | missing | iac_definitions |
-| ISO_IEC_27001:A.8.32 | Change management | missing | policy_change_management |
+| ISO_IEC_27001:A.5.1 | Security policy set | missing | policy_information_security |
+| ISO_IEC_27001:A.5.9 | Asset inventory | missing | iso_iec_27001.asset_inventory |
+| ISO_IEC_27001:A.5.10 | Rules for using assets | missing | policy_acceptable_use |
+| ISO_IEC_27001:A.5.15 | Access rules | missing | policy_access_control |
+| ISO_IEC_27001:A.5.19 | Security in supplier relationships | missing | policy_supplier |
+| ISO_IEC_27001:A.5.20 | Security terms in supplier contracts | missing | contract_checklist |
+| ISO_IEC_27001:A.5.21 | Security across the technology supply chain | missing | ai_supply_chain_pins |
+| ISO_IEC_27001:A.5.22 | Supplier service oversight and change control | missing | vendor_register |
+| ISO_IEC_27001:A.5.23 | Security when using cloud services | missing | exit_plan |
+| ISO_IEC_27001:A.5.24 | Incident handling plan and readiness | missing | incident_response_plan |
+| ISO_IEC_27001:A.5.26 | Incident response actions | missing | incident_response_plan |
+| ISO_IEC_27001:A.5.27 | Lessons from security incidents | missing | corrective_action_log |
+| ISO_IEC_27001:A.5.29 | Keeping security up during disruption | missing | continuity_plan |
+| ISO_IEC_27001:A.5.30 | Technology readiness for continuity | missing | continuity_plan |
+| ISO_IEC_27001:A.5.34 | Personal data privacy protection | missing | record_of_processing |
+| ISO_IEC_27001:A.5.35 | Outside review of the security programme | missing | internal_audit_report |
+| ISO_IEC_27001:A.5.37 | Written operating procedures | missing | iso_iec_27001.operating_procedures |
+| ISO_IEC_27001:A.6.3 | Security awareness and training | missing | competence_training_record |
+| ISO_IEC_27001:A.6.8 | Staff reporting of security events | missing | incident_response_plan |
+| ISO_IEC_27001:A.8.4 | Source code access | missing | code_review_rules |
+| ISO_IEC_27001:A.8.8 | Vulnerability handling | missing | vulnerability_handling_policy |
+| ISO_IEC_27001:A.8.9 | Configuration baselines | missing | iac_definitions |
+| ISO_IEC_27001:A.8.12 | Preventing data leaks | missing | secret_scanning_config |
+| ISO_IEC_27001:A.8.13 | Backups | missing | policy_backup |
+| ISO_IEC_27001:A.8.15 | Event logs | missing | event_log_evidence |
+| ISO_IEC_27001:A.8.16 | Activity monitoring | missing | event_log_evidence |
+| ISO_IEC_27001:A.8.24 | Cryptography use | missing | policy_cryptography |
+| ISO_IEC_27001:A.8.25 | Secure software lifecycle | missing | ci_test_workflow |
+| ISO_IEC_27001:A.8.28 | Secure coding practice | missing | sast_config |
+| ISO_IEC_27001:A.8.29 | Security testing before release | missing | ci_test_workflow |
+| ISO_IEC_27001:A.8.31 | Separate development, test and live environments | missing | iac_definitions |
+| ISO_IEC_27001:A.8.32 | Change control | missing | policy_change_management |

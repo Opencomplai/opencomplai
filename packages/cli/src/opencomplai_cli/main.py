@@ -138,6 +138,7 @@ from opencomplai_cli.commands.init import (  # noqa: E402
     init_cmd,
 )
 from opencomplai_cli.commands.instructions import app as instructions_app  # noqa: E402
+from opencomplai_cli.commands.keys_register import keys_register_cmd  # noqa: E402
 from opencomplai_cli.commands.qms import app as qms_app  # noqa: E402
 from opencomplai_cli.commands.recommend import (  # noqa: E402
     recommend_cmd,
@@ -179,6 +180,7 @@ from opencomplai_cli.commands.validate_manifest import (  # noqa: E402, F401
     validate_manifest_cmd,
 )
 from opencomplai_cli.commands.verify import verify_cmd  # noqa: E402
+from opencomplai_cli.commands.webhook import app as webhook_app  # noqa: E402
 from opencomplai_cli.summaries_emit import with_summaries  # noqa: E402, F401
 
 ai_app = typer.Typer(help="AI intent analysis commands.")
@@ -204,6 +206,7 @@ app.add_typer(instructions_app, name="instructions")
 app.add_typer(deployer_pack_app, name="deployer-pack")
 app.add_typer(attestations_app, name="attestations")
 app.add_typer(generate_app, name="generate")
+app.add_typer(webhook_app, name="webhook")
 # HALT-WIRE: `approve`/`resume` are top-level commands (not a sub-typer),
 # implemented in commands/halt.py and registered here to avoid a circular
 # import (halt.py needs `console`/`_emit_event` from this module, lazily).
@@ -568,6 +571,7 @@ docs_app.command("generate")(docs_generate_cmd)
 fria_app.command("generate")(fria_generate_cmd)
 sync_app.command("metadata")(sync_metadata_cmd)
 keys_app.command("rotate")(keys_rotate_cmd)
+keys_app.command("register")(keys_register_cmd)
 ai_app.command("configure")(ai_configure_cmd)
 ai_app.command("status")(ai_status_cmd)
 # <<< command registration

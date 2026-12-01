@@ -25,16 +25,32 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@<40-hex commit SHA> # vN
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: Opencomplai/opencomplai-action@<40-hex commit SHA> # v1
         with:
           manifest: system-manifest.json
+          strict: "true" # scan + per-article gap report + gates, see Strict preset
           # version: <release>   # optional; defaults to the release pinned in action.yml
 ```
 
 Pin every `uses:` to a full commit SHA with a trailing version comment. The Action installs
 `opencomplai` through `uvx` at one exact release, pinned with `==`, so a run is reproducible.
 The `v1` tag moves to each compatible release; the SHA is what keeps your workflow reproducible.
+If you prefer the moving tags, write the Action as `Opencomplai/opencomplai-action@v1` and the
+checkout as `actions/checkout@v7`, as the other pages do so that their snippets paste as they are; the
+inputs are the same. Replace `<40-hex commit SHA>` with the commit that the `v1` tag points to in the
+[Action repository](https://github.com/Opencomplai/opencomplai-action).
+
+On a high-risk system this exits `1` until every gap is closed, and `EU_AIA_ART6_PROFILING` never
+clears in 0.17.0 and 0.18.0, so while you close gaps you can add `fail-on-error: "false"` to report without
+failing the job.
+
+!!! warning "Without `strict` the Action runs a bare check"
+    With only `manifest`, the Action runs `opencomplai check` with no `--scan` and no `--with-gaps`. A failure
+    then shows the control IDs in the comment and `gap_report` is `null` in the artifact. For the per-article
+    gap list, set `strict: "true"` (the recommended setting, see [Strict preset](#strict-preset)), or the softer
+    `with-gaps: "true"` plus `args: --scan`. After a failure, `opencomplai gaps` and `opencomplai recommend`
+    give the per-article status and the next steps; see [Fix a failed check](fix-a-failed-check.md).
 
 ## Inputs
 
@@ -96,6 +112,10 @@ the full table is in [Exit codes](../cli/exit-codes.md).
           strict: "true"
 ```
 
+- What the flags do: `--with-gaps` adds the per-article gap report to the artifact, `--scan` runs the code
+  scan, `--fail-on major` fails the check on a scan discrepancy of severity major or higher,
+  `--require-exemption-record` is described below, and `--sign-if-available` signs when a key is present.
+  None of them is `--scan-mode`, which only sets the exit-code policy and is not part of the preset.
 - A flag you set through `args`, `sign` or `with-gaps` wins and is never passed twice. For
   example `args: --fail-on critical` replaces `--fail-on major`, and `args: --no-sign` skips
   `--sign-if-available`.
@@ -123,6 +143,22 @@ Use the `args` input for any other [`check` option](../cli/check.md#options):
 `opencomplai-gitlab-connector`), see [CI integration](ci-integration.md) and the
 [`check` environment variables](../cli/check.md#environment-variables). It is not read by
 this Action: set `args` instead.
+
+## Pack gates
+
+Pass the framework flags through `args` to gate on a pack. The sticky pull request comment is the
+Markdown summary of that same run, so the failing pack rows appear in it when the run carries the gap
+report (`--with-gaps`), and the job fails with exit `1` when a gated row fails. No extra step is needed.
+
+```yaml
+      - uses: Opencomplai/opencomplai-action@<40-hex commit SHA> # v1
+        with:
+          with-gaps: "true"
+          args: --target EU_AI_ACT --target NIST_AI_RMF --gate NIST_AI_RMF --gate-fail-on missing
+```
+
+A gated framework must also be a `--target`. GitLab and Azure Pipelines take the same flags as inputs;
+see [CI for GitLab and Azure Pipelines](ci-gitlab-azure.md).
 
 ## Evidence artifact and signing
 

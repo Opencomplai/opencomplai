@@ -1546,6 +1546,21 @@ class EuAiScanSummary(BaseModel):
         return data
 
 
+class UnapprovedAiEndpoint(BaseModel):
+    """A call to a public AI vendor that the project's endpoint policy does not
+    approve (opt-in: ``scan.ai_endpoint_policy`` in ``opencomplai.yaml``).
+
+    Heuristic and shipping code only: an SDK import or a public API host named
+    in a file. It cannot tell a vendor SDK pointed at a self-hosted server from
+    one calling the vendor, so a person confirms each row.
+    """
+
+    provider: str
+    kind: Literal["sdk_import", "public_api_url"]
+    location: str = Field(description="file:line")
+    detail: str = Field(description="The imported module or the API host")
+
+
 class CorroborationReport(BaseModel):
     scan_id: str
     system_id: str
@@ -1615,6 +1630,15 @@ class CorroborationReport(BaseModel):
         ),
     )
 
+    unapproved_ai_endpoints: list[UnapprovedAiEndpoint] | None = Field(
+        default=None,
+        description=(
+            "Calls to public AI APIs the project's endpoint policy does not "
+            "approve. None when no policy is set (the field is then omitted); "
+            "a list, possibly empty, when it is. Any row makes `scan` exit 1."
+        ),
+    )
+
     @model_serializer(mode="wrap")
     def _omit_unset_proposal_status(
         self, handler: SerializerFunctionWrapHandler
@@ -1623,7 +1647,11 @@ class CorroborationReport(BaseModel):
         return omit_by_table(
             self,
             handler(self),
-            {"proposal_status": OMIT_NONE, "default_scan_coverage": OMIT_NONE},
+            {
+                "proposal_status": OMIT_NONE,
+                "default_scan_coverage": OMIT_NONE,
+                "unapproved_ai_endpoints": OMIT_NONE,
+            },
         )
 
 

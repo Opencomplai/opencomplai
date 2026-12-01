@@ -82,7 +82,12 @@ A manifest with `compliance_targets` adds a line after `compliance_target`:
 | Code | Meaning |
 |---|---|
 | 0 | Manifest is valid. |
-| 2 | Manifest file not found or schema validation failed: for example an empty `compliance_targets` list, an unknown framework key in it, or a malformed `framework_inputs` entry. |
+| 2 | Manifest file not found or schema validation failed: for example an empty `compliance_targets` list, an unknown framework key in it, a malformed `framework_inputs` entry, or an invalid `agent_inventory` (every graph error is printed: dangling parent or delegate, a cycle, an unknown tool). |
+
+A manifest that declares `agent_inventory` adds an `Agents declared:` line, and one that declares
+`human_oversight` adds a `human_oversight:` line with the role count. Oversight warnings
+(for example a role that cannot intervene) go to stderr as `Warning:` and do not change the exit code.
+With `--output json` the whole validated manifest is printed; the example above shows the first fields only.
 
 `validate-manifest` checks the shape of `framework_inputs`. Whether each key is a
 known framework, and each excluded or attested id a requirement of it, is checked when

@@ -8,6 +8,7 @@ Rules are the core extensibility point of Opencomplai. Each rule is a determinis
 |---|---|
 | `packages/core/src/opencomplai_core/rules.py` | All rule implementations and `RULE_REGISTRY` |
 | `packages/core/tests/test_engine.py` | Engine tests (add your rule's tests here) |
+| `packages/core/src/opencomplai_core/data/ruleset_history.json` | One entry per `RULE_SET_VERSION`; add yours (see [Step 4](#step-4-bump-the-rule-set-version)) |
 
 ## Step 1: Understand `BaseRule`
 
@@ -34,7 +35,7 @@ class BaseRule(ABC):
 
 ## Step 2: Write your rule
 
-Add a new class to `rules.py`. Use the naming convention `EU_AIA_<ARTICLE>_<DESCRIPTION>` for the `rule_id`.
+Add a new class to `rules.py`. Use the naming convention `EU_AIA_<ARTICLE>_<DESCRIPTION>` for the `rule_id`. The rule below is only an illustration of the shape: Article 50 is not an assessed rule today, and registering it as written would make every chatbot fail `check` (see [What a new rule changes](#what-a-new-rule-changes)).
 
 ```python
 class TransparencyObligationRule(BaseRule):
@@ -88,9 +89,19 @@ RULE_REGISTRY: list[BaseRule] = [
 ]
 ```
 
-The engine iterates `RULE_REGISTRY` on every `assess()` call. No other changes are needed.
+The engine iterates `RULE_REGISTRY` on every `assess()` call. The rule then runs in the SDK, in
+`opencomplai check` and in the risk-engine service. Registering it is not the whole change: do
+Step 4 as well, and read [What a new rule changes](#what-a-new-rule-changes).
 
-## Step 4: Write tests
+## Step 4: Bump the rule-set version
+
+`RULE_SET_VERSION` in `rules.py` is "bumped when any rule logic, keyword list, or reference
+changes", and every generated dossier cites it. Raise it (for example `1.6.0` to `1.7.0`) and add a
+matching last entry to `data/ruleset_history.json`, with `version`, `summary`, `changes` (a list),
+`source`, `confidence` and `needs_founder_review`. `test_ruleset_history.py` fails if the last
+entry does not equal `RULE_SET_VERSION`, or if an entry lacks any of those fields.
+
+## Step 5: Write tests
 
 Add tests to `packages/core/tests/test_engine.py`:
 
@@ -130,19 +141,39 @@ def test_transparency_non_chatbot():
     assert rule.passed
 ```
 
-## Step 5: Run the tests
+## Step 6: Run the tests
 
 === "macOS / Linux"
     ```bash
-    uv run pytest packages/core/tests/test_engine.py -v
+    uv run pytest packages/core packages/cli packages/sdk-python -q
     ```
 
 === "Windows (PowerShell)"
     ```powershell
-    uv run pytest packages/core/tests/test_engine.py -v
+    uv run pytest packages/core packages/cli packages/sdk-python -q
     ```
 
-All existing tests must still pass. New tests must pass. No regressions.
+All existing tests must still pass. New tests must pass. No regressions. Run the CLI and SDK
+suites too, not only `test_engine.py`: they hold the golden outputs that a new rule can change.
+
+## What a new rule changes
+
+- **`check` fails on any failed rule.** In local mode `opencomplai check` turns every failed
+  rule into `control_fail` (exit `1`) and lists its `rule_id` in `failed_controls`. A failed
+  rule that is not one of the four built-in ones makes the overall `risk_level` `limited`, because
+  `_classify_risk` in `engine.py` only knows the built-in ids. Decide whether your rule should
+  fail a build, and if it needs its own risk level, change `_classify_risk` and the matching
+  tests.
+- **Counts and goldens move.** `assess()` reports `rules_evaluated`, so the docs that say "four
+  rules" (the [SDK quickstart](../sdk/quickstart.md), for example) and tests that assert it change.
+  A rule that fails for an input an existing test uses changes that test's result. When we added
+  the Article 50 example above to a clean checkout, the engine test for a customer support
+  chatbot, the gold set and the CLI golden snapshots all failed, because the chatbot now fails a
+  rule. Fix the cause. Regenerate a golden snapshot only when the change is the intended one, and
+  say so in the pull request.
+- **The service path ignores it.** In service-backed mode the CLI derives failed controls from
+  the risk engine's three flags (trap, profiling, high risk), so a new rule's id does not appear
+  in `failed_controls` there until that mapping is extended.
 
 ## Rule design guidelines
 

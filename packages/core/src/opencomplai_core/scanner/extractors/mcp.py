@@ -1,4 +1,4 @@
-"""MCP server inventory from .mcp.json / mcp.json (names only)."""
+"""MCP server inventory from client config files (names only)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,8 @@ from pathlib import Path
 from opencomplai_core.scanner.feature_types import McpServerRef
 from opencomplai_core.scanner.inventory import RepoInventory
 
-_FILENAMES = {".mcp.json", "mcp.json"}
+#: ``mcp.json`` also covers ``.cursor/mcp.json`` and ``.vscode/mcp.json``.
+_FILENAMES = {".mcp.json", "mcp.json", "claude_desktop_config.json"}
 _MAX_NAME = 80
 
 
@@ -21,7 +22,14 @@ def extract_mcp_servers(inventory: RepoInventory) -> list[McpServerRef]:
             data = json.loads(Path(entry.path).read_text(encoding="utf-8"))
         except (ValueError, OSError):
             continue
-        servers = data.get("mcpServers") if isinstance(data, dict) else None
+        if not isinstance(data, dict):
+            continue
+        key = "mcpServers"
+        servers = data.get(key)
+        # VS Code's own file (.vscode/mcp.json) names the table "servers".
+        if servers is None and Path(entry.rel_path).parent.name == ".vscode":
+            key = "servers"
+            servers = data.get(key)
         if not isinstance(servers, dict):
             continue
         for name, cfg in servers.items():
@@ -33,7 +41,7 @@ def extract_mcp_servers(inventory: RepoInventory) -> list[McpServerRef]:
             refs.append(
                 McpServerRef(
                     name=name,
-                    location=f"{entry.rel_path}:mcpServers.{name}",
+                    location=f"{entry.rel_path}:{key}.{name}",
                     scope=entry.scope,
                     transport=transport,
                 )

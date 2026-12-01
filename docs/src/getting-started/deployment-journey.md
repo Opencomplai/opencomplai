@@ -26,8 +26,11 @@ committed offline-checker bundle — see
 
 ```bash
 opencomplai init --system-id my-model --intended-purpose "customer support chatbot"
-opencomplai check
+opencomplai check --scan --with-gaps
+opencomplai gaps
 ```
+
+If your system may be high-risk, run the [applicability checker](quick-start.md#say-who-you-are-the-applicability-checker) first (`opencomplai checker --write-manifest system-manifest.json`), because `check` alone classifies only by the words in `intended_purpose`.
 
 `init` creates `system-manifest.json` in the current directory and a signing
 keypair under `~/.opencomplai/` on first run. `check` classifies the system
@@ -36,22 +39,43 @@ verdict, and writes `compliance-artifact.json`. See
 [Quick Start](quick-start.md) for the full output of each command, the other
 compliance outcomes, and the [exit-code contract](../cli/exit-codes.md).
 
+A bare `check` returns a verdict and the failed control ids. For a real per-article
+gap list, run the checker once (`opencomplai checker --write-manifest
+system-manifest.json`), then `opencomplai check --scan --with-gaps`,
+`opencomplai gaps` and `opencomplai recommend`. The Quick Start walks through each
+step and has a [Reading your result](quick-start.md#reading-your-result) section.
+
 ## 3. Gate CI on the result
 
-Add the same two commands to your pipeline. Any CI platform works the same
-way — install the CLI, then let `check`'s exit code fail the job:
+Commit `system-manifest.json` and run the check against it. Do not run `init` in
+the pipeline. The GitHub Action is the recommended way:
 
 ```yaml
-- name: Opencomplai compliance check
-  run: |
-    pip install opencomplai
-    opencomplai init --system-id "${{ env.MODEL_NAME }}" --intended-purpose "${{ env.USE_CASE }}"
-    opencomplai check --scan-mode ci
+- uses: Opencomplai/opencomplai-action@v1
+  with:
+    manifest: system-manifest.json
+    strict: "true"
 ```
 
-A non-zero exit fails the step automatically. See
+`strict: "true"` adds `--with-gaps --scan --fail-on major --require-exemption-record
+--sign-if-available` and posts the summary on the pull request. A softer gate is
+`with-gaps: "true"` plus `args: --scan`. On a high-risk system this exits `1` until every gap
+is closed, and `EU_AIA_ART6_PROFILING` never clears in 0.17.0 and 0.18.0, so while you close gaps you can add
+`fail-on-error: "false"` to report without failing the job.
+
+In any other CI, install the CLI and run:
+
+```bash
+pip install opencomplai
+opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci
+```
+
+`--scan` runs the code scan and `--with-gaps` adds the per-article gap report;
+`--scan-mode` (`ci`, `local` or `airgap`) only sets the exit-code policy and never
+runs the scan. A non-zero exit fails the step automatically. See
 [First Project](first-project.md) for a full worked GitHub Actions example
-(including uploading `compliance-artifact.json` as a build artifact), and
+(including uploading `compliance-artifact.json` as a build artifact),
+[GitHub Action](../guides/github-action.md) for every Action input, and
 [CI integration](../guides/ci-integration.md) for ready-to-paste GitHub
 Actions / GitLab CI snippets that also push results to the dashboard.
 
@@ -78,7 +102,7 @@ scan (or the full gate, once you have a manifest) runs on every commit:
 ```yaml
 repos:
   - repo: https://github.com/Opencomplai/opencomplai
-    rev: v0.17.0
+    rev: v0.18.0
     hooks:
       - id: opencomplai-quick-scan   # discovery only, never fails the commit
       # - id: opencomplai-check      # full EU AI Act gate — requires system-manifest.json

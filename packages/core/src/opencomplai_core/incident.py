@@ -18,6 +18,7 @@ This module must not import ``models.py`` (``models.py`` imports it).
 
 from __future__ import annotations
 
+import calendar
 import json
 import os
 import re
@@ -78,11 +79,20 @@ class _Model(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class Nis2Stage(StrEnum):
+    early_warning = "early_warning"
+    notification = "notification"
+    final_report = "final_report"
+
+
 class Notification(_Model):
     party: _NonEmptyStr
     kind: PartyKind
     sent_at: str
     ref: str | None = None
+    # Set only for a NIS2 Art. 23 submission; such a record never counts toward the
+    # Art. 73 clock below.
+    nis2_stage: Nis2Stage | None = None
 
     check_ts = field_validator("sent_at")(_norm_ts)
 
@@ -105,6 +115,8 @@ class IncidentRecord(_Model):
     notifications: list[Notification] = Field(default_factory=list)
     closed_at: str | None = None
     closure_note: str | None = None
+    # Opt-in: the operator says this incident also falls under NIS2 Art. 23.
+    nis2: bool = False
 
     check_ts = field_validator("declared_at", "aware_at", "closed_at")(_norm_ts)
 
@@ -163,7 +175,7 @@ def _first_authority_notice(record: IncidentRecord) -> datetime | None:
     sent = [
         parse_ts(n.sent_at)
         for n in record.notifications
-        if n.kind == PartyKind.authority
+        if n.kind == PartyKind.authority and n.nis2_stage is None
     ]
     return min(sent) if sent else None
 
@@ -190,7 +202,76 @@ def hours_remaining(record: IncidentRecord, now: datetime) -> int | None:
     return int((due - _utc(now)).total_seconds() // 3600)
 
 
+# --- NIS2 Art. 23 timelines (opt-in, record only: nothing is sent) ---------
+
+_NIS2_SRC = "Directive (EU) 2022/2555 Art. 23(4) (reading unverified)"
+# early warning 24h and notification 72h run from awareness; the final report is
+# due one calendar month after the incident notification was submitted.
+NIS2_HOURS = {Nis2Stage.early_warning: 24, Nis2Stage.notification: 72}
+NIS2_PROVENANCE = {
+    "source": _NIS2_SRC,
+    "confidence": "low",
+    "needs_founder_review": True,
+}
+
+
+def _add_month(dt: datetime) -> datetime:
+    y, m0 = divmod(dt.year * 12 + dt.month, 12)  # month - 1 + 1
+    m = m0 + 1
+    day = min(dt.day, calendar.monthrange(y, m)[1])
+    return dt.replace(year=y, month=m, day=day)
+
+
+def _nis2_sent(record: IncidentRecord, stage: Nis2Stage) -> datetime | None:
+    sent = [parse_ts(n.sent_at) for n in record.notifications if n.nis2_stage == stage]
+    return min(sent) if sent else None
+
+
+def nis2_timeline(record: IncidentRecord, now: datetime) -> list[dict[str, Any]]:
+    """Three NIS2 stages with due time and state; ``[]`` unless the incident opted in."""
+    if not record.nis2:
+        return []
+    aware = parse_ts(record.aware_at)
+    now = _utc(now)
+    out: list[dict[str, Any]] = []
+    for stage in Nis2Stage:
+        sent = _nis2_sent(record, stage)
+        if stage == Nis2Stage.final_report:
+            base = _nis2_sent(record, Nis2Stage.notification)
+            due = None if base is None else _add_month(base)
+        else:
+            due = aware + timedelta(hours=NIS2_HOURS[stage])
+        if due is None:
+            state = "waiting_for_notification" if sent is None else "met"
+        elif sent is not None:
+            state = "met" if sent <= due else "sent_late"
+        elif now > due:
+            state = "overdue"
+        elif due - now <= timedelta(hours=DUE_SOON_HOURS):
+            state = "due_soon"
+        else:
+            state = "open"
+        out.append(
+            {
+                "stage": stage.value,
+                "due_at": None if due is None else fmt_ts(due),
+                "sent_at": None if sent is None else fmt_ts(sent),
+                "state": state,
+                **NIS2_PROVENANCE,
+            }
+        )
+    return out
+
+
 # --- register operations ---------------------------------------------------
+
+
+def set_nis2(
+    register: IncidentRegister, incident_id: str, flag: bool
+) -> IncidentRecord:
+    rec = get_incident(register, incident_id)
+    rec.nis2 = flag
+    return rec
 
 
 def get_incident(register: IncidentRegister, incident_id: str) -> IncidentRecord:
@@ -295,6 +376,14 @@ def _deadline_view(record: IncidentRecord) -> dict[str, Any]:
     return {**rule, "deadline_at": None if due is None else fmt_ts(due)}
 
 
+def _nis2_export(record: IncidentRecord) -> list[dict[str, Any]]:
+    # No state: an export is deterministic and free of today's date.
+    return [
+        {k: v for k, v in row.items() if k != "state"}
+        for row in nis2_timeline(record, parse_ts(record.aware_at))
+    ]
+
+
 def render_json(record: IncidentRecord, contacts: list[IncidentContact]) -> str:
     data = {
         "incident": record.model_dump(mode="json"),
@@ -303,6 +392,8 @@ def render_json(record: IncidentRecord, contacts: list[IncidentContact]) -> str:
             c.model_dump(mode="json") for c in pending_contacts(record, contacts)
         ],
     }
+    if record.nis2:
+        data["nis2_timeline"] = _nis2_export(record)
     return json.dumps(data, sort_keys=True, indent=2) + "\n"
 
 
@@ -337,9 +428,16 @@ def render_markdown(record: IncidentRecord, contacts: list[IncidentContact]) -> 
         f"- Confidence: {dl['confidence']}",
         "- Deadlines are provisional: needs_founder_review",
         "",
-        "## Notifications",
-        "",
     ]
+    if record.nis2:
+        out += ["## NIS2 Art. 23 timeline", ""]
+        out += [
+            f"- {row['stage']}: due {row['due_at'] or 'one month after the notification is sent'}"
+            + (f", sent {row['sent_at']}" if row["sent_at"] else "")
+            for row in _nis2_export(record)
+        ]
+        out += [f"- Source: {_NIS2_SRC}", "- Provisional: needs_founder_review", ""]
+    out += ["## Notifications", ""]
     if record.notifications:
         out += ["| Party | Kind | Sent at | Ref |", "| --- | --- | --- | --- |"]
         out += [

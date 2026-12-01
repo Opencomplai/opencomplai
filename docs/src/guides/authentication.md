@@ -15,7 +15,7 @@ For the full configuration steps, environment variables, and identity-provider e
 
 ## Dashboard authentication (Premium)
 
-The Opencomplai Premium Dashboard uses email/password or magic-link authentication for the tenant web UI. The CLI uses one-time bootstrap tokens for the `dashboard enroll` command. See [dashboard enroll](../cli/dashboard.md) for details.
+The Opencomplai Premium Dashboard uses email/password or magic-link authentication for the tenant web UI. The CLI publishes to it with `opencomplai push`, authenticated by an `OPENCOMPLAI_API_KEY` issued from a project's page in the dashboard; see [push](../cli/push.md).
 
 ## Signing for CI authenticity
 

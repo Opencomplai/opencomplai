@@ -44,6 +44,13 @@ pass the gate.
 
 PASS means declared, not verified: the beta never reports a check as met.
 
+## resilience/
+
+A minimal fake support agent and a `Target` for the agentic resilience test pack
+(`python -m opencomplai.resilience run support_agent_resilience:TARGET`, run from
+that folder). It injects seven faults and writes a results file you can sign. It
+does not change the gate result above. See `docs/src/guides/agentic-resilience-tests.md`.
+
 **The date goes stale.** `last_tested` is a fixed date. About 90 days after it
 (from 19 Feb 2027) UKA-04 starts to warn with `stop_control_untested`; the
 gate still passes. Update the date (and the runbook) to clear it. The mandate

@@ -1,0 +1,14 @@
+{
+  "framework": "UK_FCA_AI_CONTROLS",
+  "outcome": "applies",
+  "reason": "",
+  "scope": {
+    "customer_facing": true,
+    "moves_money": true,
+    "financial_promotions": true,
+    "outsourced_ai": true,
+    "important_business_service": true,
+    "holds_customer_data": true
+  },
+  "scoped_out": {}
+}

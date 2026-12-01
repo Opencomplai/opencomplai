@@ -13,8 +13,8 @@ controls for a system into the vault.
 Controls come from the EU AI Act gap report and from every natively evaluated
 target framework besides it, whose requirement ids carry a `<FW>:` prefix; a
 requirement excluded in the manifest's `framework_inputs` becomes a waived
-control with its reason as the rationale. NIST AI RMF is derived from the EU
-AI Act evidence and adds no controls. See [Frameworks](../frameworks/index.md).
+control with its reason as the rationale. NIST AI RMF is evaluated (mapping pending external
+review) by re-projecting EU AI Act evidence, so it adds no controls of its own. See [Frameworks](../frameworks/index.md).
 
 **Requires:** `OPENCOMPLAI_VAULT_URL`. Every `controls` subcommand refuses
 with exit `2` if it isn't set — the register has no vault-less local
@@ -72,6 +72,32 @@ Assign an owner (and optionally a per-control TTL override) to a control instanc
 | `--system-id` | *(required)* | System identifier. |
 | `--owner` | *(required)* | Accountable owner email. |
 | `--ttl-days` | *(none)* | Per-control evidence freshness TTL override. Falls back to the [catalog default](../concepts/controls.md#catalog-ttl-defaults) for the control's article when unset. |
+| `--due-at` | *(none)* | Deadline (ISO 8601) for providing or renewing the evidence. A value that is not a date or time exits `2`. |
+| `--output` / `-o` | `human` | `human` or `json`. |
+
+## `controls queue`
+
+Available from 0.18.0, as is `--due-at` on `controls assign`.
+
+The work queue for one system: controls whose evidence is missing, stale or waiting for review, and controls whose
+evidence has passed its freshness window. Each row names its owner and deadline; overdue rows come first, then by
+deadline, with rows that have no deadline last. A row with no owner is marked `NO-OWNER`. Read-only.
+
+=== "macOS / Linux"
+    ```bash
+    opencomplai controls queue --system-id loan-decision-model
+    ```
+
+=== "Windows (PowerShell)"
+    ```powershell
+    opencomplai controls queue --system-id loan-decision-model
+    ```
+
+### Options
+
+| Option | Default | Description |
+|---|---|---|
+| `--system-id` | *(required)* | System identifier. |
 | `--output` / `-o` | `human` | `human` or `json`. |
 
 ## `controls attach-evidence`

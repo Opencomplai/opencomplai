@@ -13,6 +13,7 @@ from opencomplai_core.frameworks import (
     gate_failures,
     load_requirements_map,
 )
+from opencomplai_core.harmonised_standards import get_catalog
 from opencomplai_core.models import (
     Attestation,
     ConfidenceLabel,
@@ -219,6 +220,15 @@ def test_links_the_standard_names_itself():
     assert {"A.8.15", "A.8.16", "A.8.27"} <= set(rows[f"{ISO}:5.1"]["iso_27001"])
     assert "A.8.27" in rows[f"{ISO}:5.3"]["iso_27001"]
     assert "A.8.15" in rows[f"{ISO}:7.5"]["iso_27001"]
+
+
+def test_jtc21_field_exists_on_every_row_and_holds_catalogue_ids_only():
+    # Data task: nobody has mapped the rows to CEN-CENELEC JTC 21 work items yet, so
+    # the field is empty. Anything put there must be an id the repo's JTC 21 data has.
+    catalogue = set(get_catalog())
+    for rid, row in _rows().items():
+        assert isinstance(row["jtc21"], list), rid
+        assert set(row["jtc21"]) <= catalogue, rid
 
 
 def test_attestation_makes_an_attestation_only_row_met():

@@ -26,6 +26,7 @@ rules](#pin-and-re-pin-rules)).
 | `runtime_event.schema.json` | `https://schemas.opencomplai.dev/runtime_event_batch/v1` | SDK. Written by hand in `packages/sdk-python/src/opencomplai/data/`. | `opencomplai.RuntimeReporter` | A server that accepts runtime events, `POST /v1/runtime-events` | Published, v1, from 0.16.0. A closed batch of up to 100 events with hashes and metadata only. See [Runtime events](../sdk/api-reference.md#runtime-events-from-0160). |
 | `deployer_pack.schema.json` | `https://schemas.opencomplai.dev/deployer_pack/v1` | Core. Generated from the `DeployerPack` model. | `opencomplai deployer-pack build` | `opencomplai verify --kind deployer-pack` | Published, v1. |
 | `agent_attestation_v1.schema.json` | none; the document fixes `schema_version` to `agent_attestation/v1` | Core. Mirrors the signed attestation record. | `opencomplai agents attest` | `opencomplai verify --kind agent-attestation` | Published, versioned by its file name and `schema_version`. |
+| `proposal_leads.schema.json` (in `packages/core/src/opencomplai_core/schemas/`) | `https://schemas.opencomplai.dev/proposal_leads/v1` | Core. Written by hand. | `opencomplai scan` (`eu_ai_scan.proposal_leads` in the scan JSON) | Tools that read leads | Published, v1. Leads are pointers for a person, with no severity; they never change an exit code and are never part of the signed artifact. |
 | `first_scan_status.schema.json` | `https://schemas.opencomplai.dev/first_scan_status/v1` | Dashboard, vendored. Source: the PRD's section on the status artifact. | `opencomplai push` (maps a scan artifact onto it) | Dashboard ingest, `POST /v1/ingest/scan-status` | Published, v1. The effective allowlist of what the dashboard may store. |
 | `dossier_envelope.schema.json` | `https://schemas.opencomplai.dev/dossier_envelope/v1` | Dashboard, vendored. Mirrors the metadata fields of `AnnexIVDossier`. | The CLI's publish module, from a dossier made by `opencomplai docs generate` | Dashboard ingest, `POST /v1/ingest/dossier-envelope` | Published, v1. Carries metadata only; the dossier bundle never crosses the boundary. |
 | `metrics_payload.schema.json` | `https://schemas.opencomplai.dev/metrics_payload/v1` | Dashboard, vendored. Source: the egress allowlist. | Clients that send aggregated metrics | Dashboard ingest, `POST /v1/ingest/metrics` | Published, v1. Every field comes from the allowlist. |
@@ -48,9 +49,11 @@ Other files in `dashboard-saas/schemas/` are not JSON Schemas but are part of th
 ### $id pattern
 
 A published schema's `$id` is `https://schemas.opencomplai.dev/<name>/v<major>`, where `<name>` is the
-file name without `.schema.json` and `<major>` is a single integer. The artifact also carries a
-`schema_version` string that matches the major (`1`); it lives in the schema document, not on the model, so
-it never changes signed bytes. The host is an identifier, not a promise that the URL resolves. The one
+file name without `.schema.json` and `<major>` is a single integer. Each generated schema document also carries a
+`schema_version` string, `1.1` in 0.17.0: the major matches the `$id`, and the minor was raised for the optional
+fields 0.17.0 added (the UK agentic pack). `check` stamps the same value into the artifact's own
+`schema_version` field before signing, so a signed artifact says which schema it was written for. The host is an
+identifier, not a promise that the URL resolves. The one
 exception to the file-name rule is the runtime event schema: its `$id` names the batch it describes
 (`runtime_event_batch`), not its file.
 

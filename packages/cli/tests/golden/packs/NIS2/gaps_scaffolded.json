@@ -327,7 +327,7 @@
       "NIS2": {
         "framework": "NIS2",
         "label": "NIS2 Directive (EU) 2022/2555 cybersecurity measures (evaluated, not an audit, certification or legal assessment)",
-        "data_version": "8c3d11d902a6",
+        "data_version": "5007398ba5a3",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,
@@ -420,11 +420,11 @@
             },
             {
               "article": "NIS2:Art. 21(2)(e)",
-              "status": "partial",
+              "status": "missing",
               "source": "artifact",
-              "evidence_ref": "docs/vulnerability-handling.md",
-              "rationale": "Found 'docs/vulnerability-handling.md' but it still contains 5 unfilled scaffold placeholder(s) ('_fill in_') — a scaffold is not a filled vulnerability handling policy.",
-              "confidence": 0.35,
+              "evidence_ref": "vuln_scan_fixed",
+              "rationale": "No conventional documentation/code probe matched for 'vuln_scan_fixed'. Add the expected file or construct, then re-run gaps.",
+              "confidence": 0.4,
               "confidence_label": "heuristic_estimate",
               "disclaimer_ref": "DISCLAIMER_V2",
               "evidence_class": "hybrid"

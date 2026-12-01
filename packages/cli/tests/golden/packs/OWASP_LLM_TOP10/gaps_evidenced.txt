@@ -1,0 +1,41 @@
+
+OWASP Top 10 for LLM Applications (2025) (beta, not an audit, certification or legal assessment) — pack-golden-sys
+
+┏━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Requirement           ┃ Title                                      ┃ Status     ┃ Source      ┃ Evidence                  ┃ Rationale                                                                ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ OWASP_LLM_TOP10:LLM01 │ Prompt injection controls                  │ PARTIAL    │ artifact    │ docs/red-team-report.md   │ Found candidate artifact/signal for 'ai_red_team_report' (1 path(s), 0   │
+│                       │                                            │            │             │                           │ code hint(s)) with content markers found (an AI-specific attack term and │
+│                       │                                            │            │             │                           │ a test-result marker). Heuristic only — not a full obligation            │
+│                       │                                            │            │             │                           │ assessment.                                                              │
+│ OWASP_LLM_TOP10:LLM02 │ Sensitive information disclosure controls  │ PARTIAL    │ artifact    │ .pre-commit-config.yaml   │ Found candidate artifact/signal for 'secret_scanning_config' (1 path(s), │
+│                       │                                            │            │             │                           │ 0 code hint(s)) with content markers found (a secret-scanning tool       │
+│                       │                                            │            │             │                           │ name). Heuristic only — not a full obligation assessment.                │
+│ OWASP_LLM_TOP10:LLM03 │ Model and component supply chain integrity │ PARTIAL    │ artifact    │ sbom.json                 │ Found candidate artifact/signal for 'ai_supply_chain_pins' (2 path(s), 0 │
+│                       │                                            │            │             │                           │ code hint(s)) with content markers found (an SBOM header, a hash pin or  │
+│                       │                                            │            │             │                           │ a hub revision pinned to a commit). Heuristic only — not a full          │
+│                       │                                            │            │             │                           │ obligation assessment.                                                   │
+│ OWASP_LLM_TOP10:LLM04 │ Data and model poisoning defences          │ PARTIAL    │ artifact    │ docs/data-provenance.md   │ Found candidate artifact/signal for 'data_provenance_sheet' (1 path(s),  │
+│                       │                                            │            │             │                           │ 0 code hint(s)) with content markers found (source, licence or consent,  │
+│                       │                                            │            │             │                           │ and preparation sections). Heuristic only — not a full obligation        │
+│                       │                                            │            │             │                           │ assessment.                                                              │
+│ OWASP_LLM_TOP10:LLM05 │ Model output handling controls             │ UNVERIFIED │ attestation │ none                      │ No attestation recorded. Add one under                                   │
+│                       │                                            │            │             │                           │ framework_inputs.OWASP_LLM_TOP10.attested in the manifest.               │
+│ OWASP_LLM_TOP10:LLM06 │ Limits on what the model can do            │ PARTIAL    │ artifact    │ oversight-log.json        │ Found candidate artifact/signal for 'human_oversight_construct' (1       │
+│                       │                                            │            │             │                           │ path(s), 0 code hint(s)). Heuristic only — not a full obligation         │
+│                       │                                            │            │             │                           │ assessment.                                                              │
+│ OWASP_LLM_TOP10:LLM07 │ System prompt leakage controls             │ UNVERIFIED │ attestation │ none                      │ No attestation recorded. Add one under                                   │
+│                       │                                            │            │             │                           │ framework_inputs.OWASP_LLM_TOP10.attested in the manifest.               │
+│ OWASP_LLM_TOP10:LLM08 │ Vector and embedding store protections     │ UNVERIFIED │ attestation │ none                      │ No attestation recorded. Add one under                                   │
+│                       │                                            │            │             │                           │ framework_inputs.OWASP_LLM_TOP10.attested in the manifest.               │
+│ OWASP_LLM_TOP10:LLM09 │ Misinformation and over-reliance controls  │ PARTIAL    │ artifact    │ docs/evaluation-report.md │ Found candidate artifact/signal for 'evaluation_evidence' (1 path(s), 0  │
+│                       │                                            │            │             │                           │ code hint(s)) with content markers found (a metric, a dataset or         │
+│                       │                                            │            │             │                           │ benchmark, and a result). Heuristic only — not a full obligation         │
+│                       │                                            │            │             │                           │ assessment.                                                              │
+│ OWASP_LLM_TOP10:LLM10 │ Request, size and spend limits             │ PARTIAL    │ artifact    │ app/limits.py             │ Found candidate artifact/signal for 'rate_limiting_config' (1 path(s), 0 │
+│                       │                                            │            │             │                           │ code hint(s)) with content markers found (a rate-limit library import or │
+│                       │                                            │            │             │                           │ directive). Heuristic only — not a full obligation assessment.           │
+└───────────────────────┴────────────────────────────────────────────┴────────────┴─────────────┴───────────────────────────┴──────────────────────────────────────────────────────────────────────────┘
+
+OpenComplAI produces structured compliance evidence and heuristics. It does not certify compliance with any law, regulation or framework, or constitute legal advice.
+

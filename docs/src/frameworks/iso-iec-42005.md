@@ -18,12 +18,13 @@ fit your system.
 
 Each row carries an evidence class:
 
-- **hybrid**: a file or code convention in the repository points at evidence, and an
-  attestation from you decides the row.
-- **organisational**: only an attestation decides the row.
+- **hybrid**: the row looks for a section of the assessment file in the repository and also
+  takes an attestation from you. With neither it reads Missing, with only one of the two
+  Partial, and with both Met.
+- **organisational**: only an attestation decides the row. It reads Unverified until you
+  record one.
 
-A row with no evidence reads Missing or Unverified. A supporting probe only points at
-evidence and never lifts a row by itself.
+See [What moves a row to Met](#what-moves-a-row-to-met).
 
 ## Requirements
 
@@ -64,11 +65,73 @@ section per clause. Each section holds a `_fill in_` marker until you write it.
 
 This pack has no timeline: a standard without legal application dates.
 
+## Run it
+
+`ISO_IEC_42005` is an `evaluated` pack: its rows are decided from your repository and your manifest. That is not a certification. To see where a system stands, name the pack with `--target` (it replaces the manifest's `compliance_targets` for that run) and read the gap report:
+
+```sh
+opencomplai gaps --manifest system-manifest.json --target ISO_IEC_42005
+```
+
+To assess it on every run, list it in the manifest instead:
+
+```json
+{
+  "system_id": "loan-decision-model",
+  "intended_purpose": "automated credit scoring for retail lending",
+  "compliance_targets": ["EU_AI_ACT", "ISO_IEC_42005"]
+}
+```
+
+`gaps` prints one row per requirement with its status, source, evidence and rationale, and exits `0`: it reports and never fails the build. On a repository with no evidence yet, a row that only a person can vouch for reads `Unverified`, and a row that looks for a file reads `Missing`. The rationale of a `Missing` row names the file or construct to add.
+
+## What moves a row to Met
+
+An attestation is your statement that a requirement is met, recorded as you write it under `framework_inputs.ISO_IEC_42005.attested`. Nothing checks it. For a row that also looks for a file in the repository (a `hybrid` row), the two together decide:
+
+| You have | The row reads |
+|---|---|
+| Neither | `Missing` |
+| An attestation, no usable file | `Partial` |
+| A usable file, no attestation | `Partial` |
+| Both | `Met` |
+
+A row that only an attestation can decide (`organisational`) reads `Unverified` until you record one, then `Met`. A file does not count while it still holds `_fill in_` placeholders or lacks the content the check looks for. An attestation can carry `valid_until`; from the next day the row falls back.
+
+Worked example, `ISO_IEC_42005:Clause 5.2` (Documenting the process):
+
+1. `opencomplai scaffold ISO_IEC_42005 impact_assessment` writes `AI_IMPACT_ASSESSMENT.md`.
+2. Replace the `_fill in_` in section 5.2 with real text. The check reads that section by its `<!-- clause: ... -->` marker (keep it) and looks for the words process or procedure and a word such as documented, written or maintained.
+3. Record the attestation in the manifest:
+
+    ```json
+    {
+      "system_id": "loan-decision-model",
+      "intended_purpose": "automated credit scoring for retail lending",
+      "compliance_targets": ["EU_AI_ACT", "ISO_IEC_42005"],
+      "framework_inputs": {
+        "ISO_IEC_42005": {
+          "attested": {
+            "ISO_IEC_42005:Clause 5.2": {
+              "statement": "Reviewed and approved by the system owner.",
+              "attested_by": "Jane Doe",
+              "attested_at": "2026-12-01"
+            }
+          }
+        }
+      }
+    }
+    ```
+
+4. Run `gaps` again. The row reads `Met`, and its rationale ends `Corroborated by AI_IMPACT_ASSESSMENT.md (iso_iec_42005.impact_assessment#5.2).` With the attestation but no filled file it reads `Partial`, and the rationale says what is missing.
+
 ## Gate in CI
 
 ```sh
-opencomplai check --target ISO_IEC_42005 --gate ISO_IEC_42005 --gate-fail-on missing --repo-root .
+opencomplai check --manifest system-manifest.json --target ISO_IEC_42005 --gate ISO_IEC_42005 --gate-fail-on missing --scan --with-gaps --scan-mode ci
 ```
+
+`--scan` runs the code scan and `--with-gaps` writes the per-row report into `compliance-artifact.json`. `--scan-mode ci` only sets the exit-code policy; it never scans. `check` also applies the EU AI Act gate, so `failed_controls` can list EU AI Act controls (for example `EU_AIA_ART6_HIGH_RISK`, see [Control codes](../concepts/control-codes.md)) next to the `ISO_IEC_42005:` ids. Run `opencomplai gaps --target ISO_IEC_42005` for the per-row detail and `opencomplai recommend` for next steps.
 
 The gate exits 1 when a row reads Missing.
 

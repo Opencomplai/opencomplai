@@ -8,7 +8,9 @@
 #       inputs:
 #         manifest: system-manifest.json
 #
-# The job runs `opencomplai check` and fails on exit codes 1 to 4:
+# The job runs `opencomplai check --scan --with-gaps --scan-mode ci` (--scan-mode only sets the
+# exit-code policy; --scan runs the code scan and --with-gaps adds the per-article gap report)
+# and fails on exit codes 1 to 4:
 #   0 = pass             scan passed
 #   1 = control_fail     a required control failed
 #   2 = validation_fail  manifest or input validation error
@@ -18,6 +20,11 @@
 # The scan needs no key. To publish results, set `push: true` and add
 # OPENCOMPLAI_API_KEY (and OPENCOMPLAI_DASHBOARD_URL) as masked CI/CD
 # variables: Settings -> CI/CD -> Variables. No key is ever written in this file.
+#
+# Opt-in merge request note: set `mr_comment: true` and add a masked CI/CD
+# variable OPENCOMPLAI_GITLAB_TOKEN (a project access token with the `api`
+# scope). The job then posts the Markdown summary as one note on the merge
+# request and updates it on the next run. CI_JOB_TOKEN cannot post notes.
 spec:
   inputs:
     stage:
@@ -27,11 +34,23 @@ spec:
       default: python:3.11
       description: Container image used to run the job.
     version:
-      default: "0.17.0"
+      default: "0.18.0"
       description: Exact opencomplai release to install (pinned with ==). Empty installs the latest release.
     manifest:
       default: system-manifest.json
       description: Path to the system manifest.
+    targets:
+      default: ""
+      description: Frameworks to assess, space separated (opencomplai check --target). A gated framework must be listed here too. Empty keeps the manifest's own targets.
+    gates:
+      default: ""
+      description: Frameworks whose failing rows fail the job, space separated (opencomplai check --gate). Empty adds no gate.
+    gate_fail_on:
+      default: ""
+      description: "Which rows of a gated framework fail: missing, partial or unverified (opencomplai check --gate-fail-on). Empty keeps the CLI default (missing)."
+    fail_on:
+      default: ""
+      description: "Gate on discrepancy severity: none, new-major, major or critical (opencomplai check --fail-on). Empty keeps the CLI default (none)."
     extra_args:
       default: ""
       description: Extra arguments for opencomplai check, split on whitespace.
@@ -43,6 +62,10 @@ spec:
       type: boolean
       default: false
       description: Publish the artifact with opencomplai push when OPENCOMPLAI_API_KEY is set.
+    mr_comment:
+      type: boolean
+      default: false
+      description: Post the Markdown summary as one merge request note. Needs a merge request pipeline and the masked variable OPENCOMPLAI_GITLAB_TOKEN.
 ---
 opencomplai-scan:
   stage: $[[ inputs.stage ]]
@@ -58,17 +81,61 @@ opencomplai-scan:
     - |
       sarif_args=""
       if [ "$[[ inputs.sarif ]]" = "true" ]; then sarif_args="--sarif-output opencomplai.sarif"; fi
+      gate_args=""
+      targets="$[[ inputs.targets ]]"
+      for t in $targets; do gate_args="$gate_args --target $t"; done
+      gates="$[[ inputs.gates ]]"
+      for g in $gates; do gate_args="$gate_args --gate $g"; done
+      if [ -n "$gates" ]; then gate_args="$gate_args --with-gaps"; fi
+      if [ -n "$[[ inputs.gate_fail_on ]]" ]; then gate_args="$gate_args --gate-fail-on $[[ inputs.gate_fail_on ]]"; fi
+      if [ -n "$[[ inputs.fail_on ]]" ]; then gate_args="$gate_args --fail-on $[[ inputs.fail_on ]]"; fi
       code=0
       opencomplai check \
         --manifest "$[[ inputs.manifest ]]" \
+        --scan \
+        --with-gaps \
+        --scan-mode ci \
         --sign-if-available \
         --report-junit opencomplai-report.xml \
         --summary-md opencomplai-summary.md \
-        $sarif_args $[[ inputs.extra_args ]] || code=$?
+        $sarif_args $gate_args $[[ inputs.extra_args ]] || code=$?
       if [ "$[[ inputs.push ]]" = "true" ] && [ -n "${OPENCOMPLAI_API_KEY:-}" ]; then
         opencomplai push || echo "opencomplai push failed; the check verdict is unchanged"
       fi
       if [ -f opencomplai-summary.md ]; then cat opencomplai-summary.md; fi
+      if [ "$[[ inputs.mr_comment ]]" = "true" ]; then
+        if [ -z "${CI_MERGE_REQUEST_IID:-}" ]; then
+          echo "mr_comment is on but this is not a merge request pipeline; no note posted"
+        elif [ -z "${OPENCOMPLAI_GITLAB_TOKEN:-}" ]; then
+          echo "mr_comment is on but OPENCOMPLAI_GITLAB_TOKEN is not set; no note posted"
+        elif [ -f opencomplai-summary.md ]; then
+          python - <<'PY' || echo "merge request note failed; the check verdict is unchanged"
+      import json, os, urllib.request
+
+      MARKER = "<!-- opencomplai-gate -->"
+      api = "%s/projects/%s/merge_requests/%s/notes" % (
+          os.environ["CI_API_V4_URL"], os.environ["CI_PROJECT_ID"], os.environ["CI_MERGE_REQUEST_IID"])
+      headers = {"PRIVATE-TOKEN": os.environ["OPENCOMPLAI_GITLAB_TOKEN"], "Content-Type": "application/json"}
+      body = MARKER + "\n" + open("opencomplai-summary.md", encoding="utf-8").read()[:60000]
+
+      def call(method, url, payload=None):
+          data = json.dumps(payload).encode() if payload is not None else None
+          req = urllib.request.Request(url, data=data, headers=headers, method=method)
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              return json.load(resp), resp.headers.get("X-Next-Page", "")
+
+      note_id, page = None, "1"
+      while page and note_id is None:
+          notes, page = call("GET", "%s?per_page=100&page=%s" % (api, page))
+          note_id = next((n["id"] for n in notes if MARKER in n.get("body", "")), None)
+      if note_id:
+          call("PUT", "%s/%s" % (api, note_id), {"body": body})
+      else:
+          call("POST", api, {"body": body})
+      print("opencomplai note posted on merge request", os.environ["CI_MERGE_REQUEST_IID"])
+      PY
+        fi
+      fi
       exit $code
   artifacts:
     when: always

@@ -67,13 +67,20 @@ Generate an EU AI Act Annex IV technical documentation dossier (REQ-DOC-001).
 
 ## Output (human)
 
+Local mode, a dossier that passes validation:
+
 ```text
-Annex IV Dossier Generated
-  dossier_id:      d4f9c2a1-...
-  bundle_checksum: sha256:3e2f1a...
+No eval-report.json found — eval-merged metrics stay unpopulated (run 'opencomplai check --sample-set ...' first).
+
+Annex IV Dossier Generated (local)
+  dossier_id:      fa54f157-a9bb-42e5-a604-9fd0a4d9e0fc
+  bundle_checksum: sha256:e5a0fb86...
   schema:          valid
-  duration_ms:     142
+  output:          dossier_fa54f157-a9bb-42e5-a604-9fd0a4d9e0fc.json
 ```
+
+The first line appears only when no `eval-report.json` exists. Service-backed mode prints
+`duration_ms` instead of `output`.
 
 ## Output (JSON)
 
@@ -112,6 +119,53 @@ Existing CI pipelines that relied on `docs generate` always exiting `0` must
 add `--allow-incomplete` (CLI) or `allow_incomplete: true` (service request
 body) to restore the old behaviour — the dossier is generated and written
 identically either way; only the exit code / HTTP status changes.
+
+## Why a high-risk dossier exits 2
+
+A dossier is treated as high-risk when the manifest says `high_risk_presumption: true`
+(the applicability checker writes it for a `high_risk_ai_system` verdict), or when the risk
+rules classify the text you pass with `--intended-purpose` as high-risk. The `intended_purpose`
+inside the manifest does not classify here: a manifest from `init` alone, with no checker
+session and no `--intended-purpose` option, gets `risk_class: minimal` and `docs generate`
+exits `0` with placeholders, even for a credit-scoring purpose. Run the checker first so
+the dossier is held to the high-risk standard. For a high-risk system `docs generate` on a
+manifest without the provider fields prints this and exits `2`:
+
+```text
+Annex IV Dossier Generated (local)
+  dossier_id:      119cf423-6e81-4f40-b723-804d775f7853
+  bundle_checksum: sha256:b64ba280...
+  schema:          invalid
+  output:          dossier_119cf423-6e81-4f40-b723-804d775f7853.json
+WARN: section2_complete=false — HIGH risk classification requires populated Section 2 (training_data_description, model_architecture) before audit. Re-run with --manifest pointing to a fully populated manifest.
+```
+
+Nothing is wrong with the command. The dossier is **still written**, and the
+[`gaps`](gaps.md) row for Art. 11 moves to `PARTIAL` as soon as the file exists (it never
+reads `MET`: a dossier is not a conformity assessment). The exit code fails closed
+because a high-risk dossier is not valid while its provider sections are placeholders.
+
+The manifest fields that make each section real:
+
+| Annex IV section | Manifest fields | What counts |
+|---|---|---|
+| 2: system description | `training_data_description` and `model_architecture` | Both set and not empty. Missing either gives the `section2_complete=false` warning. |
+| 3: monitoring and control | `human_oversight_measures` (or a [`human_oversight`](../reference/manifest-fields.md#human_oversight) block with a role), `monitoring_approach`, `incident_response_procedure` | All three. |
+| 4: metrics | `metrics_appropriateness_rationale` (and `performance_metrics`, `known_limitations`) | The rationale, at least 10 characters. |
+| 6: lifecycle changes | `change_log_reference`, or a `lifecycle_changes` entry written `YYYY-MM-DD: what changed` | One of the two. |
+| 7: standards | `harmonised_standards` (a catalogue id, or `<standard> — <reason>`), or `alternative_solutions` | One of the two, with a real reason (at least 10 characters). |
+| 8: declaration of conformity | `eu_declaration_of_conformity_ref` (and `eu_declaration_of_conformity_sha256`) | The reference. |
+| 9: post-market monitoring | `post_market_monitoring_plan_ref`, or `post_market_monitoring_summary` written `YYYY-MM-DD: summary` | One of the two. |
+
+Filling Section 2 alone removes the `section2_complete` warning, but the schema stays
+`invalid` and the exit stays `2` until Sections 3, 4, 6, 7, 8 and 9 also hold content,
+because the dossier carries `annex_iv_complete: false` until then. The tool records
+what you write and never opens a file a `_ref` field points to, so write a pointer only to
+a document that exists. The full field list is in
+[Manifest fields](../reference/manifest-fields.md#annex-iv-technical-documentation-inputs),
+and a filled example for a credit-scoring system is in the
+[credit scoring walkthrough](../getting-started/credit-scoring-example.md#generate-the-technical-documentation).
+For a non-high-risk system the stubs are accepted and the command exits `0`.
 
 ## Rendered output
 

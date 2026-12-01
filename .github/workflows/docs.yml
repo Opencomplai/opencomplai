@@ -1,0 +1,47 @@
+name: Docs
+
+# Builds the docs site in strict mode and checks internal links on every pull
+# request that can change it. A broken nav entry, a missing page or a dead
+# relative link fails this check. Run the same two commands locally:
+#   pip install -r requirements-docs.txt
+#   (cd docs && mkdocs build --strict) && python sync/check-links.py
+
+on:
+  pull_request:
+    paths:
+      - "docs/**"
+      - "requirements-docs.txt"
+      - "sync/check-links.py"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Cancel superseded pull_request runs only; manual runs are never cancelled.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  docs:
+    name: Docs build (mkdocs strict) and link check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-docs.txt
+
+      - name: Install docs requirements
+        run: pip install -q -r requirements-docs.txt
+
+      - name: Build docs (strict)
+        run: cd docs && mkdocs build --strict
+
+      - name: Check internal links
+        run: python sync/check-links.py

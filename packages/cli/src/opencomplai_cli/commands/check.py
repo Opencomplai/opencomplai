@@ -311,6 +311,14 @@ def check_cmd(
         "--incident-register",
         help="Incident register to summarise (default: incident-register.json)",
     ),
+    oversight_evidence: bool = typer.Option(
+        False,
+        "--oversight-evidence",
+        help=(
+            "Let the Art. 14 agent row read Met when signed human review records "
+            "(`agents review`) cover every logged approval-gated action"
+        ),
+    ),
     emit_scan_evidence: bool = typer.Option(True, "--emit-evidence/--no-emit-evidence"),
     scan_fail_on: FailOnLevel = typer.Option(
         FailOnLevel.none,
@@ -696,6 +704,11 @@ def check_cmd(
             repo_root=repo_root.resolve(),
             today=today,
             agent_log=(uk_log := _uk_agent_log(manifest, targets, agent_log)),
+            oversight_evidence=(
+                _load_oversight_evidence(manifest, oversight_log_path, agent_log)
+                if oversight_evidence
+                else None
+            ),
         )
         _note_uk_agentic(framework_reports, output)
         _note_attested_unchecked(framework_reports)
@@ -1305,6 +1318,12 @@ def _print_artifact_human(
             for line in lines:
                 _m.console.print(f"    {escape(line)}")
     _m.console.print(f"\n  [dim]Artifact written to {written_to}[/dim]")
+
+
+def _load_oversight_evidence(manifest, oversight_log, agent_log):
+    from opencomplai_cli.commands.oversight_log import load_evidence
+
+    return load_evidence(manifest, oversight_log, agent_log)
 
 
 def _uk_agent_log(manifest, targets: list[str], agent_log: Path | None):

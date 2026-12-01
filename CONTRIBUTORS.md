@@ -16,7 +16,9 @@ is worse than not keeping a second copy at all.
 
 Contributions that never become a commit — issue triage, bug reports,
 documentation review, security disclosures — do not appear in that graph.
-Those are credited in the release notes for the version they landed in.
+Those are credited in the release notes for the version they landed in, and everyone the
+changelog has thanked is listed on the
+[contributors page](docs/src/community/contributors.md).
 
 ## Getting listed
 

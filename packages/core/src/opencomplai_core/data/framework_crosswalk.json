@@ -90,7 +90,7 @@
     {
       "eu_ai_act_article": "Art. 13",
       "iso_42001_clause": "Clause 7.4 (Communication)",
-      "iso_42001_annex_a_control": "A.8 (Information for interested parties)",
+      "iso_42001_annex_a_control": "A.8 (Information for stakeholders)",
       "nist_ai_rmf_subcategory": "GOVERN 4",
       "source": "iso_42001; nist_ai_rmf",
       "confidence": "low",
@@ -180,7 +180,7 @@
     {
       "eu_ai_act_article": "Art. 50",
       "iso_42001_clause": "Clause 7.4 (Communication)",
-      "iso_42001_annex_a_control": "A.8.2 (System documentation and information for users)",
+      "iso_42001_annex_a_control": "A.8.2 (User-facing documentation and information)",
       "nist_ai_rmf_subcategory": "GOVERN 4",
       "source": "iso_42001; nist_ai_rmf",
       "confidence": "low",
@@ -190,7 +190,7 @@
     {
       "eu_ai_act_article": "Art. 53",
       "iso_42001_clause": "Clause 7.5 (Documented information)",
-      "iso_42001_annex_a_control": "A.6.2 (AI system technical documentation)",
+      "iso_42001_annex_a_control": "A.6.2 (Technical documentation)",
       "nist_ai_rmf_subcategory": "MAP 3",
       "source": "iso_42001; nist_ai_rmf",
       "confidence": "low",

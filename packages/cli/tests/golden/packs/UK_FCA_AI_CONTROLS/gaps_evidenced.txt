@@ -1,0 +1,85 @@
+
+UK FCA AI control library, twelve control domains (beta, not an audit, certification or legal assessment) — pack-golden-sys
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Requirement               ┃ Title                                               ┃ Status     ┃ Source      ┃ Evidence                           ┃ Rationale                                          ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ UK_FCA_AI_CONTROLS:DIS-01 │ Customers told they are dealing with an AI          │ PARTIAL    │ artifact    │ AI_DISCLOSURE.md                   │ Found candidate artifact/signal for                │
+│                           │                                                     │            │             │                                    │ 'transparency_notice_evidence' (1 path(s), 0 code  │
+│                           │                                                     │            │             │                                    │ hint(s)). Heuristic only — not a full obligation   │
+│                           │                                                     │            │             │                                    │ assessment.                                        │
+│ UK_FCA_AI_CONTROLS:CON-01 │ Customer agreement before an AI-initiated action    │ UNVERIFIED │ attestation │ none                               │ No attestation recorded. Add one under             │
+│                           │                                                     │            │             │                                    │ framework_inputs.UK_FCA_AI_CONTROLS.attested in    │
+│                           │                                                     │            │             │                                    │ the manifest.                                      │
+│ UK_FCA_AI_CONTROLS:PAY-01 │ Approval gate or limit on payment and credit        │ UNVERIFIED │ attestation │ none                               │ No attestation recorded. Add one under             │
+│                           │ actions                                             │            │             │                                    │ framework_inputs.UK_FCA_AI_CONTROLS.attested in    │
+│                           │                                                     │            │             │                                    │ the manifest.                                      │
+│ UK_FCA_AI_CONTROLS:PRM-01 │ Financial promotions made or approved by AI are     │ UNVERIFIED │ attestation │ none                               │ No attestation recorded. Add one under             │
+│                           │ checked                                             │            │             │                                    │ framework_inputs.UK_FCA_AI_CONTROLS.attested in    │
+│                           │                                                     │            │             │                                    │ the manifest.                                      │
+│ UK_FCA_AI_CONTROLS:PRM-02 │ Customer-facing AI output is screened for           │ UNVERIFIED │ attestation │ none                               │ No attestation recorded. Add one under             │
+│                           │ misleading content                                  │            │             │                                    │ framework_inputs.UK_FCA_AI_CONTROLS.attested in    │
+│                           │                                                     │            │             │                                    │ the manifest.                                      │
+│ UK_FCA_AI_CONTROLS:OVR-01 │ Human oversight and escalation thresholds           │ PARTIAL    │ artifact    │ docs/human_oversight.md            │ Found candidate artifact/signal for                │
+│                           │                                                     │            │             │                                    │ 'human_oversight_construct' (2 path(s), 0 code     │
+│                           │                                                     │            │             │                                    │ hint(s)). Heuristic only — not a full obligation   │
+│                           │                                                     │            │             │                                    │ assessment.                                        │
+│ UK_FCA_AI_CONTROLS:OVR-02 │ Stop control that has been tried                    │ PARTIAL    │ artifact    │ docs/human_oversight.md            │ Found candidate artifact/signal for                │
+│                           │                                                     │            │             │                                    │ 'human_oversight_construct' (2 path(s), 0 code     │
+│                           │                                                     │            │             │                                    │ hint(s)). Heuristic only — not a full obligation   │
+│                           │                                                     │            │             │                                    │ assessment.                                        │
+│ UK_FCA_AI_CONTROLS:OVR-03 │ Vulnerable customers are recognised and passed to a │ UNVERIFIED │ attestation │ none                               │ No attestation recorded. Add one under             │
+│                           │ person                                              │            │             │                                    │ framework_inputs.UK_FCA_AI_CONTROLS.attested in    │
+│                           │                                                     │            │             │                                    │ the manifest.                                      │
+│ UK_FCA_AI_CONTROLS:CHG-01 │ Change management for models, prompts and tools     │ PARTIAL    │ artifact    │ docs/policies/change-management.md │ Found candidate artifact/signal for                │
+│                           │                                                     │            │             │                                    │ 'policy_change_management' (1 path(s), 0 code      │
+│                           │                                                     │            │             │                                    │ hint(s)) with content markers found (a change      │
+│                           │                                                     │            │             │                                    │ control or approval term). Heuristic only — not a  │
+│                           │                                                     │            │             │                                    │ full obligation assessment.                        │
+│ UK_FCA_AI_CONTROLS:INC-01 │ Incident handling for AI failures                   │ PARTIAL    │ artifact    │ INCIDENT_RESPONSE.md               │ Found candidate artifact/signal for                │
+│                           │                                                     │            │             │                                    │ 'incident_response_plan' (1 path(s), 0 code        │
+│                           │                                                     │            │             │                                    │ hint(s)) with content markers found (detection,    │
+│                           │                                                     │            │             │                                    │ containment and roles or escalation topics).       │
+│                           │                                                     │            │             │                                    │ Heuristic only — not a full obligation assessment. │
+│ UK_FCA_AI_CONTROLS:INC-02 │ Complaints about AI-assisted decisions are traced   │ UNVERIFIED │ attestation │ none                               │ No attestation recorded. Add one under             │
+│                           │                                                     │            │             │                                    │ framework_inputs.UK_FCA_AI_CONTROLS.attested in    │
+│                           │                                                     │            │             │                                    │ the manifest.                                      │
+│ UK_FCA_AI_CONTROLS:INC-03 │ Customers harmed by an AI output are put right      │ UNVERIFIED │ attestation │ none                               │ No attestation recorded. Add one under             │
+│                           │                                                     │            │             │                                    │ framework_inputs.UK_FCA_AI_CONTROLS.attested in    │
+│                           │                                                     │            │             │                                    │ the manifest.                                      │
+│ UK_FCA_AI_CONTROLS:RES-01 │ Continuity of an important business service that    │ PARTIAL    │ artifact    │ docs/business-continuity.md        │ Found candidate artifact/signal for                │
+│                           │ uses AI                                             │            │             │                                    │ 'continuity_plan' (1 path(s), 0 code hint(s)) with │
+│                           │                                                     │            │             │                                    │ content markers found (recovery objectives,        │
+│                           │                                                     │            │             │                                    │ critical services and tests or exercises).         │
+│                           │                                                     │            │             │                                    │ Heuristic only — not a full obligation assessment. │
+│ UK_FCA_AI_CONTROLS:RES-02 │ Fallback when the AI or its provider is unavailable │ PARTIAL    │ artifact    │ docs/exit-plan.md                  │ Found candidate artifact/signal for 'exit_plan' (1 │
+│                           │                                                     │            │             │                                    │ path(s), 0 code hint(s)) with content markers      │
+│                           │                                                     │            │             │                                    │ found (exit, alternative and trigger or timeline   │
+│                           │                                                     │            │             │                                    │ entries). Heuristic only — not a full obligation   │
+│                           │                                                     │            │             │                                    │ assessment.                                        │
+│ UK_FCA_AI_CONTROLS:TPR-01 │ Oversight of third-party and outsourced AI          │ PARTIAL    │ artifact    │ docs/vendor-register.md            │ Found candidate artifact/signal for                │
+│                           │                                                     │            │             │                                    │ 'vendor_register' (1 path(s), 0 code hint(s)) with │
+│                           │                                                     │            │             │                                    │ content markers found (provider, service and       │
+│                           │                                                     │            │             │                                    │ criticality entries). Heuristic only — not a full  │
+│                           │                                                     │            │             │                                    │ obligation assessment.                             │
+│ UK_FCA_AI_CONTROLS:DAT-01 │ Data used by the AI system is known and controlled  │ PARTIAL    │ artifact    │ docs/data-provenance.md            │ Found candidate artifact/signal for                │
+│                           │                                                     │            │             │                                    │ 'data_provenance_sheet' (1 path(s), 0 code         │
+│                           │                                                     │            │             │                                    │ hint(s)) with content markers found (source,       │
+│                           │                                                     │            │             │                                    │ licence or consent, and preparation sections).     │
+│                           │                                                     │            │             │                                    │ Heuristic only — not a full obligation assessment. │
+│ UK_FCA_AI_CONTROLS:AUD-01 │ Decision log that can be relied on                  │ PARTIAL    │ artifact    │ oversight-log.json                 │ Found candidate artifact/signal for                │
+│                           │                                                     │            │             │                                    │ 'event_log_evidence' (1 path(s), 0 code hint(s)).  │
+│                           │                                                     │            │             │                                    │ Heuristic only — not a full obligation assessment. │
+│ UK_FCA_AI_CONTROLS:AUD-02 │ Record that a human approved the action             │ PARTIAL    │ artifact    │ oversight-log.json                 │ Found candidate artifact/signal for                │
+│                           │                                                     │            │             │                                    │ 'event_log_evidence' (1 path(s), 0 code hint(s)).  │
+│                           │                                                     │            │             │                                    │ Heuristic only — not a full obligation assessment. │
+│ UK_FCA_AI_CONTROLS:GOV-01 │ Accountable senior owner for the AI system          │ UNVERIFIED │ attestation │ none                               │ No attestation recorded. Add one under             │
+│                           │                                                     │            │             │                                    │ framework_inputs.UK_FCA_AI_CONTROLS.attested in    │
+│                           │                                                     │            │             │                                    │ the manifest.                                      │
+│ UK_FCA_AI_CONTROLS:GOV-02 │ Customer outcomes of the AI system are monitored    │ UNVERIFIED │ attestation │ none                               │ No attestation recorded. Add one under             │
+│                           │ and reported                                        │            │             │                                    │ framework_inputs.UK_FCA_AI_CONTROLS.attested in    │
+│                           │                                                     │            │             │                                    │ the manifest.                                      │
+└───────────────────────────┴─────────────────────────────────────────────────────┴────────────┴─────────────┴────────────────────────────────────┴────────────────────────────────────────────────────┘
+
+OpenComplAI produces structured compliance evidence and heuristics. It does not certify compliance with any law, regulation or framework, or constitute legal advice.
+

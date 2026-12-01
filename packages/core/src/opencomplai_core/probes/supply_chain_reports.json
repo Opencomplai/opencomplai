@@ -1,0 +1,69 @@
+{
+  "family": "supply_chain_reports",
+  "probes": {
+    "sbom_report": {
+      "type": "report",
+      "patterns": [
+        "**/*sbom*.json",
+        "**/bom.json",
+        "**/*.bom.json",
+        "**/*.cdx.json",
+        "**/*.spdx.json"
+      ],
+      "noun": "software bill of materials",
+      "report": {
+        "kind": "sbom",
+        "max_age_days": 90
+      },
+      "provenance": {
+        "source": "heuristic (no legal source): a CycloneDX or SPDX JSON file that lists components and is under 90 days old by its own timestamp (file date when it has none); the age limit is this project's choice",
+        "confidence": "low",
+        "needs_founder_review": true
+      }
+    },
+    "vuln_scan_fixed": {
+      "type": "report",
+      "patterns": [
+        "**/*pip-audit*.json",
+        "**/*pip_audit*.json",
+        "**/*osv*.json",
+        "**/*trivy*.json",
+        "**/*grype*.json",
+        "**/*vuln*.json"
+      ],
+      "noun": "vulnerability-scan report",
+      "report": {
+        "kind": "vuln_scan",
+        "rule": "no_fixable_high_critical",
+        "max_age_days": 30
+      },
+      "provenance": {
+        "source": "heuristic (no legal source): a pip-audit, osv-scanner, Trivy or Grype JSON report under 30 days old that scanned something and lists no critical, high or unrated finding with a fix available; the age limit and the rule are this project's choice",
+        "confidence": "low",
+        "needs_founder_review": true
+      }
+    },
+    "vuln_scan_clean": {
+      "type": "report",
+      "patterns": [
+        "**/*pip-audit*.json",
+        "**/*pip_audit*.json",
+        "**/*osv*.json",
+        "**/*trivy*.json",
+        "**/*grype*.json",
+        "**/*vuln*.json"
+      ],
+      "noun": "vulnerability-scan report",
+      "report": {
+        "kind": "vuln_scan",
+        "rule": "no_high_critical",
+        "max_age_days": 30
+      },
+      "provenance": {
+        "source": "heuristic (no legal source): a pip-audit, osv-scanner, Trivy or Grype JSON report under 30 days old that scanned something and lists no critical, high or unrated finding at all; the age limit and the rule are this project's choice",
+        "confidence": "low",
+        "needs_founder_review": true
+      }
+    }
+  }
+}

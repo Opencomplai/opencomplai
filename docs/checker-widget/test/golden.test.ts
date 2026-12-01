@@ -75,3 +75,17 @@ describe(`TS engine golden parity (${FIXTURES.length} vectors)`, () => {
     });
   }
 });
+
+
+describe("Art. 25(2) handover note", () => {
+  const base = { gate_is_ai_system: true, e1_entity_type: "provider", e2_modifications: true, s1_in_scope: true };
+  it("is given for a high-risk system", () => {
+    const r = evaluate({ ...base, hr2_annex_iii: true, hr7_profiling: true });
+    expect(r.status_changes.map((s) => s.id)).toEqual(["handover", "high_risk"]);
+  });
+  it("is not given when the system is not high-risk", () => {
+    const r = evaluate(base);
+    expect(r.status_changes.map((s) => s.id)).toEqual([]);
+    expect(r.determination_path).toContain("e2:handover");
+  });
+});

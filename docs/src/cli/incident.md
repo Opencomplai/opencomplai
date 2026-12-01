@@ -73,6 +73,33 @@ now. The first `authority` notification decides whether the deadline was met.
 
 `--ref` is an optional free-text reference for the notification, for example a case number from the recipient. It is stored with the notification, shown in the Markdown export and written to the log.
 
+## NIS2 Art. 23 timelines (optional)
+
+Available from 0.18.0.
+
+If an incident also falls under NIS2, track its three reporting timelines next to the
+Art. 73 clock. Nothing is sent to any authority: this only records and counts.
+
+```bash
+opencomplai incident declare --system-id loan-decision-model --description "..." --nis2
+opencomplai incident nis2 --id INC-0001            # switch it on for an existing incident
+opencomplai incident notify --id INC-0001 --party "CSIRT" --kind authority --nis2-stage early_warning
+```
+
+| Option | Command | Meaning |
+| --- | --- | --- |
+| `--nis2` | `incident declare` | Track the NIS2 timelines for the new incident |
+| `--nis2-stage` | `incident notify` | `early_warning`, `notification` or `final_report`: marks the submission as a NIS2 one |
+| `--off` | `incident nis2` | Stop tracking the NIS2 timelines for the incident |
+
+Stages: `early_warning` (24 hours from awareness), `notification` (72 hours from
+awareness) and `final_report` (one month after the `notification` was recorded; no due
+time until then). A submission recorded with `--nis2-stage` never counts toward the
+Art. 73 deadline. `incident status` adds a `nis2` list per incident (stage, `due_at`,
+`state`: `open`, `due_soon`, `overdue`, `met`, `sent_late`, `waiting_for_notification`),
+and the exports add the same list without states. These periods are low-confidence data,
+flagged `needs_founder_review`; national transposition differs, so confirm yours.
+
 ## `incident close`
 
 === "macOS / Linux"

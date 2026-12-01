@@ -184,15 +184,29 @@ def assign_cmd(
     ttl_days: int | None = typer.Option(
         None, "--ttl-days", help="Per-control evidence freshness TTL override"
     ),
+    due_at: str | None = typer.Option(
+        None,
+        "--due-at",
+        help="Deadline (ISO 8601) for providing or renewing evidence",
+    ),
     output: OutputFormat = typer.Option(OutputFormat.human, "--output", "-o"),
 ) -> None:
-    """Assign an owner (and optionally a TTL override) to a control instance."""
+    """Assign an owner (and optionally a TTL override and a deadline) to a control instance."""
     main_mod = _require_vault()
     control = _fetch_one(main_mod, system_id, control_id)
 
     patch: dict = {"control_id": control_id, "owner": owner}
     if ttl_days is not None:
         patch["ttl_days"] = ttl_days
+    if due_at is not None:
+        try:
+            datetime.fromisoformat(due_at)
+        except ValueError:
+            main_mod.err_console.print(
+                f"[red]Error:[/red] --due-at is not an ISO 8601 date or time: {escape(due_at)}"
+            )
+            sys.exit(2)
+        patch["due_at"] = due_at
     updated = _put_patch(main_mod, patch)
 
     if output == OutputFormat.json:
@@ -203,6 +217,79 @@ def assign_cmd(
     main_mod.console.print(
         f"[dim]Assigned {control_id[:12]} ({control.article_ref}) to {owner}{ttl_note}[/dim]"
     )
+
+
+_QUEUE_STATES = (
+    ControlState.EVIDENCE_MISSING,
+    ControlState.EVIDENCE_STALE,
+    ControlState.PENDING_REVIEW,
+)
+
+
+def _as_utc(ts: str) -> datetime:
+    dt = datetime.fromisoformat(ts)
+    return dt.replace(tzinfo=UTC) if dt.tzinfo is None else dt.astimezone(UTC)
+
+
+@app.command("queue")
+def queue_cmd(
+    system_id: str = typer.Option(..., "--system-id", help="System identifier"),
+    output: OutputFormat = typer.Option(OutputFormat.human, "--output", "-o"),
+) -> None:
+    """The work queue: controls with missing, stale or pending-review evidence.
+
+    Each row names its owner and deadline; overdue first, then by deadline, rows
+    without a deadline last. Read-only.
+    """
+    import os
+
+    main_mod = _require_vault()
+    controls = _list_controls(main_mod, system_id)
+    now = _as_utc(os.environ.get("OPENCOMPLAI_NOW") or datetime.now(UTC).isoformat())
+    ttl_stale = {
+        r.control_id for r in detect_stale(controls, get_catalog(), now.isoformat())
+    }
+    rows = []
+    for c in controls:
+        if c.state in _QUEUE_STATES:
+            reason = c.state.value
+        elif c.control_id in ttl_stale:
+            reason = "ttl_expired"
+        else:
+            continue
+        due = _as_utc(c.due_at) if c.due_at else None
+        rows.append(
+            {
+                "control_id": c.control_id,
+                "article_ref": c.article_ref,
+                "reason": reason,
+                "owner": c.owner,
+                "due_at": c.due_at,
+                "overdue": due is not None and due < now,
+                "needs_owner": c.owner is None,
+            }
+        )
+    rows.sort(
+        key=lambda r: (
+            not r["overdue"],
+            r["due_at"] is None,
+            _as_utc(r["due_at"]) if r["due_at"] else now,
+            r["control_id"],
+        )
+    )
+    if output == OutputFormat.json:
+        main_mod.console.print_json(json.dumps({"system_id": system_id, "queue": rows}))
+        return
+    for r in rows:
+        main_mod.console.print(
+            f"{r['control_id'][:12]} {r['article_ref']} {r['reason']} "
+            f"owner={r['owner'] or '-'} due={r['due_at'] or '-'}"
+            + (" OVERDUE" if r["overdue"] else "")
+            + (" NO-OWNER" if r["needs_owner"] else ""),
+            markup=False,
+            highlight=False,
+        )
+    main_mod.console.print(f"{len(rows)} item(s) in the queue")
 
 
 @app.command("attach-evidence")

@@ -129,6 +129,8 @@ def _assert_lead_lines(output: str, areas) -> None:
         assert f"src/a{area}.py:5 {signal} {label} " in flat, (area, flat)
     assert "lowest confidence" in flat
     assert "not a finding" in flat
+    # every printed lead line names itself, not just the heading
+    assert flat.count("(lead, not a finding)") >= len(list(areas))
 
 
 def _runs(manifest: Path, repo: Path, out: Path):
@@ -368,6 +370,8 @@ def test_render_nothing_without_leads():
 def test_policy_seam_values(monkeypatch):
     assert leads.INSTALL_HINT.count(_HINT) == 1
     assert "\n" not in leads.INSTALL_HINT
+    assert "areas 3 to 8" not in leads.INSTALL_HINT
+    assert "area 7 is a coverage notice only" in leads.INSTALL_HINT
     assert leads.LEADS_DEFAULT_ON is True
     assert leads.NOTICE_ONLY_AREAS == frozenset()
     if leads.plugin_installed():

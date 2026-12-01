@@ -28,20 +28,20 @@ POSTGRES_PASSWORD=use_a_strong_random_password
 - [ ] Signing key is backed up securely (or use a managed KMS).
 - [ ] Prometheus and Grafana (host ports `9090` and `3001` by default) stay on loopback: `OBSERVABILITY_BIND_ADDR` defaults to `127.0.0.1`. Read [Network exposure](../deployment/observability.md#network-exposure) before changing it, and never expose them to the public internet.
 - [ ] Docker Compose is pinned to specific image tags (replace `:latest` with version tags for stability).
-- [ ] `docker compose health` shows all services healthy before routing traffic.
+- [ ] `docker compose -f infra/compose/docker-compose.yml ps` shows all services running and healthy, and `curl http://localhost:8080/health` returns `ok`, before routing traffic.
 
 ## Health checking
 
 === "macOS / Linux"
     ```bash
     curl http://localhost:8080/health
-    # {"status":"ok","service":"gateway-api","version":"0.17.0"}
+    # {"status":"ok","service":"gateway-api","version":"0.18.0"}
     ```
 
 === "Windows (PowerShell)"
     ```powershell
     Invoke-WebRequest -Uri "http://localhost:8080/health"
-    # {"status":"ok","service":"gateway-api","version":"0.17.0"}
+    # {"status":"ok","service":"gateway-api","version":"0.18.0"}
     ```
 
 All services expose a `/health` endpoint for load balancer or monitoring integration.

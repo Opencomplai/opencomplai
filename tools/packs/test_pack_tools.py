@@ -29,6 +29,14 @@ PACKS = [
     "iso_42005",
     "iso_23894",
     "uk_agentic",
+    "owasp_llm_top10",
+    "owasp_agentic_top10",
+    "us_colorado_admt",
+    "us_nyc_ll144",
+    "us_ccpa_admt",
+    "iso_27701",
+    "us_ccpa",
+    "uk_fca_ai_controls",
 ]
 KEYS = {
     "iso_27001": "ISO_IEC_27001",
@@ -44,6 +52,14 @@ KEYS = {
     "iso_23894": "ISO_IEC_23894",
     "iso_42001": "ISO_IEC_42001",
     "uk_agentic": "UK_AGENTIC",
+    "owasp_llm_top10": "OWASP_LLM_TOP10",
+    "owasp_agentic_top10": "OWASP_AGENTIC_TOP10",
+    "us_colorado_admt": "US_COLORADO_ADMT",
+    "us_nyc_ll144": "US_NYC_LL144",
+    "us_ccpa_admt": "US_CCPA_ADMT",
+    "iso_27701": "ISO_27701",
+    "us_ccpa": "US_CCPA",
+    "uk_fca_ai_controls": "UK_FCA_AI_CONTROLS",
 }
 
 

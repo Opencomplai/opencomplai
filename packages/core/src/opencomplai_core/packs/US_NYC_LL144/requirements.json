@@ -1,0 +1,167 @@
+{
+  "US_NYC_LL144:5-300 scope": {
+    "title": "Automated employment decision tool scoping",
+    "note": "Evidence that, for each tool, the employer or agency has decided whether it is an automated employment decision tool used on candidates or employees in the city: a computed score, tag or ranking that is the only factor, outweighs other factors or overrules them.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_NYC_LL144:5-300 scope"
+      }
+    ],
+    "eu_ai_act": ["Art. 6"],
+    "source": "NYC Local Law 144 of 2021 (Admin. Code 20-870 et seq.) and DCWP rule 6 RCNY 5-300 (definitions), notice of adoption at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/ (read on 30 Nov 2026; title and note are the project's own wording, not rule text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Whether a tool substantially assists or replaces discretionary decisions, and whether the job is in the city, is a judgement no repository file shows."
+  },
+  "US_NYC_LL144:5-301(a)": {
+    "title": "Bias audit within the last year",
+    "note": "Evidence that a bias audit of the tool was completed no more than one year before each use and is repeated every year.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_NYC_LL144:5-301(a)"
+      }
+    ],
+    "eu_ai_act": ["Art. 10", "Art. 15"],
+    "source": "NYC Local Law 144 of 2021 (Admin. Code 20-870 et seq.) and DCWP rule 6 RCNY 5-301(a), notice of adoption at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/ (read on 30 Nov 2026; title and note are the project's own wording, not rule text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "An audit is a report by an outside auditor; the repository does not reliably hold it or show its date."
+  },
+  "US_NYC_LL144:5-300 auditor": {
+    "title": "Independent auditor",
+    "note": "Evidence that the bias audit was done by a person or group that did not use, develop or distribute the tool and has no employment or financial link to the employer, agency or vendor.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_NYC_LL144:5-300 auditor"
+      }
+    ],
+    "eu_ai_act": ["Art. 17"],
+    "source": "NYC Local Law 144 of 2021 (Admin. Code 20-870 et seq.) and DCWP rule 6 RCNY 5-300 (independent auditor), notice of adoption at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/ (read on 30 Nov 2026; title and note are the project's own wording, not rule text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Independence turns on the auditor's relationships, which only a person can confirm."
+  },
+  "US_NYC_LL144:5-301(b)": {
+    "title": "Selection or scoring rates and impact ratios",
+    "note": "Evidence that the audit gives, for sex, race and ethnicity and their combinations, the selection or scoring rate and the impact ratio, counts people of unknown category, and explains any category under two percent that is left out.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_NYC_LL144:5-301(b)"
+      },
+      {
+        "kind": "evaluator",
+        "ref": "EVAL_BIAS_FAIRNESS_V1",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "evaluation_evidence",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 10", "Art. 15"],
+    "source": "NYC Local Law 144 of 2021 (Admin. Code 20-870 et seq.) and DCWP rule 6 RCNY 5-301(b) to (d), notice of adoption at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/ (read on 30 Nov 2026; title and note are the project's own wording, not rule text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_NYC_LL144:5-302": {
+    "title": "Source of the audit data",
+    "note": "Evidence that the audit uses the tool's historical data, the employer's own where it has used the tool, or test data with an explanation of why historical data was not used and how the test data was made.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_NYC_LL144:5-302"
+      },
+      {
+        "kind": "artifact",
+        "ref": "data_provenance_sheet",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 10"],
+    "source": "NYC Local Law 144 of 2021 (Admin. Code 20-870 et seq.) and DCWP rule 6 RCNY 5-302, notice of adoption at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/ (read on 30 Nov 2026; title and note are the project's own wording, not rule text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_NYC_LL144:5-303": {
+    "title": "Published audit summary",
+    "note": "Evidence that, before use, the audit date, data source, unknown-category count, group counts, rates and impact ratios and the tool's distribution date are public on the employment section of the website and stay up for six months after last use.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_NYC_LL144:5-303"
+      }
+    ],
+    "eu_ai_act": ["Art. 13", "Art. 50"],
+    "source": "NYC Local Law 144 of 2021 (Admin. Code 20-870 et seq.) and DCWP rule 6 RCNY 5-303, notice of adoption at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/ (read on 30 Nov 2026; title and note are the project's own wording, not rule text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Publication is a web page on the employment site; the repository does not show that it is live."
+  },
+  "US_NYC_LL144:5-304(a)-(c)": {
+    "title": "Notice to candidates and employees",
+    "note": "Evidence that candidates and employees who live in the city are told, at least ten business days before use, that the tool is used and what it assesses, and how to ask for an alternative process or an accommodation.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_NYC_LL144:5-304(a)-(c)"
+      },
+      {
+        "kind": "artifact",
+        "ref": "transparency_notice_evidence",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 26", "Art. 50"],
+    "source": "NYC Local Law 144 of 2021 (Admin. Code 20-870 et seq.), DCWP rule 6 RCNY 5-304(a) to (c), and the DCWP FAQ at https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf (rule notice at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/, read on 30 Nov 2026; title and note are the project's own wording)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_NYC_LL144:5-304(d)": {
+    "title": "Data type, source and retention information",
+    "note": "Evidence that the website states what data the tool collects, its source and the retention policy, and that a written request for this information is answered within thirty days or a refusal is explained.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_NYC_LL144:5-304(d)"
+      },
+      {
+        "kind": "artifact",
+        "ref": "data_subject_request_procedure",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 10", "Art. 12"],
+    "source": "NYC Local Law 144 of 2021 (Admin. Code 20-870 et seq.) and DCWP rule 6 RCNY 5-304(d), notice of adoption at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/ (read on 30 Nov 2026; title and note are the project's own wording, not rule text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  }
+}

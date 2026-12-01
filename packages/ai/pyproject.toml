@@ -1,6 +1,6 @@
 [project]
 name = "opencomplai-ai"
-version = "0.17.0"
+version = "0.18.0"
 description = "Optional intent-analysis package for Opencomplai (EU AI Act); includes a deterministic matcher that needs no model download"
 readme = "README.md"
 license = { text = "AGPL-3.0-only" }
@@ -23,12 +23,13 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Security",
     "Topic :: Software Development :: Quality Assurance",
 ]
 dependencies = [
-    "opencomplai-core>=0.17.0",
+    "opencomplai-core>=0.18.0",
     "huggingface-hub>=0.23",
     "rich>=13",
     "pydantic>=2.0",

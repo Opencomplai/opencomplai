@@ -38,14 +38,14 @@ LEADS_PINNED = {
     "none_fixtures": 9,
     "none_clean": 9,
     "scan_none_clean": 9,
-    "overall": (2, 2, 17),
+    "overall": (2, 0, 17),
     "scan_overall": (0, 1, 19),
     "per_area": {
         1: (0, 0, 0),
         2: (0, 0, 0),
         3: (0, 0, 3),
         4: (1, 0, 2),
-        5: (0, 2, 4),
+        5: (0, 0, 4),
         6: (1, 0, 2),
         7: (0, 0, 3),
         8: (0, 0, 3),
@@ -71,7 +71,7 @@ LEADS_PINNED = {
 }
 
 # (n, correct, none, tie, wrong) of the proposal's single pick per labelled program.
-LEADS_TOP1_PINNED = (19, 0, 17, 0, 2)
+LEADS_TOP1_PINNED = (19, 0, 19, 0, 0)
 
 # sha256 of repr(sorted((name, area, kind))) over fixtures_leads.LEADS.
 LEADS_SHA256 = "ba332cd875c079804f646c3bb52832680e6128c91d46a95e303757ed6dc2107f"
@@ -295,59 +295,42 @@ LEAD_TIER_PINNED = {
         "per_area": {
             3: (2, 0, 2),
             4: (2, 0, 2),
-            5: (4, 8, 1),
+            5: (4, 0, 1),
             6: (2, 0, 1),
             7: (0, 0, 3),
             8: (2, 0, 1),
         },
-        "overall": (12, 8, 10),
-        "top1": (29, 13, 9, 2, 5),
-        "fp_programs": {
-            5: [
-                "admissions-ranker",
-                "attrition-risk",
-                "churn-predictor",
-                "interview-scorer",
-                "recidivism-risk-tool",
-                "statement-credibility-scorer",
-                "suspect-lead-ranker",
-                "voter-microtargeting",
-            ]
-        },
+        "overall": (12, 0, 10),
+        "top1": (29, 17, 12, 0, 0),
+        "fp_programs": {},
     },
     "held-out": {
         "programs": 24,
         "per_area": {
             3: (0, 0, 1),
             4: (0, 0, 2),
-            5: (0, 3, 2),
+            5: (0, 0, 2),
             6: (1, 0, 0),
             7: (0, 0, 2),
             8: (0, 0, 1),
         },
-        "overall": (1, 3, 8),
-        "top1": (12, 1, 9, 1, 1),
-        "fp_programs": {
-            5: [
-                "home-thermostat-optimizer",
-                "reoffending-risk-estimator",
-                "water-network-pressure-guard",
-            ]
-        },
+        "overall": (1, 0, 8),
+        "top1": (12, 2, 10, 0, 0),
+        "fp_programs": {},
     },
     "areas 3-8": {
         "programs": 28,
         "per_area": {
             3: (0, 0, 3),
             4: (0, 0, 3),
-            5: (0, 2, 4),
+            5: (0, 0, 4),
             6: (0, 0, 3),
             7: (0, 0, 3),
             8: (0, 0, 3),
         },
-        "overall": (0, 2, 19),
-        "top1": (19, 0, 17, 0, 2),
-        "fp_programs": {5: ["parole-reoffending-scorer", "voter-persuasion-targeting"]},
+        "overall": (0, 0, 19),
+        "top1": (19, 0, 19, 0, 0),
+        "fp_programs": {},
     },
 }
 
@@ -434,28 +417,33 @@ def test_default_switch_follows_the_overall_floor(lead_tier):
     assert bench.leads_default_on(only_five) is False
 
 
-def test_floor_equals_training_intent_precision(lead_tier):
+def test_floor_is_the_recorded_training_intent_precision():
+    # The floor is the decision recorded when the leads policy was set: the
+    # training intent path then had 22 true positives among 30 predictions. The
+    # essential-services tightening moved the live figure to 23 of 23, but the
+    # floor stays at the recorded value until the founder re-decides it, so it
+    # is pinned here rather than derived from the live measurement.
+    assert bench.LEADS_FLOOR == (22, 30)
     training = bench.measure()["overall"]
-    assert Fraction(training["tp"], training["tp"] + training["fp"]) == Fraction(
-        *bench.LEADS_FLOOR
-    )
+    live = Fraction(training["tp"], training["tp"] + training["fp"])
+    assert live >= Fraction(*bench.LEADS_FLOOR)
 
 
 def test_existing_pins_still_hold():
     training = bench.measure()
-    assert _tuple(training["overall"]) == (22, 8, 7)
+    assert _tuple(training["overall"]) == (23, 0, 6)
     heldout = bench.measure_heldout()
-    assert _tuple(heldout["overall"]) == (4, 4, 8)
+    assert _tuple(heldout["overall"]) == (4, 1, 8)
     t = bench.measure_top1(fixtures_mod.FIXTURES)
     assert (t["n"], t["correct"], t["none"], t["tie"], t["wrong"]) == (
         29,
-        13,
-        9,
-        2,
-        5,
+        17,
+        12,
+        0,
+        0,
     )
     t = bench.measure_top1(heldout_mod.HELDOUT)
-    assert (t["n"], t["correct"], t["none"], t["tie"], t["wrong"]) == (12, 1, 9, 1, 1)
+    assert (t["n"], t["correct"], t["none"], t["tie"], t["wrong"]) == (12, 2, 10, 0, 0)
 
 
 def _page_blocks(page: str) -> list[str]:

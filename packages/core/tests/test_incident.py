@@ -239,3 +239,83 @@ def test_manifest_rejects_bad_contact_kind():
         SystemManifest.model_validate(
             _manifest(incident_contacts=[{"kind": "regulator", "party": "MA"}])
         )
+
+
+def _nis2_rec(**kw):
+    rec = _reg(IncidentClass.unclassified).incidents[0]  # aware 2026-03-01T08:00Z
+    rec.nis2 = True
+    rec.notifications.extend(kw.get("notes", []))
+    return rec
+
+
+def _stage(rows, name):
+    return next(r for r in rows if r["stage"] == name)
+
+
+def test_nis2_timeline_is_empty_unless_opted_in():
+    rec = _reg().incidents[0]
+    assert inc.nis2_timeline(rec, datetime(2026, 3, 1, tzinfo=UTC)) == []
+    assert "nis2_timeline" not in inc.render_json(rec, [])
+    assert "NIS2" not in inc.render_markdown(rec, [])
+
+
+def test_nis2_due_times_and_states():
+    rec = _nis2_rec()
+    at = lambda h: datetime(2026, 3, 1, 8, tzinfo=UTC) + timedelta(hours=h)  # noqa: E731
+    rows = inc.nis2_timeline(rec, at(1))
+    assert _stage(rows, "early_warning")["due_at"] == "2026-03-02T08:00:00Z"
+    assert _stage(rows, "notification")["due_at"] == "2026-03-04T08:00:00Z"
+    fin = _stage(rows, "final_report")
+    assert fin["due_at"] is None
+    assert fin["state"] == "waiting_for_notification"
+    assert _stage(rows, "notification")["state"] == "open"
+    assert _stage(rows, "early_warning")["state"] == "due_soon"
+    assert _stage(inc.nis2_timeline(rec, at(25)), "early_warning")["state"] == "overdue"
+    for row in rows:
+        assert row["needs_founder_review"] is True
+        assert row["confidence"] == "low"
+
+
+def test_nis2_final_report_runs_one_month_from_notification():
+    rec = _nis2_rec(
+        notes=[
+            Notification(
+                party="CSIRT",
+                kind=PartyKind.authority,
+                sent_at="2026-03-04T09:00:00Z",
+                nis2_stage="notification",
+            )
+        ]
+    )
+    rows = inc.nis2_timeline(rec, datetime(2026, 3, 5, tzinfo=UTC))
+    assert _stage(rows, "final_report")["due_at"] == "2026-04-04T09:00:00Z"
+    assert _stage(rows, "notification")["state"] == "sent_late"
+
+
+def test_add_month_clamps_and_rolls_the_year():
+    assert inc._add_month(datetime(2026, 1, 31, 9, tzinfo=UTC)) == datetime(
+        2026, 2, 28, 9, tzinfo=UTC
+    )
+    assert inc._add_month(datetime(2026, 12, 15, tzinfo=UTC)) == datetime(
+        2027, 1, 15, tzinfo=UTC
+    )
+
+
+def test_nis2_submissions_never_satisfy_the_art73_clock():
+    rec = _nis2_rec(
+        notes=[
+            Notification(
+                party="CSIRT",
+                kind=PartyKind.authority,
+                sent_at="2026-03-01T09:00:00Z",
+                nis2_stage="early_warning",
+            )
+        ]
+    )
+    rec.incident_class = IncidentClass.critical_infrastructure
+    assert inc.deadline_state(rec, datetime(2026, 3, 2, tzinfo=UTC)) != "met"
+    rows = inc.nis2_timeline(rec, datetime(2026, 3, 2, tzinfo=UTC))
+    assert _stage(rows, "early_warning")["state"] == "met"
+    exp = json.loads(inc.render_json(rec, []))["nis2_timeline"]
+    assert all("state" not in r for r in exp)
+    assert "NIS2 Art. 23 timeline" in inc.render_markdown(rec, [])

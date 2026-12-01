@@ -134,6 +134,11 @@
       {
         "kind": "attestation",
         "ref": "ISO_IEC_42001:Clause 5.3"
+      },
+      {
+        "kind": "artifact",
+        "ref": "provider_qms_17_1_m",
+        "role": "corroborating"
       }
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
@@ -142,10 +147,9 @@
     "eu_ai_act": ["Art. 17"],
     "nist_ai_rmf": ["GOVERN 2.1"],
     "iso_27090": [],
-    "evidence_class": "organisational",
-    "why_attestation": "Only a person can vouch that roles and authorities are assigned and understood across the organisation.",
+    "evidence_class": "hybrid",
     "scope_out": [],
-    "note": "Evidence that a person has confirmed: roles, responsibilities and authorities."
+    "note": "Evidence that a person has confirmed roles, responsibilities and authorities for the AI management system are assigned, and that an accountability document exists."
   },
   "ISO_IEC_42001:Clause 6.1.1": {
     "title": "General",
@@ -339,6 +343,11 @@
       {
         "kind": "attestation",
         "ref": "ISO_IEC_42001:Clause 7.3"
+      },
+      {
+        "kind": "artifact",
+        "ref": "competence_training_record",
+        "role": "corroborating"
       }
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
@@ -347,10 +356,9 @@
     "eu_ai_act": ["Art. 4"],
     "nist_ai_rmf": ["GOVERN 2.1", "MAP 1.3"],
     "iso_27090": [],
-    "evidence_class": "organisational",
-    "why_attestation": "Only a person can vouch that staff are aware of the AI policy and their contribution to it.",
+    "evidence_class": "hybrid",
     "scope_out": [],
-    "note": "Evidence that a person has confirmed: awareness."
+    "note": "Evidence that a person has confirmed personnel are made aware of the AI policy, and that a training record exists."
   },
   "ISO_IEC_42001:Clause 7.4": {
     "title": "Communication",
@@ -563,6 +571,11 @@
       {
         "kind": "attestation",
         "ref": "ISO_IEC_42001:Clause 10.1"
+      },
+      {
+        "kind": "artifact",
+        "ref": "corrective_action_log",
+        "role": "corroborating"
       }
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
@@ -571,10 +584,9 @@
     "eu_ai_act": ["Art. 17", "Art. 72"],
     "nist_ai_rmf": ["MEASURE 3.2", "MANAGE 2.2"],
     "iso_27090": [],
-    "evidence_class": "organisational",
-    "why_attestation": "Only a person can vouch that the organisation keeps improving the AI management system over time.",
+    "evidence_class": "hybrid",
     "scope_out": [],
-    "note": "Evidence that a person has confirmed: continual improvement."
+    "note": "Evidence that a person has confirmed the AI management system is continually improved, and that a corrective action log exists."
   },
   "ISO_IEC_42001:Clause 10.2": {
     "title": "Nonconformity and corrective action",
@@ -601,7 +613,7 @@
     "scope_out": []
   },
   "ISO_IEC_42001:A.2.2": {
-    "title": "AI policy",
+    "title": "Written AI policy",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -625,7 +637,7 @@
     "scope_out": []
   },
   "ISO_IEC_42001:A.2.3": {
-    "title": "Alignment with other organizational policies",
+    "title": "Fit with other policies",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -645,7 +657,7 @@
     "note": "Evidence that a person has confirmed: alignment with other organizational policies."
   },
   "ISO_IEC_42001:A.2.4": {
-    "title": "Review of the AI policy",
+    "title": "Periodic AI policy review",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -665,12 +677,17 @@
     "note": "Evidence that a person has confirmed: review of the AI policy."
   },
   "ISO_IEC_42001:A.3.2": {
-    "title": "AI roles and responsibilities",
+    "title": "AI roles and duties",
     "default_ttl_days": 365,
     "sources": [
       {
         "kind": "attestation",
         "ref": "ISO_IEC_42001:A.3.2"
+      },
+      {
+        "kind": "artifact",
+        "ref": "provider_qms_17_1_m",
+        "role": "corroborating"
       }
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
@@ -679,13 +696,12 @@
     "eu_ai_act": ["Art. 17", "Art. 26"],
     "nist_ai_rmf": ["GOVERN 2.1", "MEASURE 2.7"],
     "iso_27090": ["ISO_IEC_27090:5.2"],
-    "evidence_class": "organisational",
-    "why_attestation": "Only a person can vouch that AI roles and responsibilities are understood and accepted by those named.",
+    "evidence_class": "hybrid",
     "scope_out": [],
-    "note": "Evidence that a person has confirmed: aI roles and responsibilities."
+    "note": "Evidence that a person has confirmed AI roles and responsibilities are defined and allocated, and that an accountability document exists."
   },
   "ISO_IEC_42001:A.3.3": {
-    "title": "Reporting of concerns",
+    "title": "Raising concerns about AI",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -705,7 +721,7 @@
     "note": "Evidence that a person has confirmed: reporting of concerns."
   },
   "ISO_IEC_42001:A.4.2": {
-    "title": "Resource documentation",
+    "title": "Documenting resources",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -729,7 +745,7 @@
     "scope_out": []
   },
   "ISO_IEC_42001:A.4.3": {
-    "title": "Data resources",
+    "title": "Data assets",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -753,12 +769,17 @@
     "scope_out": []
   },
   "ISO_IEC_42001:A.4.4": {
-    "title": "Tooling resources",
+    "title": "Tools and tooling",
     "default_ttl_days": 365,
     "sources": [
       {
         "kind": "attestation",
         "ref": "ISO_IEC_42001:A.4.4"
+      },
+      {
+        "kind": "artifact",
+        "ref": "etsi_en_304_223.ai_asset_inventory",
+        "role": "corroborating"
       }
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
@@ -767,13 +788,12 @@
     "eu_ai_act": ["Art. 11"],
     "nist_ai_rmf": ["GOVERN 1.6", "MAP 2.1", "MANAGE 3.2"],
     "iso_27090": ["ISO_IEC_27090:7.6"],
-    "evidence_class": "organisational",
-    "why_attestation": "Only a person can vouch that the tooling resources for AI systems are identified and fit for purpose.",
+    "evidence_class": "hybrid",
     "scope_out": [],
-    "note": "Evidence that a person has confirmed: tooling resources."
+    "note": "Evidence that a person has confirmed the tooling resources of the AI system are documented, and that an AI asset inventory exists."
   },
   "ISO_IEC_42001:A.4.5": {
-    "title": "System and computing resources",
+    "title": "Systems and compute",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -793,7 +813,7 @@
     "note": "Evidence that a person has confirmed: system and computing resources."
   },
   "ISO_IEC_42001:A.4.6": {
-    "title": "Human resources",
+    "title": "People and skills",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -817,7 +837,7 @@
     "scope_out": []
   },
   "ISO_IEC_42001:A.5.2": {
-    "title": "AI system impact assessment process",
+    "title": "Impact assessment process",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -841,7 +861,7 @@
     "scope_out": []
   },
   "ISO_IEC_42001:A.5.3": {
-    "title": "Documentation of AI system impact assessments",
+    "title": "Recording impact assessments",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -865,7 +885,7 @@
     "scope_out": []
   },
   "ISO_IEC_42001:A.5.4": {
-    "title": "Assessing AI system impact on individuals or groups of individuals",
+    "title": "Impact on people and groups",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -889,7 +909,7 @@
     "scope_out": []
   },
   "ISO_IEC_42001:A.5.5": {
-    "title": "Assessing societal impacts of AI systems",
+    "title": "Impact on society",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -913,7 +933,7 @@
     "scope_out": []
   },
   "ISO_IEC_42001:A.6.1.2": {
-    "title": "Objectives for responsible development of AI system",
+    "title": "Goals for responsible AI development",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -939,12 +959,17 @@
     ]
   },
   "ISO_IEC_42001:A.6.1.3": {
-    "title": "Processes for responsible AI system design and development",
+    "title": "Responsible design and development process",
     "default_ttl_days": 365,
     "sources": [
       {
         "kind": "attestation",
         "ref": "ISO_IEC_42001:A.6.1.3"
+      },
+      {
+        "kind": "artifact",
+        "ref": "provider_qms_17_1_b",
+        "role": "corroborating"
       }
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
@@ -953,15 +978,14 @@
     "eu_ai_act": ["Art. 17"],
     "nist_ai_rmf": ["GOVERN 1.2", "GOVERN 3.2", "GOVERN 4.1", "GOVERN 4.3", "GOVERN 5.2", "MAP 2.3", "MAP 3.5", "MAP 5.2", "MANAGE 1.1", "MANAGE 2.2", "MANAGE 2.4"],
     "iso_27090": ["ISO_IEC_27090:5.4"],
-    "evidence_class": "organisational",
-    "why_attestation": "Only a person can vouch that design and development processes are defined and actually followed.",
+    "evidence_class": "hybrid",
     "scope_out": [
       ["ai_provider"]
     ],
-    "note": "Evidence that a person has confirmed: processes for responsible AI system design and development."
+    "note": "Evidence that a person has confirmed processes for responsible AI design and development are defined and documented, and that a design-control document exists."
   },
   "ISO_IEC_42001:A.6.2.2": {
-    "title": "AI system requirements and specification",
+    "title": "Requirements and specifications",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -987,7 +1011,7 @@
     ]
   },
   "ISO_IEC_42001:A.6.2.3": {
-    "title": "Documentation of AI system design and development",
+    "title": "Design and development records",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -1013,7 +1037,7 @@
     ]
   },
   "ISO_IEC_42001:A.6.2.4": {
-    "title": "AI system verification and validation",
+    "title": "Verification and validation",
     "default_ttl_days": 180,
     "sources": [
       {
@@ -1044,7 +1068,7 @@
     ]
   },
   "ISO_IEC_42001:A.6.2.5": {
-    "title": "AI system deployment",
+    "title": "Releasing the system",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -1066,7 +1090,7 @@
     "note": "Evidence that a person has confirmed: aI system deployment."
   },
   "ISO_IEC_42001:A.6.2.6": {
-    "title": "AI system operation and monitoring",
+    "title": "Running and monitoring the system",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -1089,7 +1113,7 @@
     "evidence_class": "hybrid"
   },
   "ISO_IEC_42001:A.6.2.7": {
-    "title": "AI system technical documentation",
+    "title": "Technical documentation",
     "default_ttl_days": 180,
     "sources": [
       {
@@ -1112,7 +1136,7 @@
     "note": "Evidence that a person has confirmed: aI system technical documentation."
   },
   "ISO_IEC_42001:A.6.2.8": {
-    "title": "AI system recording of event logs",
+    "title": "Keeping event logs",
     "default_ttl_days": 90,
     "sources": [
       {
@@ -1135,7 +1159,7 @@
     "evidence_class": "hybrid"
   },
   "ISO_IEC_42001:A.7.2": {
-    "title": "Data for development and enhancement of AI system",
+    "title": "Data for building and improving the system",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -1161,7 +1185,7 @@
     ]
   },
   "ISO_IEC_42001:A.7.3": {
-    "title": "Acquisition of data",
+    "title": "Obtaining data",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -1184,7 +1208,7 @@
     "evidence_class": "hybrid"
   },
   "ISO_IEC_42001:A.7.4": {
-    "title": "Quality of data for AI systems",
+    "title": "Data quality",
     "default_ttl_days": 180,
     "sources": [
       {
@@ -1207,7 +1231,7 @@
     "evidence_class": "hybrid"
   },
   "ISO_IEC_42001:A.7.5": {
-    "title": "Data provenance",
+    "title": "Where the data came from",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -1230,12 +1254,17 @@
     "evidence_class": "hybrid"
   },
   "ISO_IEC_42001:A.7.6": {
-    "title": "Data preparation",
+    "title": "Preparing data",
     "default_ttl_days": 365,
     "sources": [
       {
         "kind": "attestation",
         "ref": "ISO_IEC_42001:A.7.6"
+      },
+      {
+        "kind": "artifact",
+        "ref": "data_provenance_sheet",
+        "role": "corroborating"
       }
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
@@ -1244,15 +1273,14 @@
     "eu_ai_act": ["Art. 10"],
     "nist_ai_rmf": ["MAP 2.3"],
     "iso_27090": [],
-    "evidence_class": "organisational",
-    "why_attestation": "Only a person can vouch that data preparation steps are sound and suited to the intended purpose.",
+    "evidence_class": "hybrid",
     "scope_out": [
       ["trains_models", "uses_retrieval"]
     ],
-    "note": "Evidence that a person has confirmed: data preparation."
+    "note": "Evidence that a person has confirmed data preparation is documented, and that a data provenance sheet describes it."
   },
   "ISO_IEC_42001:A.8.2": {
-    "title": "System documentation and information for users",
+    "title": "User-facing documentation and information",
     "default_ttl_days": 180,
     "sources": [
       {
@@ -1275,7 +1303,7 @@
     "note": "Evidence that a person has confirmed: system documentation and information for users."
   },
   "ISO_IEC_42001:A.8.3": {
-    "title": "External reporting",
+    "title": "Reporting to outside parties",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -1294,7 +1322,7 @@
     "note": "Evidence that a person has confirmed: external reporting."
   },
   "ISO_IEC_42001:A.8.4": {
-    "title": "Communication of incidents",
+    "title": "Telling others about incidents",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -1317,7 +1345,7 @@
     "evidence_class": "hybrid"
   },
   "ISO_IEC_42001:A.8.5": {
-    "title": "Information for interested parties",
+    "title": "Information for stakeholders",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -1340,7 +1368,7 @@
     "evidence_class": "hybrid"
   },
   "ISO_IEC_42001:A.9.2": {
-    "title": "Processes for responsible use of AI systems",
+    "title": "Responsible use process",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -1363,12 +1391,17 @@
     "evidence_class": "hybrid"
   },
   "ISO_IEC_42001:A.9.3": {
-    "title": "Objectives for responsible use of AI system",
+    "title": "Goals for responsible use",
     "default_ttl_days": 365,
     "sources": [
       {
         "kind": "attestation",
         "ref": "ISO_IEC_42001:A.9.3"
+      },
+      {
+        "kind": "artifact",
+        "ref": "objectives_record",
+        "role": "corroborating"
       }
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
@@ -1377,12 +1410,11 @@
     "eu_ai_act": ["Art. 26"],
     "nist_ai_rmf": ["GOVERN 1.2", "GOVERN 3.2", "GOVERN 4.1", "MAP 2.2", "MEASURE 2.7", "MEASURE 2.8", "MANAGE 1.1"],
     "iso_27090": [],
-    "evidence_class": "organisational",
-    "why_attestation": "Only a person can vouch that objectives for responsible use are set and pursued.",
-    "note": "Evidence that a person has confirmed: objectives for responsible use of AI system."
+    "evidence_class": "hybrid",
+    "note": "Evidence that a person has confirmed objectives for the responsible use of the AI system are set, and that an objectives record exists."
   },
   "ISO_IEC_42001:A.9.4": {
-    "title": "Intended use of the AI system",
+    "title": "Intended-use boundaries",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -1405,7 +1437,7 @@
     "evidence_class": "hybrid"
   },
   "ISO_IEC_42001:A.10.2": {
-    "title": "Allocating responsibilities",
+    "title": "Assigning responsibilities",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -1424,7 +1456,7 @@
     "note": "Evidence that a person has confirmed: allocating responsibilities."
   },
   "ISO_IEC_42001:A.10.3": {
-    "title": "Suppliers",
+    "title": "Supplier management",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -1450,7 +1482,7 @@
     ]
   },
   "ISO_IEC_42001:A.10.4": {
-    "title": "Customers",
+    "title": "Customer obligations",
     "default_ttl_days": 365,
     "sources": [
       {

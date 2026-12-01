@@ -1,0 +1,44 @@
+{
+  "entries": [
+    {
+      "id": "us_ccpa.cpra_operative",
+      "title": "The CPRA amendments to the CCPA apply",
+      "applies_from": "2023-01-01",
+      "requirements": ["US_CCPA:1798.100(a), 7012", "US_CCPA:1798.100(c), 7002", "US_CCPA:1798.100(a)(3)", "US_CCPA:1798.121, 7027", "US_CCPA:1798.120, 7013, 7026", "US_CCPA:1798.120(c), 7070-7072", "US_CCPA:1798.105, 7022", "US_CCPA:1798.106, 7023", "US_CCPA:1798.110, 1798.115, 7024", "US_CCPA:1798.130, 7020, 7021", "US_CCPA:1798.100(d), 7051", "US_CCPA:1798.100(d), 7053", "US_CCPA:1798.100(e)", "US_CCPA:1798.150", "US_CCPA:1798.125, 7080"],
+      "scope_note": "The CPPA lists the Proposition 24 text as effective 1 January 2023; the statute rows cite the current text, effective 1 January 2026.",
+      "source": "Proposition 24 (CPRA) text, effective 1 Jan 2023, https://cppa.ca.gov/regulations/ (read on 30 Nov 2026)",
+      "confidence": "low",
+      "needs_founder_review": true
+    },
+    {
+      "id": "us_ccpa.cyber_audit_2028",
+      "title": "First cybersecurity audit report due, annual gross revenue for 2026 over $100 million",
+      "applies_from": "2028-04-01",
+      "requirements": ["US_CCPA:7120-7121"],
+      "scope_note": "The audit would cover 1 January 2027 to 1 January 2028; the duty applies only to a business that meets the thresholds in section 7120.",
+      "source": "CPPA regulations, 11 CCR 7121(a)(1), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026)",
+      "confidence": "low",
+      "needs_founder_review": true
+    },
+    {
+      "id": "us_ccpa.cyber_audit_2029",
+      "title": "First cybersecurity audit report due, annual gross revenue for 2027 of $50 million to $100 million",
+      "applies_from": "2029-04-01",
+      "requirements": ["US_CCPA:7120-7121"],
+      "scope_note": "The audit would cover 1 January 2028 to 1 January 2029; the duty applies only to a business that meets the thresholds in section 7120.",
+      "source": "CPPA regulations, 11 CCR 7121(a)(2), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026)",
+      "confidence": "low",
+      "needs_founder_review": true
+    },
+    {
+      "id": "us_ccpa.cyber_audit_2030",
+      "title": "First cybersecurity audit report due, annual gross revenue for 2028 under $50 million",
+      "applies_from": "2030-04-01",
+      "requirements": ["US_CCPA:7120-7121"],
+      "scope_note": "The audit would cover 1 January 2029 to 1 January 2030; the duty applies only to a business that meets the thresholds in section 7120.",
+      "source": "CPPA regulations, 11 CCR 7121(a)(3), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026)",
+      "confidence": "low",
+      "needs_founder_review": true
+    }
+  ]
+}

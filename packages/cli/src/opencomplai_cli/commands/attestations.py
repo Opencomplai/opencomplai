@@ -79,3 +79,73 @@ def pull_cmd(
     on success and 3 otherwise.
     """
     sys.exit(run_pull(output_file, system_id))
+
+
+@app.command("import")
+def import_cmd(
+    csv_file: Path = typer.Argument(
+        ..., help="CSV tracker to read (see the format page)."
+    ),
+    manifest: Path = typer.Option(
+        Path("system-manifest.json"),
+        "--manifest",
+        help="Manifest to add the records to.",
+    ),
+    on_duplicate: str = typer.Option(
+        "error",
+        "--on-duplicate",
+        help="A requirement repeated in the file or already attested: error, skip or replace.",
+    ),
+    dry_run: bool = typer.Option(
+        False, "--dry-run", help="Check the file and print the summary; write nothing."
+    ),
+) -> None:
+    """
+    Import attestations from a CSV tracker into the manifest's framework_inputs.
+
+    All or nothing: any problem lists the lines at fault, exits 2 and writes nothing.
+    The statements come from the file as written; nothing is generated.
+    """
+    import json
+
+    from opencomplai_core.attestation_import import (
+        DUPLICATE_POLICIES,
+        MAX_BYTES,
+        parse_csv,
+    )
+    from opencomplai_core.models import SystemManifest
+
+    def fail(msg: str) -> None:
+        err_console.print(f"[red]Error:[/red] {escape(msg)}")
+        sys.exit(2)
+
+    if on_duplicate not in DUPLICATE_POLICIES:
+        fail(f"--on-duplicate must be one of {', '.join(DUPLICATE_POLICIES)}")
+    try:
+        if csv_file.stat().st_size > MAX_BYTES:
+            fail(f"{csv_file} is larger than {MAX_BYTES} bytes")
+        text = csv_file.read_text(encoding="utf-8-sig")
+        raw = json.loads(manifest.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        fail(f"cannot read input: {exc}")
+    inputs = raw.get("framework_inputs") or {}
+    existing = {k for fi in inputs.values() for k in (fi.get("attested") or {})}
+    res = parse_csv(text, existing=existing, on_duplicate=on_duplicate)
+    if res.errors:
+        for e in res.errors[:50]:
+            err_console.print(escape(e))
+        fail(f"{len(res.errors)} problem(s); nothing written")
+    for r in res.rows:
+        raw.setdefault("framework_inputs", {}).setdefault(r.framework, {}).setdefault(
+            "attested", {}
+        )[r.key] = r.attestation.model_dump(mode="json")
+    try:
+        SystemManifest.model_validate(raw)
+    except ValueError as exc:
+        fail(f"the result is not a valid manifest: {str(exc).splitlines()[0]}")
+    if not dry_run and res.rows:
+        manifest.write_text(json.dumps(raw, indent=2) + "\n", encoding="utf-8")
+    verb = "Would import" if dry_run else "Imported"
+    console.print(
+        f"{verb} {len(res.rows)} attestation(s); {res.skipped} duplicate(s) skipped."
+    )

@@ -36,8 +36,8 @@ Cross-check your declared `intended_purpose` against AI capability signals detec
 | `--output` | `human` | `human` or `json` |
 | `--output-file` / `-f` | — | Write results to `.json` or `.md` file (stdout unchanged) |
 | `--ocignore` | repo-root `.ocignore` | Custom scan config path (must be inside `--repo-root`) |
-| `--ocignore-bootstrap` / `--no-ocignore-bootstrap` | bootstrap on | Create default `.ocignore` on first scan if missing |
-| `--ai-intent` | off | Run local AI intent classification on extracted callsites (requires `opencomplai-ai`). From 0.16.0 it uses the deterministic `codebert-onnx` matcher on the base install, unless `--ai-model` or a saved default says otherwise (0.15.0 and earlier default to `qwen2.5-coder-1.5b`, which needs the `[deep]` extra; on a base install those versions print that AI intent was skipped). A local LLM stays available with `--ai-model` or `opencomplai ai configure`. `--propose` always uses `codebert-onnx` unless `--ai-model` is given |
+| `--ocignore-bootstrap` / `--no-ocignore-bootstrap` | bootstrap on | Create default `.ocignore` on first scan if missing. From 0.18.0 the default no longer excludes `.vscode/` and `.cursor/`; an existing `.ocignore` keeps its lines, so remove them there to scan those folders |
+| `--ai-intent` | off | Run local AI intent classification on extracted callsites (requires `opencomplai-ai`). From 0.16.0 it uses the deterministic `codebert-onnx` matcher on the base install, unless `--ai-model` or a saved default says otherwise (0.15.0 and earlier default to `qwen2.5-coder-1.5b`, which needs the `[deep]` extra; on a base install those versions print that AI intent was skipped). A local LLM stays available with `--ai-model` or `opencomplai ai configure`. From 0.18.0, when the built-in matcher is the one that runs (no `--ai-model`, no saved default), the scan prints one line on stderr saying so; stdout, JSON output and exit codes are unchanged. `--propose` always uses `codebert-onnx` unless `--ai-model` is given |
 | `--ai-model` | saved default, else `codebert-onnx` (from 0.16.0; 0.15.0 and earlier use `qwen2.5-coder-1.5b`), except under `--propose`, which ignores the saved default | Override the active model for this scan (e.g. `codebert-onnx`, `qwen2.5-coder-1.5b`) |
 | `--framework-detectors` | off | Opt-in AST-level detection of orchestration-framework object construction + invocation (see below) |
 | `--quick` | off | Zero-config discovery scan — no manifest, never gates CI, never emits evidence (see below) |
@@ -66,19 +66,35 @@ Contrast this explicitly with `opencomplai check`: `scan --quick` cannot fail yo
 build even if it finds AI signals everywhere, because there is no manifest to check
 findings against yet.
 
-Output ends with a suggested next step based on what it found:
+Output ends with a suggested next step based on what it found. For a repo with face
+recognition code, whose category (`biometric`) is one the default scan reaches:
 
 ```text
 Discovery only — not a compliance verdict. No manifest was loaded and no CI gate was evaluated.
 
-Detected categories: openai, vector_embedding
+Detected categories: biometric
 
 Suggested next step:
-  opencomplai init --system-id <your-system-id> --intended-purpose "openai, vector_embedding"
+  opencomplai init --system-id <your-system-id> --intended-purpose "biometric"
 ```
 
-If nothing is detected, it prints a note that `init` is still available whenever you
-have a system to declare — `--quick` finding nothing is not itself a pass/fail signal.
+If no category is detected, it prints a note that `init` is still available whenever
+you have a system to declare — `--quick` finding nothing is not itself a pass/fail signal:
+
+```text
+Detected categories: (none)
+
+No AI signals detected in this repo — `opencomplai init` when you have a system to declare.
+```
+
+!!! warning "Known limitation (0.17.0 and 0.18.0): that note can sit under evidence lines"
+    `Detected categories` lists only the categories the default scan reaches, which
+    are Annex III areas 1 and 2 (`biometric`, `critical_infrastructure`). The note is
+    chosen from that list alone, so a repo that uses an AI SDK or an ML framework, and
+    whose `evidence:` lines show it, still ends with `No AI signals detected`. The
+    evidence lines are the signals; the closing note is not. A repo with such evidence
+    does touch AI, and areas 3 to 8 are not examined until you install
+    `opencomplai-ai` and run `scan --ai-intent`.
 
 ## Suggesting a classification (`--propose`)
 
@@ -159,7 +175,7 @@ cannot be read adds a `snippet_unreadable` warning to the scan report (shown wit
 A lead is a call site that the deterministic `codebert-onnx` matcher proposes for an Annex III area. Each lead names the
 call site (file, line and function), the area and a confidence band (the schema allows `low`, `medium` and `high`; this release produces `low` and `medium` only). The leads are listed
 under `eu_ai_scan.proposal_leads` in `scan-report.json` and in a terminal block headed "Annex III area leads (for a person
-to review, not findings)".
+to review, not findings)". Every lead line ends with "(lead, not a finding)", and so does every candidate line.
 
 - **A lead is a pointer for a person to review, not a finding.** It has no severity and it is not a classification: the
   declared purpose stays authoritative.
@@ -203,6 +219,55 @@ of the import, and the reason `imported_not_classified`.
   measured counts on its synthetic programs and makes no claim beyond that table.
 
 The fields and the rules are described in [Candidate tier](../concepts/candidate-tier.md).
+
+## Unapproved AI endpoints (opt-in policy)
+
+Available from 0.18.0. Without the setting nothing changes. A hit exits `1`, so switching the policy on can fail a pipeline that passed before.
+
+A shadow-AI check for teams that must keep model calls on infrastructure they run.
+It is **off unless `opencomplai.yaml` turns it on**: without the setting, `scan` prints
+the same output, writes the same JSON and exits the same way as before.
+
+```yaml
+scan:
+  ai_endpoint_policy:
+    approved_providers: []   # [] approves none: only self-hosted use is allowed
+```
+
+With the policy on, `scan` reports every **public AI vendor SDK import** (OpenAI,
+Anthropic, Google Gemini, Mistral, Cohere, Groq, Together, Replicate, Fireworks,
+Perplexity, AI21) and every **public AI API host** (for example `api.openai.com`,
+`api.anthropic.com`, `generativelanguage.googleapis.com`, `api.mistral.ai`,
+`api.cohere.com`) in shipping code, with `file:line`:
+
+```text
+Unapproved AI endpoints (scan fails)
+  - src/llm.py:1  openai (sdk_import: openai)
+  - src/client.py:12  anthropic (public_api_url: api.anthropic.com)
+```
+
+In `--output json` and `-o` JSON files the rows are under `unapproved_ai_endpoints`
+(`provider`, `kind`, `location`, `detail`); the key is absent when no policy is set and
+an empty list when the policy found nothing.
+
+**Approving a provider.** Add it to `approved_providers` (`openai`, `anthropic`,
+`google`, `mistral`, `cohere`, `groq`, `together`, `replicate`, `fireworks`,
+`perplexity`, `ai21`), or declare the model in the manifest with
+[`models[].hosting: self_hosted`](agents.md#hosting-suggestions): that approves the
+provider's SDK import (an OpenAI-compatible server you run, say). A literal public API
+host in code is approved only through `approved_providers`.
+
+**Exit code.** A row makes `scan` exit `1` at any `--fail-on` level, the way
+`gate.frameworks` makes `check` fail only when you list a framework there: you asked
+for the check, so a hit fails. The report severity and `report_hash` are unchanged.
+`check` does not run this policy.
+
+**Not covered.** Test, example/demo, docs, generated and vendor files and Markdown are
+ignored. Azure OpenAI, Bedrock and Vertex hosts are not flagged (they may be private
+deployments). Browser use is out of scope. The scan reads imports and hosts named in
+files, not live network calls, and cannot tell a vendor SDK pointed at your own server
+from one calling the vendor, so confirm each row by hand. This is a heuristic aid for
+your own policy, not a compliance verdict.
 
 ## Framework object detection (`--framework-detectors`)
 

@@ -84,6 +84,10 @@ def _scan_should_fail(
     # "pass" verdict built on incomplete evidence is worse than no verdict.
     if report.scan_errors or report.detector_errors:
         return True
+    # Opt-in policy: the file asked for the check, so a hit fails the scan at
+    # any fail_on level (like gate.frameworks failing `check`). Never set by default.
+    if report.unapproved_ai_endpoints:
+        return True
     if fail_on == FailOnLevel.none:
         return False
     if fail_on == FailOnLevel.critical:
@@ -313,6 +317,26 @@ _INTENT_DETAIL_LIMIT = 10
 # `scan --propose` backend when --ai-model is absent: the deterministic one.
 _PROPOSE_DEFAULT_MODEL = "codebert-onnx"
 
+BUILTIN_MATCHER_NOTICE = (
+    "AI intent: using the built-in matcher (codebert-onnx, local and deterministic). "
+    "Choose another with --ai-model or `opencomplai ai configure`."
+)
+
+
+def _announce_builtin_matcher() -> None:
+    """One stderr line when `--ai-intent` runs on the default matcher.
+
+    Silent when a saved config or the plugin's absence means something else runs.
+    """
+    from opencomplai_cli import main as _m
+
+    try:
+        from opencomplai_ai.config import get_active_model
+    except ImportError:
+        return
+    if get_active_model() == _PROPOSE_DEFAULT_MODEL:
+        _m.err_console.print(f"[dim]{BUILTIN_MATCHER_NOTICE}[/dim]", soft_wrap=True)
+
 
 def _render_eu_ai_scan(report: CorroborationReport, *, verbose: bool = False) -> None:
     """Print EU AI Act workflow output from structured eu_ai_scan summary."""
@@ -458,6 +482,7 @@ def _render_candidates(summary) -> None:
     for c in summary.candidates:
         _m.console.print(
             f"     {escape(c.library)}  {escape(c.file)}:{c.line}  {c.reason}"
+            f"  ({leads.LEAD_LABEL})"
         )
 
 
@@ -618,6 +643,24 @@ def _print_scan_human(
     else:
         leads.render_leads(_m.console, report, _INTENT_AREA_LABELS)
 
+    if report.unapproved_ai_endpoints:
+        _m.console.print("\n[bold]Unapproved AI endpoints[/bold] (scan fails)")
+        for row in report.unapproved_ai_endpoints:
+            _m.console.print(
+                f"  - {row.location}  {row.provider} ({row.kind}: {row.detail})",
+                soft_wrap=True,
+                markup=False,
+                highlight=False,
+            )
+        _m.console.print(
+            "  Heuristic: approve a provider in opencomplai.yaml "
+            "scan.ai_endpoint_policy.approved_providers, or confirm a "
+            "self-hosted server and declare models[].hosting: self_hosted.",
+            soft_wrap=True,
+            markup=False,
+            highlight=False,
+        )
+
     for line in coverage_notice.notice_lines(report):
         _m.console.print(line, soft_wrap=True)
 
@@ -735,6 +778,7 @@ def scan_cmd(
     """Cross-check declared purpose against AI capability signals in the repo."""
     from opencomplai_cli import main as _m
 
+    model_flag_given = ai_model is not None
     if propose:
         if quick or ai_legacy:
             _m.err_console.print(
@@ -775,6 +819,8 @@ def scan_cmd(
     intent_requested = ai_intent
     if ai_intent:
         ai_intent = _m._preload_ai_model(ai_model)
+    if ai_intent and not model_flag_given:
+        _announce_builtin_matcher()
     # After the preload, so a failed preload does not suppress the leads.
     area_leads = leads.lead_areas(ai_intent, ai_legacy, propose)
     # The hint follows the flags as passed: a skipped intent analysis is not a leads request.
@@ -846,6 +892,20 @@ def scan_cmd(
     framework_detectors = resolved_framework_detectors
 
     scan_config.framework_detectors = framework_detectors
+    if (
+        project_config_path is not None
+        and project_config.approved_ai_providers is not None
+    ):
+        scan_config.approved_ai_providers = frozenset(
+            p.casefold() for p in project_config.approved_ai_providers
+        )
+        inventory = manifest.agent_inventory
+        scan_config.self_hosted_ai_providers = frozenset(
+            m.provider.casefold()
+            for a in (inventory.agents if inventory else [])
+            for m in a.models
+            if m.hosting == "self_hosted"
+        )
 
     _summary, report, _ = _m._run_scan_corroboration(
         manifest,

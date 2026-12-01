@@ -7,11 +7,14 @@ Gate a pull request on one framework. Each registered framework has a ready-to-c
 
 Print the registered keys:
 
-```
-uv run python -c "from opencomplai_core.frameworks import FRAMEWORKS; print('\n'.join(FRAMEWORKS))"
+```bash
+python -c "from opencomplai_core.frameworks import FRAMEWORKS; print('\n'.join(FRAMEWORKS))"
 ```
 
-Pick the folder named after the key, for example `examples/framework-gates/ISO_IEC_42001/`.
+It prints `EU_AI_ACT`, `NIST_AI_RMF`, `ISO_IEC_42001`, `ISO_IEC_27090`, `ISO_IEC_27001`, `SOC_2`, `NIS2`,
+`DORA`, `EBA`, `EIOPA_AI`, `GDPR`, `CRA`, `ETSI_EN_304_223`, `ISO_IEC_42005`, `ISO_IEC_23894` and
+`UK_AGENTIC`. Pick the folder named after the key, for example `examples/framework-gates/ISO_IEC_42001/`.
+The key must also be one of the manifest's `compliance_targets` (or passed with `--target`).
 
 `EU_AI_ACT` is refused as a gate framework, because its rules gate already. Exit 3 (prohibited
 practice) and exit 4 (modification trap) exist for the EU AI Act alone. A gated row from any other
@@ -64,7 +67,7 @@ framework-gate:
   image: python:3.12
   script:
     - pip install opencomplai
-    - opencomplai check --with-gaps --report-junit report.xml --sarif-output results.sarif
+    - opencomplai check --scan --with-gaps --scan-mode ci --report-junit report.xml --sarif-output results.sarif
   artifacts:
     when: always
     reports:
@@ -75,6 +78,14 @@ framework-gate:
 
 The `opencomplai.yaml` at the repository root carries the gate, so the command needs no
 `--gate` flag.
+
+## When the gate fails
+
+A failing framework row appears in `failed_controls` prefixed with the framework key, for example
+`ISO_IEC_42001:Clause 6.1.2`. To see the rows and what to do about them, run `opencomplai gaps --target ISO_IEC_42001`
+for the per-requirement status and `opencomplai recommend` for the templates. Rows that only an attestation can
+decide read Unverified until you record one; see [More framework packs](../frameworks/more-packs.md#attestation-bundles).
+`--scan-mode` has no effect on a gate.
 
 ## Reading JUnit and SARIF
 

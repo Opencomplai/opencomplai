@@ -8,8 +8,8 @@
     "body": "Because you substantially modify an AI system, you are considered a provider under Article 25(1)(b) and must comply with provider obligations rather than your original operator role."
   },
   "handover": {
-    "title": "Handover to new provider",
-    "body": "As a provider who has substantially modified a high-risk AI system, you must hand over documentation and information to the new provider so they can comply with their obligations under Article 25(2)."
+    "title": "Cooperation with a new provider",
+    "body": "When another operator substantially modifies your high-risk AI system, they become its provider. Under Article 25(2) you, as the original provider, must cooperate with them and give them the information, technical access and assistance they need to meet the provider obligations."
   },
   "high_risk": {
     "title": "High-risk AI system",
@@ -25,10 +25,10 @@
   },
   "gpai": {
     "title": "General-purpose AI model",
-    "body": "Your system is a general-purpose AI model subject to Chapter V obligations in addition to any system-level requirements."
+    "body": "Your general-purpose AI model has its own obligations under Chapter V (Art. 53, and Art. 55 if it has systemic risk), in addition to any requirements for the system itself. The risk tier covers the AI system only, and these obligations are listed with the other obligations below."
   },
   "transparency_only": {
-    "title": "Limited risk — transparency obligations",
+    "title": "Limited risk: transparency obligations",
     "body": "Your AI system is not high-risk but is subject to transparency obligations under Article 50."
   }
 }

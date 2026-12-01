@@ -1,0 +1,207 @@
+{
+  "US_COLORADO_ADMT:6-1-1701": {
+    "title": "Covered ADMT and consequential decision scoping",
+    "note": "Evidence that, for each system, the organisation has decided whether it is a covered ADMT that materially influences a consequential decision in a covered domain, and whether it acts as developer or deployer.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_COLORADO_ADMT:6-1-1701"
+      }
+    ],
+    "eu_ai_act": ["Art. 6"],
+    "source": "Colorado SB26-189 (Chapter 131, Session Laws 2026; repeals and reenacts Part 17 of Article 1 of Title 6, C.R.S. 6-1-1701 to 6-1-1709), C.R.S. 6-1-1701 (definitions), https://leg.colorado.gov/bills/sb26-189 (signed act read on 30 Nov 2026; title and note are the project's own wording, not statute text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Scope turns on how the system is used and on the organisation's role, which no repository file shows."
+  },
+  "US_COLORADO_ADMT:6-1-1702(1)": {
+    "title": "Developer documentation for deployers",
+    "note": "Evidence that a developer gives each deployer a description of intended and known harmful uses, training data categories, known limitations and instructions for use, monitoring and human review.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_COLORADO_ADMT:6-1-1702(1)"
+      },
+      {
+        "kind": "artifact",
+        "ref": "model_card",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "deployer_instructions",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 11", "Art. 13"],
+    "source": "Colorado SB26-189 (Chapter 131, Session Laws 2026; repeals and reenacts Part 17 of Article 1 of Title 6, C.R.S. 6-1-1701 to 6-1-1709), C.R.S. 6-1-1702(1), https://leg.colorado.gov/bills/sb26-189 (signed act read on 30 Nov 2026; title and note are the project's own wording, not statute text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_COLORADO_ADMT:6-1-1702(2)": {
+    "title": "Developer notice of material updates",
+    "note": "Evidence that a developer tells each deployer, within a reasonable time, of material updates, substantial modifications and changes to intended use, limitations or risk mitigation.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_COLORADO_ADMT:6-1-1702(2)"
+      }
+    ],
+    "eu_ai_act": ["Art. 13"],
+    "source": "Colorado SB26-189 (Chapter 131, Session Laws 2026; repeals and reenacts Part 17 of Article 1 of Title 6, C.R.S. 6-1-1701 to 6-1-1709), C.R.S. 6-1-1702(2), https://leg.colorado.gov/bills/sb26-189 (signed act read on 30 Nov 2026; title and note are the project's own wording, not statute text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Whether deployers were told of a change is a communication, not a file in the repository."
+  },
+  "US_COLORADO_ADMT:6-1-1703": {
+    "title": "Three-year compliance records",
+    "note": "Evidence that records showing compliance, such as version identifiers, changelogs and notices of changes, are kept for at least three years (developers under 6-1-1702(4), deployers under 6-1-1703).",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_COLORADO_ADMT:6-1-1703"
+      },
+      {
+        "kind": "artifact",
+        "ref": "deployer_use_records",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 12", "Art. 26"],
+    "source": "Colorado SB26-189 (Chapter 131, Session Laws 2026; repeals and reenacts Part 17 of Article 1 of Title 6, C.R.S. 6-1-1701 to 6-1-1709), C.R.S. 6-1-1702(4) and 6-1-1703, https://leg.colorado.gov/bills/sb26-189 (signed act read on 30 Nov 2026; title and note are the project's own wording, not statute text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_COLORADO_ADMT:6-1-1704(1)": {
+    "title": "Notice before use in a consequential decision",
+    "note": "Evidence that consumers get a clear and conspicuous notice, before the system influences a decision about them, that it is used and how to get more information.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_COLORADO_ADMT:6-1-1704(1)"
+      },
+      {
+        "kind": "artifact",
+        "ref": "transparency_notice_evidence",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 26", "Art. 50"],
+    "source": "Colorado SB26-189 (Chapter 131, Session Laws 2026; repeals and reenacts Part 17 of Article 1 of Title 6, C.R.S. 6-1-1701 to 6-1-1709), C.R.S. 6-1-1704(1) and (2), https://leg.colorado.gov/bills/sb26-189 (signed act read on 30 Nov 2026; title and note are the project's own wording, not statute text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_COLORADO_ADMT:6-1-1704(3)": {
+    "title": "Explanation after an adverse outcome",
+    "note": "Evidence that, within thirty days of an adverse decision, the consumer receives a plain-language description of the decision and the system's role, a way to ask for more information and an explanation of their rights.",
+    "default_ttl_days": 90,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_COLORADO_ADMT:6-1-1704(3)"
+      }
+    ],
+    "eu_ai_act": ["Art. 13", "Art. 26"],
+    "source": "Colorado SB26-189 (Chapter 131, Session Laws 2026; repeals and reenacts Part 17 of Article 1 of Title 6, C.R.S. 6-1-1701 to 6-1-1709), C.R.S. 6-1-1704(3), https://leg.colorado.gov/bills/sb26-189 (signed act read on 30 Nov 2026; title and note are the project's own wording, not statute text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "The explanation is a step taken per decision; no repository file shows that it was sent in time."
+  },
+  "US_COLORADO_ADMT:6-1-1704(8)": {
+    "title": "Accessible notices and disclosures",
+    "note": "Evidence that the notices and disclosures this Part requires are reasonably accessible to consumers with disabilities and limited English proficiency.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_COLORADO_ADMT:6-1-1704(8)"
+      }
+    ],
+    "eu_ai_act": ["Art. 50"],
+    "source": "Colorado SB26-189 (Chapter 131, Session Laws 2026; repeals and reenacts Part 17 of Article 1 of Title 6, C.R.S. 6-1-1701 to 6-1-1709), C.R.S. 6-1-1704(8), https://leg.colorado.gov/bills/sb26-189 (signed act read on 30 Nov 2026; title and note are the project's own wording, not statute text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Accessibility of a notice depends on how and where it is shown, which a person has to confirm."
+  },
+  "US_COLORADO_ADMT:6-1-1705(1)(a)(I)": {
+    "title": "Personal data access and correction route",
+    "note": "Evidence that a consumer who has an adverse outcome is given instructions to request their personal data and to correct factually incorrect data used in the decision.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_COLORADO_ADMT:6-1-1705(1)(a)(I)"
+      },
+      {
+        "kind": "artifact",
+        "ref": "data_subject_request_procedure",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 10"],
+    "source": "Colorado SB26-189 (Chapter 131, Session Laws 2026; repeals and reenacts Part 17 of Article 1 of Title 6, C.R.S. 6-1-1701 to 6-1-1709), C.R.S. 6-1-1705(1)(a)(I), https://leg.colorado.gov/bills/sb26-189 (signed act read on 30 Nov 2026; title and note are the project's own wording, not statute text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_COLORADO_ADMT:6-1-1705(1)(a)(II)": {
+    "title": "Human review and reconsideration of an adverse outcome",
+    "note": "Evidence that a trained reviewer with authority to approve, change or override the decision is available to reconsider an adverse outcome, to the extent commercially reasonable.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_COLORADO_ADMT:6-1-1705(1)(a)(II)"
+      },
+      {
+        "kind": "artifact",
+        "ref": "human_oversight_construct",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 14"],
+    "source": "Colorado SB26-189 (Chapter 131, Session Laws 2026; repeals and reenacts Part 17 of Article 1 of Title 6, C.R.S. 6-1-1701 to 6-1-1709), C.R.S. 6-1-1705(1)(a)(II) and 6-1-1701(15), https://leg.colorado.gov/bills/sb26-189 (signed act read on 30 Nov 2026; title and note are the project's own wording, not statute text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "US_COLORADO_ADMT:6-1-1707": {
+    "title": "Contract terms between developer and deployer",
+    "note": "Evidence that developer and deployer contracts do not shift liability for a party's own discrimination through indemnity, and that fault is allocated in line with intended and documented use.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "US_COLORADO_ADMT:6-1-1707"
+      }
+    ],
+    "eu_ai_act": ["Art. 25"],
+    "source": "Colorado SB26-189 (Chapter 131, Session Laws 2026; repeals and reenacts Part 17 of Article 1 of Title 6, C.R.S. 6-1-1701 to 6-1-1709), C.R.S. 6-1-1707, https://leg.colorado.gov/bills/sb26-189 (signed act read on 30 Nov 2026; title and note are the project's own wording, not statute text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Contract terms are agreed text held by legal; the repository does not reliably carry them."
+  }
+}

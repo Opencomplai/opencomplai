@@ -1,6 +1,6 @@
 site_name: Opencomplai
 site_url: https://docs.opencomplai.com/
-site_description: Open-source AI compliance toolkit for AI engineering teams — the EU AI Act evaluated natively, NIST AI RMF derived from the same evidence.
+site_description: Open-source AI compliance toolkit for AI engineering teams — the EU AI Act evaluated natively, NIST AI RMF evaluated from the same evidence, mapping pending external review.
 repo_url: https://github.com/Opencomplai/opencomplai
 repo_name: Opencomplai/opencomplai
 edit_uri: edit/main/docs/src/
@@ -124,9 +124,11 @@ nav:
     - Installation: getting-started/installation.md
     - Upgrading to 0.9: getting-started/upgrading-to-0.9.md
     - Upgrading to 0.17: getting-started/upgrading-to-0.17.md
+    - Upgrading to 0.18: getting-started/upgrading-to-0.18.md
     - Quick Start: getting-started/quick-start.md
     - Deployment Journey: getting-started/deployment-journey.md
     - First Project: getting-started/first-project.md
+    - "Worked example: credit scoring": getting-started/credit-scoring-example.md
     - Detect AI in your code: getting-started/scanner.md
     - UK agentic quick start: getting-started/uk-agentic-quickstart.md
 
@@ -154,9 +156,20 @@ nav:
     - "ISO/IEC 42005:2025 AI system impact assessment": frameworks/iso-iec-42005.md
     - "ISO/IEC 23894:2023 AI risk management guidance": frameworks/iso-iec-23894.md
     - "UK agentic (beta): controls for AI agents": frameworks/uk-agentic.md
+    - "OWASP Top 10 for LLM Applications (2025)": frameworks/owasp-llm-top10.md
+    - "OWASP Top 10 for Agentic Applications (2026)": frameworks/owasp-agentic-top10.md
+    - "Colorado ADMT Act (SB 26-189)": frameworks/us-colorado-admt.md
+    - "NYC Local Law 144 (automated employment decision tools)": frameworks/us-nyc-ll144.md
+    - "California ADMT regulations (CCPA)": frameworks/us-ccpa-admt.md
+    - "ISO/IEC 27701 privacy controls": frameworks/iso-27701.md
+    - "California CCPA and CPRA": frameworks/us-ccpa.md
+    - "UK FCA AI control library (beta)": frameworks/uk-fca-ai-controls.md
+    - "Consumer Duty agent assurance templates (beta)": frameworks/uk-fca-consumer-duty-templates.md
+    - Manifest fields: reference/manifest-fields.md
     - UK agentic manifest fields: reference/uk-agentic-manifest-fields.md
     - More framework packs: frameworks/more-packs.md
     - Custom controls pack: reference/custom-pack-format.md
+    - Evidence import format: reference/evidence-import-format.md
     - Framework mappings: frameworks/mappings.md
     - Mapped-only regimes (DORA, EBA): concepts/mapped-regimes.md
     - GPAI training summary and Code of Practice: frameworks/gpai-training-summary-and-cop.md
@@ -164,6 +177,9 @@ nav:
   - Guides:
     - Overview: guides/index.md
     - Customer Workflow: guides/customer-workflow.md
+    - Fix a failed check: guides/fix-a-failed-check.md
+    - Handle a modification halt: guides/handle-a-modification-halt.md
+    - Share evidence: guides/share-evidence.md
     - Authentication: guides/authentication.md
     - API Basics: guides/api-basics.md
     - Error Handling: guides/error-handling.md
@@ -176,6 +192,7 @@ nav:
     - CI Integration: guides/ci-integration.md
     - GitHub Action: guides/github-action.md
     - Framework gates: guides/framework-gates.md
+    - Agentic resilience tests (beta): guides/agentic-resilience-tests.md
     - CI for GitLab and Azure: guides/ci-gitlab-azure.md
     - CI Recipes (other systems): guides/ci-recipes.md
     - Pre-commit Integration: guides/pre-commit.md
@@ -218,6 +235,7 @@ nav:
     - attestations: cli/attestations.md
     - approve / resume: cli/approve-resume.md
     - keys: cli/keys.md
+    - webhook: cli/webhook.md
     - ai: cli/ai.md
     - info: cli/info.md
     - deployer-pack: cli/deployer-pack.md
@@ -298,6 +316,7 @@ nav:
     - Debugging: troubleshooting/debugging.md
 
   - Support & Community: community/support.md
+  - Contributors: community/contributors.md
 
   - License: license.md
 

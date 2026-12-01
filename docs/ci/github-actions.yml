@@ -47,6 +47,10 @@ jobs:
           # Set in this repository's (or organization's) Actions secrets —
           # never commit the key itself.
           OPENCOMPLAI_API_KEY: ${{ secrets.OPENCOMPLAI_API_KEY }}
+          # Flags for `opencomplai check`: --scan runs the code scan and --with-gaps adds
+          # the per-article gap report. --scan-mode ci only sets the exit-code policy;
+          # it does not scan.
+          OPENCOMPLAI_CHECK_ARGS: "--scan --with-gaps --scan-mode ci"
 #
 # Optional scheduled re-run. To use it, remove the leading "# " from each line below
 # and save the result as .github/workflows/opencomplai-rerun.yml.
@@ -85,7 +89,7 @@ jobs:
 #       - name: Check, diff against the baseline, keep the new baseline
 #         run: |
 #           CHECK_EXIT=0
-#           opencomplai check --with-gaps || CHECK_EXIT=$?
+#           opencomplai check --scan --with-gaps --scan-mode ci || CHECK_EXIT=$?
 #           DIFF_EXIT=0
 #           if [ -f baseline/compliance-artifact.json ] && [ -f compliance-artifact.json ]; then
 #             opencomplai diff baseline/compliance-artifact.json compliance-artifact.json --fail-on-regression || DIFF_EXIT=$?

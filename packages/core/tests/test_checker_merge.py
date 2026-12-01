@@ -166,3 +166,24 @@ def test_merge_drops_one_roles_out_of_scope_note_when_another_is_in_scope() -> N
     merged = merge_role_results(runs)
     assert merged.result.in_scope is True
     assert "out_of_scope" not in [n.id for n in merged.result.status_changes]
+
+
+def test_model_duties_are_listed_under_the_provider_only() -> None:
+    """Art. 53 and 55 bind the model provider; the engine adds them to every role."""
+    answers = {**_answers(), "s1_gpai": True, "s1_gpai_systemic_risk": True}
+    runs = []
+    for role in ("provider", "deployer"):
+        a = {**answers, "e1_entity_type": role}
+        res = evaluate(CheckerSession(answers=a))
+        res.answers = dict(a)
+        runs.append((role, res))
+    merged = merge_role_results(runs)
+    assert {"gpai_provider", "gpai_systemic_risk"} <= set(merged.obligation_ids)
+    provider_line, deployer_line = merged.rationale
+    assert (
+        "obligations: ai_literacy, gpai_provider, gpai_systemic_risk" in provider_line
+    )
+    assert "gpai_provider" not in deployer_line.split("provider only")[0]
+    assert deployer_line.endswith(
+        "general-purpose AI model duties (provider only): gpai_provider, gpai_systemic_risk"
+    )

@@ -1,0 +1,46 @@
+
+Colorado ADMT Act (SB 26-189, C.R.S. 6-1-1701 to 6-1-1709) (beta, not an audit, certification or legal assessment) — pack-golden-sys
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Requirement                         ┃ Title                                               ┃ Status     ┃ Source      ┃ Evidence                ┃ Rationale                                           ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ US_COLORADO_ADMT:6-1-1701           │ Covered ADMT and consequential decision scoping     │ UNVERIFIED │ attestation │ none                    │ No attestation recorded. Add one under              │
+│                                     │                                                     │            │             │                         │ framework_inputs.US_COLORADO_ADMT.attested in the   │
+│                                     │                                                     │            │             │                         │ manifest.                                           │
+│ US_COLORADO_ADMT:6-1-1702(1)        │ Developer documentation for deployers               │ PARTIAL    │ artifact    │ MODEL_CARD.md           │ Found candidate artifact/signal for 'model_card' (1 │
+│                                     │                                                     │            │             │                         │ path(s), 0 code hint(s)) with content markers found │
+│                                     │                                                     │            │             │                         │ (intended use, limitations and evaluation           │
+│                                     │                                                     │            │             │                         │ sections). Heuristic only — not a full obligation   │
+│                                     │                                                     │            │             │                         │ assessment.                                         │
+│ US_COLORADO_ADMT:6-1-1702(2)        │ Developer notice of material updates                │ UNVERIFIED │ attestation │ none                    │ No attestation recorded. Add one under              │
+│                                     │                                                     │            │             │                         │ framework_inputs.US_COLORADO_ADMT.attested in the   │
+│                                     │                                                     │            │             │                         │ manifest.                                           │
+│ US_COLORADO_ADMT:6-1-1703           │ Three-year compliance records                       │ PARTIAL    │ artifact    │ DEPLOYER_USE_RECORDS.md │ Found candidate artifact/signal for                 │
+│                                     │                                                     │            │             │                         │ 'deployer_use_records' (1 path(s), 0 code hint(s)). │
+│                                     │                                                     │            │             │                         │ Heuristic only — not a full obligation assessment.  │
+│ US_COLORADO_ADMT:6-1-1704(1)        │ Notice before use in a consequential decision       │ PARTIAL    │ artifact    │ AI_DISCLOSURE.md        │ Found candidate artifact/signal for                 │
+│                                     │                                                     │            │             │                         │ 'transparency_notice_evidence' (1 path(s), 0 code   │
+│                                     │                                                     │            │             │                         │ hint(s)). Heuristic only — not a full obligation    │
+│                                     │                                                     │            │             │                         │ assessment.                                         │
+│ US_COLORADO_ADMT:6-1-1704(3)        │ Explanation after an adverse outcome                │ UNVERIFIED │ attestation │ none                    │ No attestation recorded. Add one under              │
+│                                     │                                                     │            │             │                         │ framework_inputs.US_COLORADO_ADMT.attested in the   │
+│                                     │                                                     │            │             │                         │ manifest.                                           │
+│ US_COLORADO_ADMT:6-1-1704(8)        │ Accessible notices and disclosures                  │ UNVERIFIED │ attestation │ none                    │ No attestation recorded. Add one under              │
+│                                     │                                                     │            │             │                         │ framework_inputs.US_COLORADO_ADMT.attested in the   │
+│                                     │                                                     │            │             │                         │ manifest.                                           │
+│ US_COLORADO_ADMT:6-1-1705(1)(a)(I)  │ Personal data access and correction route           │ PARTIAL    │ artifact    │ docs/dsar.md            │ Found candidate artifact/signal for                 │
+│                                     │                                                     │            │             │                         │ 'data_subject_request_procedure' (1 path(s), 0 code │
+│                                     │                                                     │            │             │                         │ hint(s)) with content markers found (a request      │
+│                                     │                                                     │            │             │                         │ type, a response time and an identity check).       │
+│                                     │                                                     │            │             │                         │ Heuristic only — not a full obligation assessment.  │
+│ US_COLORADO_ADMT:6-1-1705(1)(a)(II) │ Human review and reconsideration of an adverse      │ PARTIAL    │ artifact    │ docs/human_oversight.md │ Found candidate artifact/signal for                 │
+│                                     │ outcome                                             │            │             │                         │ 'human_oversight_construct' (1 path(s), 0 code      │
+│                                     │                                                     │            │             │                         │ hint(s)). Heuristic only — not a full obligation    │
+│                                     │                                                     │            │             │                         │ assessment.                                         │
+│ US_COLORADO_ADMT:6-1-1707           │ Contract terms between developer and deployer       │ UNVERIFIED │ attestation │ none                    │ No attestation recorded. Add one under              │
+│                                     │                                                     │            │             │                         │ framework_inputs.US_COLORADO_ADMT.attested in the   │
+│                                     │                                                     │            │             │                         │ manifest.                                           │
+└─────────────────────────────────────┴─────────────────────────────────────────────────────┴────────────┴─────────────┴─────────────────────────┴─────────────────────────────────────────────────────┘
+
+OpenComplAI produces structured compliance evidence and heuristics. It does not certify compliance with any law, regulation or framework, or constitute legal advice.
+

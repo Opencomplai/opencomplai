@@ -1,7 +1,7 @@
 # Hosted dashboard architecture
 
 !!! note "This is the hosted product, not part of the OSS install"
-    `dashboard-saas` is the multi-tenant hosted dashboard of the Pro tier. It is a separate
+    The hosted dashboard is the multi-tenant Pro tier. It is a separate
     deployment from everything else in these docs: the open-source packages (`opencomplai-core`,
     `opencomplai-cli`, the SDK) and the Docker Compose stack in [Deployment](../deployment/quickstart.md)
     neither contain it nor depend on it. The local dashboard that ships with the CLI is
@@ -9,7 +9,7 @@
     [ADR: Local serve vs SaaS](adr-local-serve-vs-saas.md) for why the two are kept apart.
 
     This page describes how the code is built. It says nothing about any particular live
-    deployment. Paths below are relative to the `dashboard-saas/` source tree.
+    deployment. Paths below are relative to the dashboard's own source tree.
 
 ## Product boundary
 

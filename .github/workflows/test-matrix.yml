@@ -1,0 +1,67 @@
+name: Tests (OS and Python matrix)
+
+# Unit tests for the engine, the CLI and the SDK on more than Linux and one
+# Python. The full suite (services, Docker, lint, type gate, coverage) stays
+# Linux-only in ci-python.yml, which also covers Python 3.11 on Linux, so the
+# matrix below adds only what that job does not:
+#   - Python 3.12 and 3.13 on Linux
+#   - macOS and Windows on Python 3.12
+# Supported platforms are listed in CONTRIBUTING.md.
+
+on:
+  pull_request:
+    paths:
+      - "packages/core/**"
+      - "packages/cli/**"
+      - "packages/sdk-python/**"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/test-matrix.yml"
+  schedule:
+    # Weekly, so a new runner image or Python patch release that breaks us shows
+    # up without waiting for the next pull request.
+    - cron: "0 6 * * 2"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # Cancel superseded pull_request runs only; scheduled and manual runs never are.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-version: "3.12"
+          - os: ubuntu-latest
+            python-version: "3.13"
+          - os: macos-latest
+            python-version: "3.12"
+          - os: windows-latest
+            python-version: "3.12"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install the packages under test
+        # opencomplai-ai is the light package (no model download); several core and
+        # cli tests import it.
+        run: uv sync --locked --package opencomplai-core --package opencomplai-cli --package opencomplai-ai --package opencomplai
+
+      - name: Test core, cli, ai and sdk-python
+        run: uv run --no-sync pytest packages/core packages/cli packages/ai packages/sdk-python -q --tb=short

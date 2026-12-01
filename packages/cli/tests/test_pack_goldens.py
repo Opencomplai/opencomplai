@@ -121,6 +121,8 @@ class _Runner:
         ):
             monkeypatch.delenv(var, raising=False)
         monkeypatch.setenv("GIT_CEILING_DIRECTORIES", str(tmp_path))
+        # Fixture SBOMs and scan reports carry dates; the freshness check reads this.
+        monkeypatch.setenv("OPENCOMPLAI_NOW", "2026-11-30T00:00:00Z")
         monkeypatch.setenv("OPENCOMPLAI_STATE_DIR", str(tmp_path / "state"))
         home = tmp_path / "home"
         monkeypatch.setattr(main, "_OPENCOMPLAI_DIR", home)

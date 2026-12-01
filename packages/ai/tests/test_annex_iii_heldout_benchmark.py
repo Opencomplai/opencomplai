@@ -37,16 +37,16 @@ _SECTION_HEADING = "## Held-out set"
 HELDOUT_PINNED = {
     "fixtures": 24,
     "none_fixtures": 12,
-    "none_clean": 10,
+    "none_clean": 11,
     "scan_none_clean": 9,
-    "overall": (4, 4, 8),
+    "overall": (4, 1, 8),
     "scan_overall": (1, 3, 11),
     "per_area": {
         1: (1, 1, 0),
         2: (0, 0, 2),
         3: (0, 0, 1),
         4: (1, 0, 1),
-        5: (0, 3, 2),
+        5: (0, 0, 2),
         6: (1, 0, 0),
         7: (1, 0, 1),
         8: (0, 0, 1),
@@ -75,8 +75,8 @@ HELDOUT_PINNED = {
 
 # (n, correct, none, tie, wrong) of the proposal's single pick per labelled program.
 TOP1_PINNED = {
-    "training": (29, 13, 9, 2, 5),
-    "heldout": (12, 1, 9, 1, 1),
+    "training": (29, 17, 12, 0, 0),
+    "heldout": (12, 2, 10, 0, 0),
 }
 
 # sha256 of repr(sorted((name, area))) over fixtures.FIXTURES.

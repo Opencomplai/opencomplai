@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import tomllib
 from pathlib import Path
 
 from opencomplai_core.scanner.feature_types import ManifestPackage
@@ -333,6 +334,63 @@ def _parse_pipfile(
     return packages
 
 
+_REQ_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
+
+
+def _parse_pyproject(
+    text: str, location: str, scope, source: str
+) -> list[ManifestPackage]:
+    """
+    Dependency names from pyproject.toml: PEP 621 `[project]` lists, PEP 735
+    `[dependency-groups]` and Poetry `[tool.poetry]` tables.
+
+    The earlier regex read only quoted `"name" = ...` keys, so a normal
+    `dependencies = ["pydantic-ai>=1"]` list yielded nothing. Returns `[]` on
+    invalid TOML; a bad file is not a reason to fail the scan.
+    """
+    try:
+        data = tomllib.loads(text)
+    except tomllib.TOMLDecodeError:
+        return []
+    names: list[str] = []
+
+    def _requirements(items) -> None:
+        if isinstance(items, list):
+            for item in items:
+                m = _REQ_NAME.match(item.strip()) if isinstance(item, str) else None
+                if m:
+                    names.append(m.group(0))
+
+    project = data.get("project")
+    if isinstance(project, dict):
+        _requirements(project.get("dependencies"))
+        extras = project.get("optional-dependencies")
+        for group in extras.values() if isinstance(extras, dict) else ():
+            _requirements(group)
+    groups = data.get("dependency-groups")
+    for group in groups.values() if isinstance(groups, dict) else ():
+        _requirements(group)
+    poetry = (
+        data.get("tool", {}).get("poetry")
+        if isinstance(data.get("tool"), dict)
+        else None
+    )
+    if isinstance(poetry, dict):
+        tables = [poetry.get("dependencies"), poetry.get("dev-dependencies")]
+        poetry_groups = poetry.get("group")
+        for g in poetry_groups.values() if isinstance(poetry_groups, dict) else ():
+            tables.append(g.get("dependencies") if isinstance(g, dict) else None)
+        for table in tables:
+            if isinstance(table, dict):
+                names.extend(k for k in table if k.lower() != "python")
+    return [
+        ManifestPackage(
+            name=n.lower(), location=f"{location}:dep", scope=scope, source=source
+        )
+        for n in names
+    ]
+
+
 def _parse_json_lock(
     text: str, location: str, scope, source: str
 ) -> list[ManifestPackage]:
@@ -385,6 +443,7 @@ def _parse_poetry_lock(
 #: how five ecosystems ended up listed but unparsed.
 _PARSERS = {
     "package.json": (_parse_package_json, "npm"),
+    "pyproject.toml": (_parse_pyproject, "pyproject"),
     "package-lock.json": (_parse_json_lock, "npm-lock"),
     "Pipfile": (_parse_pipfile, "pipfile"),
     "Pipfile.lock": (_parse_json_lock, "pipfile-lock"),
@@ -408,7 +467,7 @@ def extract_manifest_features(inventory: RepoInventory) -> list[ManifestPackage]
 
         parser = _PARSERS.get(name)
         is_requirements = name.startswith("requirements") and not name.endswith(".md")
-        if parser is None and not is_requirements and name != "pyproject.toml":
+        if parser is None and not is_requirements:
             continue
 
         try:
@@ -419,20 +478,8 @@ def extract_manifest_features(inventory: RepoInventory) -> list[ManifestPackage]
         if parser is not None:
             fn, source = parser
             results.extend(fn(text, entry.rel_path, entry.scope, source))
-        elif is_requirements:
+        else:
             results.extend(
                 _parse_requirements(text, entry.rel_path, entry.scope, "requirements")
             )
-        else:  # pyproject.toml
-            for match in re.finditer(r'"([^"]+)"\s*=', text):
-                pkg = match.group(1).lower()
-                if pkg and not pkg.startswith("tool"):
-                    results.append(
-                        ManifestPackage(
-                            name=pkg,
-                            location=f"{entry.rel_path}:dep",
-                            scope=entry.scope,
-                            source="pyproject",
-                        )
-                    )
     return results

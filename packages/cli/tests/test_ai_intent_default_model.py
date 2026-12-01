@@ -82,6 +82,21 @@ def test_ai_intent_runs_on_a_base_install_without_a_model_flag(
     assert result.exit_code == 0, result.output
     assert "AI intent skipped" not in result.stderr
     assert json.loads(result.stdout)["payload"]["eu_ai_scan"] is not None
+    # one notice line, on stderr only, so --output json on stdout stays clean
+    assert result.stderr.count("AI intent: using the built-in matcher") == 1
+    assert "built-in matcher" not in result.stdout
+
+
+def test_no_notice_when_a_model_is_chosen(monkeypatch, tmp_path: Path) -> None:
+    _base_install(monkeypatch, tmp_path)
+    chosen = _scan(tmp_path, "--ai-model", "codebert-onnx", "-o", "json")
+    assert "built-in matcher" not in chosen.stderr
+
+
+def test_no_notice_when_a_model_is_saved(monkeypatch, tmp_path: Path) -> None:
+    _base_install(monkeypatch, tmp_path, "model_id: qwen2.5-coder-0.5b\n")
+    saved = _scan(tmp_path, "-o", "json")
+    assert "built-in matcher" not in saved.stderr
 
 
 def test_ai_model_flag_still_passes_the_chosen_model_through(

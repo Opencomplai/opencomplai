@@ -79,3 +79,32 @@ Pull the bundle for one system, then check against the saved file.
     opencomplai attestations pull -o attestations.json --system-id loan-decision-model
     opencomplai check --with-gaps --attestations-file attestations.json
     ```
+
+## `attestations import`
+
+Available from 0.18.0.
+
+Read a CSV tracker and add its rows to the manifest as attestation records, under
+`framework_inputs.<framework>.attested`. Offline: it reads two local files and writes one. The columns, the framework
+id mapping and the duplicate rules are on [Evidence import format](../reference/evidence-import-format.md).
+
+=== "macOS / Linux"
+    ```bash
+    opencomplai attestations import tracker.csv --dry-run
+    opencomplai attestations import tracker.csv
+    ```
+
+=== "Windows (PowerShell)"
+    ```powershell
+    opencomplai attestations import tracker.csv --dry-run
+    opencomplai attestations import tracker.csv
+    ```
+
+| Option | Default | Description |
+|---|---|---|
+| `--manifest` | `system-manifest.json` | The manifest to add the records to. |
+| `--on-duplicate` | `error` | A requirement repeated in the file or already attested: `error`, `skip` or `replace`. |
+| `--dry-run` | off | Run every check and print the count, but write nothing. |
+
+The import is all or nothing: any problem lists the lines at fault, exits `2` and leaves the manifest as it was. Only
+CSV is read.

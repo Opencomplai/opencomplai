@@ -36,6 +36,34 @@ a person can vouch for stays `Unverified` until someone attests to it.
 As of this page, 50 of 63 requirements are checked from evidence (target 36): 0 machine, 50
 hybrid and 13 organisational. A hybrid row combines a probe with an attestation.
 
+## Evidence from your pipeline
+
+Reading the SBOM and the vulnerability scan report is new in 0.18.0. It can move an attested row from Met to Partial where the report is missing, stale or has open findings, so generate the reports in CI before `opencomplai check`.
+
+Three rows also read the reports your CI already writes, not only file names:
+
+| Row | Check | Passes when |
+|---|---|---|
+| Annex I Part II (1), SBOM | `sbom_report` | a CycloneDX or SPDX JSON file lists at least one component and is under 90 days old |
+| Annex I Part II (2), remediation | `vuln_scan_fixed` | a pip-audit, osv-scanner, Trivy or Grype JSON report under 30 days old scanned something and lists no critical, high or unrated finding that has a fix available |
+| Annex I Part I (2)(a), no known flaws at release | `vuln_scan_clean` | the same kind of report lists no critical, high or unrated finding at all |
+
+The age comes from the report's own timestamp (CycloneDX `metadata.timestamp`, SPDX
+`creationInfo.created`, Trivy `CreatedAt`, Grype `descriptor.timestamp`) and from the file's
+modification date when the report has none (pip-audit, osv-scanner). An unrated finding counts as
+severe; pip-audit gives no severity, so every pip-audit finding counts. A report that scanned
+nothing, a file that is none of these formats and a date in the future all fail. Files are found
+by name: `*sbom*.json`, `bom.json`, `*.cdx.json`, `*.spdx.json` for the SBOM, and `*pip-audit*`,
+`*osv*`, `*trivy*`, `*grype*` or `*vuln*` ending in `.json` for scans. Generate the report in the
+same CI job, before `opencomplai check` runs.
+
+These checks are marked `required` on their rows. A row with an attestation reads Met, corroborated,
+only while its required checks pass; when one fails (no report, a stale or empty one, an open
+finding) the row reads Partial and the rationale says which. Without an attestation the worst
+check decides, as for every row, and a file never gives Met on its own. The thresholds (90 and 30
+days, which severities) are this project's choice and are flagged for review. They show that a
+scan ran and what it found, not that the product is free of vulnerabilities.
+
 ## Requirements
 
 The table is generated from `requirements.json` by `tools/packs/pack_doc.py CRA`.
@@ -68,7 +96,7 @@ The table is generated from `requirements.json` by `tools/packs/pack_doc.py CRA`
 | CRA:Art. 28 | EU declaration of conformity | organisational | attestation: CRA:Art. 28 | 365 | mapping not yet reviewed |
 | CRA:Art. 30 | CE marking | organisational | attestation: CRA:Art. 30 | 365 | mapping not yet reviewed |
 | CRA:Annex I Part I (1) | Risk-based level of cybersecurity by design | hybrid | attestation: CRA:Annex I Part I (1); artifact: ai_threat_model (corroborating) | 365 | mapping not yet reviewed |
-| CRA:Annex I Part I (2)(a) | No known exploitable vulnerabilities at release | hybrid | attestation: CRA:Annex I Part I (2)(a); artifact: sast_config (corroborating); artifact: dependency_update_config (corroborating) | 365 | mapping not yet reviewed |
+| CRA:Annex I Part I (2)(a) | No known exploitable vulnerabilities at release | hybrid | attestation: CRA:Annex I Part I (2)(a); artifact: sast_config (corroborating); artifact: dependency_update_config (corroborating); artifact: vuln_scan_clean (corroborating, required) | 365 | mapping not yet reviewed |
 | CRA:Annex I Part I (2)(b) | Secure by default configuration | hybrid | attestation: CRA:Annex I Part I (2)(b); artifact: secure_defaults_config (corroborating) | 365 | mapping not yet reviewed |
 | CRA:Annex I Part I (2)(c) | Vulnerabilities fixable by security updates | hybrid | attestation: CRA:Annex I Part I (2)(c); artifact: update_mechanism_note (corroborating) | 365 | mapping not yet reviewed |
 | CRA:Annex I Part I (2)(d) | Protection from unauthorised access | hybrid | attestation: CRA:Annex I Part I (2)(d); artifact: policy_access_control (corroborating) | 365 | mapping not yet reviewed |
@@ -81,8 +109,8 @@ The table is generated from `requirements.json` by `tools/packs/pack_doc.py CRA`
 | CRA:Annex I Part I (2)(k) | Exploitation mitigation | hybrid | attestation: CRA:Annex I Part I (2)(k); artifact: sast_config (corroborating) | 365 | mapping not yet reviewed |
 | CRA:Annex I Part I (2)(l) | Security logging and monitoring | hybrid | attestation: CRA:Annex I Part I (2)(l); artifact: event_log_evidence (corroborating) | 90 | mapping not yet reviewed |
 | CRA:Annex I Part I (2)(m) | Secure permanent data removal | organisational | attestation: CRA:Annex I Part I (2)(m) | 365 | mapping not yet reviewed |
-| CRA:Annex I Part II (1) | Vulnerabilities and components documented, SBOM | hybrid | attestation: CRA:Annex I Part II (1); artifact: ai_supply_chain_pins (corroborating); artifact: sbom_file (corroborating) | 365 | mapping not yet reviewed |
-| CRA:Annex I Part II (2) | Vulnerabilities remediated without delay | hybrid | attestation: CRA:Annex I Part II (2); artifact: vulnerability_handling_policy (corroborating) | 365 | mapping not yet reviewed |
+| CRA:Annex I Part II (1) | Vulnerabilities and components documented, SBOM | hybrid | attestation: CRA:Annex I Part II (1); artifact: ai_supply_chain_pins (corroborating); artifact: sbom_file (corroborating); artifact: sbom_report (corroborating, required) | 365 | mapping not yet reviewed |
+| CRA:Annex I Part II (2) | Vulnerabilities remediated without delay | hybrid | attestation: CRA:Annex I Part II (2); artifact: vulnerability_handling_policy (corroborating); artifact: vuln_scan_fixed (corroborating, required) | 365 | mapping not yet reviewed |
 | CRA:Annex I Part II (3) | Regular security tests and reviews | hybrid | attestation: CRA:Annex I Part II (3); artifact: ci_test_workflow (corroborating); artifact: sast_config (corroborating) | 180 | mapping not yet reviewed |
 | CRA:Annex I Part II (4) | Public disclosure of fixed vulnerabilities | hybrid | attestation: CRA:Annex I Part II (4); artifact: vulnerability_handling_policy (corroborating) | 365 | mapping not yet reviewed |
 | CRA:Annex I Part II (5) | Coordinated vulnerability disclosure policy | hybrid | attestation: CRA:Annex I Part II (5); artifact: vulnerability_handling_policy (corroborating) | 365 | mapping not yet reviewed |
@@ -128,8 +156,9 @@ To produce a software bill of materials:
 1. Generate it in CI with your build ecosystem's SPDX or CycloneDX tool.
 2. Write it to the repository as `sbom.json`, `bom.json`, `*.spdx.json` or `*.cdx.json`.
 3. Keep the header key `spdxVersion` (SPDX) or `bomFormat` (CycloneDX) in the file.
-4. The `sbom_file` check reads only those file names and that header key, nothing else.
-5. It does not check that the list is complete or current; a person reviews that.
+4. The `sbom_file` check reads only those file names and that header key. The `sbom_report`
+   check, described above, also reads the component list and the date.
+5. Neither check proves the list is complete; a person reviews that.
 
 ## Timeline
 
@@ -144,11 +173,73 @@ The dates come from `timeline.json`. Each entry is marked `mapping not yet revie
 | Final report on an actively exploited vulnerability | 14 days after a corrective measure is available | 1; mapping not yet reviewed |
 | Final report on a severe incident | one month after the notification | 1; mapping not yet reviewed |
 
+## Run it
+
+`CRA` is an `evaluated` pack: its rows are decided from your repository and your manifest. That is not a certification. To see where a system stands, name the pack with `--target` (it replaces the manifest's `compliance_targets` for that run) and read the gap report:
+
+```sh
+opencomplai gaps --manifest system-manifest.json --target CRA
+```
+
+To assess it on every run, list it in the manifest instead:
+
+```json
+{
+  "system_id": "loan-decision-model",
+  "intended_purpose": "automated credit scoring for retail lending",
+  "compliance_targets": ["EU_AI_ACT", "CRA"]
+}
+```
+
+`gaps` prints one row per requirement with its status, source, evidence and rationale, and exits `0`: it reports and never fails the build. On a repository with no evidence yet, a row that only a person can vouch for reads `Unverified`, and a row that looks for a file reads `Missing`. The rationale of a `Missing` row names the file or construct to add.
+
+## What moves a row to Met
+
+An attestation is your statement that a requirement is met, recorded as you write it under `framework_inputs.CRA.attested`. Nothing checks it. For a row that also looks for a file in the repository (a `hybrid` row), the two together decide:
+
+| You have | The row reads |
+|---|---|
+| Neither | `Missing` |
+| An attestation, no usable file | `Partial` |
+| A usable file, no attestation | `Partial` |
+| Both | `Met` |
+
+A row that only an attestation can decide (`organisational`) reads `Unverified` until you record one, then `Met`. A file does not count while it still holds `_fill in_` placeholders or lacks the content the check looks for. An attestation can carry `valid_until`; from the next day the row falls back.
+
+Worked example, `CRA:Art. 13(6)` (Component flaws reported upstream and fixed):
+
+1. `opencomplai scaffold CRA vulnerability_handling_policy` writes `docs/vulnerability-handling.md`.
+2. Replace every `_fill in_` with real prose. The check reads the body, not the headings, and looks for triage or severity, a fix or patch, and a time limit such as "within 14 days"; without all three the row stays `Partial`.
+3. Record the attestation in the manifest:
+
+    ```json
+    {
+      "system_id": "loan-decision-model",
+      "intended_purpose": "automated credit scoring for retail lending",
+      "compliance_targets": ["EU_AI_ACT", "CRA"],
+      "framework_inputs": {
+        "CRA": {
+          "attested": {
+            "CRA:Art. 13(6)": {
+              "statement": "Reviewed and approved by the system owner.",
+              "attested_by": "Jane Doe",
+              "attested_at": "2026-12-01"
+            }
+          }
+        }
+      }
+    }
+    ```
+
+4. Run `gaps` again. The row reads `Met`, and its rationale ends `Corroborated by docs/vulnerability-handling.md (vulnerability_handling_policy).` With the attestation but no filled file it reads `Partial`, and the rationale says what is missing.
+
 ## Gate in CI
 
 ```sh
-opencomplai check --target CRA --gate CRA --gate-fail-on missing --repo-root .
+opencomplai check --manifest system-manifest.json --target CRA --gate CRA --gate-fail-on missing --scan --with-gaps --scan-mode ci
 ```
+
+`--scan` runs the code scan and `--with-gaps` writes the per-row report into `compliance-artifact.json`. `--scan-mode ci` only sets the exit-code policy; it never scans. `check` also applies the EU AI Act gate, so `failed_controls` can list EU AI Act controls (for example `EU_AIA_ART6_HIGH_RISK`, see [Control codes](../concepts/control-codes.md)) next to the `CRA:` ids. Run `opencomplai gaps --target CRA` for the per-row detail and `opencomplai recommend` for next steps.
 
 The gate exits 1 when a row reads `Missing`, and lists the requirement ids. An `Unverified`
 row does not fail it unless you choose a stricter `--gate-fail-on`.

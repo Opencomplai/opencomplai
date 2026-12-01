@@ -33,3 +33,7 @@ opencomplai-scan:
     # GitLab injects into the job environment automatically.
     OPENCOMPLAI_DASHBOARD_URL: "https://YOUR-DASHBOARD-HOST/api/ingest"
     GL_ENV_FILE: opencomplai.env
+    # Flags for opencomplai check: --scan runs the code scan and --with-gaps adds
+    # the per-article gap report. --scan-mode ci only sets the exit-code policy;
+    # it does not scan.
+    OPENCOMPLAI_CHECK_ARGS: "--scan --with-gaps --scan-mode ci"

@@ -1,0 +1,19 @@
+{
+  "id": "US_CCPA",
+  "order": 23,
+  "kind": "native",
+  "name": "California CCPA as amended by the CPRA, business duties relevant to AI systems",
+  "caveat": "not an audit, certification or legal assessment",
+  "status": "beta",
+  "short_name": "California CCPA",
+  "disclaimer_ref": "DISCLAIMER_V2",
+  "docs_page": "frameworks/us-ccpa.md",
+  "requirements": "requirements.json",
+  "legacy_file": "us_ccpa.json",
+  "data_files": ["timeline.json"],
+  "copyright": "agency",
+  "row_count": 22,
+  "target_machine_share": 11,
+  "timeline": "file",
+  "catalogue": true
+}

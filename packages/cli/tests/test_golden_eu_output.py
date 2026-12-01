@@ -56,6 +56,13 @@ _VOLATILE = (
     ),
     (re.compile(r'("duration_ms":\s*)\d+'), r"\1<DURATION>"),
     (re.compile(r"\b[0-9a-f]{40}\b"), "<COMMIT>"),
+    # report.html provenance rows: versions and digests move with releases and data
+    (
+        re.compile(r"(CLI version</td><td>|engine version</td><td>)[^<]*"),
+        r"\1<VERSION>",
+    ),
+    (re.compile(r"(Manifest SHA-256 \([^)]*\)</td><td>)[0-9a-f]{64}"), r"\1<SHA256>"),
+    (re.compile(r"(data versions</td><td>\w+ )[0-9a-f]{12}"), r"\1<DATA_VERSION>"),
 )
 
 

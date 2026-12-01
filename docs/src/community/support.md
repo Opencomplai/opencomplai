@@ -10,7 +10,7 @@ Not sure where to ask? Use this page to pick the right channel — community cha
 | Report a bug or broken behavior | [Bug report](https://github.com/Opencomplai/opencomplai/issues/new?template=bug-report.yml) |
 | Propose a feature or improvement | [Feature request](https://github.com/Opencomplai/opencomplai/issues/new?template=feature-request.yml) |
 | Track a defined piece of work | [Task](https://github.com/Opencomplai/opencomplai/issues/new?template=task.yml) |
-| Something else (no template fits) | [Blank issue](https://github.com/Opencomplai/opencomplai/issues/new?template=BLANK_ISSUE) |
+| Something else (no template fits) | [Open the issue chooser](https://github.com/Opencomplai/opencomplai/issues/new/choose) and pick "Open a blank issue" |
 | Report a **new** security vulnerability | [Security policy](https://github.com/Opencomplai/opencomplai/security/policy) — **do not** open a public issue |
 | Track remediation of a known CVE | [Vulnerability triage](https://github.com/Opencomplai/opencomplai/issues/new?template=vuln-triage.md) |
 | Discuss ideas or ask questions async | [GitHub Discussions](https://github.com/Opencomplai/opencomplai/discussions) |
@@ -31,9 +31,13 @@ Not sure where to ask? Use this page to pick the right channel — community cha
 | Bug report | Something isn't working as documented or expected | [Create issue](https://github.com/Opencomplai/opencomplai/issues/new?template=bug-report.yml) |
 | Feature request | Propose a new capability or improvement | [Create issue](https://github.com/Opencomplai/opencomplai/issues/new?template=feature-request.yml) |
 | Task | A scoped piece of work with clear acceptance criteria | [Create issue](https://github.com/Opencomplai/opencomplai/issues/new?template=task.yml) |
-| Blank issue | Your request doesn't fit the templates above | [Create issue](https://github.com/Opencomplai/opencomplai/issues/new?template=BLANK_ISSUE) |
+| Blank issue | Your request doesn't fit the templates above | [Issue chooser](https://github.com/Opencomplai/opencomplai/issues/new/choose) |
 
-Before opening a duplicate, search [existing issues](https://github.com/Opencomplai/opencomplai/issues).
+Before opening a duplicate, search [existing issues](https://github.com/Opencomplai/opencomplai/issues). For a bug, include the output of `opencomplai --version`, your operating system and the smallest example that shows it.
+
+## How fast to expect an answer
+
+We aim to give every new issue, pull request and Discussion a **first reply within 48 hours on working days**. That reply may be a question, a pointer or a plain "not now". During public holidays the target can stretch. If something has been quiet for a week, a short bump is welcome.
 
 ## Security
 

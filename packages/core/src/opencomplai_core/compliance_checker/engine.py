@@ -220,6 +220,9 @@ def evaluate(session: CheckerSession) -> ComplianceCheckerResult:
             )
 
     is_high_risk = _determine_high_risk(answers)
+    # Art. 25(2) covers a high-risk system only; the answer stays in the path.
+    if not is_high_risk and "handover" in status_ids:
+        status_ids.remove("handover")
     if is_high_risk:
         status_ids.append("high_risk")
         path.append("hr:high_risk")

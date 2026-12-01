@@ -65,7 +65,10 @@ previously active ones and records a `SIGNING_KEY_ROTATED` audit event.
     opencomplai verify compliance-artifact.json --pub-key .\signing.pub
     ```
 
-The result is `verified`, `unsigned` or `invalid`. See [verify](../cli/verify.md).
+The result is `verified`, `unsigned` or `invalid`: the command prints `verified: signature
+matches` and exits `0`, or `unsigned` or `INVALID: signature does not match` and exits `1`. An
+artifact signed before a rotation reports `INVALID` against the new key; pass the archived key
+(`--pub-key ~/.opencomplai/signing.pub.prev`) to confirm it is genuine. See [verify](../cli/verify.md).
 
 ## What not to commit
 

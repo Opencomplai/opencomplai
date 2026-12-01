@@ -26,7 +26,12 @@ from opencomplai_core import incident as inc
 from opencomplai_core import incident_log as ilog
 from opencomplai_core import incident_templates as itpl
 from opencomplai_core.gap_probes import INCIDENT_LOG_PATH
-from opencomplai_core.incident import IncidentClass, IncidentContact, PartyKind
+from opencomplai_core.incident import (
+    IncidentClass,
+    IncidentContact,
+    Nis2Stage,
+    PartyKind,
+)
 from opencomplai_core.signed_log import verify_log
 from opencomplai_core.signing import SigningDomain, SigningKeyError, resolve_key
 from rich.markup import escape
@@ -206,6 +211,9 @@ def declare_cmd(
     incident_class: IncidentClass = typer.Option(
         IncidentClass.unclassified, "--class", help="Incident class"
     ),
+    nis2: bool = typer.Option(
+        False, "--nis2", help="Also track the NIS2 Art. 23 timelines (record only)"
+    ),
     file: Path = _FILE,
     manifest: Path = _MANIFEST,
     log: Path | None = _LOG,
@@ -232,12 +240,14 @@ def declare_cmd(
             description=description,
             incident_class=incident_class,
         )
+        rec.nis2 = nis2
         payload = {
             "incident_id": rec.id,
             "system_id": rec.system_id,
             "incident_class": rec.incident_class.value,
             "declared_at": rec.declared_at,
             "aware_at": rec.aware_at,
+            **({"nis2": True} if nis2 else {}),
         }
         out = _drive(ilog.EVENT_DECLARED, rec, payload, log, file, key, commit_ref)
         inc.save_register(file, register)
@@ -273,6 +283,11 @@ def notify_cmd(
     kind: PartyKind = typer.Option(..., "--kind"),
     sent_at: str | None = typer.Option(None, "--sent-at", help="ISO 8601; default now"),
     ref: str | None = typer.Option(None, "--ref"),
+    nis2_stage: Nis2Stage | None = typer.Option(
+        None,
+        "--nis2-stage",
+        help="Mark as a NIS2 Art. 23 submission; it stays out of the Art. 73 clock",
+    ),
     file: Path = _FILE,
     log: Path | None = _LOG,
     key: Path | None = _KEY,
@@ -285,6 +300,7 @@ def notify_cmd(
             kind=kind,
             sent_at=inc.fmt_ts(inc.parse_ts(sent_at) if sent_at else _now()),
             ref=ref,
+            nis2_stage=nis2_stage,
         )
         rec = inc.add_notification(register, id, note)
         payload = {
@@ -294,8 +310,22 @@ def notify_cmd(
             "party": note.party,
             "ref": note.ref,
             "sent_at": note.sent_at,
+            **({"nis2_stage": note.nis2_stage.value} if note.nis2_stage else {}),
         }
         _write_log(ilog.EVENT_NOTIFIED, payload, log, file, key)
+        inc.save_register(file, register)
+
+
+@app.command("nis2")
+def nis2_cmd(
+    id: str = typer.Option(..., "--id"),
+    off: bool = typer.Option(False, "--off", help="Stop tracking NIS2 timelines"),
+    file: Path = _FILE,
+) -> None:
+    """Track (or stop tracking) the NIS2 Art. 23 timelines for an incident. Sends nothing."""
+    with _guard():
+        register = inc.load_register(file)
+        inc.set_nis2(register, id, not off)
         inc.save_register(file, register)
 
 
@@ -359,6 +389,7 @@ def status_cmd(
                 "pending_contacts": [
                     c.party for c in inc.pending_contacts(r, contacts)
                 ],
+                **({"nis2": inc.nis2_timeline(r, now)} if r.nis2 else {}),
             }
         )
     if output == OutputFormat.json:
@@ -375,6 +406,12 @@ def status_cmd(
         if row["state"] == "no_clock":
             _main.err_console.print(
                 f"[yellow]Warning:[/yellow] {row['id']} is unclassified: no deadline clock yet"
+            )
+        for stage in row.get("nis2", []):
+            _main.console.print(
+                f"  nis2 {stage['stage']} state={stage['state']} due_at={stage['due_at']}",
+                markup=False,
+                highlight=False,
             )
         for party in row["pending_contacts"]:
             _main.console.print(

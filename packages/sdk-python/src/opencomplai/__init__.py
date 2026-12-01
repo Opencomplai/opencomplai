@@ -57,9 +57,10 @@ from opencomplai_core.models import (
 )
 
 from opencomplai.agent_log import AgentDecisionLog
+from opencomplai.guardrail import Guardrail, GuardrailBlockedError
 from opencomplai.runtime import RuntimeReporter
 
-__version__ = "0.17.0"
+__version__ = "0.18.0"
 __all__ = [
     "FRAMEWORKS",
     "AgentDecisionLog",
@@ -67,6 +68,8 @@ __all__ = [
     "FrameworkPack",
     "FrameworkReport",
     "GapReport",
+    "Guardrail",
+    "GuardrailBlockedError",
     "ModelMetadata",
     "RiskLevel",
     "RiskResult",

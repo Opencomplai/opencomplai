@@ -1,14 +1,48 @@
 # Integration Examples
 
+All CI examples run the check against a committed `system-manifest.json`. Create it
+once with `opencomplai init` and `opencomplai checker --write-manifest
+system-manifest.json` (see the [Quick Start](../getting-started/quick-start.md)),
+commit it, and do not run `init` in the pipeline: it would replace your manifest
+with a fresh one that has no checker session.
+
 ## GitHub Actions compliance gate
 
-Add Opencomplai to any CI pipeline with three steps:
+The Action is the recommended way. It runs the check, posts the result on the pull
+request, and keeps `compliance-artifact.json` as a workflow artifact:
 
 ```yaml
 # .github/workflows/compliance.yml
 name: EU AI Act compliance
 on: [push, pull_request]
 
+permissions:
+  contents: read
+  pull-requests: write # sticky comment
+
+jobs:
+  compliance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: Opencomplai/opencomplai-action@v1
+        with:
+          manifest: system-manifest.json
+          strict: "true"
+```
+
+`strict: "true"` adds `--with-gaps --scan --fail-on major --require-exemption-record
+--sign-if-available` and posts the summary on the pull request. A softer gate is
+`with-gaps: "true"` plus `args: --scan`. The job fails on exit code `1`
+(`CONTROL_FAIL`) and above. On a high-risk system this exits `1` until every gap is closed, and
+`EU_AIA_ART6_PROFILING` never clears in 0.17.0 and 0.18.0, so while you close gaps you can add
+`fail-on-error: "false"` to report without failing the job. See
+[GitHub Action](../guides/github-action.md) for every input.
+
+Without the Action, install the CLI and run it:
+
+```yaml
 jobs:
   compliance:
     runs-on: ubuntu-latest
@@ -18,14 +52,8 @@ jobs:
       - name: Install Opencomplai
         run: pip install opencomplai
 
-      - name: Initialise manifest
-        run: |
-          opencomplai init \
-            --system-id "${{ vars.MODEL_NAME }}" \
-            --intended-purpose "${{ vars.USE_CASE }}"
-
       - name: Run compliance check
-        run: opencomplai check --scan-mode ci
+        run: opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci
 
       - name: Upload compliance artifact
         if: always()
@@ -35,7 +63,10 @@ jobs:
           path: compliance-artifact.json
 ```
 
-The step fails automatically on exit code `1` (CONTROL_FAIL).
+`--scan` runs the code scan and `--with-gaps` adds the per-article gap report;
+`--scan-mode ci` only sets the exit-code policy and never runs the scan. When the
+step fails, run `opencomplai gaps` and `opencomplai recommend` locally to see what to
+fix.
 
 ## GitLab CI compliance gate
 
@@ -46,30 +77,35 @@ compliance:
   image: python:3.11-slim
   script:
     - pip install opencomplai
-    - opencomplai init
-        --system-id "$MODEL_NAME"
-        --intended-purpose "$USE_CASE"
-    - opencomplai check --scan-mode ci
+    - opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci
   artifacts:
     when: always
     paths:
       - compliance-artifact.json
 ```
 
+For ready-made connector scripts that also post results, see
+[CI integration](../guides/ci-integration.md).
+
 ## Pre-commit hook (block commits on compliance failure)
+
+Use the hooks the repository publishes. `opencomplai-quick-scan` is discovery only and
+never fails a commit; `opencomplai-check` is the full gate and needs a committed
+`system-manifest.json`:
 
 ```yaml
 # .pre-commit-config.yaml
 repos:
-  - repo: local
+  - repo: https://github.com/Opencomplai/opencomplai
+    rev: v0.18.0
     hooks:
-      - id: opencomplai-check
-        name: EU AI Act compliance check
-        entry: opencomplai check
-        language: system
-        pass_filenames: false
-        always_run: true
+      - id: opencomplai-quick-scan
+      # - id: opencomplai-check
 ```
+
+`opencomplai-check` runs a plain `opencomplai check`: the rule engine and the checker
+verdict, without the code scan. Add `args: [--scan]` to the hook to scan on every
+commit. See [Pre-commit integration](../guides/pre-commit.md).
 
 ## Python project: call `assess` in unit tests
 
@@ -107,6 +143,9 @@ def test_all_rules_pass(model_input):
     assert not failed, f"Failing rules: {[r.rule_id for r in failed]}"
 ```
 
+`assess` classifies from the use-case text only. It does not read the manifest's
+checker verdict, scan code or build a gap report; the CLI check does.
+
 ## Docker Compose + CLI: one-command local check
 
 === "macOS / Linux"
@@ -133,13 +172,16 @@ The stack retains evidence in a PostgreSQL volume across runs.
 ## Makefile integration
 
 ```makefile
-.PHONY: compliance
+.PHONY: compliance gaps
 
-compliance: system-manifest.json
-	opencomplai check
+compliance:
+	opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci
 
-system-manifest.json:
-	opencomplai init \
-	  --system-id "$(MODEL_NAME)" \
-	  --intended-purpose "$(USE_CASE)"
+gaps:
+	opencomplai gaps
+	opencomplai recommend --output ../fixes
 ```
+
+`make compliance` gates; `make gaps` prints the gap list and writes the remediation
+templates outside the repository, so they do not count as evidence. The manifest is
+a committed file, so the Makefile has no rule to create it.

@@ -18,6 +18,45 @@ Looking for a GitLab CI/CD component that calls `opencomplai check` directly, or
 
 Prefer a packaged step over copying a workflow? The [GitHub Action](github-action.md) runs `opencomplai check` and posts the result as a pull request comment.
 
+## The recommended CI step
+
+GitHub Action (recommended):
+
+```text
+- uses: Opencomplai/opencomplai-action@v1
+  with:
+    manifest: system-manifest.json
+    strict: "true"
+```
+
+On a high-risk system this exits `1` until every gap is closed, and `EU_AIA_ART6_PROFILING` never
+clears in 0.17.0 and 0.18.0, so while you close gaps you can add `fail-on-error: "false"` to report without
+failing the job.
+
+Plain CLI in any CI:
+
+```text
+opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci
+```
+
+What each part does:
+
+| Part | What it does |
+|---|---|
+| `strict: "true"` | The Action adds `--with-gaps --scan --fail-on major --require-exemption-record --sign-if-available` and posts the summary on the pull request. A softer gate is `with-gaps: "true"` plus `args: --scan`. |
+| `--scan` | Runs the code scan under `--repo-root` and adds its summary to the artifact. It also creates an `.ocignore` file on the first run. |
+| `--with-gaps` | Adds the per-article gap report (Met, Partial, Missing, Unverified) to `compliance-artifact.json`. |
+| `--scan-mode ci` | Only sets the exit-code policy: in `ci`, a degraded result exits `1`. It never runs the code scan and never adds gaps. `local` and `airgap` are the other values. |
+
+A bare `opencomplai check --scan-mode ci` therefore fails with the control IDs and nothing else, and
+`gap_report` is `null`. After a failure, run `opencomplai gaps` (per-article status) and
+`opencomplai recommend` (next steps); see [Fix a failed check](fix-a-failed-check.md).
+
+The two workflows below set `OPENCOMPLAI_CHECK_ARGS: "--scan --with-gaps --scan-mode ci"`, which the connector
+scripts pass to `opencomplai check`. The connector adds its own `--sign` or `--sign-if-available` and defaults
+`--commit-ref` to the commit SHA, so leave those out of the variable. If you remove the variable, the connector
+runs a bare check and a failure shows only the control IDs.
+
 ## GitHub Actions
 
 Copy this file to `.github/workflows/opencomplai-scan.yml` in your AI system repository.
@@ -77,6 +116,10 @@ jobs:
           # Set in this repository's (or organization's) Actions secrets —
           # never commit the key itself.
           OPENCOMPLAI_API_KEY: ${{ secrets.OPENCOMPLAI_API_KEY }}
+          # Flags for `opencomplai check`: --scan runs the code scan and --with-gaps adds
+          # the per-article gap report. --scan-mode ci only sets the exit-code policy;
+          # it does not scan.
+          OPENCOMPLAI_CHECK_ARGS: "--scan --with-gaps --scan-mode ci"
 #
 # Optional scheduled re-run. To use it, remove the leading "# " from each line below
 # and save the result as .github/workflows/opencomplai-rerun.yml.
@@ -115,7 +158,7 @@ jobs:
 #       - name: Check, diff against the baseline, keep the new baseline
 #         run: |
 #           CHECK_EXIT=0
-#           opencomplai check --with-gaps || CHECK_EXIT=$?
+#           opencomplai check --scan --with-gaps --scan-mode ci || CHECK_EXIT=$?
 #           DIFF_EXIT=0
 #           if [ -f baseline/compliance-artifact.json ] && [ -f compliance-artifact.json ]; then
 #             opencomplai diff baseline/compliance-artifact.json compliance-artifact.json --fail-on-regression || DIFF_EXIT=$?
@@ -173,20 +216,26 @@ opencomplai-scan:
     # GitLab injects into the job environment automatically.
     OPENCOMPLAI_DASHBOARD_URL: "https://YOUR-DASHBOARD-HOST/api/ingest"
     GL_ENV_FILE: opencomplai.env
+    # Flags for opencomplai check: --scan runs the code scan and --with-gaps adds
+    # the per-article gap report. --scan-mode ci only sets the exit-code policy;
+    # it does not scan.
+    OPENCOMPLAI_CHECK_ARGS: "--scan --with-gaps --scan-mode ci"
 ```
 
 ## Any other CI platform
 
 No dedicated connector script — run the CLI directly and let it push for you.
 
-`--sign` needs a signing key: `~/.opencomplai/signing.key` (created by `opencomplai init`) or
+Use the [recommended step](#the-recommended-ci-step) and add a signing flag. `--sign` needs a
+signing key: `~/.opencomplai/signing.key` (created by `opencomplai init`) or
 `SIGNING_KEY_PRIVATE` (the base64-encoded PEM, stored as a CI secret). With neither, it exits `2`.
+`--sign-if-available` signs when a key is present and otherwise prints a warning and writes the
+artifact without a signature, so it is the safe choice for a first CI run.
 
 ```bash
 pip install opencomplai
-opencomplai check --sign
-# Keyless CI: write the artifact without a signature and print a warning instead of exiting 2:
-# opencomplai check --sign-if-available
+opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci --sign-if-available
+# Strict signing: use --sign instead; it exits 2 when there is no key.
 CHECK_EXIT=$?
 
 # Push the scan artifact to the dashboard via the CLI:
@@ -198,7 +247,8 @@ exit "$CHECK_EXIT"
 ```
 
 A raw POST to the ingest endpoint is rejected (HTTP 422) because the CLI shapes the artifact
-first, so always use `opencomplai push`.
+first, so always use `opencomplai push`. In a CI with no signing key, `opencomplai check --sign-if-available`
+is the form to use; plain `--sign` would exit `2`.
 
 Recipes for other systems are in [CI recipes for other systems](ci-recipes.md):
 
@@ -208,7 +258,6 @@ Recipes for other systems are in [CI recipes for other systems](ci-recipes.md):
 
 The GitHub Actions and GitLab CI connectors choose the flag for you: `--sign` when
 `SIGNING_KEY_PRIVATE` is set, `--sign-if-available` otherwise.
-
 ## Reports from check
 
 `opencomplai check` can write three extra files from the same verdict as `compliance-artifact.json`,
@@ -219,7 +268,7 @@ so any CI can show results without a connector:
 - `--summary-md PATH` writes the Markdown job summary the GitHub connector shows.
 
 ```text
-opencomplai check --with-gaps --report-junit report.xml --sarif-output check.sarif --summary-md summary.md
+opencomplai check --scan --with-gaps --report-junit report.xml --sarif-output check.sarif --summary-md summary.md
 ```
 
 Hand them to your platform: in GitLab CI list `report.xml` under `artifacts: reports: junit:`; in

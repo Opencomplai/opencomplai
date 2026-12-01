@@ -82,8 +82,11 @@ def test_image_docs_point_at_the_release_repo() -> None:
     )
     for rel in docs:
         text = (ROOT / rel).read_text(encoding="utf-8")
-        assert "GHCR packages are public" in text, rel
         assert "opencomplai-enterprise" in text, rel
+    security = (ROOT / docs[0]).read_text(encoding="utf-8")
+    assert "GHCR packages are public" in security, docs[0]
+    supply_chain = (ROOT / docs[1]).read_text(encoding="utf-8")
+    assert "not publicly pullable" in supply_chain, docs[1]
     for rel in docs[1:]:
         text = (ROOT / rel).read_text(encoding="utf-8")
         assert "ghcr.io/<owner>/<repo>" not in text, rel

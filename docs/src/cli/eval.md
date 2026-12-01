@@ -170,3 +170,20 @@ Prefer Inspect's built-in model routing rather than OpenComplAI-specific clients
 The thin `--provider openai` path remains for sample-set live completions only.
 
 This bridge is never imported by `opencomplai check`.
+
+---
+
+## Output and exit codes
+
+Human output prints `overall:` (`pass`, `warn` or `fail`), then `failed:` with the evaluator ids that
+failed and `skipped:` with the evaluators that had nothing to score. `--output json` prints the eval
+summary instead. With `--suite inspect-ai`, one line per task is printed.
+
+| Code | Meaning |
+|---|---|
+| `0` | The overall outcome is `pass` or `warn`. |
+| `1` | The overall outcome is `fail` (or, with `--suite`, a task failed). |
+| `2` | Bad input: the manifest is missing, `--model` is missing with `--provider` or `--suite`, the API key variable is empty, `--provider-base-url` is invalid or used without `--provider`, the suite is unknown, or the `inspect-bridge` extra is not installed. |
+
+`eval` is a standalone command. The same evaluators run inside [`check --sample-set`](check.md), where a
+failed evaluator adds its id to `failed_controls`; see [Control codes](../concepts/control-codes.md).

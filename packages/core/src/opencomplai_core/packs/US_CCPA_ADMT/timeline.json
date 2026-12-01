@@ -1,0 +1,55 @@
+{
+  "entries": [
+    {
+      "id": "us_ccpa_admt.regs_effective",
+      "title": "The regulations take effect",
+      "applies_from": "2026-01-01",
+      "requirements": ["US_CCPA_ADMT:7200", "US_CCPA_ADMT:7220", "US_CCPA_ADMT:7221(a)-(b)(1)", "US_CCPA_ADMT:7221(b)(2)-(3)", "US_CCPA_ADMT:7222", "US_CCPA_ADMT:7150(b)(3)", "US_CCPA_ADMT:7152(a)(3)(G)", "US_CCPA_ADMT:7155", "US_CCPA_ADMT:7157"],
+      "scope_note": "Effective date of the CPPA regulations on risk assessments and automated decisionmaking technology; the ADMT duties follow on a later date.",
+      "source": "CPPA regulations (OAL approval 22 Sep 2025), 11 CCR 7000 et seq.; CPPA regulations page, https://cppa.ca.gov/regulations/ccpa_updates.html (approved text read on 30 Nov 2026)",
+      "confidence": "low",
+      "needs_founder_review": true
+    },
+    {
+      "id": "us_ccpa_admt.admt_compliance",
+      "title": "ADMT duties apply",
+      "applies_from": "2027-01-01",
+      "requirements": ["US_CCPA_ADMT:7200", "US_CCPA_ADMT:7220", "US_CCPA_ADMT:7221(a)-(b)(1)", "US_CCPA_ADMT:7221(b)(2)-(3)", "US_CCPA_ADMT:7222"],
+      "scope_note": "A business that already uses ADMT for a significant decision must comply by this date; one that starts later must comply from the first use.",
+      "source": "CPPA regulations (OAL approval 22 Sep 2025), 11 CCR 7200(b), https://cppa.ca.gov/regulations/ccpa_updates.html (approved text read on 30 Nov 2026)",
+      "confidence": "low",
+      "needs_founder_review": true
+    },
+    {
+      "id": "us_ccpa_admt.risk_assessments_due",
+      "title": "Risk assessments due for processing already under way",
+      "applies_from": "2027-12-31",
+      "requirements": ["US_CCPA_ADMT:7150(b)(3)", "US_CCPA_ADMT:7152(a)(3)(G)", "US_CCPA_ADMT:7155"],
+      "scope_note": "Processing that began before the regulations took effect and continues needs a documented risk assessment by this date; a new processing activity needs one before it starts.",
+      "source": "CPPA regulations (OAL approval 22 Sep 2025), 11 CCR 7155(a)(1) and (b), https://cppa.ca.gov/regulations/ccpa_updates.html (approved text read on 30 Nov 2026)",
+      "confidence": "low",
+      "needs_founder_review": true
+    },
+    {
+      "id": "us_ccpa_admt.submission",
+      "title": "First submission of risk assessment information",
+      "applies_from": "2028-04-01",
+      "requirements": ["US_CCPA_ADMT:7157"],
+      "scope_note": "Assessments done in 2026 and 2027 are submitted by this date; later years by 1 April of the following year.",
+      "source": "CPPA regulations (OAL approval 22 Sep 2025), 11 CCR 7157(a), https://cppa.ca.gov/regulations/ccpa_updates.html (approved text read on 30 Nov 2026)",
+      "confidence": "low",
+      "needs_founder_review": true
+    },
+    {
+      "id": "us_ccpa_admt.review",
+      "title": "Risk assessment review and update",
+      "applies_from": null,
+      "requirements": ["US_CCPA_ADMT:7155"],
+      "scope_note": "Review at least every three years, and update within 45 calendar days of a material change.",
+      "source": "CPPA regulations (OAL approval 22 Sep 2025), 11 CCR 7155(a)(2) and (3), https://cppa.ca.gov/regulations/ccpa_updates.html (approved text read on 30 Nov 2026)",
+      "confidence": "low",
+      "needs_founder_review": true,
+      "duration": "at least every 3 years; updates within 45 days of a material change"
+    }
+  ]
+}

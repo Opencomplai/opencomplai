@@ -17,6 +17,7 @@ import hashlib
 from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from opencomplai_core.signed_log import LogVerification, SignedLog, verify_log
 from opencomplai_core.signing import SigningDomain, canonical_json_bytes, resolve_key
@@ -33,8 +34,27 @@ _FIELDS = {
     "outside_mandate": bool,
 }
 # Optional since 0.17.0: written only when set, so older entries keep their bytes.
-_OPTIONAL_FIELDS = {"approval_ref": str}
+_OPTIONAL_FIELDS = {"approval_ref": str, "guardrail": dict}
 _MAX_APPROVAL_REF = 128
+_GUARDRAIL_VERDICTS = ("pass", "flagged", "blocked")
+_GUARDRAIL_KEYS = {"mode", "verdict", "input_rules", "output_rules"}
+
+
+def _check_guardrail(g: object) -> None:
+    ok = (
+        isinstance(g, dict)
+        and set(g) == _GUARDRAIL_KEYS
+        and g["mode"] in ("log", "block")
+        and g["verdict"] in _GUARDRAIL_VERDICTS
+        and all(
+            isinstance(g[k], list) and all(isinstance(r, str) for r in g[k])
+            for k in ("input_rules", "output_rules")
+        )
+    )
+    if not ok:
+        raise ValueError(
+            "guardrail must be a dict with mode, verdict, input_rules and output_rules"
+        )
 
 
 def _utc_now_iso() -> str:
@@ -64,6 +84,7 @@ class AgentDecisionLog:
         mandate_ref: str | None = None,
         outside_mandate: bool = False,
         approval_ref: str | None = None,
+        guardrail: dict | None = None,
     ) -> dict:
         """``approval_ref`` (0.17.0) is the opaque id of the human approval for
         this action (ticket, approval-token id or ``sha256:<hex>``); never a
@@ -87,13 +108,15 @@ class AgentDecisionLog:
                 f"approval_ref must be an opaque id of 1 to {_MAX_APPROVAL_REF} "
                 "characters, not an email address"
             )
+        if guardrail is not None:
+            _check_guardrail(guardrail)
         key = self._signing_key
         if isinstance(key, Path):
             key = resolve_key(
                 key
             )  # raises SigningKeyError; never a silent unsigned entry
         digest = hashlib.sha256(canonical_json_bytes({"input": tool_input}))
-        payload = {
+        payload: dict[str, Any] = {
             "agent_id": agent_id,
             "mandate_ref": mandate_ref,
             "intent": intent,
@@ -104,6 +127,8 @@ class AgentDecisionLog:
         }
         if approval_ref is not None:
             payload["approval_ref"] = approval_ref
+        if guardrail is not None:
+            payload["guardrail"] = guardrail
         return _flatten(self._log.append(payload, ts=self._clock(), private_pem=key))
 
     def entries(self) -> list[dict]:

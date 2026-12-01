@@ -36,7 +36,7 @@ def test_runbook_section_has_ordered_steps() -> None:
         assert needle in section, needle
     script_at = section.index("scripts/homebrew-release.sh")
     assert script_at < section.index("git push")
-    assert script_at < section.index("What flips planned to live")
+    assert script_at < section.index("Where the tap stands")
 
 
 def test_runbook_does_not_claim_the_script_writes_nothing_on_failure() -> None:
@@ -59,7 +59,7 @@ def test_runbook_commands_name_real_scripts() -> None:
 def test_installation_page_still_planned() -> None:
     text = _read(_INSTALL_DOC)
     assert "### Homebrew (planned)" in text
-    assert "The tap is not yet published" in text
+    assert "have not\nannounced it yet" in text
 
 
 def test_checklist_bumps_the_action_pin_after_the_github_release() -> None:

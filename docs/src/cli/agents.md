@@ -26,6 +26,9 @@ vault and so needs `OPENCOMPLAI_VAULT_URL`; nothing else does.
 | [`agents verify-log`](#agents-verify-log) | Verify an agent decision log |
 | [`agents import-log`](#agents-import-log) | Summarise a runtime audit log |
 | [`agents dispute-report`](#agents-dispute-report) | Render what each agent was told and decided |
+| [`agents review`](#agents-review) | Record a human review of one logged AI action |
+| [`agents record-changes`](#agents-record-changes) | Record what changed in the declared inventory |
+| [`agents state`](#agents-state) | Rebuild the declared agent state on a date |
 
 !!! warning "Draft content awaiting founder review"
     The responsibility map printed by `agents report` is draft reference
@@ -107,6 +110,20 @@ The scan side is heuristic: a finding in test, docs, generated or vendor code
 is ignored, and provider names are matched by containment. Treat a finding as
 a prompt to look, not as a result.
 
+### Hosting suggestions
+
+Available from 0.18.0.
+
+With a scan report, `check` (and `report`) also lists a **suggested** `hosting` for a
+declared model whose provider matches what the scan found: a vendor SDK such as
+`openai` or `anthropic` suggests `third_party_api`; a local runtime such as `ollama`,
+`vllm`, `llama-cpp-python` or `transformers` suggests `self_hosted`. A model with no
+declared `hosting` gets a `hosting_suggested` line; a declared value that differs gets
+a `hosting_differs` line and is kept. These lines are not findings: they never change
+the exit code, and nothing is written to the manifest. A vendor SDK can be pointed at a
+server you run yourself, and the scan cannot see private cloud deployments (an Azure,
+Bedrock or Vertex provider gets no suggestion), so confirm each one by hand.
+
 ## `agents report`
 
 Print the inventory, the findings and the responsibility map: the manifest's
@@ -133,6 +150,47 @@ the customer.
 | `--agent-log` | With `--profile uk`: the agent decision log to read (default `agent-log.jsonl` when it exists) |
 
 The report carries no timestamp, so the same inputs produce the same bytes.
+
+## `agents register`
+
+Available from 0.18.0.
+
+Export the agentic autonomy register: one entry per declared agent with its purpose, autonomy level, business and
+technical owner roles, accountable senior manager role, tools, data scope, limits, human checkpoints (approval-gated
+tools plus any `human_checkpoints` you declare) and stop control. Everything is read from the manifest, so it is
+declared, not verified, and carries no verdict. Roles are titles, never personal names. `not_declared` lists the
+fields still open for each agent. In a vendor (provider) manifest the `deployer_accountable_role` is left out, as in
+the other exports.
+
+=== "macOS / Linux"
+    ```bash
+    opencomplai agents register -m system-manifest.json --output register.json
+    opencomplai agents register -m system-manifest.json --format csv --output register.csv
+    # next time, carry the revisions forward
+    opencomplai agents register -m system-manifest.json --previous register.json --output register.json
+    ```
+
+=== "Windows (PowerShell)"
+    ```powershell
+    opencomplai agents register -m system-manifest.json --output register.json
+    opencomplai agents register -m system-manifest.json --format csv --output register.csv
+    opencomplai agents register -m system-manifest.json --previous register.json --output register.json
+    ```
+
+| Option | Meaning |
+| --- | --- |
+| `--format` | `json` (default) or `csv` |
+| `--output` | Write to this file instead of stdout |
+| `--previous` | An earlier JSON export. An agent whose content is unchanged keeps its `revision`; a changed one goes up by one; an agent no longer declared is listed under `removed`. A file that is not a register export exits 2 |
+
+Each entry has a `digest` (a short hash of its content) and a `revision`. The export carries no timestamp, so the
+same manifest produces the same bytes. A spreadsheet cell that would start with `=`, `+`, `-` or `@` is quoted in
+the CSV.
+
+The optional agent fields `purpose` (up to 500 characters), `data_scope` and `human_checkpoints` (lists of short
+descriptions) record what the register needs beyond the existing inventory. A manifest without them stays valid.
+
+The optional agent fields `prompt_sha256` (64 lowercase hex characters) and `prompt_ref` (a one-line path or URL, up to 300 characters) record which prompt an agent runs. The prompt text is never stored, and nothing checks the hash against the file. See [Manifest fields](../reference/uk-agentic-manifest-fields.md#new-in-0180-prompt_sha256-and-prompt_ref). CLIs before 0.18.0 reject a manifest that uses them.
 
 ## `agents attest`
 
@@ -288,3 +346,95 @@ from an audit log of another tool or a native agent decision log. Evidence only.
 
 Imported evidence is capped at PARTIAL. The report states what the log recorded; it
 does not decide who is responsible.
+
+## `agents review`
+
+Available from 0.18.0.
+
+Record that a person reviewed one logged action of an approval-gated tool: who,
+when, which action and the decision. The record goes into the signed oversight log.
+
+=== "macOS / Linux"
+    ```bash
+    opencomplai agents review --seq 12 --reviewer alice@example.com --decision approved
+    ```
+
+=== "Windows (PowerShell)"
+    ```powershell
+    opencomplai agents review --seq 12 --reviewer alice@example.com --decision approved
+    ```
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--seq` | required | Sequence number of the entry in the agent decision log |
+| `--reviewer` | required | Who reviewed it. An agent cannot review itself: the acting agent and every agent of the inventory are refused |
+| `--decision` | required | `approved` or `rejected` |
+| `--reviewed-at` | now | ISO 8601 time of the review |
+| `--agent-log` | `agent-log.jsonl` | Agent decision log |
+| `--manifest` | `system-manifest.json` | Manifest with the agent inventory |
+| `--key` | local signing key | Private key that signs the oversight log entry |
+
+An entry that is not a successful run of a tool declared `requires_approval`, a log
+whose chain does not verify, or a reviewer who is an agent exits `2` and writes nothing.
+
+By default these records change nothing. With `gaps --oversight-evidence` or
+`check --oversight-evidence`, the Art. 14 human-oversight and agent rows can read Met
+when every logged run of an approval-gated tool has a valid record and both logs
+verify; otherwise they stay at Partial, as before. The scope and the reviewer rule are
+low-confidence design choices flagged `needs_founder_review`, and the reviewer is a
+declared identity, not a verified person.
+
+## `agents record-changes`
+
+Available from 0.18.0.
+
+Compare the manifest's agent inventory with what the change ledger last recorded and
+append one signed, hash-chained entry for each change, per agent and facet: `tools`,
+`models`, `permissions` (the mandate's action lists, grant and expiry), `limits` (the
+mandate's limits) and `config` (everything else the inventory declares). Nothing
+changed means nothing is written. Run it in CI after each merge to build a time series.
+
+=== "macOS / Linux"
+    ```bash
+    opencomplai agents record-changes
+    ```
+
+=== "Windows (PowerShell)"
+    ```powershell
+    opencomplai agents record-changes
+    ```
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--manifest` | `system-manifest.json` | Manifest with the agent inventory |
+| `--ledger` | `agent-change-ledger.jsonl` | The ledger file |
+| `--key` | local signing key | Private key that signs the entries (unsigned with a warning when none) |
+
+The ledger holds the declared values, so keep it local. It records what the manifest
+declared when the command ran, not what ran in production. A prompt is not part of the
+declared inventory, so a prompt change is not seen. A ledger that does not verify exits `2`
+and nothing is appended.
+
+## `agents state`
+
+Available from 0.18.0.
+
+Rebuild the declared state of each agent on a date from the ledger and print it as JSON.
+
+=== "macOS / Linux"
+    ```bash
+    opencomplai agents state --as-of 2026-03-01
+    ```
+
+=== "Windows (PowerShell)"
+    ```powershell
+    opencomplai agents state --as-of 2026-03-01
+    ```
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `--as-of` | required | ISO 8601 date or time, read as UTC when it has no zone |
+| `--ledger` | `agent-change-ledger.jsonl` | The ledger file |
+| `--agent` | all agents | Only this agent id |
+
+Before the first entry the state is empty.

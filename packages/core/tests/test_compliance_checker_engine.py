@@ -429,3 +429,41 @@ def test_obligation_basis_names_the_answers_behind_each_obligation():
             "hr7_profiling",
         ],
     }
+
+
+def _provider_modified(**extra):
+    answers = {
+        "gate_is_ai_system": True,
+        "e1_entity_type": "provider",
+        "e2_modifications": True,
+        "s1_in_scope": True,
+        **extra,
+    }
+    return evaluate(CheckerSession(answers=answers))
+
+
+def test_handover_note_only_for_a_high_risk_system():
+    """Art. 25(2) is about high-risk systems: no handover note otherwise."""
+    high = _provider_modified(hr2_annex_iii=True, hr7_profiling=True)
+    assert [s.id for s in high.status_changes] == ["handover", "high_risk"]
+    low = _provider_modified()
+    assert low.is_high_risk is False
+    assert [s.id for s in low.status_changes] == []
+    assert "e2:handover" in low.determination_path
+
+
+def test_handover_note_names_the_original_provider_as_the_one_who_cooperates():
+    body = load_status_changes()["handover"].body
+    assert "you, as the original provider, must cooperate" in body
+    assert "Article 25(2)" in body
+
+
+def test_gpai_note_explains_chapter_v_next_to_a_lower_tier():
+    body = load_status_changes()["gpai"].body
+    assert "Chapter V" in body
+    assert "covers the AI system only" in body
+
+
+def test_catalogs_carry_no_em_or_en_dashes():
+    for catalog in (load_obligations(), load_status_changes(), load_help_content()):
+        assert not [c for c in str(catalog) if c in "\u2013\u2014"]

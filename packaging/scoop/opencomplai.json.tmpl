@@ -1,0 +1,15 @@
+{
+    "version": "@VERSION@",
+    "description": "EU AI Act compliance checks for AI systems, run in CI and locally",
+    "homepage": "https://opencomplai.com",
+    "license": "AGPL-3.0-only",
+    "depends": "uv",
+    "url": "https://github.com/Opencomplai/opencomplai/releases/download/v@VERSION@/install.ps1",
+    "hash": "@INSTALL_PS1_SHA256@",
+    "installer": {
+        "script": "& \"$dir\\install.ps1\" -Version $version"
+    },
+    "uninstaller": {
+        "script": "uv tool uninstall opencomplai"
+    }
+}

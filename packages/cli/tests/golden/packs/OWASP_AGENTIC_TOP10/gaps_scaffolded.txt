@@ -1,0 +1,36 @@
+
+OWASP Top 10 for Agentic Applications (2026) (beta, not an audit, certification or legal assessment) — pack-golden-sys
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Requirement               ┃ Title                                 ┃ Status     ┃ Source      ┃ Evidence                  ┃ Rationale                                                                 ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ OWASP_AGENTIC_TOP10:ASI01 │ Agent goal hijack defences            │ MISSING    │ artifact    │ ai_red_team_report        │ No conventional documentation/code probe matched for                      │
+│                           │                                       │            │             │                           │ 'ai_red_team_report'. Add the expected file or construct, then re-run     │
+│                           │                                       │            │             │                           │ gaps.                                                                     │
+│ OWASP_AGENTIC_TOP10:ASI02 │ Tool use limits and logging           │ MISSING    │ artifact    │ rate_limiting_config      │ No conventional documentation/code probe matched for                      │
+│                           │                                       │            │             │                           │ 'rate_limiting_config'. Add the expected file or construct, then re-run   │
+│                           │                                       │            │             │                           │ gaps.                                                                     │
+│ OWASP_AGENTIC_TOP10:ASI03 │ Agent identity and privilege controls │ MISSING    │ artifact    │ policy_access_control     │ No conventional documentation/code probe matched for                      │
+│                           │                                       │            │             │                           │ 'policy_access_control'. Add the expected file or construct, then re-run  │
+│                           │                                       │            │             │                           │ gaps.                                                                     │
+│ OWASP_AGENTIC_TOP10:ASI04 │ Agentic supply chain integrity        │ MISSING    │ artifact    │ ai_supply_chain_pins      │ No conventional documentation/code probe matched for                      │
+│                           │                                       │            │             │                           │ 'ai_supply_chain_pins'. Add the expected file or construct, then re-run   │
+│                           │                                       │            │             │                           │ gaps.                                                                     │
+│ OWASP_AGENTIC_TOP10:ASI05 │ Code execution containment            │ UNVERIFIED │ attestation │ none                      │ No attestation recorded. Add one under                                    │
+│                           │                                       │            │             │                           │ framework_inputs.OWASP_AGENTIC_TOP10.attested in the manifest.            │
+│ OWASP_AGENTIC_TOP10:ASI06 │ Memory and context poisoning defences │ UNVERIFIED │ attestation │ none                      │ No attestation recorded. Add one under                                    │
+│                           │                                       │            │             │                           │ framework_inputs.OWASP_AGENTIC_TOP10.attested in the manifest.            │
+│ OWASP_AGENTIC_TOP10:ASI07 │ Inter-agent communication security    │ UNVERIFIED │ attestation │ none                      │ No attestation recorded. Add one under                                    │
+│                           │                                       │            │             │                           │ framework_inputs.OWASP_AGENTIC_TOP10.attested in the manifest.            │
+│ OWASP_AGENTIC_TOP10:ASI08 │ Cascading failure containment         │ UNVERIFIED │ attestation │ none                      │ No attestation recorded. Add one under                                    │
+│                           │                                       │            │             │                           │ framework_inputs.OWASP_AGENTIC_TOP10.attested in the manifest.            │
+│ OWASP_AGENTIC_TOP10:ASI09 │ Human-agent trust safeguards          │ MISSING    │ artifact    │ human_oversight_construct │ No conventional documentation/code probe matched for                      │
+│                           │                                       │            │             │                           │ 'human_oversight_construct'. Add the expected file or construct, then     │
+│                           │                                       │            │             │                           │ re-run gaps.                                                              │
+│ OWASP_AGENTIC_TOP10:ASI10 │ Rogue agent detection and shutdown    │ MISSING    │ artifact    │ event_log_evidence        │ No conventional documentation/code probe matched for                      │
+│                           │                                       │            │             │                           │ 'event_log_evidence'. Add the expected file or construct, then re-run     │
+│                           │                                       │            │             │                           │ gaps.                                                                     │
+└───────────────────────────┴───────────────────────────────────────┴────────────┴─────────────┴───────────────────────────┴───────────────────────────────────────────────────────────────────────────┘
+
+OpenComplAI produces structured compliance evidence and heuristics. It does not certify compliance with any law, regulation or framework, or constitute legal advice.
+

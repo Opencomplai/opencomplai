@@ -12,7 +12,7 @@
   "provider_high_risk": {
     "title": "Provider obligations for high-risk AI systems",
     "body": "Providers of high-risk AI systems must establish a risk management system, ensure data governance, draw up technical documentation, design for record-keeping, provide instructions for use, enable human oversight, ensure accuracy, robustness and cybersecurity, establish a quality management system, and draw up an EU declaration of conformity before placing the system on the market or putting it into service.",
-    "article_ref": "Art. 16–21, Art. 43"
+    "article_ref": "Art. 16-21, Art. 43"
   },
   "deployer_high_risk": {
     "title": "Deployer obligations for high-risk AI systems",

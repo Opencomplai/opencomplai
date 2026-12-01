@@ -22,7 +22,7 @@ Sync allowlisted compliance metadata to the Premium Dashboard (Phase 18).
 | Option | Default | Description |
 |---|---|---|
 | `--system-id` | *(required)* | System identifier whose metadata is synced. |
-| `--endpoint` | *(unset)* | Override the egress-proxy sync endpoint. Defaults to `$OPENCOMPLAI_API_URL/v1/sync/metadata`. |
+| `--endpoint` | *(unset)* | Accepted but ignored in 0.17.0 and 0.18.0: the request always goes to `$OPENCOMPLAI_API_URL/v1/sync/metadata`. Do not rely on it to change the target. |
 
 ## What gets synced
 

@@ -1,0 +1,68 @@
+{
+  "entries": [
+    {
+      "id": "us_nyc_ll144.law_effective",
+      "title": "Local Law 144 of 2021 takes effect",
+      "applies_from": "2023-01-01",
+      "requirements": ["US_NYC_LL144:5-300 scope", "US_NYC_LL144:5-301(a)", "US_NYC_LL144:5-300 auditor", "US_NYC_LL144:5-301(b)", "US_NYC_LL144:5-302", "US_NYC_LL144:5-303", "US_NYC_LL144:5-304(a)-(c)", "US_NYC_LL144:5-304(d)"],
+      "scope_note": "The Law applies to employers and employment agencies that use an automated employment decision tool in the city.",
+      "source": "Local Law 144 of 2021; DCWP AEDT FAQ at https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf (read on 30 Nov 2026)",
+      "confidence": "low",
+      "needs_founder_review": true
+    },
+    {
+      "id": "us_nyc_ll144.enforcement",
+      "title": "DCWP enforcement and the rule begin",
+      "applies_from": "2023-07-05",
+      "requirements": ["US_NYC_LL144:5-300 scope", "US_NYC_LL144:5-301(a)", "US_NYC_LL144:5-300 auditor", "US_NYC_LL144:5-301(b)", "US_NYC_LL144:5-302", "US_NYC_LL144:5-303", "US_NYC_LL144:5-304(a)-(c)", "US_NYC_LL144:5-304(d)"],
+      "scope_note": "Date from which the Department of Consumer and Worker Protection enforces the Law; the adopted rule is effective the same day.",
+      "source": "DCWP rule 6 RCNY 5-300 to 5-304, notice of adoption at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/ (read on 30 Nov 2026); DCWP AEDT FAQ at https://www.nyc.gov/assets/dca/downloads/pdf/about/DCWP-AEDT-FAQ.pdf (read on 30 Nov 2026)",
+      "confidence": "low",
+      "needs_founder_review": true
+    },
+    {
+      "id": "us_nyc_ll144.bias_audit_age",
+      "title": "Bias audit no more than a year old",
+      "applies_from": null,
+      "requirements": ["US_NYC_LL144:5-301(a)"],
+      "scope_note": "The tool may not be used, or continue to be used, once more than a year has passed since its latest bias audit.",
+      "source": "DCWP rule 6 RCNY 5-300 to 5-304, notice of adoption at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/ (read on 30 Nov 2026), 5-301(a)",
+      "confidence": "low",
+      "needs_founder_review": true,
+      "duration": "at most 1 year since the latest bias audit"
+    },
+    {
+      "id": "us_nyc_ll144.publication",
+      "title": "Audit summary stays posted",
+      "applies_from": null,
+      "requirements": ["US_NYC_LL144:5-303"],
+      "scope_note": "The summary of results and the distribution date stay posted after the tool's latest use.",
+      "source": "DCWP rule 6 RCNY 5-300 to 5-304, notice of adoption at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/ (read on 30 Nov 2026), 5-303(c)",
+      "confidence": "low",
+      "needs_founder_review": true,
+      "duration": "at least 6 months after the latest use of the tool"
+    },
+    {
+      "id": "us_nyc_ll144.notice",
+      "title": "Notice before use",
+      "applies_from": null,
+      "requirements": ["US_NYC_LL144:5-304(a)-(c)"],
+      "scope_note": "Notice to candidates and employees who reside in the city, by website, job posting, mail or e-mail.",
+      "source": "DCWP rule 6 RCNY 5-300 to 5-304, notice of adoption at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/ (read on 30 Nov 2026), 5-304(b) and (c)",
+      "confidence": "low",
+      "needs_founder_review": true,
+      "duration": "at least 10 business days before use of the tool"
+    },
+    {
+      "id": "us_nyc_ll144.information_request",
+      "title": "Answer to a written request for data information",
+      "applies_from": null,
+      "requirements": ["US_NYC_LL144:5-304(d)"],
+      "scope_note": "Information about the data collected, its source and the retention policy, on written request.",
+      "source": "DCWP rule 6 RCNY 5-300 to 5-304, notice of adoption at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/ (read on 30 Nov 2026), 5-304(d)",
+      "confidence": "low",
+      "needs_founder_review": true,
+      "duration": "within 30 days of a written request"
+    }
+  ]
+}

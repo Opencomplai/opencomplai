@@ -71,6 +71,21 @@ def test_render_rows_lists_every_row(monkeypatch, tmp_path):
     assert pack_doc.UNREVIEWED not in lines[3]
 
 
+def test_jtc21_column_appears_only_when_rows_carry_the_field(monkeypatch, tmp_path):
+    make(monkeypatch, tmp_path)
+    assert "JTC 21" not in pack_doc.render_rows(KEY)
+    path = pack_registry.PACKS_DIR / KEY / "requirements.json"
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    rows[f"{KEY}:1"]["jtc21"] = ["prEN-18282"]
+    rows[f"{KEY}:2"]["jtc21"] = []
+    path.write_text(json.dumps(rows), encoding="utf-8")
+    lines = pack_doc.render_rows(KEY).split("\n")
+    assert lines[0].endswith("| TTL days | JTC 21 | Review |")
+    assert lines[1].count("---") == 7
+    assert "| 90 | prEN-18282 | mapping not yet reviewed |" in lines[2]
+    assert lines[3].endswith("| 365 |  |  |")
+
+
 def test_page_is_filled_and_surroundings_kept(monkeypatch, tmp_path):
     page = make(monkeypatch, tmp_path)
     assert pack_doc.main([KEY, "--check"]) == 1

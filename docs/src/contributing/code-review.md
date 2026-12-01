@@ -4,7 +4,7 @@
 
 ### Before requesting review
 
-1. All CI checks are green (`ci-python.yml`, `ci-node.yml`).
+1. All CI checks are green (`ci-python.yml`, `ci-node.yml`, `ci-docker.yml`, `docs-build.yml`) and every commit is signed off (`dco.yml`).
 2. The PR description explains *what* changed and *why* — not just *how*.
 3. Breaking changes are documented in the description and noted in `CHANGELOG.md`.
 4. Self-review: read your own diff carefully before adding reviewers.
@@ -38,12 +38,12 @@
 
 ### SLA
 
-- **First response within 2 business days** for small PRs (≤ 200 lines).
+- **First reply within 48 hours on working days**, as CONTRIBUTING.md promises, for any PR.
 - **Draft PRs** do not require a review response until the author marks "Ready for review".
 
 ### Approving
 
-A PR requires **at least one maintainer approval** before merge. Squash merge only. The squash commit message must follow the [Conventional Commits](coding-standards.md) format.
+A PR requires **at least one maintainer approval**. A maintainer applies an accepted pull request to `main`, and it ships in the next release; your authorship is kept, and GitHub may show the pull request as closed rather than merged. The commit message should follow the [Conventional Commits](coding-standards.md) format. See section 8 of [CONTRIBUTING.md](https://github.com/Opencomplai/opencomplai/blob/main/CONTRIBUTING.md).
 
 ---
 

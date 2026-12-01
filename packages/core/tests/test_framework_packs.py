@@ -238,7 +238,7 @@ def test_registry_data_versions_differ():
 
 def test_registry_data_versions_are_pairwise_distinct():
     versions = [data_version(pack) for pack in FRAMEWORKS.values()]
-    assert len(versions) == 16
+    assert len(versions) == 24
     assert len(set(versions)) == len(versions)
 
 

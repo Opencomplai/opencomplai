@@ -443,7 +443,7 @@
               }
             }
           ],
-          "version": "0.17.0"
+          "version": "0.18.0"
         }
       },
       "results": [
@@ -660,7 +660,7 @@
           "ruleId": "ISO_IEC_27001:A.5.1",
           "level": "error",
           "message": {
-            "text": "Policies for information security: No conventional documentation/code probe matched for 'policy_information_security'. Add the expected file or construct, then re-run gaps."
+            "text": "Security policy set: No conventional documentation/code probe matched for 'policy_information_security'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -679,7 +679,7 @@
           "ruleId": "ISO_IEC_27001:A.5.9",
           "level": "error",
           "message": {
-            "text": "Inventory of information and other associated assets: No conventional documentation/code probe matched for 'iso_iec_27001.asset_inventory'. Add the expected file or construct, then re-run gaps."
+            "text": "Asset inventory: No conventional documentation/code probe matched for 'iso_iec_27001.asset_inventory'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -698,7 +698,7 @@
           "ruleId": "ISO_IEC_27001:A.5.10",
           "level": "error",
           "message": {
-            "text": "Acceptable use of information and other associated assets: No conventional documentation/code probe matched for 'policy_acceptable_use'. Add the expected file or construct, then re-run gaps."
+            "text": "Rules for using assets: No conventional documentation/code probe matched for 'policy_acceptable_use'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -717,7 +717,7 @@
           "ruleId": "ISO_IEC_27001:A.5.15",
           "level": "error",
           "message": {
-            "text": "Access control: No conventional documentation/code probe matched for 'policy_access_control'. Add the expected file or construct, then re-run gaps."
+            "text": "Access rules: No conventional documentation/code probe matched for 'policy_access_control'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -736,7 +736,7 @@
           "ruleId": "ISO_IEC_27001:A.5.19",
           "level": "error",
           "message": {
-            "text": "Information security in supplier relationships: No conventional documentation/code probe matched for 'policy_supplier'. Add the expected file or construct, then re-run gaps."
+            "text": "Security in supplier relationships: No conventional documentation/code probe matched for 'policy_supplier'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -755,7 +755,7 @@
           "ruleId": "ISO_IEC_27001:A.5.20",
           "level": "error",
           "message": {
-            "text": "Addressing information security within supplier agreements: No conventional documentation/code probe matched for 'contract_checklist'. Add the expected file or construct, then re-run gaps."
+            "text": "Security terms in supplier contracts: No conventional documentation/code probe matched for 'contract_checklist'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -774,7 +774,7 @@
           "ruleId": "ISO_IEC_27001:A.5.21",
           "level": "error",
           "message": {
-            "text": "Managing information security in the ICT supply chain: No conventional documentation/code probe matched for 'ai_supply_chain_pins'. Add the expected file or construct, then re-run gaps."
+            "text": "Security across the technology supply chain: No conventional documentation/code probe matched for 'ai_supply_chain_pins'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -793,7 +793,7 @@
           "ruleId": "ISO_IEC_27001:A.5.22",
           "level": "error",
           "message": {
-            "text": "Monitoring, review and change management of supplier services: No conventional documentation/code probe matched for 'vendor_register'. Add the expected file or construct, then re-run gaps."
+            "text": "Supplier service oversight and change control: No conventional documentation/code probe matched for 'vendor_register'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -812,7 +812,7 @@
           "ruleId": "ISO_IEC_27001:A.5.23",
           "level": "error",
           "message": {
-            "text": "Information security for use of cloud services: No conventional documentation/code probe matched for 'exit_plan'. Add the expected file or construct, then re-run gaps."
+            "text": "Security when using cloud services: No conventional documentation/code probe matched for 'exit_plan'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -831,7 +831,7 @@
           "ruleId": "ISO_IEC_27001:A.5.24",
           "level": "error",
           "message": {
-            "text": "Information security incident management planning and preparation: No conventional documentation/code probe matched for 'incident_response_plan'. Add the expected file or construct, then re-run gaps."
+            "text": "Incident handling plan and readiness: No conventional documentation/code probe matched for 'incident_response_plan'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -850,7 +850,7 @@
           "ruleId": "ISO_IEC_27001:A.5.26",
           "level": "error",
           "message": {
-            "text": "Response to information security incidents: No conventional documentation/code probe matched for 'incident_response_plan'. Add the expected file or construct, then re-run gaps."
+            "text": "Incident response actions: No conventional documentation/code probe matched for 'incident_response_plan'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -869,7 +869,7 @@
           "ruleId": "ISO_IEC_27001:A.5.27",
           "level": "error",
           "message": {
-            "text": "Learning from information security incidents: No conventional documentation/code probe matched for 'corrective_action_log'. Add the expected file or construct, then re-run gaps."
+            "text": "Lessons from security incidents: No conventional documentation/code probe matched for 'corrective_action_log'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -888,7 +888,7 @@
           "ruleId": "ISO_IEC_27001:A.5.29",
           "level": "error",
           "message": {
-            "text": "Information security during disruption: No conventional documentation/code probe matched for 'continuity_plan'. Add the expected file or construct, then re-run gaps."
+            "text": "Keeping security up during disruption: No conventional documentation/code probe matched for 'continuity_plan'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -907,7 +907,7 @@
           "ruleId": "ISO_IEC_27001:A.5.30",
           "level": "error",
           "message": {
-            "text": "ICT readiness for business continuity: No conventional documentation/code probe matched for 'continuity_plan'. Add the expected file or construct, then re-run gaps."
+            "text": "Technology readiness for continuity: No conventional documentation/code probe matched for 'continuity_plan'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -926,7 +926,7 @@
           "ruleId": "ISO_IEC_27001:A.5.34",
           "level": "error",
           "message": {
-            "text": "Privacy and protection of PII: No conventional documentation/code probe matched for 'record_of_processing'. Add the expected file or construct, then re-run gaps."
+            "text": "Personal data privacy protection: No conventional documentation/code probe matched for 'record_of_processing'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -945,7 +945,7 @@
           "ruleId": "ISO_IEC_27001:A.5.35",
           "level": "error",
           "message": {
-            "text": "Independent review of information security: No conventional documentation/code probe matched for 'internal_audit_report'. Add the expected file or construct, then re-run gaps."
+            "text": "Outside review of the security programme: No conventional documentation/code probe matched for 'internal_audit_report'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -964,7 +964,7 @@
           "ruleId": "ISO_IEC_27001:A.5.37",
           "level": "error",
           "message": {
-            "text": "Documented operating procedures: No conventional documentation/code probe matched for 'iso_iec_27001.operating_procedures'. Add the expected file or construct, then re-run gaps."
+            "text": "Written operating procedures: No conventional documentation/code probe matched for 'iso_iec_27001.operating_procedures'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -983,7 +983,7 @@
           "ruleId": "ISO_IEC_27001:A.6.3",
           "level": "error",
           "message": {
-            "text": "Information security awareness, education and training: No conventional documentation/code probe matched for 'competence_training_record'. Add the expected file or construct, then re-run gaps."
+            "text": "Security awareness and training: No conventional documentation/code probe matched for 'competence_training_record'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -1002,7 +1002,7 @@
           "ruleId": "ISO_IEC_27001:A.6.8",
           "level": "error",
           "message": {
-            "text": "Information security event reporting: No conventional documentation/code probe matched for 'incident_response_plan'. Add the expected file or construct, then re-run gaps."
+            "text": "Staff reporting of security events: No conventional documentation/code probe matched for 'incident_response_plan'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -1021,7 +1021,7 @@
           "ruleId": "ISO_IEC_27001:A.8.4",
           "level": "error",
           "message": {
-            "text": "Access to source code: No conventional documentation/code probe matched for 'code_review_rules'. Add the expected file or construct, then re-run gaps."
+            "text": "Source code access: No conventional documentation/code probe matched for 'code_review_rules'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -1040,7 +1040,7 @@
           "ruleId": "ISO_IEC_27001:A.8.8",
           "level": "error",
           "message": {
-            "text": "Management of technical vulnerabilities: No conventional documentation/code probe matched for 'vulnerability_handling_policy'. Add the expected file or construct, then re-run gaps."
+            "text": "Vulnerability handling: No conventional documentation/code probe matched for 'vulnerability_handling_policy'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -1059,7 +1059,7 @@
           "ruleId": "ISO_IEC_27001:A.8.9",
           "level": "error",
           "message": {
-            "text": "Configuration management: No conventional documentation/code probe matched for 'iac_definitions'. Add the expected file or construct, then re-run gaps."
+            "text": "Configuration baselines: No conventional documentation/code probe matched for 'iac_definitions'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -1078,7 +1078,7 @@
           "ruleId": "ISO_IEC_27001:A.8.12",
           "level": "error",
           "message": {
-            "text": "Data leakage prevention: No conventional documentation/code probe matched for 'secret_scanning_config'. Add the expected file or construct, then re-run gaps."
+            "text": "Preventing data leaks: No conventional documentation/code probe matched for 'secret_scanning_config'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -1097,7 +1097,7 @@
           "ruleId": "ISO_IEC_27001:A.8.13",
           "level": "error",
           "message": {
-            "text": "Information backup: No conventional documentation/code probe matched for 'policy_backup'. Add the expected file or construct, then re-run gaps."
+            "text": "Backups: No conventional documentation/code probe matched for 'policy_backup'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -1116,7 +1116,7 @@
           "ruleId": "ISO_IEC_27001:A.8.15",
           "level": "error",
           "message": {
-            "text": "Logging: No conventional documentation/code probe matched for 'event_log_evidence'. Add the expected file or construct, then re-run gaps."
+            "text": "Event logs: No conventional documentation/code probe matched for 'event_log_evidence'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -1135,7 +1135,7 @@
           "ruleId": "ISO_IEC_27001:A.8.16",
           "level": "error",
           "message": {
-            "text": "Monitoring activities: No conventional documentation/code probe matched for 'event_log_evidence'. Add the expected file or construct, then re-run gaps."
+            "text": "Activity monitoring: No conventional documentation/code probe matched for 'event_log_evidence'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -1154,7 +1154,7 @@
           "ruleId": "ISO_IEC_27001:A.8.24",
           "level": "error",
           "message": {
-            "text": "Use of cryptography: No conventional documentation/code probe matched for 'policy_cryptography'. Add the expected file or construct, then re-run gaps."
+            "text": "Cryptography use: No conventional documentation/code probe matched for 'policy_cryptography'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -1173,7 +1173,7 @@
           "ruleId": "ISO_IEC_27001:A.8.25",
           "level": "error",
           "message": {
-            "text": "Secure development life cycle: No conventional documentation/code probe matched for 'ci_test_workflow'. Add the expected file or construct, then re-run gaps."
+            "text": "Secure software lifecycle: No conventional documentation/code probe matched for 'ci_test_workflow'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -1192,7 +1192,7 @@
           "ruleId": "ISO_IEC_27001:A.8.28",
           "level": "error",
           "message": {
-            "text": "Secure coding: No conventional documentation/code probe matched for 'sast_config'. Add the expected file or construct, then re-run gaps."
+            "text": "Secure coding practice: No conventional documentation/code probe matched for 'sast_config'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -1211,7 +1211,7 @@
           "ruleId": "ISO_IEC_27001:A.8.29",
           "level": "error",
           "message": {
-            "text": "Security testing in development and acceptance: No conventional documentation/code probe matched for 'ci_test_workflow'. Add the expected file or construct, then re-run gaps."
+            "text": "Security testing before release: No conventional documentation/code probe matched for 'ci_test_workflow'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -1230,7 +1230,7 @@
           "ruleId": "ISO_IEC_27001:A.8.31",
           "level": "error",
           "message": {
-            "text": "Separation of development, test and production environments: No conventional documentation/code probe matched for 'iac_definitions'. Add the expected file or construct, then re-run gaps."
+            "text": "Separate development, test and live environments: No conventional documentation/code probe matched for 'iac_definitions'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -1249,7 +1249,7 @@
           "ruleId": "ISO_IEC_27001:A.8.32",
           "level": "error",
           "message": {
-            "text": "Change management: No conventional documentation/code probe matched for 'policy_change_management'. Add the expected file or construct, then re-run gaps."
+            "text": "Change control: No conventional documentation/code probe matched for 'policy_change_management'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {

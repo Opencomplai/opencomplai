@@ -30,10 +30,10 @@ def _fw(data, key):
     return next(f for f in data["frameworks"] if f["key"] == key)
 
 
-def test_sixteen_keys_in_registry_order(data):
+def test_twentyfour_keys_in_registry_order(data):
     assert data["schema"] == 1
     assert [f["key"] for f in data["frameworks"]] == [m["id"] for m in discover_packs()]
-    assert len(data["frameworks"]) == 16
+    assert len(data["frameworks"]) == 24
 
 
 def test_counts_add_up(data):
@@ -94,7 +94,7 @@ def test_check_fails_on_an_edited_copy(data, tmp_path, capsys):
 def test_prints(data, capsys):
     assert export.main(["--print", "standing-line"]) == 0
     out = capsys.readouterr().out
-    assert "16 frameworks" in out
+    assert "24 frameworks" in out
     assert "rows: mapping not yet reviewed)" in out
     assert export.main(["--print", "status-table"]) == 0
-    assert capsys.readouterr().out.count("\n") == 18
+    assert capsys.readouterr().out.count("\n") == 26

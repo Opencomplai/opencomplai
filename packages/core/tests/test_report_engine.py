@@ -1,6 +1,8 @@
 """Tests for the combined scan+eval+manifest+gap-report renderer (opencomplai report)."""
 
+import csv
 import html
+import io
 import json
 import re
 import zlib
@@ -16,6 +18,9 @@ from opencomplai_core.models import (
     ArticleGapSource,
     ArticleGapStatus,
     AssessmentInput,
+    Attestation,
+    AttestationEvidence,
+    FrameworkInputs,
     FrameworkReport,
     GapReport,
     GapStatus,
@@ -301,6 +306,132 @@ def test_filter_script_targets_every_gap_table(monkeypatch):
     assert "querySelector('#gap-table')" not in html_doc
     assert "cells[1]" not in html_doc
     assert html_doc.count('<table class="gap-table">') == 1
+
+
+def _auditor_manifest() -> SystemManifest:
+    return _make_manifest().model_copy(
+        update={
+            "framework_inputs": {
+                "EU_AI_ACT": FrameworkInputs(
+                    excluded={"Art. 24": "<script>alert(1)</script> not a distributor"},
+                    attested={
+                        "Art. 20": Attestation(
+                            statement="Corrective actions <b>logged</b>",
+                            attested_by="Ada Lovelace",
+                            attested_at="2026-11-01",
+                            valid_until="2027-11-01",
+                            evidence=[
+                                AttestationEvidence(kind="file", ref="docs/ca.md")
+                            ],
+                        )
+                    },
+                )
+            }
+        }
+    )
+
+
+def test_html_report_has_auditor_provenance_waivers_and_caveat():
+    gap_report = build_gap_report("test-sys", "HEAD", risk_result=_make_risk_result())
+    doc = render_report(
+        _auditor_manifest(),
+        gap_report=gap_report,
+        manifest_sha256="ab" * 32,
+        fmt="html",
+    )
+    assert isinstance(doc, str)
+    assert "Not an audit, certification or legal assessment" in doc
+    assert "@media print" in doc
+    prov = doc.split("<h2>Provenance</h2>")[1].split("<h2>")[0]
+    assert "Manifest SHA-256 (this file)</td><td>" + "ab" * 32 in prov
+    assert gap_report.generated_at in prov
+    assert "EU_AI_ACT " in prov  # framework data version
+    assert "not recorded" in prov  # no artifact: no scan-time stamps
+    waivers = doc.split("<h2>Waivers and attestations</h2>")[1].split("<h2>")[0]
+    assert "Ada Lovelace" in waivers
+    assert "2026-11-01" in waivers
+    assert "2027-11-01" in waivers
+    assert "file: docs/ca.md" in waivers
+    # every value is escaped
+    assert "<script>alert" not in doc
+    assert "&lt;script&gt;alert(1)&lt;/script&gt; not a distributor" in waivers
+    assert "Corrective actions &lt;b&gt;logged&lt;/b&gt;" in waivers
+
+
+def test_html_report_without_waivers_says_none():
+    doc = render_report(_make_manifest(), fmt="html")
+    assert "None recorded in the manifest." in doc
+
+
+def test_provenance_uses_the_artifacts_scan_stamps():
+    artifact = ScanStatusArtifact(
+        install_id="install-1",
+        system_id="test-sys",
+        commit_ref="HEAD",
+        result=ScanResult.PASS,
+        rationale_hash="sha256:" + "c" * 64,
+        duration_ms=1,
+        cli_version="9.9.9",
+        rule_set_version="rs-1",
+        timestamp="2026-11-30T10:00:00Z",
+        manifest_sha256="cd" * 32,
+    )
+    doc = render_report(_make_manifest(), artifact=artifact, fmt="html")
+    prov = doc.split("<h2>Provenance</h2>")[1].split("<h2>")[0]
+    for expected in ("9.9.9", "rs-1", "2026-11-30T10:00:00Z", "cd" * 32, "not signed"):
+        assert expected in prov
+
+
+def _csv_rows(text: str) -> list[list[str]]:
+    return list(csv.reader(io.StringIO(text)))
+
+
+def test_csv_report_has_one_row_per_requirement(monkeypatch):
+    monkeypatch.setitem(FRAMEWORKS, "FIXTURE", FIXTURE_PACK)
+    gap_report = build_gap_report("test-sys", "HEAD", risk_result=_make_risk_result())
+    frs = _framework_reports(gap_report)
+    frs["FIXTURE"].excluded["FIXTURE:REQ-3"] = "=cmd|' /C calc'!A0"
+    text = render_report(
+        _make_manifest(), gap_report=gap_report, framework_reports=frs, fmt="csv"
+    )
+    assert isinstance(text, str)
+    assert text.endswith("\r\n")
+    rows = _csv_rows(text)
+    assert rows[0] == [
+        "framework",
+        "requirement",
+        "title",
+        "status",
+        "evidence_class",
+        "source",
+        "evidence_ref",
+        "rationale",
+        "sources",
+        "data_version",
+    ]
+    body = rows[1:]
+    assert all(len(r) == len(rows[0]) for r in body)
+    eu = [r for r in body if r[0] == "EU_AI_ACT"]
+    assert [r[1] for r in eu] == [a.article for a in gap_report.articles]
+    by_req = {r[1]: r for r in body}
+    fixture = by_req["FIXTURE:REQ-1"]
+    assert fixture[3] == "partial"
+    assert fixture[6] == "docs/risk_register.md"
+    assert fixture[7] == "<b>thin</b> risk register"  # CSV is not HTML: unescaped
+    assert fixture[9] == "bbbbbbbbbbbb"
+    # an excluded requirement is a row, and a formula cannot start a cell
+    waived = by_req["FIXTURE:REQ-3"]
+    assert waived[3] == "excluded"
+    assert waived[7].startswith("'=")
+    # deterministic: same inputs, same bytes
+    assert text == render_report(
+        _make_manifest(), gap_report=gap_report, framework_reports=frs, fmt="csv"
+    )
+
+
+def test_csv_report_without_a_gap_report_is_just_the_header():
+    text = render_report(_make_manifest(), fmt="csv")
+    assert len(_csv_rows(text)) == 1
 
 
 def test_report_html_has_regulatory_timeline_section():

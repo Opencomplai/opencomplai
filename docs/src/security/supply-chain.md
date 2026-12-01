@@ -4,14 +4,17 @@ Opencomplai ships official container images with cryptographic signatures and
 software bill of materials (SBOM) attestations. This page covers how the
 signatures are produced and how you can verify them before deploying.
 
-!!! note "Check which images exist"
+!!! note "These images are not publicly pullable today"
     Release images are built, signed and attested by `supply-chain.yml` in the
     release repository `Opencomplai/opencomplai-enterprise` when a `vX.Y.Z` tag
     passes the Trivy release gate, and pushed to
-    `ghcr.io/opencomplai/opencomplai-enterprise/<service>`. You can pull and
-    verify them only if the GHCR packages are public. Package visibility and
-    the published tags are unverified at the time of writing: check the
-    registry for the tags that actually exist and use one as `<version>` below.
+    `ghcr.io/opencomplai/opencomplai-enterprise/<service>`. On 1 December 2026 an
+    anonymous `docker manifest inspect
+    ghcr.io/opencomplai/opencomplai-enterprise/gateway-api:v0.17.0` was refused with
+    `unauthorized`, so you cannot pull or verify these images without access to
+    that registry. Everyone else deploys by building from source with the
+    [Deployment Quickstart](../deployment/quickstart.md). The commands below work for
+    anyone who has been given pull access: use a tag that exists as `<version>`.
 
 ## How official images are signed
 

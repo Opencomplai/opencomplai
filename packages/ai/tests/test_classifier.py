@@ -200,3 +200,37 @@ def test_derive_eu_obligations_cites_art50_for_transparency():
     ]
     assert not [o for o in obligations if "Art.52" in o]
     assert "Art.50 disclosure if user-facing" in obligations
+
+
+# --- a bare predict_proba is a generic ML call, not an essential-services signal ---
+
+
+@pytest.mark.parametrize(
+    ("snippet", "purpose"),
+    [
+        ("p = clf.predict_proba(rows)[:, 1]", ""),
+        ("p = clf.predict_proba(rows)[:, 1]", "Rank applicants to a university"),
+        ("p = clf.predict_proba(rows)[:, 1]", "Estimate reoffending risk for parole"),
+        ("p = clf.predict_proba(rows)[:, 1]", "Predict customer churn"),
+    ],
+)
+def test_bare_predict_proba_proposes_no_essential_services(snippet, purpose):
+    match = _match_annex_iii(snippet, purpose, token="predict_proba")
+    assert match is None or match.area != 5
+
+
+@pytest.mark.parametrize(
+    ("snippet", "purpose"),
+    [
+        (
+            "p = clf.predict_proba(rows)[:, 1]",
+            "Score loan applicants' creditworthiness",
+        ),
+        ("# credit decision\np = clf.predict_proba(rows)[:, 1]", ""),
+    ],
+)
+def test_predict_proba_with_credit_context_still_proposes_area_5(snippet, purpose):
+    match = _match_annex_iii(snippet, purpose, token="predict_proba")
+    assert match is not None
+    assert match.area == 5
+    assert match.matched_signals == ("predict_proba",)

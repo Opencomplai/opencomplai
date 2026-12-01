@@ -30,7 +30,9 @@ read a gap in the list as "nothing changed".
 ## Reading the history
 
 [`opencomplai rules changelog`](../cli/rules.md) prints the entries with their `source`, `confidence` and
-review flag exactly as stored. `--since 1.5.0` limits it to newer versions. It is read-only.
+review flag exactly as stored. `--since 1.5.0` limits it to newer versions (a value that is not a dotted
+version exits `2`), and `--output human|json|markdown` picks the format. It is read-only. The version a run
+used is `rule_set_version` in its artifact; for 0.17.0 it is `1.6.0`.
 
 [`opencomplai diff`](../cli/diff.md) compares two runs. When both inputs carry a `rule_set_version`, it
 says whether the rules changed and lists the history entries between the two. When either side has none

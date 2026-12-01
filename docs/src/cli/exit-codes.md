@@ -5,7 +5,7 @@ Opencomplai uses fixed, contractual exit codes so CI pipelines can reliably gate
 | Code | Constant | When it happens |
 |---:|---|---|
 | `0` | `PASS` | All critical controls passed. |
-| `1` | `CONTROL_FAIL` | One or more critical controls failed (e.g. an Annex III high-risk use case, or a failed pipeline evaluator), or a gated framework has a failing row (see [Gating other frameworks](check.md#gating-other-frameworks)). |
+| `1` | `CONTROL_FAIL` | One or more critical controls failed (e.g. an Annex III high-risk use case, or a failed pipeline evaluator), a gated framework has a failing row (see [Gating other frameworks](check.md#gating-other-frameworks)), a `--scan --fail-on` threshold was reached, or, in service-backed mode only, `--scan-mode ci` met a degraded-complete result. |
 | `2` | `VALIDATION_FAIL` | Input or manifest validation failed (e.g., missing or invalid `system-manifest.json`, or a bad `gate` setting), or `check --sign` was given and no signing key exists (no key file and no `SIGNING_KEY_PRIVATE`). |
 | `3` | `POLICY_BLOCK` | A prohibited (Article 5) practice was detected in the declared purpose, e.g. `social scoring`, or the manifest's checker verdict is `prohibited_practice`. Also returned by `check` in service-backed mode (`OPENCOMPLAI_API_URL` set) when the service cannot be reached. |
 | `4` | `TRAP_DETECTED` | Article 25 substantial-modification trap: the change makes you a provider. Raised locally by `--change-context model_retrain`, `purpose_change` or `capability_extension`, and by the risk engine in service-backed mode. |
@@ -33,6 +33,9 @@ AI Act rows still fail the check. Without a record, `check` behaves as before.
 | Accepted, Missing EU rows | `1` | the Missing article ids, such as `Art. 9`; the Art. 6 row is not counted |
 | Stale or invalid record (edited manifest, unsigned, tampered, untrusted) | `1` | `EU_AIA_ART6_HIGH_RISK`, with a warning on stderr |
 
+The record clears `EU_AIA_ART6_HIGH_RISK` only. If `EU_AIA_ART6_PROFILING` also failed, it
+stays in `failed_controls` and the check keeps exiting `1`.
+
 A prohibited (Article 5) result is always `3`, whatever the record. A valid trap approval
 for the same `--change-context`, together with a valid acceptance, replaces exit `4` with
 the accepted-path result above and does not halt the system; without both, exit `4` and the
@@ -42,15 +45,21 @@ halt are unchanged. An approval alone is not honoured.
 
 ```yaml
 - name: Compliance check
-  run: opencomplai check
+  run: opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci
   # Step fails automatically on exit code 1, 2, 3, or 4.
 ```
+
+`--scan` runs the code scan and `--with-gaps` adds the per-article gap report to
+`compliance-artifact.json`. `--scan-mode` only sets the exit-code policy and does not scan; see
+[Three flags that look alike](check.md#three-flags-that-look-alike). Without `--scan` and
+`--with-gaps` a failing run prints the verdict and the failed control ids and nothing more.
+The [GitHub Action](../guides/github-action.md) with `strict: "true"` runs the same checks.
 
 ## Remediation
 
 | Exit code | Action |
 |---|---|
-| `1` | Review failed rules in the human output. Fix the compliance gap, then re-run. |
+| `1` | Read `failed_controls` in the output (or in `compliance-artifact.json`) and look the ids up in [Control codes](../concepts/control-codes.md). Run `opencomplai gaps` for the per-article Met / Partial / Missing table and `opencomplai recommend` for a starter file per gap, then re-run. A worked example is in [Reading a failed result](check.md#reading-a-failed-result). |
 | `2` | Run `opencomplai init` first, or check that `system-manifest.json` is valid. For `check --sign`, create a key with `opencomplai init`, set `SIGNING_KEY_PRIVATE`, or use `--sign-if-available` to write an unsigned artifact. |
 | `3` | The system as declared is a prohibited practice under Article 5. Review the intended purpose with your compliance team; it cannot be placed on the EU market as described. |
 | `3` (service) | The service could not be reached in service-backed mode. Check that the service is running and that `OPENCOMPLAI_API_URL` points at it; see [service connectivity errors](../guides/error-handling.md#service-connectivity-errors). |
@@ -64,7 +73,7 @@ halt are unchanged. An approval alone is not honoured.
 |---:|---|
 | `0` | Every control is satisfied or waived, and none are stale by TTL. |
 | `1` | A control is `evidence_missing` (unless `--no-fail-on-missing`), `evidence_stale`, `pending_review`, or stale by TTL. |
-| `2` | `OPENCOMPLAI_VAULT_URL` is not set, or an input (control id, file path) was invalid. |
+| `2` | `OPENCOMPLAI_VAULT_URL` is not set, or an input (control id, file path, `--framework` name) was invalid. |
 | `3` | The evidence-vault request failed (network/service error). |
 
 `controls list` and `controls assign`/`attach-evidence` always exit `0` on success — only `status` gates CI.

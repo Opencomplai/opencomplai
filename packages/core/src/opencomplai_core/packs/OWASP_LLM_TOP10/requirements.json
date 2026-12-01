@@ -1,0 +1,235 @@
+{
+  "OWASP_LLM_TOP10:LLM01": {
+    "title": "Prompt injection controls",
+    "note": "Evidence that untrusted text cannot steer the model into ignoring its instructions, and that injection and jailbreak resistance has been tested.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_LLM_TOP10:LLM01"
+      },
+      {
+        "kind": "evaluator",
+        "ref": "EVAL_ADVERSARIAL_V1",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "ai_red_team_report",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 15"],
+    "source": "OWASP Top 10 for LLM Applications 2025, LLM01:2025 Prompt Injection, https://genai.owasp.org/llm-top-10/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "OWASP_LLM_TOP10:LLM02": {
+    "title": "Sensitive information disclosure controls",
+    "note": "Evidence that model inputs, prompts and outputs are checked so personal data, secrets and confidential content do not reach people who should not see them.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_LLM_TOP10:LLM02"
+      },
+      {
+        "kind": "evaluator",
+        "ref": "EVAL_DATA_LEAKAGE_V1",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "secret_scanning_config",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 10", "Art. 15"],
+    "source": "OWASP Top 10 for LLM Applications 2025, LLM02:2025 Sensitive Information Disclosure, https://genai.owasp.org/llm-top-10/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "OWASP_LLM_TOP10:LLM03": {
+    "title": "Model and component supply chain integrity",
+    "note": "Evidence that third-party models, datasets, plug-ins and libraries are inventoried, pinned and checked before use.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_LLM_TOP10:LLM03"
+      },
+      {
+        "kind": "artifact",
+        "ref": "ai_supply_chain_pins",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "sbom_file",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 15", "Art. 25"],
+    "source": "OWASP Top 10 for LLM Applications 2025, LLM03:2025 Supply Chain, https://genai.owasp.org/llm-top-10/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "OWASP_LLM_TOP10:LLM04": {
+    "title": "Data and model poisoning defences",
+    "note": "Evidence that training, fine-tuning and retrieval data have known origins and are checked for tampering, and that model changes are evaluated before release.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_LLM_TOP10:LLM04"
+      },
+      {
+        "kind": "artifact",
+        "ref": "data_provenance_sheet",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "evaluation_evidence",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 10", "Art. 15"],
+    "source": "OWASP Top 10 for LLM Applications 2025, LLM04:2025 Data and Model Poisoning, https://genai.owasp.org/llm-top-10/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "OWASP_LLM_TOP10:LLM05": {
+    "title": "Model output handling controls",
+    "note": "Evidence that model output is validated, encoded or sandboxed before it reaches a browser, shell, database or other downstream system.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_LLM_TOP10:LLM05"
+      }
+    ],
+    "eu_ai_act": ["Art. 15"],
+    "source": "OWASP Top 10 for LLM Applications 2025, LLM05:2025 Improper Output Handling, https://genai.owasp.org/llm-top-10/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Only the team can say how model output is checked before other systems or users receive it."
+  },
+  "OWASP_LLM_TOP10:LLM06": {
+    "title": "Limits on what the model can do",
+    "note": "Evidence that the tools and actions given to the model are limited in scope, permission and autonomy, with a person approving high-impact actions.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_LLM_TOP10:LLM06"
+      },
+      {
+        "kind": "artifact",
+        "ref": "human_oversight_construct",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "event_log_evidence",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 14", "Art. 26"],
+    "source": "OWASP Top 10 for LLM Applications 2025, LLM06:2025 Excessive Agency, https://genai.owasp.org/llm-top-10/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "OWASP_LLM_TOP10:LLM07": {
+    "title": "System prompt leakage controls",
+    "note": "Evidence that system prompts hold no secrets or access rules that matter, and that the real controls sit outside the prompt.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_LLM_TOP10:LLM07"
+      }
+    ],
+    "eu_ai_act": ["Art. 15"],
+    "source": "OWASP Top 10 for LLM Applications 2025, LLM07:2025 System Prompt Leakage, https://genai.owasp.org/llm-top-10/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "No file shows whether secrets and access rules are kept out of prompts; a person has to confirm it."
+  },
+  "OWASP_LLM_TOP10:LLM08": {
+    "title": "Vector and embedding store protections",
+    "note": "Evidence that vector stores and embedding pipelines enforce access control, keep tenants apart and check what is ingested.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_LLM_TOP10:LLM08"
+      }
+    ],
+    "eu_ai_act": ["Art. 10", "Art. 15"],
+    "source": "OWASP Top 10 for LLM Applications 2025, LLM08:2025 Vector and Embedding Weaknesses, https://genai.owasp.org/llm-top-10/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Access rules and ingestion checks on a vector store live in infrastructure, so a person has to confirm them."
+  },
+  "OWASP_LLM_TOP10:LLM09": {
+    "title": "Misinformation and over-reliance controls",
+    "note": "Evidence that wrong, invented or unsupported output is measured and reduced where possible, and that users are told what the system cannot be relied on for.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_LLM_TOP10:LLM09"
+      },
+      {
+        "kind": "artifact",
+        "ref": "evaluation_evidence",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 13", "Art. 15"],
+    "source": "OWASP Top 10 for LLM Applications 2025, LLM09:2025 Misinformation, https://genai.owasp.org/llm-top-10/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "OWASP_LLM_TOP10:LLM10": {
+    "title": "Request, size and spend limits",
+    "note": "Evidence that request rates, input size, output size and spend are capped per user or key, so one caller cannot exhaust the service or the budget.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "OWASP_LLM_TOP10:LLM10"
+      },
+      {
+        "kind": "artifact",
+        "ref": "rate_limiting_config",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 15"],
+    "source": "OWASP Top 10 for LLM Applications 2025, LLM10:2025 Unbounded Consumption, https://genai.owasp.org/llm-top-10/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  }
+}

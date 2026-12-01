@@ -327,7 +327,7 @@
       "ISO_IEC_42001": {
         "framework": "ISO_IEC_42001",
         "label": "ISO/IEC 42001:2023 AI management system (evaluated, not a certification)",
-        "data_version": "ee1705cbd527",
+        "data_version": "26f7a22ad37b",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,
@@ -417,14 +417,14 @@
             },
             {
               "article": "ISO_IEC_42001:Clause 5.3",
-              "status": "unverified",
-              "source": "attestation",
-              "evidence_ref": "none",
-              "rationale": "No attestation recorded. Add one under framework_inputs.ISO_IEC_42001.attested in the manifest.",
-              "confidence": null,
-              "confidence_label": "not_assessed",
+              "status": "missing",
+              "source": "artifact",
+              "evidence_ref": "provider_qms_17_1_m",
+              "rationale": "No conventional documentation/code probe matched for 'provider_qms_17_1_m'. Add the expected file or construct, then re-run gaps.",
+              "confidence": 0.4,
+              "confidence_label": "heuristic_estimate",
               "disclaimer_ref": "DISCLAIMER_V2",
-              "evidence_class": "organisational"
+              "evidence_class": "hybrid"
             },
             {
               "article": "ISO_IEC_42001:Clause 6.1.1",
@@ -516,14 +516,14 @@
             },
             {
               "article": "ISO_IEC_42001:Clause 7.3",
-              "status": "unverified",
-              "source": "attestation",
-              "evidence_ref": "none",
-              "rationale": "No attestation recorded. Add one under framework_inputs.ISO_IEC_42001.attested in the manifest.",
-              "confidence": null,
-              "confidence_label": "not_assessed",
+              "status": "partial",
+              "source": "artifact",
+              "evidence_ref": "docs/training-record.md",
+              "rationale": "Found candidate artifact/signal for 'competence_training_record' (1 path(s), 0 code hint(s)) with content markers found (training or competence with a completion date and a role or attendee). Heuristic only — not a full obligation assessment.",
+              "confidence": 0.6,
+              "confidence_label": "heuristic_estimate",
               "disclaimer_ref": "DISCLAIMER_V2",
-              "evidence_class": "organisational"
+              "evidence_class": "hybrid"
             },
             {
               "article": "ISO_IEC_42001:Clause 7.4",
@@ -626,14 +626,14 @@
             },
             {
               "article": "ISO_IEC_42001:Clause 10.1",
-              "status": "unverified",
-              "source": "attestation",
-              "evidence_ref": "none",
-              "rationale": "No attestation recorded. Add one under framework_inputs.ISO_IEC_42001.attested in the manifest.",
-              "confidence": null,
-              "confidence_label": "not_assessed",
+              "status": "partial",
+              "source": "artifact",
+              "evidence_ref": "docs/corrective-action-log.md",
+              "rationale": "Found candidate artifact/signal for 'corrective_action_log' (1 path(s), 0 code hint(s)) with content markers found (a nonconformity with its root cause and corrective action). Heuristic only — not a full obligation assessment.",
+              "confidence": 0.6,
+              "confidence_label": "heuristic_estimate",
               "disclaimer_ref": "DISCLAIMER_V2",
-              "evidence_class": "organisational"
+              "evidence_class": "hybrid"
             },
             {
               "article": "ISO_IEC_42001:Clause 10.2",
@@ -681,14 +681,14 @@
             },
             {
               "article": "ISO_IEC_42001:A.3.2",
-              "status": "unverified",
-              "source": "attestation",
-              "evidence_ref": "none",
-              "rationale": "No attestation recorded. Add one under framework_inputs.ISO_IEC_42001.attested in the manifest.",
-              "confidence": null,
-              "confidence_label": "not_assessed",
+              "status": "missing",
+              "source": "artifact",
+              "evidence_ref": "provider_qms_17_1_m",
+              "rationale": "No conventional documentation/code probe matched for 'provider_qms_17_1_m'. Add the expected file or construct, then re-run gaps.",
+              "confidence": 0.4,
+              "confidence_label": "heuristic_estimate",
               "disclaimer_ref": "DISCLAIMER_V2",
-              "evidence_class": "organisational"
+              "evidence_class": "hybrid"
             },
             {
               "article": "ISO_IEC_42001:A.3.3",
@@ -725,14 +725,14 @@
             },
             {
               "article": "ISO_IEC_42001:A.4.4",
-              "status": "unverified",
-              "source": "attestation",
-              "evidence_ref": "none",
-              "rationale": "No attestation recorded. Add one under framework_inputs.ISO_IEC_42001.attested in the manifest.",
-              "confidence": null,
-              "confidence_label": "not_assessed",
+              "status": "missing",
+              "source": "artifact",
+              "evidence_ref": "etsi_en_304_223.ai_asset_inventory",
+              "rationale": "No conventional documentation/code probe matched for 'etsi_en_304_223.ai_asset_inventory'. Add the expected file or construct, then re-run gaps.",
+              "confidence": 0.4,
+              "confidence_label": "heuristic_estimate",
               "disclaimer_ref": "DISCLAIMER_V2",
-              "evidence_class": "organisational"
+              "evidence_class": "hybrid"
             },
             {
               "article": "ISO_IEC_42001:A.4.5",
@@ -879,14 +879,14 @@
             },
             {
               "article": "ISO_IEC_42001:A.7.6",
-              "status": "unverified",
-              "source": "attestation",
-              "evidence_ref": "none",
-              "rationale": "No attestation recorded. Add one under framework_inputs.ISO_IEC_42001.attested in the manifest.",
-              "confidence": null,
-              "confidence_label": "not_assessed",
+              "status": "partial",
+              "source": "artifact",
+              "evidence_ref": "docs/data-provenance.md",
+              "rationale": "Found candidate artifact/signal for 'data_provenance_sheet' (1 path(s), 0 code hint(s)) with content markers found (source, licence or consent, and preparation sections). Heuristic only — not a full obligation assessment.",
+              "confidence": 0.6,
+              "confidence_label": "heuristic_estimate",
               "disclaimer_ref": "DISCLAIMER_V2",
-              "evidence_class": "organisational"
+              "evidence_class": "hybrid"
             },
             {
               "article": "ISO_IEC_42001:A.8.2",
@@ -945,14 +945,14 @@
             },
             {
               "article": "ISO_IEC_42001:A.9.3",
-              "status": "unverified",
-              "source": "attestation",
-              "evidence_ref": "none",
-              "rationale": "No attestation recorded. Add one under framework_inputs.ISO_IEC_42001.attested in the manifest.",
-              "confidence": null,
-              "confidence_label": "not_assessed",
+              "status": "partial",
+              "source": "artifact",
+              "evidence_ref": "docs/objectives.md",
+              "rationale": "Found candidate artifact/signal for 'objectives_record' (1 path(s), 0 code hint(s)) with content markers found (objectives with a measure or target and an owner or due date). Heuristic only — not a full obligation assessment.",
+              "confidence": 0.6,
+              "confidence_label": "heuristic_estimate",
               "disclaimer_ref": "DISCLAIMER_V2",
-              "evidence_class": "organisational"
+              "evidence_class": "hybrid"
             },
             {
               "article": "ISO_IEC_42001:A.9.4",

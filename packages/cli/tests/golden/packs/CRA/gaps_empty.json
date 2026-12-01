@@ -327,7 +327,7 @@
       "CRA": {
         "framework": "CRA",
         "label": "Cyber Resilience Act Regulation (EU) 2024/2847 (evaluated, not an audit, certification or legal assessment)",
-        "data_version": "d564389f1bff",
+        "data_version": "0edbadf9e77b",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,

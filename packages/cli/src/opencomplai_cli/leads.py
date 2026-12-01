@@ -18,7 +18,8 @@ from rich.console import Console
 from rich.markup import escape
 
 INSTALL_HINT: Final = (
-    "Annex III area leads (areas 3 to 8) need the optional plugin: "
+    "Annex III area leads (areas 3, 4, 5, 6 and 8; area 7 is a coverage notice only) "
+    "need the optional plugin: "
     "pip install opencomplai-ai"
 )
 
@@ -33,6 +34,9 @@ PROPOSAL_LEAD_NOTE_DATA: Final = {
     "confidence": "low",
     "needs_founder_review": True,
 }
+
+# Printed after every lead and candidate line, so a copied line still says what it is.
+LEAD_LABEL: Final = "lead, not a finding"
 
 LEADS_HEADING: Final = "Annex III area leads (for a person to review, not findings)"
 
@@ -93,7 +97,7 @@ def render_leads(
         mark = "  lowest confidence" if lead.annex_iii_area == 5 else ""
         console.print(
             f"  - {escape(f'{lead.file}:{lead.line}')}  {escape(lead.function)}  "
-            f"{escape(label)}  {lead.confidence_band}{mark}",
+            f"{escape(label)}  {lead.confidence_band}{mark}  ({LEAD_LABEL})",
             soft_wrap=True,
         )
     if len(leads) > limit:

@@ -1,0 +1,48 @@
+name: Stale
+
+# Deliberately gentle: long windows, a visible warning first, and nothing is
+# closed that is claimed, planned or marked for newcomers. Pull requests are
+# only labelled, never closed here (maintainers apply accepted changes by hand,
+# so a quiet pull request is not an abandoned one).
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  stale:
+    name: Mark and close inactive issues
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/stale@4391f3da665fdf50b6810c1a66712fb9ba21aa93 # v11.0.0
+        with:
+          days-before-issue-stale: 180
+          days-before-issue-close: 30
+          days-before-pr-stale: 90
+          days-before-pr-close: -1
+          stale-issue-label: stale
+          stale-pr-label: stale
+          exempt-issue-labels: "pinned,help wanted,good first issue,security"
+          exempt-pr-labels: "pinned,security"
+          exempt-all-milestones: true
+          exempt-all-assignees: true
+          stale-issue-message: >
+            This issue has had no activity for 180 days, so it is marked as
+            stale. It will be closed in 30 days unless there is a new comment.
+            Closing is not a verdict: comment to keep it open, or reopen it
+            later if it still applies.
+          close-issue-message: >
+            Closed after 30 days without activity since the stale notice.
+            Reopen it, or open a new issue that links here, if it still applies.
+          stale-pr-message: >
+            This pull request has had no activity for 90 days. A maintainer
+            will look at it; this label is only a reminder and nothing is
+            closed automatically.
+          operations-per-run: 100

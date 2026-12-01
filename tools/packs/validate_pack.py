@@ -55,6 +55,9 @@ FIELDS = {
     "nist_ai_rmf",
     "soc2",
     "iso_27090",
+    # CEN-CENELEC JTC 21 work items (ids of data/harmonised_standards.json); [] until
+    # a person with the draft's text maps the row.
+    "jtc21",
     # Optional row extensions (UK_AGENTIC, 0.17.0); absent in every older pack.
     "fail_capable",
     "severity",
@@ -70,7 +73,15 @@ REQUIRED = {
     "confidence",
     "needs_founder_review",
 }
-LINK_LISTS = ("eu_ai_act", "iso_27001", "iso_42001", "nist_ai_rmf", "soc2", "iso_27090")
+LINK_LISTS = (
+    "eu_ai_act",
+    "iso_27001",
+    "iso_42001",
+    "nist_ai_rmf",
+    "soc2",
+    "iso_27090",
+    "jtc21",
+)
 TTLS = (30, 90, 180, 365, 730)
 KINDS = {
     "attestation",
@@ -135,6 +146,12 @@ def _load(path: Path) -> Any:
 def _eu_ids() -> set[str]:
     data = _load(CORE / "data/gap_article_map.json")
     return {k for k in data if not k.startswith("_")}
+
+
+def _jtc21_ids() -> set[str]:
+    return {
+        s["id"] for s in _load(CORE / "data/harmonised_standards.json")["standards"]
+    }
 
 
 def _row_ids(key: str) -> set[str]:
@@ -269,6 +286,10 @@ def _row_problems(
         bad := [a for a in row["eu_ai_act"] if a not in eu]
     ):
         errs.append(f"{rid}: eu_ai_act entries not in gap_article_map.json: {bad}")
+    if isinstance(row.get("jtc21"), list) and (
+        bad := [a for a in row["jtc21"] if a not in _jtc21_ids()]
+    ):
+        errs.append(f"{rid}: jtc21 entries not in harmonised_standards.json: {bad}")
     if isinstance(row.get("iso_27001"), list):
         if key == "ISO_IEC_27001":
             errs.append(f"{rid}: the ISO 27001 pack carries no iso_27001 field")
@@ -388,6 +409,10 @@ def _source_problems(key, rid, row, evaluators, attestable=True) -> list[str]:
                 errs.append(
                     f"{rid}: corroborating role only on artifact, evaluator or scan: {s}"
                 )
+        if "required" in s and not (s["required"] is True and role == "corroborating"):
+            errs.append(
+                f"{rid}: required must be true and only on a corroborating source: {s}"
+            )
         if kind == "artifact" and not (
             isinstance(ref, str) and gap_probes.probe_exists(ref)
         ):

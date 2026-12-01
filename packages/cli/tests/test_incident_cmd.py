@@ -208,3 +208,22 @@ def test_declare_drives_state_to_incident_mode(tmp_path: Path):
     _declare(tmp_path / "r.json", "death")
     records = json.loads((tmp_path / "state" / "system-state.json").read_text())
     assert records["sys-1"]["state"] == "incident_mode"
+
+
+def test_nis2_timeline_via_cli(tmp_path: Path):
+    reg = tmp_path / "r.json"
+    assert _declare(reg).exit_code == 0
+    assert "nis2" not in _status(reg)
+    assert _run(reg, "nis2", "--id", "INC-0001").exit_code == 0
+    rows = {r["stage"]: r for r in _status(reg)["nis2"]}
+    assert rows["early_warning"]["due_at"] == "2026-03-02T08:00:00Z"
+    assert rows["notification"]["state"] == "open"
+    res = _run(
+        reg, "notify", "--id", "INC-0001", "--party", "CSIRT", "--kind", "authority",
+        "--nis2-stage", "early_warning",
+    )  # fmt: skip
+    assert res.exit_code == 0, res.output
+    st = _status(reg)
+    assert {r["stage"]: r["state"] for r in st["nis2"]}["early_warning"] == "met"
+    assert _run(reg, "nis2", "--id", "INC-0001", "--off").exit_code == 0
+    assert "nis2" not in _status(reg)

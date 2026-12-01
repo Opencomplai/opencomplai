@@ -327,7 +327,7 @@
       "ISO_IEC_27001": {
         "framework": "ISO_IEC_27001",
         "label": "ISO/IEC 27001:2022 information security management (evaluated, not an audit, certification or legal assessment)",
-        "data_version": "448a5080119d",
+        "data_version": "2e7d9863e98b",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,

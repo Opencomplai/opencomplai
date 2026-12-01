@@ -1,0 +1,37 @@
+
+OWASP Top 10 for LLM Applications (2025) (beta, not an audit, certification or legal assessment) — pack-golden-sys
+
+┏━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Requirement           ┃ Title                                      ┃ Status     ┃ Source      ┃ Evidence                  ┃ Rationale                                                                ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ OWASP_LLM_TOP10:LLM01 │ Prompt injection controls                  │ MISSING    │ artifact    │ ai_red_team_report        │ No conventional documentation/code probe matched for                     │
+│                       │                                            │            │             │                           │ 'ai_red_team_report'. Add the expected file or construct, then re-run    │
+│                       │                                            │            │             │                           │ gaps.                                                                    │
+│ OWASP_LLM_TOP10:LLM02 │ Sensitive information disclosure controls  │ MISSING    │ artifact    │ secret_scanning_config    │ No conventional documentation/code probe matched for                     │
+│                       │                                            │            │             │                           │ 'secret_scanning_config'. Add the expected file or construct, then       │
+│                       │                                            │            │             │                           │ re-run gaps.                                                             │
+│ OWASP_LLM_TOP10:LLM03 │ Model and component supply chain integrity │ MISSING    │ artifact    │ ai_supply_chain_pins      │ No conventional documentation/code probe matched for                     │
+│                       │                                            │            │             │                           │ 'ai_supply_chain_pins'. Add the expected file or construct, then re-run  │
+│                       │                                            │            │             │                           │ gaps.                                                                    │
+│ OWASP_LLM_TOP10:LLM04 │ Data and model poisoning defences          │ MISSING    │ artifact    │ data_provenance_sheet     │ No conventional documentation/code probe matched for                     │
+│                       │                                            │            │             │                           │ 'data_provenance_sheet'. Add the expected file or construct, then re-run │
+│                       │                                            │            │             │                           │ gaps.                                                                    │
+│ OWASP_LLM_TOP10:LLM05 │ Model output handling controls             │ UNVERIFIED │ attestation │ none                      │ No attestation recorded. Add one under                                   │
+│                       │                                            │            │             │                           │ framework_inputs.OWASP_LLM_TOP10.attested in the manifest.               │
+│ OWASP_LLM_TOP10:LLM06 │ Limits on what the model can do            │ MISSING    │ artifact    │ human_oversight_construct │ No conventional documentation/code probe matched for                     │
+│                       │                                            │            │             │                           │ 'human_oversight_construct'. Add the expected file or construct, then    │
+│                       │                                            │            │             │                           │ re-run gaps.                                                             │
+│ OWASP_LLM_TOP10:LLM07 │ System prompt leakage controls             │ UNVERIFIED │ attestation │ none                      │ No attestation recorded. Add one under                                   │
+│                       │                                            │            │             │                           │ framework_inputs.OWASP_LLM_TOP10.attested in the manifest.               │
+│ OWASP_LLM_TOP10:LLM08 │ Vector and embedding store protections     │ UNVERIFIED │ attestation │ none                      │ No attestation recorded. Add one under                                   │
+│                       │                                            │            │             │                           │ framework_inputs.OWASP_LLM_TOP10.attested in the manifest.               │
+│ OWASP_LLM_TOP10:LLM09 │ Misinformation and over-reliance controls  │ MISSING    │ artifact    │ evaluation_evidence       │ No conventional documentation/code probe matched for                     │
+│                       │                                            │            │             │                           │ 'evaluation_evidence'. Add the expected file or construct, then re-run   │
+│                       │                                            │            │             │                           │ gaps.                                                                    │
+│ OWASP_LLM_TOP10:LLM10 │ Request, size and spend limits             │ MISSING    │ artifact    │ rate_limiting_config      │ No conventional documentation/code probe matched for                     │
+│                       │                                            │            │             │                           │ 'rate_limiting_config'. Add the expected file or construct, then re-run  │
+│                       │                                            │            │             │                           │ gaps.                                                                    │
+└───────────────────────┴────────────────────────────────────────────┴────────────┴─────────────┴───────────────────────────┴──────────────────────────────────────────────────────────────────────────┘
+
+OpenComplAI produces structured compliance evidence and heuristics. It does not certify compliance with any law, regulation or framework, or constitute legal advice.
+

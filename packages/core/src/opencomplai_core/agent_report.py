@@ -14,6 +14,7 @@ from typing import Any
 from opencomplai_core.agent_inventory import check_inventory
 from opencomplai_core.agent_responsibility import get_responsibilities
 from opencomplai_core.agent_sources import cross_check, detected
+from opencomplai_core.model_hosting import describe, hosting_suggestions
 from opencomplai_core.models import CorroborationReport, SystemManifest
 
 NOT_A_VERDICT = "evidence only; not a compliance verdict"
@@ -39,6 +40,7 @@ def build_agent_report(
     inventory: list[dict[str, Any]] = []
     findings: list[dict[str, str]] = []
     declared_map = None
+    hosting: list[dict[str, Any]] = []
     if inv is not None:
         for a in inv.agents:
             inventory.append(
@@ -47,7 +49,11 @@ def build_agent_report(
                     "name": a.name,
                     "parent_id": a.parent_id,
                     "tools": [t.name for t in a.tools],
-                    "models": [f"{m.provider}/{m.model}" for m in a.models],
+                    "models": [
+                        f"{m.provider}/{m.model}"
+                        + (f" (hosting: {m.hosting})" if m.hosting else "")
+                        for m in a.models
+                    ],
                     "has_mandate": a.mandate is not None,
                     "guardrail_count": len(a.guardrails),
                 }
@@ -84,7 +90,8 @@ def build_agent_report(
                 }
                 for x in check.unseen
             ]
-    return {
+            hosting = hosting_suggestions(inv, scan_report)
+    report: dict[str, Any] = {
         "system_id": manifest.system_id,
         "notice": NOT_A_VERDICT,
         "inventory": inventory,
@@ -95,6 +102,11 @@ def build_agent_report(
             "reference_note": DRAFT_NOTE,
         },
     }
+    # Suggestions are not findings: they never change `agents check`'s exit code.
+    # Left out when empty so a report without any stays as before.
+    if hosting:
+        report["hosting_suggestions"] = hosting
+    return report
 
 
 def render_agent_report_markdown(report: dict[str, Any]) -> str:
@@ -128,6 +140,12 @@ def render_agent_report_markdown(report: dict[str, Any]) -> str:
         f"- [{f['evidence']}] {f['kind']}: {plain_text(f['detail'])}"
         for f in report["findings"]
     ] or ["None."]
+    if report.get("hosting_suggestions"):
+        lines += ["", "## Model hosting suggestions", ""]
+        lines += [
+            f"- [detected] {s['kind']}: {plain_text(describe(s))}"
+            for s in report["hosting_suggestions"]
+        ]
     rmap = report["responsibility_map"]
     lines += ["", "## Responsibility map", "", rmap["reference_note"], ""]
     if rmap["declared"]:

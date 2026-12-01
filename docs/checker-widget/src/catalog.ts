@@ -37,15 +37,18 @@ const OBLIGATIONS: Record<string, Omit<ObligationItem, "id">> =
 const STATUS_CHANGES: Record<string, Omit<StatusChangeItem, "id">> =
   statusChangesRaw as Record<string, Omit<StatusChangeItem, "id">>;
 
-export const HELP_CONTENT: Record<string, HelpSection> =
-  helpContentRaw as Record<string, HelpSection>;
+// help_content.json holds title/body sections plus the entity_roles map, which has a
+// different shape, so the sections are picked out by shape instead of cast.
+const isSection = (value: unknown): value is HelpSection =>
+  typeof value === "object" && value !== null && "title" in value && "body" in value;
+
+export const HELP_CONTENT: Record<string, HelpSection> = Object.fromEntries(
+  Object.entries(helpContentRaw).filter((entry): entry is [string, HelpSection] => isSection(entry[1]))
+);
 
 // Per-operator-role definitions, shared with the CLI wizard via help_content.json.
 // Defensive default: older copies of the catalog may not carry the entity_roles key.
-export const ENTITY_ROLES: Record<string, EntityRole> =
-  ((helpContentRaw as Record<string, unknown>)["entity_roles"] as
-    | Record<string, EntityRole>
-    | undefined) ?? {};
+export const ENTITY_ROLES: Record<string, EntityRole> = helpContentRaw.entity_roles ?? {};
 
 export function getObligation(id: string): ObligationItem {
   const entry = OBLIGATIONS[id];

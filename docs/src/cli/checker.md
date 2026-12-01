@@ -74,6 +74,69 @@ Run the EU AI Act applicability checker (checker version `checker-2026-10-26`).
     opencomplai checker --answers answers.json --write-manifest system-manifest.json --intended-purpose "Screens job applicants"
     ```
 
+## Answer keys
+
+`--answers` takes a JSON object of answers, either as `{"answers": {...}}` or as the
+bare object. Every key is optional: a key you leave out takes the default in the
+last column. Save the file as plain UTF-8 without a byte order mark. An unknown key is
+ignored without a warning, so a typo changes nothing; check the spelling against this table.
+
+| Key | Value | Asked when | What it decides | Default if absent |
+|---|---|---|---|---|
+| `gate_is_ai_system` | `true` / `false` | Always | Is the system an AI system under Art. 3(1)? `false` ends the run: out of scope. | `true` |
+| `e1_entity_type` | `provider`, `deployer`, `distributor`, `importer`, `product_manufacturer`, `authorised_rep` | Always, unless `--entity-type` is given | Your role. `authorised_rep` ends the run with the authorised representative's obligation. Any other value stops the run with a Python traceback (exit `1`) in 0.17.0 and 0.18.0, so in scripts prefer `--entity-type`, which exits `2` on an unknown role. | `provider` |
+| `e2_modifications` | `true` / `false` | Every role except `product_manufacturer` | Do you or a downstream operator substantially modify the system (Art. 25)? A provider gets the handover notice; any other role becomes the provider. | `false` |
+| `e3_product_integration` | `integrated` / `none` | `product_manufacturer` only | Does your product place an AI system on the market under your name? `none` ends the run: out of scope. | `none` |
+| `hr1_annex_i` | `true` / `false` | Always | The system is an AI safety component of a product under Annex I harmonisation law. | `false` |
+| `hr8_conformity_assessment` | `true` / `false` | When `hr1_annex_i` is `true` | That Annex I product needs a third-party (notified body) conformity assessment. Art. 6(1) makes a system high-risk only when `hr1_annex_i` **and** this are both `true`. | `false` |
+| `hr2_annex_iii` | `true` / `false` | Always | Does the system fall within **any** Annex III high-risk use case? See [below](#hr2_annex_iii-is-not-about-employment). | `false` |
+| `hr7_profiling` | `true` / `false` | When `hr2_annex_iii` is `true` | Does the system profile natural persons (automated processing of personal data to evaluate, analyse or predict behaviour, preferences, location or performance)? With `hr2_annex_iii` also `true` the system is always high-risk and the four derogation answers below are ignored. | `false` |
+| `hr3_art_6_3` | `true` / `false` | Annex III, no profiling, no Annex I trigger | Art. 6(3)(b): the system only improves the result of a human activity already completed. | `false` |
+| `hr4_narrow_task` | `true` / `false` | Same | Art. 6(3)(a): the system only does a narrow procedural task. | `false` |
+| `hr5_no_significant_risk` | `true` / `false` | Same | Art. 6(3)(c): the system only detects patterns or deviations from earlier decisions, without replacing or influencing the human assessment. | `false` |
+| `hr6_accessory` | `true` / `false` | Same | Art. 6(3)(d): the system only does a preparatory task for an Annex III assessment. | `false` |
+| `s1_in_scope` | `true` / `false` | Always | Are you placing, deploying or using the output in the EU? `false` ends the run: out of scope. | `true` |
+| `s1_scope_region` | `eu` / `third_country` | When `s1_in_scope` is `true` | Where you are established. Only used for the deployer high-risk exception notice. | `eu` |
+| `s1_gpai` | `true` / `false` | When `s1_in_scope` is `true` | Are you placing a general-purpose AI model on the EU market? Adds the GPAI provider obligations. | `false` |
+| `s1_gpai_systemic_risk` | `true` / `false` | When `s1_gpai` is `true` | Does the model have systemic risk (high-impact capabilities)? Adds the systemic-risk obligations. | `false` |
+| `r2_excluded` | `true` / `false` | When in scope | Excluded from the Act (military, research only, open source not yet placed, personal use). `true` ends the run: out of scope. | `false` |
+| `r3_prohibited` | `true` / `false` | When not excluded | An Art. 5 prohibited practice. `true` gives the `prohibited_practice` verdict. | `false` |
+| `r4_transparency` | `true` / `false` | When not prohibited | Does the system carry Art. 50 transparency duties (chatbot, deepfake, synthetic content)? | `false` |
+| `r4_transparency_items` | list of `interaction`, `synthetic_content`, `emotion_biometric`, `deepfake`, `public_interest_text` | When `r4_transparency` is `true` | Which Art. 50 duties. A list is more exact than `r4_transparency`: interaction and synthetic content fall on a provider, the other three on a deployer. | `r4_transparency` alone is read |
+| `r5_fria` | `true` / `false` | `deployer` only | Are you a public body, a private entity providing public services, or a deployer of an Annex III 5(b) or 5(c) system (credit scoring, life and health insurance pricing)? Adds the Art. 27 FRIA obligation when the system is also high-risk through Annex III. | `false` |
+
+The interactive wizard asks the same questions in this order and skips the ones the
+"Asked when" column rules out. Booleans can also be the strings `true`, `yes` or `1`.
+
+### `hr2_annex_iii` is not about employment
+
+The key name comes from the Act: Annex III is the list of high-risk use cases, and
+`hr2` is the second step of the checker's flowchart ("is it high-risk through Annex III?").
+It is one yes or no for all eight Annex III areas: biometrics, critical infrastructure,
+education, **employment**, **essential services** (which includes credit scoring and
+insurance pricing, area 5), law enforcement, migration and border control, and justice
+and democratic processes. The hiring examples in these docs use it because employment
+is the best-known area; a credit-scoring system answers `true` for the same reason.
+The checker does not ask which area, so it does not record one: the area comes from
+your `intended_purpose` and from [`scan --ai-intent`](scan.md#leads-from-the-default-scan).
+
+The answers a credit-scoring provider replays are in the
+[credit scoring walkthrough](../getting-started/credit-scoring-example.md#say-who-you-are).
+
+## Notes in the result
+
+Two notes were corrected in 0.18.0:
+
+- **Art. 25(2), cooperation with a new provider.** The note says the duty falls on the original provider, who
+  must cooperate with the operator that substantially modifies a high-risk system. It appears only when the
+  system is high-risk.
+- **General-purpose AI model (`s1_gpai`).** The note says the risk tier covers the AI system only, and that the
+  model has its own Chapter V obligations: Art. 53, and Art. 55 if it has systemic risk. With several
+  `--entity-type` roles, the Art. 53 and 55 model duties are listed under the provider only.
+
+The checker catalogue no longer contains en or em dashes in its titles and text (for example "Art. 16-21").
+The checker version string is unchanged.
+
 ## Several roles
 
 A system can have more than one Article 3 role (a provider that also deploys

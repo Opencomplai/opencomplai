@@ -44,7 +44,7 @@ RETIRED: list[tuple[str, str]] = [
     ("docs/src/deployment/airgap.md", "ghcr.io/opencomplai/opencomplai"),
     (
         "docs/src/deployment/airgap.md",
-        "docker compose -f infra/compose/docker-compose.yml pull",
+        "docker compose -f infra/compose/docker-compose.yml pull\n",
     ),
     ("README.md", "Immutable ledger"),
     (

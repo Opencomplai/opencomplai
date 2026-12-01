@@ -71,16 +71,38 @@ def _purpose_suggests_area(declared_purpose: str) -> int | None:
     return None
 
 
-def _find_annex_match(search: str, tokens: set[str]) -> _AnnexMatch | None:
+# Code signals that name a generic ML call, not a decision about a person. They
+# count for their area only when the text around the call or the declared purpose
+# also carries that area's own vocabulary (decision context): sklearn's
+# ``predict_proba`` is in every classifier, and as a lone signal it proposed
+# essential services for admissions, hiring, policing and voter-targeting code.
+# needs_founder_review: yes (heuristic, confidence low).
+_GENERIC_CODE_SIGNALS: dict[int, frozenset[str]] = {5: frozenset({"predict_proba"})}
+_AREA_CONTEXT: dict[int, tuple[re.Pattern[str], ...]] = {
+    area: patterns for patterns, area in _PURPOSE_HINT_PATTERNS
+}
+
+
+def _has_area_context(area: int, text: str) -> bool:
+    return any(p.search(text) for p in _AREA_CONTEXT.get(area, ()))
+
+
+def _find_annex_match(
+    search: str, tokens: set[str], declared_purpose: str = ""
+) -> _AnnexMatch | None:
     from opencomplai_core.scanner.detectors._signals import match_code_signal
 
     from opencomplai_ai.knowledge.annex_iii import ANNEX_III
 
     best: _AnnexMatch | None = None
     best_score = -1
+    context = f"{search} {_normalize_purpose(declared_purpose)}"
 
     for entry in ANNEX_III:
+        generic = _GENERIC_CODE_SIGNALS.get(entry.area, frozenset())
         for sig in sorted(entry.code_signals, key=len, reverse=True):
+            if sig in generic and not _has_area_context(entry.area, context):
+                continue
             if match_code_signal(search, sig):
                 score = 1000 + len(sig)
             else:
@@ -126,7 +148,7 @@ def _match_annex_iii(
         if not search:
             continue
         tokens = set(re.split(r"[^a-z0-9_]", search))
-        match = _find_annex_match(search, tokens)
+        match = _find_annex_match(search, tokens, declared_purpose)
         if match is not None:
             return match
 

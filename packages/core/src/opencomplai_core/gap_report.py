@@ -38,6 +38,7 @@ from opencomplai_core.models import (
     GapStatus,
     RiskResult,
 )
+from opencomplai_core.oversight_evidence import OversightCoverage
 from opencomplai_core.uk_agentic import (
     UK_AGENTIC_SOURCE_REF,
     AgentLogInput,
@@ -410,10 +411,14 @@ NO_CHECK_RAN = "Attested; no corroborating check ran."
 def _compose_corroboration(
     attestation_row: ArticleGapStatus | None,
     probes: list[tuple[str, ArticleGapStatus, bool]],
+    required: frozenset[str] = frozenset(),
 ) -> ArticleGapStatus | None:
     """One candidate for a row with corroborating sources (see `build_gap_report`).
 
     `probes` holds (ref, row, evidenced) for each corroborating source that ran.
+    Any one evidenced source corroborates, unless some sources are `required`
+    (a source with `"required": true`): then every required source has to be
+    evidenced, or an attested row reads Partial.
     """
     worst: tuple[str, ArticleGapStatus, bool] | None = None
     for item in probes:
@@ -437,7 +442,18 @@ def _compose_corroboration(
                 "rationale": (NO_CHECK_RAN + " " + attestation_row.rationale).strip(),
             }
         )
-    evidenced = next((item for item in probes if item[2]), None)
+    unmet = next((item for item in probes if item[0] in required and not item[2]), None)
+    if unmet is not None:
+        return attestation_row.model_copy(
+            update={
+                "status": GapStatus.PARTIAL,
+                "corroborated": False,
+                "rationale": f"Attested, but the required check '{unmet[0]}' is not "
+                f"met. {unmet[1].rationale}",
+            }
+        )
+    pool = [item for item in probes if item[0] in required] or probes
+    evidenced = next((item for item in pool if item[2]), None)
     if evidenced is not None:
         ref, hit, _ = evidenced
         return attestation_row.model_copy(
@@ -476,6 +492,7 @@ def build_gap_report(
     today: date | None = None,
     crosswalk: Mapping[str, ArticleGapStatus] | None = None,
     agent_log: AgentLogInput | None = None,
+    oversight_evidence: OversightCoverage | None = None,
 ) -> GapReport:
     """Project rule/obligation/scan/eval/artifact outputs into a per-article gap report.
 
@@ -503,6 +520,8 @@ def build_gap_report(
     A `manifest` source with ref `uk_agentic` runs the UK_AGENTIC checks
     (`uk_agentic.py`, which reads `agent_log` when given); a check with nothing
     in scope moves its row to `not_applicable`.
+    `oversight_evidence` (off unless supplied) lets the Art. 14 agent row read MET
+    when human review records cover every approval-gated action (`oversight_evidence.py`).
     """
     article_map = requirements if requirements is not None else load_gap_article_map()
     articles: list[ArticleGapStatus] = []
@@ -530,6 +549,7 @@ def build_gap_report(
             for s in sources
         )
         corroborating_probes: list[tuple[str, ArticleGapStatus, bool]] = []
+        required_refs: set[str] = set()
         attestation_row: ArticleGapStatus | None = None
         crosswalk_decides = False
         uk_not_applicable: str | None = None
@@ -553,7 +573,9 @@ def build_gap_report(
                 evidenced = False
                 if kind == "artifact":
                     if ref not in corroboration_hits:
-                        corroboration_hits[ref] = corroboration_status(ref, repo_root)
+                        corroboration_hits[ref] = corroboration_status(
+                            ref, repo_root, today
+                        )
                     hit = corroboration_hits[ref]
                     if hit is not None:
                         probe_row, evidenced = hit
@@ -567,6 +589,8 @@ def build_gap_report(
                     )
                 if probe_row is not None:
                     corroborating_probes.append((ref, probe_row, evidenced))
+                    if source.get("required") is True:
+                        required_refs.add(ref)
                 continue  # composed with the attestation, below
             if kind == "artifact" and source.get("role") == "supporting":
                 if ref not in supporting_hits:
@@ -614,6 +638,7 @@ def build_gap_report(
                     corroboration_report,
                     today=effective_today,
                     repo_root=repo_root,
+                    oversight=oversight_evidence,
                 )
                 agent_missing = (
                     candidate is not None and candidate.status == GapStatus.MISSING
@@ -641,7 +666,9 @@ def build_gap_report(
                     continue
                 candidate = uk
             elif kind == "manifest" and manifest is not None:
-                candidate = manifest_gap_status(ref, manifest)
+                candidate = manifest_gap_status(
+                    ref, manifest, oversight=oversight_evidence
+                )
                 if candidate is not None and manifest_row is None:
                     manifest_row = candidate  # resolved after the loop
                 continue
@@ -662,7 +689,9 @@ def build_gap_report(
             continue
 
         if corroborating:
-            composed = _compose_corroboration(attestation_row, corroborating_probes)
+            composed = _compose_corroboration(
+                attestation_row, corroborating_probes, frozenset(required_refs)
+            )
             if composed is not None and (
                 row is None
                 or STATUS_SEVERITY[composed.status] > STATUS_SEVERITY[row.status]

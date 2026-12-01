@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 import typer
+from opencomplai_core.agent_changes import LEDGER_NAME
 from opencomplai_core.agent_report import (
     NOT_A_VERDICT,
     build_agent_report,
@@ -28,6 +29,7 @@ from opencomplai_core.agent_report import (
 )
 from opencomplai_core.agent_report import plain_text as _plain
 from opencomplai_core.agent_sources import expired_mandates, expiring_mandates
+from opencomplai_core.model_hosting import describe
 from opencomplai_core.models import CorroborationReport, SystemManifest
 from rich.markup import escape
 
@@ -42,6 +44,11 @@ class OutputFormat(StrEnum):
 class ReportFormat(StrEnum):
     markdown = "markdown"
     json = "json"
+
+
+class RegisterFormat(StrEnum):
+    json = "json"
+    csv = "csv"
 
 
 _MANIFEST = typer.Option(
@@ -174,26 +181,32 @@ def check_cmd(
     same way.
     """
     manifest, scan = _load(manifest_file, scan_report_file)
-    findings = build_agent_report(manifest, scan)["findings"]
+    built = build_agent_report(manifest, scan)
+    findings = built["findings"]
+    # Hosting suggestions are listed, never counted: they leave the exit code alone.
+    hosting = built.get("hosting_suggestions", [])
     today = _today()
     expired = expired_mandates(manifest, today)
     expiring = expiring_mandates(manifest, today)
     invalid = [f for f in findings if f["kind"] == "invalid_inventory"]
     code = 2 if invalid else 1 if findings else 0
     if output_format == OutputFormat.json:
-        _echo_json(
-            {
-                "system_id": manifest.system_id,
-                "notice": NOT_A_VERDICT,
-                "findings": findings,
-                "expired_mandates": [{"id": i, "expires_at": e} for i, e in expired],
-                "expiring_mandates": [{"id": i, "expires_at": e} for i, e in expiring],
-                "exit_code": code,
-            }
-        )
+        payload = {
+            "system_id": manifest.system_id,
+            "notice": NOT_A_VERDICT,
+            "findings": findings,
+            "expired_mandates": [{"id": i, "expires_at": e} for i, e in expired],
+            "expiring_mandates": [{"id": i, "expires_at": e} for i, e in expiring],
+            "exit_code": code,
+        }
+        if hosting:
+            payload["hosting_suggestions"] = hosting
+        _echo_json(payload)
     else:
         for f in findings:
             typer.echo(f"[{f['evidence']}] {f['kind']}: {_plain(f['detail'])}")
+        for s in hosting:
+            typer.echo(f"[detected] {s['kind']}: {_plain(describe(s))}")
         for agent_id, expires_at in expired:
             typer.echo(
                 f"[declared] expired_mandate: agent '{_plain(agent_id)}' mandate "
@@ -206,6 +219,46 @@ def check_cmd(
             )
         typer.echo(f"{len(findings)} finding(s); {NOT_A_VERDICT}.")
     raise typer.Exit(code)
+
+
+@app.command("register")
+def register_cmd(
+    manifest_file: Path = _MANIFEST,
+    fmt: RegisterFormat = typer.Option(RegisterFormat.json, "--format"),
+    output_file: Path | None = typer.Option(
+        None, "--output", help="Write here instead of stdout"
+    ),
+    previous_file: Path | None = typer.Option(
+        None,
+        "--previous",
+        help="An earlier JSON export: unchanged agents keep their revision, "
+        "changed ones go up by one.",
+    ),
+) -> None:
+    """Export the agentic autonomy register (JSON or CSV), one versioned entry
+    per declared agent. Declared, not verified; evidence only."""
+    from opencomplai_core.agent_register import build_register, register_csv
+
+    manifest, _ = _load(manifest_file, None)
+    previous = None
+    if previous_file is not None:
+        try:
+            previous = json.loads(previous_file.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as e:
+            _fail(f"cannot read --previous: {escape(_plain(str(e)))}")
+    try:
+        register = build_register(manifest, previous)
+    except ValueError as e:
+        _fail(escape(_plain(str(e))))
+    text = (
+        register_csv(register)
+        if fmt == RegisterFormat.csv
+        else json.dumps(register, indent=2, sort_keys=True) + "\n"
+    )
+    if output_file is None:
+        typer.echo(text, nl=False)
+    else:
+        output_file.write_text(text, encoding="utf-8", newline="")
 
 
 @app.command("report")
@@ -273,3 +326,146 @@ def report_cmd(
         typer.echo(text, nl=False)
     else:
         output_file.write_text(text, encoding="utf-8")
+
+
+@app.command("review")
+def review_cmd(
+    seq: int = typer.Option(
+        ..., "--seq", help="Sequence number of the agent-log entry"
+    ),
+    reviewer: str = typer.Option(
+        ..., "--reviewer", help="Who reviewed it; must not be an agent of the inventory"
+    ),
+    decision: str = typer.Option(..., "--decision", help="approved or rejected"),
+    reviewed_at: str | None = typer.Option(
+        None, "--reviewed-at", help="ISO 8601; default now"
+    ),
+    manifest_file: Path = _MANIFEST,
+    agent_log_file: Path | None = typer.Option(
+        None, "--agent-log", help="Agent decision log (default: agent-log.jsonl)"
+    ),
+    key: Path | None = typer.Option(
+        None, "--key", help="Private key to sign the oversight log entry"
+    ),
+) -> None:
+    """Record a human review of one logged AI action (Art. 14 evidence).
+
+    Refused (exit 2) when the reviewer is the acting agent or any inventory agent,
+    when the entry is not a successful run of an approval-gated tool, or when the
+    agent log chain does not verify. Written to the signed oversight log.
+    """
+    from opencomplai_core.agent_log_verify import verify_agent_log
+    from opencomplai_core.oversight_evidence import (
+        RECORD_EVENT,
+        gated_actions,
+        record_problem,
+    )
+    from opencomplai_core.signed_log import SignedLog
+    from opencomplai_core.signing import SigningDomain
+
+    from opencomplai_cli import main as _main
+    from opencomplai_cli.commands import oversight_log
+    from opencomplai_cli.summaries_emit import _DEFAULT_AGENT_LOG
+
+    manifest, _ = _load(manifest_file, None)
+    inventory = manifest.agent_inventory
+    log = agent_log_file or Path(_DEFAULT_AGENT_LOG)
+    if inventory is None:
+        _fail("the manifest declares no agent inventory")
+    if not log.is_file():
+        _fail(f"agent log not found: {log}")
+    if not verify_agent_log(log).chain.ok:
+        _fail("the agent log chain does not verify")
+    entries = SignedLog(log, SigningDomain.AGENT_LOG).entries()
+    actions = gated_actions(entries, inventory)
+    entry = next((e for e in entries if e.get("seq") == seq), None)
+    act = actions.get(entry["hash"]) if entry else None
+    if act is None:
+        _fail(f"entry {seq} is not a successful run of an approval-gated tool")
+    when = reviewed_at or _now_iso()
+    payload = {
+        "agent_id": act["agent_id"],
+        "entry_hash": entry["hash"],
+        "action": act["tool"],
+        "reviewer": reviewer,
+        "reviewed_at": when,
+        "decision": decision,
+    }
+    problem = record_problem(payload, inventory, actions)
+    if problem:
+        _fail(f"review refused: {problem}")
+    try:
+        oversight_log.append_entry(
+            {"event": RECORD_EVENT, "system_id": manifest.system_id, **payload},
+            key or _main._SIGNING_KEY,
+        )
+    except OSError as exc:
+        _fail(f"cannot write the oversight log: {escape(str(exc))}")
+    typer.echo(f"Recorded: entry {seq} {decision} by {reviewer}")
+
+
+def _now_iso() -> str:
+    """The only wall-clock read of `agents review`; tests set OPENCOMPLAI_NOW."""
+    import os
+
+    return os.environ.get("OPENCOMPLAI_NOW") or datetime.now(UTC).isoformat()
+
+
+@app.command("record-changes")
+def record_changes_cmd(
+    manifest_file: Path = _MANIFEST,
+    ledger: Path = typer.Option(
+        Path(LEDGER_NAME), "--ledger", help="Agent change ledger (signed, hash-chained)"
+    ),
+    key: Path | None = typer.Option(
+        None, "--key", help="Private key that signs the ledger entries"
+    ),
+) -> None:
+    """Record what changed in the declared agent inventory since the last run.
+
+    One signed ledger entry per changed (agent, facet): tools, models, permissions,
+    limits or config. Nothing changed means nothing is written.
+    """
+    from opencomplai_core.agent_changes import record_changes
+    from opencomplai_core.signing import SigningKeyError, resolve_key
+
+    from opencomplai_cli import main as _main
+
+    manifest, _ = _load(manifest_file, None)
+    try:
+        pem = resolve_key(key or _main._SIGNING_KEY)
+    except SigningKeyError:
+        pem = None
+        typer.echo("Warning: no signing key; ledger entries are unsigned", err=True)
+    try:
+        written = record_changes(
+            ledger,
+            manifest.system_id,
+            manifest.agent_inventory,
+            ts=_now_iso(),
+            private_pem=pem,
+        )
+    except (ValueError, OSError) as exc:
+        _fail(escape(str(exc)))
+    for e in written:
+        p = e["payload"]
+        typer.echo(f"{p['kind']} {p['agent_id']} {p['facet']}")
+    typer.echo(f"{len(written)} change(s) recorded")
+
+
+@app.command("state")
+def state_cmd(
+    as_of: str = typer.Option(..., "--as-of", help="ISO 8601 date or time (UTC)"),
+    ledger: Path = typer.Option(Path(LEDGER_NAME), "--ledger"),
+    agent: str | None = typer.Option(None, "--agent", help="Only this agent id"),
+) -> None:
+    """Print the declared state of each agent on a date, rebuilt from the ledger (JSON)."""
+    from opencomplai_core.agent_changes import state_as_of
+
+    try:
+        state = state_as_of(ledger, as_of)
+    except ValueError as exc:
+        _fail(escape(str(exc)))
+    if agent is not None:
+        state = {k: v for k, v in state.items() if k == agent}
+    _echo_json({"as_of": as_of, "agents": state})

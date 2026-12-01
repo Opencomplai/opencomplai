@@ -1,0 +1,38 @@
+{
+  "_meta": {
+    "description": "Statuses the engine gives a fixed set of recorded attestations, and the requirement ids only an attestation can decide. Generated; do not edit.",
+    "regenerate": "python scripts/generate_attestation_golden.py",
+    "bundle": "the bundle an issuer ships for the system on bundle_issued_on; key_id and signature are placeholders (the CLI copies them without checking)",
+    "ids": "requirement_id is the catalogue spelling (EU AI Act articles prefixed with EU_AI_ACT:); bundle_id and the id lists use the engine's spelling"
+  },
+  "today": "2026-11-03",
+  "bundle_issued_on": "2026-11-01",
+  "system_id": "golden-system",
+  "attestation_only": {
+    "US_NYC_LL144": [
+      "US_NYC_LL144:5-300 auditor",
+      "US_NYC_LL144:5-300 scope",
+      "US_NYC_LL144:5-301(a)",
+      "US_NYC_LL144:5-303"
+    ]
+  },
+  "mixed_attestable": {
+    "US_NYC_LL144": [
+      "US_NYC_LL144:5-301(b)",
+      "US_NYC_LL144:5-302",
+      "US_NYC_LL144:5-304(a)-(c)",
+      "US_NYC_LL144:5-304(d)"
+    ]
+  },
+  "records": [],
+  "bundle": {
+    "schema_version": "attestation_bundle/v1",
+    "system_id": "golden-system",
+    "issued_at": "2026-11-01T09:30:00+00:00",
+    "attestations": {},
+    "excluded": {},
+    "key_id": "golden-key",
+    "signature": "AAAA"
+  },
+  "rows": []
+}

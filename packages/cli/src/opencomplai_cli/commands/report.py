@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -38,7 +39,7 @@ def report_cmd(
         "(overrides any gap_report embedded in --artifact)",
     ),
     output_file: Path = typer.Option(
-        Path("report.html"), "--output", "-o", help="Output path (.html or .pdf)"
+        Path("report.html"), "--output", "-o", help="Output path (.html, .pdf or .csv)"
     ),
     sort: SortOrder = typer.Option(
         SortOrder.article,
@@ -63,8 +64,9 @@ def report_cmd(
         _m.err_console.print("Run [bold]opencomplai init[/bold] first.")
         sys.exit(2)
     try:
+        manifest_bytes = manifest_file.read_bytes()
         manifest = SystemManifest.model_validate(
-            json.loads(manifest_file.read_text(encoding="utf-8"))
+            json.loads(manifest_bytes.decode("utf-8"))
         )
     except Exception as e:
         _m.err_console.print(f"[red]Validation error:[/red] {e}")
@@ -97,7 +99,7 @@ def report_cmd(
     )
     risk_result = assess(assessment_input)
 
-    fmt = "pdf" if output_file.suffix.lower() == ".pdf" else "html"
+    fmt = {".pdf": "pdf", ".csv": "csv"}.get(output_file.suffix.lower(), "html")
     rendered = render_report(
         manifest,
         artifact=artifact,
@@ -106,10 +108,17 @@ def report_cmd(
         framework_reports=framework_reports,
         fmt=fmt,
         sort=sort,
+        # CRLF hashed as LF, as `check` does, so one manifest has one digest
+        manifest_sha256=hashlib.sha256(
+            manifest_bytes.replace(b"\r\n", b"\n")
+        ).hexdigest(),
     )
 
     if isinstance(rendered, bytes):
         output_file.write_bytes(rendered)
+    elif fmt == "csv":
+        # BOM so Excel reads UTF-8; newline="" keeps the CRLF row ends as rendered
+        output_file.write_text(rendered, encoding="utf-8-sig", newline="")
     else:
         output_file.write_text(rendered, encoding="utf-8")
 

@@ -3,7 +3,8 @@ except an existence check of declared evidence paths under repo_root; the clock
 is passed in).
 
 The manifest's agent inventory is the provider's own statement, so a row built
-from it is PARTIAL at most and never MET. A scan finding is a heuristic and is
+from it is PARTIAL at most and never MET, except Art. 14 with complete human review
+records (`oversight_evidence.py`), which the caller supplies explicitly. A scan finding is a heuristic and is
 used only to cross-check the declaration (an agent framework the scan sees but
 the inventory does not declare is a gap); it never produces MET either.
 
@@ -35,6 +36,7 @@ from opencomplai_core.models import (
     SignalCategory,
     SystemManifest,
 )
+from opencomplai_core.oversight_evidence import OversightCoverage
 
 AGENT_SOURCE_REF = "agent_declarations"
 AGENT_ARTICLES = ("Art. 12", "Art. 14", "Art. 15", "Art. 26")
@@ -295,8 +297,13 @@ def agent_gap_status(
     *,
     today: date | None = None,
     repo_root: Path | None = None,
+    oversight: OversightCoverage | None = None,
 ) -> ArticleGapStatus | None:
-    """The row for one agent article, or None (other article, or no inventory)."""
+    """The row for one agent article, or None (other article, or no inventory).
+
+    `oversight` (Art. 14 only, off unless the caller supplies it): review records for
+    the logged runs of approval-gated tools. Complete coverage is the one way this
+    module returns MET."""
     inventory = getattr(manifest, "agent_inventory", None)
     if article not in AGENT_ARTICLES or inventory is None:
         return None
@@ -333,11 +340,39 @@ def agent_gap_status(
         )
     ):
         text += " A decision log anchor was not found in its file."
+    if article == "Art. 14" and oversight is not None:
+        if not oversight.chains_ok:
+            text += " Review records ignored: a log chain did not verify."
+        else:
+            text += (
+                f" Review records: {oversight.reviewed} of {oversight.gated_actions} "
+                f"logged approval-gated action(s) reviewed by a human"
+                + (
+                    f"; refused: {', '.join(oversight.invalid)}"
+                    if oversight.invalid
+                    else ""
+                )
+                + "."
+            )
     text += " A declaration only; not verified against the system."
 
     heuristic = any(u in (_AGENT_FRAMEWORK, _MCP_SERVER) for u in undeclared)
     # Never MET: a declaration is not evidence and a scan finding is a heuristic.
     status = GapStatus.MISSING if heuristic or incomplete else GapStatus.PARTIAL
+    if (
+        status == GapStatus.PARTIAL
+        and article == "Art. 14"
+        and oversight is not None
+        and oversight.complete
+    ):
+        return ArticleGapStatus(  # type: ignore[call-arg]
+            article="",
+            status=GapStatus.MET,
+            source=ArticleGapSource.MANIFEST,
+            evidence_ref="oversight_log:action_reviewed",
+            rationale=text,
+            confidence_label=ConfidenceLabel.ATTESTED,
+        )
     return ArticleGapStatus(
         article="",
         status=status,

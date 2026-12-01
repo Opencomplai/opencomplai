@@ -3,7 +3,7 @@
 The Jenkins, Bitbucket Pipelines, CircleCI and Notify recipes follow the same three steps:
 
 1. `pip install opencomplai`
-2. `opencomplai check --commit-ref "$<CI SHA variable>"`, and keep the exit code
+2. `opencomplai check --scan --with-gaps --scan-mode ci --commit-ref "$<CI SHA variable>"`, and keep the exit code
 3. Optionally `opencomplai push`, then fail the job with the saved exit code
 
 The four sections after Notify are different jobs (a scheduled re-run, a release upload, a decision
@@ -19,8 +19,16 @@ Each recipe runs the push before it fails the job, so a failing check still reac
 The meaning of each exit code is in [Exit codes](../cli/exit-codes.md). GitHub Actions and GitLab CI
 are covered in [CI Integration](ci-integration.md).
 
-These recipes use plain `check`. To sign the artifact, add `--sign` and provide `SIGNING_KEY_PRIVATE`
-as described in [CI Integration](ci-integration.md#any-other-ci-platform).
+These recipes use `opencomplai check --scan --with-gaps --scan-mode ci`:
+
+- `--scan` runs the code scan, and `--with-gaps` adds the per-article gap report to the artifact. Without
+  them a failed check shows only the control IDs, with `gap_report` `null`.
+- `--scan-mode ci` only sets the exit-code policy (a degraded result exits `1`). It never runs the scan.
+- After a failure, `opencomplai gaps` lists each article as Met, Partial or Missing and `opencomplai recommend`
+  writes the next steps, see [Fix a failed check](fix-a-failed-check.md).
+
+To sign the artifact, add `--sign-if-available` (or `--sign`, which exits `2` with no key) and provide
+`SIGNING_KEY_PRIVATE` as described in [CI Integration](ci-integration.md#any-other-ci-platform).
 
 ## Strict reading
 
@@ -56,7 +64,7 @@ pipeline {
         script {
           env.CHECK_EXIT = sh(
             returnStatus: true,
-            script: 'opencomplai check --commit-ref "$GIT_COMMIT" --report-junit report.xml'
+            script: 'opencomplai check --scan --with-gaps --scan-mode ci --commit-ref "$GIT_COMMIT" --report-junit report.xml'
           ).toString()
         }
       }
@@ -102,7 +110,7 @@ pipelines:
           - pip install opencomplai
           - |
             CHECK_EXIT=0
-            opencomplai check --commit-ref "$BITBUCKET_COMMIT" || CHECK_EXIT=$?
+            opencomplai check --scan --with-gaps --scan-mode ci --commit-ref "$BITBUCKET_COMMIT" || CHECK_EXIT=$?
             OPENCOMPLAI_DASHBOARD_URL="https://YOUR-DASHBOARD-HOST/api/ingest" opencomplai push || true
             exit "$CHECK_EXIT"
         artifacts:
@@ -129,7 +137,7 @@ jobs:
           name: Check, push, then gate
           command: |
             CHECK_EXIT=0
-            opencomplai check --commit-ref "$CIRCLE_SHA1" --report-junit test-results/opencomplai.xml || CHECK_EXIT=$?
+            opencomplai check --scan --with-gaps --scan-mode ci --commit-ref "$CIRCLE_SHA1" --report-junit test-results/opencomplai.xml || CHECK_EXIT=$?
             opencomplai push || true
             exit "$CHECK_EXIT"
       - store_artifacts:
@@ -149,7 +157,7 @@ Save the exit code, then tell people what it means. The Slack webhook URL and th
 from CI secrets.
 
 ```bash
-opencomplai check --commit-ref "$CI_COMMIT_SHA"
+opencomplai check --scan --with-gaps --scan-mode ci --commit-ref "$CI_COMMIT_SHA"
 CHECK_EXIT=$?
 
 slack() {
@@ -181,6 +189,43 @@ exit "$CHECK_EXIT"
 !!! note
     The Slack and Jira request bodies follow those vendors' public APIs. They are examples to adapt
     and are not tested by OpenComplAI.
+
+### Signed webhook, and Slack, from the GitHub Action
+
+From 0.18.0, `opencomplai webhook send` posts the verdict (no evidence) to a webhook, signed with a timestamped
+HMAC, or as a Slack message with `--format slack`. It is a separate step after the Action, so it
+runs even when the check failed, and it is off unless you add it. The URL and the secret come from
+repository secrets. See [webhook](../cli/webhook.md) for the payload and how a receiver checks the
+signature.
+
+```yaml
+name: OpenComplAI check and notify
+
+on: [pull_request]
+
+jobs:
+  opencomplai:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: Opencomplai/opencomplai-action@<40-hex commit SHA> # v1
+        id: oc
+
+      - name: Send the result to a webhook
+        if: always() && steps.oc.outputs.artifact-file != ''
+        env:
+          OPENCOMPLAI_WEBHOOK_URL: ${{ secrets.OPENCOMPLAI_WEBHOOK_URL }}
+          OPENCOMPLAI_WEBHOOK_SECRET: ${{ secrets.OPENCOMPLAI_WEBHOOK_SECRET }}
+          ARTIFACT_FILE: ${{ steps.oc.outputs.artifact-file }}
+          CHECK_EXIT: ${{ steps.oc.outputs.exit-code }}
+        run: |
+          pip install opencomplai
+          opencomplai webhook send "$ARTIFACT_FILE" --exit-code "$CHECK_EXIT" || true
+```
+
+For a Jira issue, use the REST call in the recipe above. Jira has no receiver of its own for the
+signed payload; a Jira Automation "Incoming webhook" rule can take it and create the issue.
 
 ## Scheduled re-run
 
@@ -226,7 +271,7 @@ jobs:
       - name: Check, diff against the baseline, keep the new baseline
         run: |
           CHECK_EXIT=0
-          opencomplai check --with-gaps || CHECK_EXIT=$?
+          opencomplai check --scan --with-gaps --scan-mode ci || CHECK_EXIT=$?
           DIFF_EXIT=0
           if [ -f baseline/compliance-artifact.json ] && [ -f compliance-artifact.json ]; then
             opencomplai diff baseline/compliance-artifact.json compliance-artifact.json --fail-on-regression || DIFF_EXIT=$?
@@ -282,7 +327,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install OpenComplAI CLI
-        run: pip install "opencomplai==0.17.0"
+        run: pip install "opencomplai==0.18.0"
 
       - name: Check and attach the artifact
         env:
@@ -290,12 +335,33 @@ jobs:
           SIGNING_KEY_PRIVATE: ${{ secrets.OPENCOMPLAI_SIGNING_KEY }}
         run: |
           CHECK_EXIT=0
-          opencomplai check --with-gaps --sign --summary-md "$GITHUB_STEP_SUMMARY" --commit-ref "$GITHUB_SHA" || CHECK_EXIT=$?
+          opencomplai check --scan --with-gaps --sign --summary-md "$GITHUB_STEP_SUMMARY" --commit-ref "$GITHUB_SHA" || CHECK_EXIT=$?
           if [ -f compliance-artifact.json ] && gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" compliance-artifact.json --clobber
           fi
           exit "$CHECK_EXIT"
 ```
+
+### Set up `OPENCOMPLAI_SIGNING_KEY`
+
+The release recipe needs the secret to exist, and a signed push needs its public half registered
+with the endpoint you push to. Three one-time steps:
+
+1. Create the key and store it as the repository secret, without the private key being shown:
+   `scripts/signing-secret.sh OPENCOMPLAI_SIGNING_KEY OWNER/REPO`. It prints the public key. Replacing
+   an existing secret changes the key every earlier signature was made with, so the script refuses
+   unless you pass `--replace`. Setting the real secret is a decision for whoever owns the repository.
+2. Save the printed public key to a file, for example `release-signing.pub`.
+3. Register it once, with the API key and URL you push with:
+
+   ```bash
+   OPENCOMPLAI_API_KEY=ock_... OPENCOMPLAI_DASHBOARD_URL=https://... \
+     opencomplai keys register --public-key release-signing.pub
+   ```
+
+   See [`keys register`](../cli/keys.md#keys-register). Without this step a signed push is refused with
+   `SIGNATURE_INVALID` ("no registered key verified the signature"). A push without `--sign` is still
+   accepted on the API key alone, but it is recorded as unsigned.
 
 ## Record agent decisions
 

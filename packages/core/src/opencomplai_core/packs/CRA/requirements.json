@@ -533,6 +533,12 @@
         "kind": "artifact",
         "ref": "dependency_update_config",
         "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "vuln_scan_clean",
+        "role": "corroborating",
+        "required": true
       }
     ],
     "eu_ai_act": ["Art. 15"],
@@ -816,6 +822,12 @@
         "kind": "artifact",
         "ref": "sbom_file",
         "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "sbom_report",
+        "role": "corroborating",
+        "required": true
       }
     ],
     "eu_ai_act": ["Art. 15"],
@@ -838,6 +850,12 @@
         "kind": "artifact",
         "ref": "vulnerability_handling_policy",
         "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "vuln_scan_fixed",
+        "role": "corroborating",
+        "required": true
       }
     ],
     "eu_ai_act": ["Art. 15"],

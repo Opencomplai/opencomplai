@@ -9,7 +9,9 @@ stays exclusively with `opencomplai check`.
 
 from __future__ import annotations
 
+import csv
 import html
+import io
 import json
 from pathlib import Path
 from typing import Any
@@ -19,12 +21,14 @@ from opencomplai_core.backlog import SortOrder, sort_rows
 from opencomplai_core.frameworks import (
     EU_AI_ACT,
     FRAMEWORKS,
+    data_version,
     pack_requirements,
     requirement_title,
 )
 from opencomplai_core.models import (
     DISCLAIMER_V1,
     DISCLAIMER_V2,
+    AttestationBundleRef,
     EvalSummary,
     FrameworkReport,
     GapReport,
@@ -90,12 +94,26 @@ def _render_gap_report_table(
     return (
         '<table id="gap-table"><thead><tr><th>Article</th><th>Status</th><th>Source</th>'
         f"<th>Evidence</th><th>Rationale</th></tr></thead><tbody>{rows}</tbody></table>"
+        + (
+            "\n<p>Not applicable</p><ul>"
+            + "".join(
+                f"<li>{_esc(rid)}: {_esc(why)}</li>"
+                for rid, why in sorted(gap_report.not_applicable.items())
+            )
+            + "</ul>"
+            if gap_report.not_applicable
+            else ""
+        )
     )
 
 
 def _row_data(framework_report: FrameworkReport) -> dict[str, Any]:
     """The pack's requirements map, or {} for a derived or unknown pack."""
-    pack = FRAMEWORKS.get(framework_report.framework)
+    return _pack_data(framework_report.framework)
+
+
+def _pack_data(framework: str) -> dict[str, Any]:
+    pack = FRAMEWORKS.get(framework)
     if pack is None:
         return {}
     try:
@@ -113,7 +131,8 @@ def _sources_text(data: object) -> str:
             continue
         text = f"{source.get('kind', '')}: {source.get('ref', '')}"
         if source.get("role"):
-            text += f" ({source['role']})"
+            required = ", required" if source.get("required") is True else ""
+            text += f" ({source['role']}{required})"
         parts.append(text)
     return "; ".join(parts)
 
@@ -239,6 +258,222 @@ def _render_scan_summary_block(scan_summary: ScanSummary | None) -> str:
     )
 
 
+def _framework_versions(
+    gap_report: GapReport | None,
+    framework_reports: dict[str, FrameworkReport] | None,
+) -> dict[str, str]:
+    """Framework key -> the short hash of the pack data the verdicts came from."""
+    versions = {fw: fr.data_version for fw, fr in (framework_reports or {}).items()}
+    if gap_report is not None and EU_AI_ACT not in versions:
+        try:
+            versions[EU_AI_ACT] = data_version(FRAMEWORKS[EU_AI_ACT])
+        except (KeyError, OSError, ValueError):
+            pass
+    return versions
+
+
+def _render_provenance_block(
+    manifest: SystemManifest,
+    artifact: ScanStatusArtifact | None,
+    gap_report: GapReport | None,
+    manifest_sha256: str | None,
+    versions: dict[str, str],
+) -> str:
+    """Who, what, when and with which versions: the lines an auditor cites."""
+    bundle = artifact.attestation_bundle if artifact else None
+    rows: list[tuple[str, str | None]] = [
+        ("System", manifest.system_id),
+        ("Commit", manifest.commit_ref),
+        (
+            "Scan date",
+            (artifact.timestamp if artifact else None)
+            or (gap_report.generated_at if gap_report else None),
+        ),
+        ("Report engine version", _core_version),
+        ("Scan produced by CLI version", artifact.cli_version if artifact else None),
+        ("Rule set version", artifact.rule_set_version if artifact else None),
+        ("Manifest SHA-256 (this file)", manifest_sha256),
+        (
+            "Manifest SHA-256 (at scan)",
+            artifact.manifest_sha256 if artifact else None,
+        ),
+        ("Tree SHA-256 (at scan)", artifact.tree_sha256 if artifact else None),
+        (
+            "Compliance artifact",
+            None
+            if artifact is None
+            else "signed"
+            if artifact.signature
+            else "not signed",
+        ),
+        (
+            "Attestation bundle",
+            f"{bundle.count} records, SHA-256 {bundle.sha256}, issued "
+            f"{bundle.issued_at}, key {bundle.key_id}"
+            if isinstance(bundle, AttestationBundleRef)
+            else None,
+        ),
+        (
+            "Framework data versions",
+            "; ".join(f"{fw} {v}" for fw, v in versions.items()) or None,
+        ),
+    ]
+    body = "\n".join(
+        f"  <tr><td>{_esc(label)}</td><td>{_esc(value) if value else 'not recorded'}"
+        "</td></tr>"
+        for label, value in rows
+    )
+    return f"<table>\n  <tr><th>Field</th><th>Value</th></tr>\n{body}\n</table>"
+
+
+def _render_waivers_section(
+    manifest: SystemManifest,
+    framework_reports: dict[str, FrameworkReport] | None,
+    artifact: ScanStatusArtifact | None,
+) -> str:
+    """Exclusions (waivers) and attestations, as recorded; nothing is inferred."""
+    excluded: dict[tuple[str, str], str] = {}
+    for fw, fr in (framework_reports or {}).items():
+        excluded.update({(fw, rid): why for rid, why in fr.excluded.items()})
+    attested: list[tuple[str, str, Any]] = []
+    for fw, inputs in manifest.framework_inputs.items():
+        excluded.update({(fw, rid): why for rid, why in inputs.excluded.items()})
+        attested.extend((fw, rid, att) for rid, att in inputs.attested.items())
+
+    out = ["\n<h2>Waivers and attestations</h2>"]
+    if excluded:
+        rows = "\n".join(
+            f"<tr><td>{_esc(fw)}</td><td>{_esc(rid)}</td><td>{_esc(why)}</td></tr>"
+            for (fw, rid), why in sorted(excluded.items())
+        )
+        out.append(
+            "<p>Exclusions (waivers) declared in the manifest. An exclusion records "
+            "a reason only, not an author or a date: use the version history of the "
+            "manifest for those.</p>\n"
+            "<table><thead><tr><th>Framework</th><th>Requirement</th>"
+            f"<th>Reason</th></tr></thead><tbody>{rows}</tbody></table>"
+        )
+    if attested:
+        rows = "\n".join(
+            f"<tr><td>{_esc(fw)}</td><td>{_esc(rid)}</td><td>{_esc(att.statement)}</td>"
+            f"<td>{_esc(att.attested_by)}</td><td>{_esc(att.attested_at)}</td>"
+            f"<td>{_esc(att.valid_until or 'no expiry')}</td>"
+            "<td>"
+            + _esc(
+                "; ".join(
+                    f"{e.kind}: {e.ref}" + (f" (sha256 {e.sha256})" if e.sha256 else "")
+                    for e in att.evidence
+                )
+            )
+            + "</td></tr>"
+            for fw, rid, att in sorted(attested, key=lambda a: (a[0], a[1]))
+        )
+        out.append(
+            "<p>Attestations are statements by the people named; they are recorded, "
+            "not verified.</p>\n"
+            "<table><thead><tr><th>Framework</th><th>Requirement</th><th>Statement</th>"
+            "<th>Attested by</th><th>Attested at</th><th>Valid until</th>"
+            f"<th>Evidence pointers</th></tr></thead><tbody>{rows}</tbody></table>"
+        )
+    bundle = artifact.attestation_bundle if artifact else None
+    if isinstance(bundle, AttestationBundleRef):
+        out.append(
+            f"<p>{bundle.count} further records came from the attestation bundle "
+            f"listed above; their effect is in the status rows, and the records are "
+            "not repeated here.</p>"
+        )
+    if not excluded and not attested:
+        out.append("<p><em>None recorded in the manifest.</em></p>")
+    return "\n".join(out) + "\n"
+
+
+_CSV_COLUMNS = (
+    "framework",
+    "requirement",
+    "title",
+    "status",
+    "evidence_class",
+    "source",
+    "evidence_ref",
+    "rationale",
+    "sources",
+    "data_version",
+)
+
+
+def _csv_cell(value: object) -> str:
+    """Neutralise a leading formula character so a spreadsheet shows text."""
+    text = str(value)
+    return "'" + text if text[:1] in ("=", "+", "-", "@", "\t", "\r") else text
+
+
+def _render_csv(
+    gap_report: GapReport | None,
+    framework_reports: dict[str, FrameworkReport] | None,
+    sort: SortOrder,
+    versions: dict[str, str],
+) -> str:
+    """One row per requirement across the EU AI Act and every other framework,
+    plus one row per not-applicable or excluded requirement. CRLF, no timestamp."""
+    reports: list[tuple[str, GapReport]] = []
+    if gap_report is not None:
+        reports.append((EU_AI_ACT, gap_report))
+    reports += [
+        (fw, fr.report)
+        for fw, fr in (framework_reports or {}).items()
+        if fw != EU_AI_ACT
+    ]
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\r\n")
+    writer.writerow(_CSV_COLUMNS)
+    for fw, report in reports:
+        data = _pack_data(fw)
+        version = versions.get(fw, "")
+        for row in sort_rows(report.articles, sort):
+            writer.writerow(
+                _csv_cell(cell)
+                for cell in (
+                    fw,
+                    row.article,
+                    requirement_title(row.article) or "",
+                    row.status.value,
+                    row.evidence_class or "",
+                    row.source.value,
+                    row.evidence_ref,
+                    row.rationale,
+                    _sources_text(data.get(row.article)),
+                    version,
+                )
+            )
+        seen = {row.article for row in report.articles}
+        excluded = (framework_reports or {}).get(fw)
+        skipped = [
+            ("not_applicable", rid, why) for rid, why in report.not_applicable.items()
+        ]
+        skipped += [
+            ("excluded", rid, why)
+            for rid, why in (excluded.excluded if excluded else {}).items()
+        ]
+        for status, rid, why in sorted(skipped, key=lambda s: (s[1], s[0])):
+            if rid not in seen:
+                writer.writerow(
+                    _csv_cell(cell)
+                    for cell in (
+                        fw,
+                        rid,
+                        requirement_title(rid) or "",
+                        status,
+                        "",
+                        "",
+                        "",
+                        why,
+                        "",
+                        version,
+                    )
+                )
+    return out.getvalue()
+
+
 def render_report(
     manifest: SystemManifest,
     *,
@@ -250,8 +485,12 @@ def render_report(
     framework_reports: dict[str, FrameworkReport] | None = None,
     fmt: str = "html",
     sort: SortOrder = SortOrder.article,
+    manifest_sha256: str | None = None,
 ) -> bytes | str:
-    """Render a combined report. `fmt` is "html" or "pdf".
+    """Render a combined report. `fmt` is "html", "pdf" or "csv".
+
+    "csv" is one row per requirement for a spreadsheet; `manifest_sha256` (the
+    manifest file's digest, LF-normalised) is shown in the HTML provenance table.
 
     `gap_report`/`eval_summary`/`scan_summary`/`framework_reports` default to
     whatever is embedded on `artifact` when not passed explicitly, so a single
@@ -267,6 +506,10 @@ def render_report(
         eval_summary = eval_summary or artifact.eval_summary
         scan_summary = scan_summary or artifact.scan_summary
         framework_reports = framework_reports or artifact.framework_reports
+
+    versions = _framework_versions(gap_report, framework_reports)
+    if fmt == "csv":
+        return _render_csv(gap_report, framework_reports, sort, versions)
 
     template = _TEMPLATE_PATH.read_text(encoding="utf-8")
 
@@ -305,6 +548,12 @@ def render_report(
         "{{intended_purpose}}": _esc(manifest.intended_purpose),
         "{{compliance_target}}": _esc(manifest.compliance_target),
         "{{high_risk_presumption}}": _esc(manifest.high_risk_presumption),
+        "{{provenance_block}}": _render_provenance_block(
+            manifest, artifact, gap_report, manifest_sha256, versions
+        ),
+        "{{waivers_section}}": _render_waivers_section(
+            manifest, framework_reports, artifact
+        ),
         "{{rule_results_table}}": _render_rule_results_table(risk_result),
         "{{gap_report_table}}": _render_gap_report_table(gap_report, sort),
         "{{framework_reports_section}}": "".join(
@@ -368,5 +617,5 @@ def render_report(
                 )
         return bytes(pdf.output())
 
-    msg = f"Unsupported report format: {fmt!r} (expected 'html' or 'pdf')"
+    msg = f"Unsupported report format: {fmt!r} (expected 'html', 'pdf' or 'csv')"
     raise ValueError(msg)

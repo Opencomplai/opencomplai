@@ -177,3 +177,83 @@ def test_not_applicable_outcome_from_applicability_file(repo, monkeypatch, tmp_p
     assert data["scope"] == {"sells_in_eu": False}
     assert _manifest()["framework_inputs"]["FIXTURE"]["scope"] == {"sells_in_eu": False}
     assert data["scoped_out"]  # unattested rows leave when not applicable
+
+
+def _hosted_only_manifest() -> None:
+    raw = _manifest()
+    raw["agent_inventory"] = {
+        "agents": [
+            {
+                "id": "a1",
+                "name": "Agent",
+                "models": [
+                    {"provider": "acme", "model": "m", "hosting": "third_party_api"}
+                ],
+            }
+        ]
+    }
+    Path("system-manifest.json").write_text(json.dumps(raw, indent=2), encoding="utf-8")
+
+
+def test_suggestion_is_shown_and_not_written(repo):
+    _hosted_only_manifest()
+    result = _run(FW, "--answer", "public_api=yes", "-o", "json")
+    assert result.exit_code == 0, result.output
+    data = json.loads(result.output)
+    (suggestion,) = data["suggestions"]
+    assert (suggestion["key"], suggestion["answer"]) == ("trains_models", False)
+    assert suggestion["would_take_out"]
+    assert data["scope"] == {"public_api": True}
+    assert data["scoped_out"] == {}
+    assert _manifest()["framework_inputs"][FW]["scope"] == {"public_api": True}
+
+
+def test_suggestion_in_human_output_and_answer_wins(repo):
+    _hosted_only_manifest()
+    result = _run(FW, "--answer", "public_api=yes")
+    assert "Suggestion from the manifest" in result.output
+    assert "not applied" in result.output.lower()
+    answered = _run(FW, "--answer", "trains_models=yes", "-o", "json")
+    assert "suggestions" not in json.loads(answered.output)
+
+
+def test_gaps_shows_suggestions_without_changing_rows(repo):
+    _hosted_only_manifest()
+    plain = CliRunner().invoke(main.app, ["gaps", "--target", FW, "-o", "json"])
+    assert plain.exit_code == 0, plain.output
+    frameworks = json.loads(plain.output)["payload"]["frameworks"]
+    assert frameworks[FW]["excluded"] == {}
+    found = json.loads(plain.output)["payload"]["suggestions"][FW]["scope"]
+    assert found[0]["key"] == "trains_models"
+    human = CliRunner().invoke(main.app, ["gaps", "--target", FW])
+    assert "Suggestions" in human.output
+    assert "scope.trains_models = false" in human.output.replace("\n", " ")
+
+
+def test_gaps_shows_prefill_from_an_attested_27001_control(repo):
+    raw = _manifest()
+    raw["framework_inputs"] = {
+        "ISO_IEC_27001": {
+            "attested": {
+                "ISO_IEC_27001:A.8.5": {
+                    "statement": "Secure authentication is operated.",
+                    "attested_by": "ciso@example.com",
+                    "attested_at": "2026-10-01",
+                }
+            }
+        }
+    }
+    Path("system-manifest.json").write_text(json.dumps(raw, indent=2), encoding="utf-8")
+    result = CliRunner().invoke(main.app, ["gaps", "--target", FW, "-o", "json"])
+    assert result.exit_code == 0, result.output
+    payload = json.loads(result.output)["payload"]
+    rows = payload["suggestions"][FW]["prefill"]
+    assert f"{FW}:5.3" in {r["row"] for r in rows}
+    assert rows[0]["prefill_from"][0]["control"] == "ISO_IEC_27001:A.8.5"
+    statuses = {
+        r["article"]: r["status"]
+        for r in payload["frameworks"][FW]["report"]["articles"]
+    }
+    assert "met" not in statuses.values()
+    human = CliRunner().invoke(main.app, ["gaps", "--target", FW])
+    assert "prefill from ISO_IEC_27001:A.8.5" in human.output.replace("\n", " ")

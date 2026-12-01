@@ -116,6 +116,24 @@ def test_check_exits_0_when_declaration_and_scan_agree(tmp_path):
     assert result.exit_code == 0, result.output
 
 
+def test_check_lists_hosting_suggestion_without_changing_exit_code(tmp_path):
+    # The scan sees the OpenAI SDK; the manifest declares OpenAI with no hosting.
+    scan = _clean_scan(tmp_path)
+    human = _run("check", "-m", MANIFEST, "--scan-report", scan)
+    assert human.exit_code == 0, human.output
+    assert "[detected] hosting_suggested:" in human.output
+    assert "third_party_api" in human.output
+    data = json.loads(
+        _run("check", "-m", MANIFEST, "--scan-report", scan, "-o", "json").output
+    )
+    assert data["exit_code"] == 0
+    assert data["findings"] == []
+    assert {s["suggested"] for s in data["hosting_suggestions"]} == {"third_party_api"}
+    assert "hosting_suggestions" not in json.loads(
+        _run("check", "-m", MANIFEST, "-o", "json").output
+    )
+
+
 def test_check_exits_2_on_invalid_inventory(tmp_path):
     result = _run("check", "-m", _invalid_manifest(tmp_path))
     assert result.exit_code == 2

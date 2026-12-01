@@ -47,7 +47,7 @@ The first two use the gateway error envelope below. The last is the rate limiter
 
 ## Error responses
 
-Errors come in three shapes, depending on who produced them.
+Errors come in four shapes, depending on who produced them.
 
 **Gateway envelope.** The gateway itself answers with this body when authentication fails, when it rejects a request body, and when it cannot reach an internal service:
 
@@ -86,6 +86,8 @@ Errors come in three shapes, depending on who produced them.
 | `AUDIT_UNAVAILABLE` | 503 | `POST /v1/hitl/overrides`, `POST /v1/hitl/overrides/{override_id}/second-approval`, `POST /v1/hitl/queue/{id}/decide` |
 | `DOSSIER_SCHEMA_INVALID` | 422 | `POST /v1/docs/generate` |
 
+**Malformed JSON.** A body that is not valid JSON, sent with `Content-Type: application/json`, is refused by the web framework before any route runs, with `400` and `{"statusCode": 400, "code": "FST_ERR_CTP_INVALID_JSON_BODY", "error": "Bad Request", "message": "..."}`.
+
 **Egress proxy errors.** The egress proxy's refusals are not wrapped in `detail`: `POST /v1/sync/metadata` returns `EGRESS_BLOCKED` (403) as `{"error_code", "message", "category": "policy", "retryable", "policy_hash"}`.
 
 ---
@@ -102,7 +104,7 @@ Health check for the gateway API process. The only endpoint that needs no creden
 {
   "status": "ok",
   "service": "gateway-api",
-  "version": "0.17.0"
+  "version": "0.18.0"
 }
 ```
 
@@ -173,13 +175,21 @@ Validate a system manifest against the `SystemManifest` schema and forward to th
 }
 ```
 
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `system_id` | `string` | yes | System identifier. |
+| `intended_purpose` | `string` | yes | Primary intended purpose; the classification reads this text. |
+| `features` | `string[]` | | Optional. The value `profiling` (any case) declares profiling and sets `profiling_detected`. |
+| `change_context` | `string` or `null` | | Optional. `model_retrain`, `purpose_change` or `capability_extension` declares a substantial modification and sets `trap_detected`. |
+
 **Response `200`:**
 
 ```json
 {
   "risk_class": "high",
   "trap_detected": false,
-  "profiling_detected": false,
+  "profiling_detected": true,
+  "score": 0.5,
   "rationale_hash": "sha256:3e2f1a...",
   "evidence_event_id": "evt_sha256:9c1d4f..."
 }
@@ -190,6 +200,7 @@ Validate a system manifest against the `SystemManifest` schema and forward to th
 | `risk_class` | `string` | `unacceptable`, `high`, `limited`, or `minimal`. |
 | `trap_detected` | `bool` | `true` if the substantial-modification trap rule triggered. |
 | `profiling_detected` | `bool` | `true` if an Art. 6 profiling signal was detected. |
+| `score` | `number` | Fraction of the four rules that passed, from `0` to `1`. |
 | `rationale_hash` | `string` | SHA-256 of the assessment rationale. |
 | `evidence_event_id` | `string` | Deterministic `evt_sha256:<hex>` digest of the classification request (system_id, intended_purpose, features, change_context, rationale_hash). It is **not** the id of a ledger event — `POST /v1/risk/classify` does not append anything to the evidence-vault ledger. |
 
@@ -197,7 +208,7 @@ Validate a system manifest against the `SystemManifest` schema and forward to th
 
 ## `POST /v1/verify/claims`
 
-Submit a ground-truth verification task (REQ-GTVG-001).
+Resolve a ground-truth claim against a source and record the outcome (REQ-GTVG-001). The gateway forwards the body to the risk engine unchanged.
 
 **Request body:**
 
@@ -210,25 +221,32 @@ Submit a ground-truth verification task (REQ-GTVG-001).
 }
 ```
 
-| Field | Type | Required | Description |
-|---|---|---|---|
-| `system_id` | `string` | | System identifier. |
-| `claim_ref` | `string` | | Reference identifying the claim. |
-| `source_ref` | `string` | | Ground-truth source URI. |
-| `expected_value` | `string` | | Expected value for assertion-style verification. |
+| Field | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `system_id` | `string` | | none | System the claim belongs to; recorded with the alert when the claim fails. |
+| `claim_ref` | `string` | | `""` | Reference identifying the claim. |
+| `source_ref` | `string` | | `offline://default` | Ground-truth source. An `http://` or `https://` URI is read through the egress proxy; anything else uses the offline adapter. |
+| `expected_value` | `string` | | none | Expected value for assertion-style verification. |
+| `metric` | `string` | | `verification_mismatch` | Metric name recorded on an alert. |
+| `threshold` | `number` | | `0` | Threshold recorded on an alert. |
+| `severity` | `string` | | `high` | Severity of the alert raised on a mismatch. |
 
 **Response `200`:**
 
 ```json
 {
+  "outcome": "verified",
   "task_id": "b7f3a1e2-...",
   "claim_ref": "accuracy-claim-2026-05",
   "source_ref": "https://internal-benchmarks/accuracy",
-  "outcome": "pending"
+  "request_hash": "sha256:3e2f1a...",
+  "response_hash": "sha256:9c1d4f...",
+  "evidence_hash": "sha256:9c1d4f...",
+  "verified_at": "2026-05-25T10:00:00+00:00"
 }
 ```
 
-`outcome` is `pending` until the verification task worker completes. Poll or wait for the `compliance_check_completed` event.
+`outcome` is `verified` when the source's value matches `expected_value`, or `alerted` when it does not; `alerted` adds `alert_id` and `alert_severity` instead of `evidence_hash` and `verified_at`, and writes a `bias_alert` event to the ledger. If the source cannot be reached the call still returns `200`, with `outcome: "pending"`, a `task_id`, a `request_hash` and an `error` string, so the caller can queue it for retry.
 
 ---
 
@@ -743,14 +761,14 @@ List the AI systems on record for the caller's tenant, each with its most recent
       "badge_id": "sha256:5b1c8e...",
       "bundle_checksum": "sha256:3e2f1a...",
       "issued_at": "2026-05-25T10:00:00+00:00",
-      "status": "compliant"
+      "status": "scan_passed"
     }
   ],
   "count": 1
 }
 ```
 
-Entries are sorted by `system_id`.
+`status` is always `scan_passed`: the badge's scan passed with no pending verifications. Entries are sorted by `system_id`.
 
 ---
 

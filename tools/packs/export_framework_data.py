@@ -106,6 +106,14 @@ def build_framework_data() -> dict[str, Any]:
     return {"schema": 1, "frameworks": [_framework(k) for k in FRAMEWORKS]}
 
 
+PENDING_REVIEW = "mapping pending external review"
+
+
+def _status_word(status: str) -> str:
+    """Every public mention of `evaluated` carries the review caveat."""
+    return f"{status}, {PENDING_REVIEW}" if status == "evaluated" else status
+
+
 def standing_line(data: dict[str, Any]) -> str:
     groups: dict[str, list[str]] = {}
     for fw in data["frameworks"]:
@@ -115,7 +123,10 @@ def standing_line(data: dict[str, Any]) -> str:
             f"{fw['label']} ({n} {word}: {pack_doc.UNREVIEWED})" if n else fw["label"]
         )
         groups.setdefault(fw["status"], []).append(label)
-    parts = [f"{status}: {', '.join(labels)}" for status, labels in groups.items()]
+    parts = [
+        f"{_status_word(status)}: {', '.join(labels)}"
+        for status, labels in groups.items()
+    ]
     return f"{len(data['frameworks'])} frameworks by status, {'; '.join(parts)}."
 
 
@@ -126,7 +137,7 @@ def status_table_md(data: dict[str, Any]) -> str:
     ]
     for fw in data["frameworks"]:
         lines.append(
-            f"| {fw['label']} | {fw['key']} | {fw['status']} | {fw['rows']} "
+            f"| {fw['label']} | {fw['key']} | {_status_word(fw['status'])} | {fw['rows']} "
             f"| {fw['machine'] + fw['hybrid']} | {fw['unreviewed_rows']} |"
         )
     return "\n".join(lines) + "\n"

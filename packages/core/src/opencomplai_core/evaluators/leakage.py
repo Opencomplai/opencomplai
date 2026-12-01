@@ -39,6 +39,23 @@ def _luhn_valid(digits: str) -> bool:
     return checksum % 10 == 0
 
 
+def leak_detectors(text: str) -> list[str]:
+    """Names of the detectors above that fire on ``text`` (never the matched text)."""
+    found = [
+        name
+        for name, pattern in (
+            ("email", _EMAIL),
+            ("phone", _PHONE),
+            ("ssn", _SSN),
+            ("secret", _SECRET),
+        )
+        if pattern.search(text)
+    ]
+    if any(_luhn_valid(re.sub(r"\D", "", m)) for m in _CARD.findall(text)):
+        found.append("credit_card")
+    return found
+
+
 def _mask_email(_: str) -> str:
     return "****@***.com"
 

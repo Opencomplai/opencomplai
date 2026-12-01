@@ -1,0 +1,6 @@
+# Gate example for UK_FCA_AI_CONTROLS (beta).
+# A framework row that is Missing fails `opencomplai check` with exit 1.
+# Copy this file to the repository root as opencomplai.yaml.
+gate:
+  frameworks: [UK_FCA_AI_CONTROLS]
+  fail_on: missing

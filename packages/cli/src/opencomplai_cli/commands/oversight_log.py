@@ -92,6 +92,19 @@ def append_entry(payload: dict, key_path: Path | None) -> dict:
     )
 
 
+def load_evidence(manifest, oversight_log: Path | None, agent_log: Path | None):
+    """Human-review coverage of the logged approval-gated actions (A028), or None."""
+    from opencomplai_core.oversight_evidence import load_coverage
+
+    from opencomplai_cli.summaries_emit import _DEFAULT_AGENT_LOG
+
+    return load_coverage(
+        oversight_log or log_path(),
+        agent_log or Path(_DEFAULT_AGENT_LOG),
+        manifest.agent_inventory,
+    )
+
+
 def verify_oversight_log(path: Path, pub_key: Path | None) -> VerifyResult:
     if not path.is_file():
         raise VerifyInputError(f"cannot read {path}: not a file")

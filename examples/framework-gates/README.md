@@ -25,6 +25,14 @@ opencomplai check --with-gaps --report-junit report.xml --sarif-output results.s
 | `ISO_IEC_42005` | [`ISO_IEC_42005/opencomplai.yaml`](ISO_IEC_42005/opencomplai.yaml) |
 | `ISO_IEC_23894` | [`ISO_IEC_23894/opencomplai.yaml`](ISO_IEC_23894/opencomplai.yaml) |
 | `UK_AGENTIC` (beta) | [`UK_AGENTIC/opencomplai.yaml`](UK_AGENTIC/opencomplai.yaml) |
+| `OWASP_LLM_TOP10` (beta) | [`OWASP_LLM_TOP10/opencomplai.yaml`](OWASP_LLM_TOP10/opencomplai.yaml) |
+| `OWASP_AGENTIC_TOP10` (beta) | [`OWASP_AGENTIC_TOP10/opencomplai.yaml`](OWASP_AGENTIC_TOP10/opencomplai.yaml) |
+| `US_COLORADO_ADMT` (beta) | [`US_COLORADO_ADMT/opencomplai.yaml`](US_COLORADO_ADMT/opencomplai.yaml) |
+| `US_NYC_LL144` (beta) | [`US_NYC_LL144/opencomplai.yaml`](US_NYC_LL144/opencomplai.yaml) |
+| `US_CCPA_ADMT` (beta) | [`US_CCPA_ADMT/opencomplai.yaml`](US_CCPA_ADMT/opencomplai.yaml) |
+| `ISO_27701` (beta) | [`ISO_27701/opencomplai.yaml`](ISO_27701/opencomplai.yaml) |
+| `US_CCPA` (beta) | [`US_CCPA/opencomplai.yaml`](US_CCPA/opencomplai.yaml) |
+| `UK_FCA_AI_CONTROLS` (beta) | [`UK_FCA_AI_CONTROLS/opencomplai.yaml`](UK_FCA_AI_CONTROLS/opencomplai.yaml) |
 
 Every key except `EU_AI_ACT` gates on `fail_on: missing`. `EU_AI_ACT` has no `gate` section,
 because its rules gate already; its example sets `scan: {fail_on: major}`. `UK_AGENTIC` fails

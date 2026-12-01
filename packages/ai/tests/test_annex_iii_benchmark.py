@@ -61,7 +61,7 @@ BASELINE = {
 PINNED = {
     "fixtures": 46,
     "none_fixtures": 17,
-    "none_clean": 16,
+    "none_clean": 17,
     "scan_none_clean": 14,
     "art5_on_non_art5": 0,
     "per_area": {
@@ -69,10 +69,10 @@ PINNED = {
         2: (1, 0, 2),
         3: (4, 0, 0),
         4: (3, 0, 1),
-        5: (5, 8, 0),
+        5: (5, 0, 0),
         6: (2, 0, 1),
         7: (1, 0, 2),
-        8: (2, 0, 1),
+        8: (3, 0, 0),
     },
     "scan_per_area": {
         1: (4, 5, 0),

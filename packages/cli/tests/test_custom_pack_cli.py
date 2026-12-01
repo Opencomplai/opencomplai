@@ -411,7 +411,8 @@ def test_gating_on_a_pack_that_is_not_loaded_exits_2(cli):
 
     assert code == 2
     assert KEY in stderr
-    assert "(load it with --custom-pack)" in stderr
+    # the known-frameworks list grows with every pack, so the console wraps the line
+    assert "(load it with --custom-pack)" in " ".join(stderr.split())
 
 
 def test_check_with_a_bad_pack_exits_2_and_writes_nothing(cli, tmp_path):

@@ -40,6 +40,7 @@ from opencomplai_core.nist_rmf_report import (
     attestable_subcategories,
     nist_rmf_as_gap_report,
 )
+from opencomplai_core.oversight_evidence import OversightCoverage
 from opencomplai_core.pack_registry import discover_packs, pack_dir, pack_label
 from opencomplai_core.uk_agentic import AgentLogInput
 
@@ -271,6 +272,7 @@ def evaluate_targets(
     repo_root: Path | None = None,
     today: date | None = None,
     agent_log: AgentLogInput | None = None,
+    oversight_evidence: OversightCoverage | None = None,
 ) -> dict[str, FrameworkReport]:
     """One FrameworkReport per framework, the EU AI Act's always first.
 
@@ -291,6 +293,7 @@ def evaluate_targets(
     here, so one run never judges an expiry differently per framework.
     `agent_log` (a decision log verified once by the caller) reaches native
     packs only (UK_AGENTIC UKA-02/UKA-08); the EU AI Act report never reads it.
+    `oversight_evidence` (off unless supplied) reaches every report's Art. 14 agent row.
     """
     today = today or datetime.now(UTC).date()
     _require_known(targets, "compliance target")
@@ -325,6 +328,7 @@ def evaluate_targets(
         manifest=manifest,
         checker_session=manifest.checker_session,
         today=today,
+        oversight_evidence=oversight_evidence,
     )
     eu_pack = FRAMEWORKS[EU_AI_ACT]
     reports = {
@@ -384,6 +388,7 @@ def evaluate_targets(
                 today=today,
                 crosswalk=crosswalk,
                 agent_log=agent_log,
+                oversight_evidence=oversight_evidence,
             )
             attestable = (
                 pack.attestable()

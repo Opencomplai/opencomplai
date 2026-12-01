@@ -131,7 +131,10 @@ written when unset, so the manifest above is unchanged for a single target. Run
 
 ## Next step
 
-Run `opencomplai check` to assess compliance using the manifest.
+Run `opencomplai check --manifest system-manifest.json --scan --with-gaps` to assess compliance using the
+manifest. `--scan` runs the code scan and `--with-gaps` adds the per-article gap report to the artifact;
+without them a failing check shows only the verdict and the failed control ids (see
+[check](check.md#three-flags-that-look-alike)). Then run `opencomplai gaps` for the per-article table.
 
 ## Exit codes
 

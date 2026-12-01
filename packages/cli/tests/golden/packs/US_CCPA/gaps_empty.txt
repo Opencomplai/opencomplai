@@ -1,0 +1,65 @@
+
+California CCPA as amended by the CPRA, business duties relevant to AI systems (beta, not an audit, certification or legal assessment) — pack-golden-sys
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Requirement                      ┃ Title                                          ┃ Status     ┃ Source      ┃ Evidence                       ┃ Rationale                                            ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ US_CCPA:1798.100(a), 7012        │ Notice at collection                           │ MISSING    │ artifact    │ privacy_notice                 │ No conventional documentation/code probe matched for │
+│                                  │                                                │            │             │                                │ 'privacy_notice'. Add the expected file or           │
+│                                  │                                                │            │             │                                │ construct, then re-run gaps.                         │
+│ US_CCPA:7011                     │ Privacy policy                                 │ MISSING    │ artifact    │ privacy_notice                 │ No conventional documentation/code probe matched for │
+│                                  │                                                │            │             │                                │ 'privacy_notice'. Add the expected file or           │
+│                                  │                                                │            │             │                                │ construct, then re-run gaps.                         │
+│ US_CCPA:1798.100(c), 7002        │ Collection and use necessary and proportionate │ MISSING    │ artifact    │ gdpr.dpia#necessity            │ No conventional documentation/code probe matched for │
+│                                  │                                                │            │             │                                │ 'gdpr.dpia#necessity'. Add the expected file or      │
+│                                  │                                                │            │             │                                │ construct, then re-run gaps.                         │
+│ US_CCPA:1798.100(a)(3)           │ Retention periods disclosed and kept to        │ UNVERIFIED │ attestation │ none                           │ No attestation recorded. Add one under               │
+│                                  │                                                │            │             │                                │ framework_inputs.US_CCPA.attested in the manifest.   │
+│ US_CCPA:1798.121, 7027           │ Sensitive personal information limited         │ UNVERIFIED │ attestation │ none                           │ No attestation recorded. Add one under               │
+│                                  │                                                │            │             │                                │ framework_inputs.US_CCPA.attested in the manifest.   │
+│ US_CCPA:1798.120, 7013, 7026     │ Opt-out of sale or sharing                     │ UNVERIFIED │ attestation │ none                           │ No attestation recorded. Add one under               │
+│                                  │                                                │            │             │                                │ framework_inputs.US_CCPA.attested in the manifest.   │
+│ US_CCPA:7025                     │ Opt-out preference signals honoured            │ UNVERIFIED │ attestation │ none                           │ No attestation recorded. Add one under               │
+│                                  │                                                │            │             │                                │ framework_inputs.US_CCPA.attested in the manifest.   │
+│ US_CCPA:1798.120(c), 7070-7072   │ Opt-in for consumers under 16                  │ UNVERIFIED │ attestation │ none                           │ No attestation recorded. Add one under               │
+│                                  │                                                │            │             │                                │ framework_inputs.US_CCPA.attested in the manifest.   │
+│ US_CCPA:1798.105, 7022           │ Requests to delete                             │ MISSING    │ artifact    │ data_subject_request_procedure │ No conventional documentation/code probe matched for │
+│                                  │                                                │            │             │                                │ 'data_subject_request_procedure'. Add the expected   │
+│                                  │                                                │            │             │                                │ file or construct, then re-run gaps.                 │
+│ US_CCPA:1798.106, 7023           │ Requests to correct                            │ MISSING    │ artifact    │ data_subject_request_procedure │ No conventional documentation/code probe matched for │
+│                                  │                                                │            │             │                                │ 'data_subject_request_procedure'. Add the expected   │
+│                                  │                                                │            │             │                                │ file or construct, then re-run gaps.                 │
+│ US_CCPA:1798.110, 1798.115, 7024 │ Requests to know                               │ MISSING    │ artifact    │ data_subject_request_procedure │ No conventional documentation/code probe matched for │
+│                                  │                                                │            │             │                                │ 'data_subject_request_procedure'. Add the expected   │
+│                                  │                                                │            │             │                                │ file or construct, then re-run gaps.                 │
+│ US_CCPA:1798.130, 7020, 7021     │ Request methods and response times             │ MISSING    │ artifact    │ data_subject_request_procedure │ No conventional documentation/code probe matched for │
+│                                  │                                                │            │             │                                │ 'data_subject_request_procedure'. Add the expected   │
+│                                  │                                                │            │             │                                │ file or construct, then re-run gaps.                 │
+│ US_CCPA:7060-7063                │ Verification and authorised agents             │ UNVERIFIED │ attestation │ none                           │ No attestation recorded. Add one under               │
+│                                  │                                                │            │             │                                │ framework_inputs.US_CCPA.attested in the manifest.   │
+│ US_CCPA:7101                     │ Request records kept for 24 months             │ UNVERIFIED │ attestation │ none                           │ No attestation recorded. Add one under               │
+│                                  │                                                │            │             │                                │ framework_inputs.US_CCPA.attested in the manifest.   │
+│ US_CCPA:7100                     │ Training for staff who handle requests         │ MISSING    │ artifact    │ competence_training_record     │ No conventional documentation/code probe matched for │
+│                                  │                                                │            │             │                                │ 'competence_training_record'. Add the expected file  │
+│                                  │                                                │            │             │                                │ or construct, then re-run gaps.                      │
+│ US_CCPA:1798.100(d), 7051        │ Service provider and contractor contracts      │ MISSING    │ artifact    │ processor_register             │ No conventional documentation/code probe matched for │
+│                                  │                                                │            │             │                                │ 'processor_register'. Add the expected file or       │
+│                                  │                                                │            │             │                                │ construct, then re-run gaps.                         │
+│ US_CCPA:1798.100(d), 7053        │ Third-party contracts                          │ UNVERIFIED │ attestation │ none                           │ No attestation recorded. Add one under               │
+│                                  │                                                │            │             │                                │ framework_inputs.US_CCPA.attested in the manifest.   │
+│ US_CCPA:1798.100(e)              │ Reasonable security procedures and practices   │ MISSING    │ artifact    │ security_policy_file           │ No conventional documentation/code probe matched for │
+│                                  │                                                │            │             │                                │ 'security_policy_file'. Add the expected file or     │
+│                                  │                                                │            │             │                                │ construct, then re-run gaps.                         │
+│ US_CCPA:1798.150                 │ Breach readiness                               │ MISSING    │ artifact    │ incident_response_plan         │ No conventional documentation/code probe matched for │
+│                                  │                                                │            │             │                                │ 'incident_response_plan'. Add the expected file or   │
+│                                  │                                                │            │             │                                │ construct, then re-run gaps.                         │
+│ US_CCPA:7120-7121                │ Cybersecurity audit                            │ UNVERIFIED │ attestation │ none                           │ No attestation recorded. Add one under               │
+│                                  │                                                │            │             │                                │ framework_inputs.US_CCPA.attested in the manifest.   │
+│ US_CCPA:1798.125, 7080           │ No retaliation for exercising rights           │ UNVERIFIED │ attestation │ none                           │ No attestation recorded. Add one under               │
+│                                  │                                                │            │             │                                │ framework_inputs.US_CCPA.attested in the manifest.   │
+│ US_CCPA:7004                     │ Request and consent methods easy and symmetric │ UNVERIFIED │ attestation │ none                           │ No attestation recorded. Add one under               │
+│                                  │                                                │            │             │                                │ framework_inputs.US_CCPA.attested in the manifest.   │
+└──────────────────────────────────┴────────────────────────────────────────────────┴────────────┴─────────────┴────────────────────────────────┴──────────────────────────────────────────────────────┘
+
+OpenComplAI produces structured compliance evidence and heuristics. It does not certify compliance with any law, regulation or framework, or constitute legal advice.
+

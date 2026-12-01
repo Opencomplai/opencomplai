@@ -1,0 +1,16 @@
+PackageIdentifier: Opencomplai.Opencomplai
+PackageVersion: @VERSION@
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: opencomplai.cmd
+    PortableCommandAlias: opencomplai
+Dependencies:
+  PackageDependencies:
+    - PackageIdentifier: astral-sh.uv
+Installers:
+  - Architecture: neutral
+    InstallerUrl: https://github.com/Opencomplai/opencomplai/releases/download/v@VERSION@/opencomplai-@VERSION@-windows.zip
+    InstallerSha256: @LAUNCHER_ZIP_SHA256@
+ManifestType: installer
+ManifestVersion: 1.6.0

@@ -307,7 +307,10 @@ pack; the limit sat in the conformance test and in this record. In plain words:
 - **Roles.** A source may carry `role`: `supporting`, `corroborating` or none. `supporting`
   is valid on `artifact` only and never lowers a row; it names evidence it found.
   `corroborating` is valid on `artifact`, `evaluator` and `scan` only, and a row that has
-  one always keeps a source without a role beside it.
+  one always keeps a source without a role beside it. A corroborating source may add
+  `"required": true`: with attestation, the row is then Met only while every required
+  source is evidenced (otherwise Partial, and the rationale names it); without it, any one
+  evidenced source corroborates.
 - **Composition rule.** On a row with corroborating sources, a valid attestation decides
   and the probes only lift or hold it. With evidence found the row is Met and
   `corroborated` is true. With a probe that ran but found nothing the row is Partial and

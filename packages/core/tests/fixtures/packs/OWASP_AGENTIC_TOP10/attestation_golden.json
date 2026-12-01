@@ -1,0 +1,40 @@
+{
+  "_meta": {
+    "description": "Statuses the engine gives a fixed set of recorded attestations, and the requirement ids only an attestation can decide. Generated; do not edit.",
+    "regenerate": "python scripts/generate_attestation_golden.py",
+    "bundle": "the bundle an issuer ships for the system on bundle_issued_on; key_id and signature are placeholders (the CLI copies them without checking)",
+    "ids": "requirement_id is the catalogue spelling (EU AI Act articles prefixed with EU_AI_ACT:); bundle_id and the id lists use the engine's spelling"
+  },
+  "today": "2026-11-03",
+  "bundle_issued_on": "2026-11-01",
+  "system_id": "golden-system",
+  "attestation_only": {
+    "OWASP_AGENTIC_TOP10": [
+      "OWASP_AGENTIC_TOP10:ASI05",
+      "OWASP_AGENTIC_TOP10:ASI06",
+      "OWASP_AGENTIC_TOP10:ASI07",
+      "OWASP_AGENTIC_TOP10:ASI08"
+    ]
+  },
+  "mixed_attestable": {
+    "OWASP_AGENTIC_TOP10": [
+      "OWASP_AGENTIC_TOP10:ASI01",
+      "OWASP_AGENTIC_TOP10:ASI02",
+      "OWASP_AGENTIC_TOP10:ASI03",
+      "OWASP_AGENTIC_TOP10:ASI04",
+      "OWASP_AGENTIC_TOP10:ASI09",
+      "OWASP_AGENTIC_TOP10:ASI10"
+    ]
+  },
+  "records": [],
+  "bundle": {
+    "schema_version": "attestation_bundle/v1",
+    "system_id": "golden-system",
+    "issued_at": "2026-11-01T09:30:00+00:00",
+    "attestations": {},
+    "excluded": {},
+    "key_id": "golden-key",
+    "signature": "AAAA"
+  },
+  "rows": []
+}

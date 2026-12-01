@@ -1,0 +1,20 @@
+{
+  "id": "OWASP_LLM_TOP10",
+  "order": 17,
+  "kind": "native",
+  "name": "OWASP Top 10 for LLM Applications (2025)",
+  "caveat": "not an audit, certification or legal assessment",
+  "status": "beta",
+  "short_name": "OWASP LLM Top 10",
+  "disclaimer_ref": "DISCLAIMER_V2",
+  "docs_page": "frameworks/owasp-llm-top10.md",
+  "requirements": "requirements.json",
+  "legacy_file": "owasp_llm_top10.json",
+  "data_files": [],
+  "copyright": "restricted",
+  "row_count": 10,
+  "target_machine_share": 7,
+  "timeline": "none",
+  "timeline_reason": "a community risk list without legal application dates",
+  "catalogue": true
+}

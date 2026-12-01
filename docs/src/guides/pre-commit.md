@@ -33,7 +33,20 @@ Replace `<tag/sha>` with the latest release tag from the repository's Releases p
 (or a commit SHA) — `pre-commit` clones the repo at that exact revision to run the hook.
 
 Start with `opencomplai-quick-scan` if you don't yet have a manifest — it can never
-break a commit. Add `opencomplai-check` once you've run
+break a commit.
+
+The `opencomplai-check` hook runs a bare `opencomplai check`, so a failed commit shows only the verdict
+and the control IDs. Pass extra flags with `args:` (pre-commit appends them to the hook's command):
+
+```yaml
+      - id: opencomplai-check
+        args: ["--scan", "--with-gaps"]
+```
+
+The human output of `check --with-gaps` does not print the per-article table. After a blocked commit,
+run `opencomplai gaps` and `opencomplai recommend` to see the gaps and the next steps; see
+[Fix a failed check](fix-a-failed-check.md). The full scan can be slow on a large repository (see
+[Performance](performance.md)), so many teams keep `--scan` for CI and leave the hook bare. Add `opencomplai-check` once you've run
 [`opencomplai init`](../cli/init.md) and want pre-commit to enforce the full compliance
 gate locally, before code reaches CI.
 

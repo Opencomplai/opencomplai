@@ -73,6 +73,21 @@ out. Gap results use the rule id `gap/<evidence_ref>` and say they are a heurist
 a compliance verdict. Every result points at line 1 of the manifest, which GitHub code scanning
 needs. `scan --sarif-output` (above) reports AI-signal evidence instead. Neither changes an exit code.
 
+The file is written even when the check fails (exit `1`), so upload it in a step that always runs:
+
+```yaml
+- name: Opencomplai check (SARIF)
+  run: opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci --sarif-output check.sarif
+
+- name: Upload SARIF to GitHub code scanning
+  if: always()
+  uses: github/codeql-action/upload-sarif@v3
+  with:
+    sarif_file: check.sarif
+```
+
+Without `--with-gaps` the file holds only the failed-control results; the per-article `gap/...` rows need it.
+
 ## Combining with `--framework-detectors`
 
 SARIF export picks up whatever evidence the scan produced — including

@@ -16,6 +16,7 @@ from opencomplai_core.control_catalog import get_catalog
 from opencomplai_core.custom_pack import load_custom_pack, register_custom_pack
 from opencomplai_core.engine import assess
 from opencomplai_core.eval_engine import run_evals
+from opencomplai_core.framework_suggestions import suggestions
 from opencomplai_core.frameworks import (
     CUSTOM_FRAMEWORK_PREFIX,
     EU_AI_ACT,
@@ -207,7 +208,20 @@ def gaps_cmd(
             "(unreviewed): no audit, certification or legal assessment — see "
             "docs/src/frameworks/more-packs.md. UK_AGENTIC (beta) checks the "
             "agent inventory's declared controls against UK agentic AI "
-            "expectations: declared, not verified; never Met."
+            "expectations: declared, not verified; never Met. OWASP_LLM_TOP10 "
+            "(beta) is the OWASP Top 10 for LLM Applications (2025) as "
+            "attestation rows corroborated by existing evidence. "
+            "OWASP_AGENTIC_TOP10 (beta) does the same for the OWASP Top 10 for "
+            "Agentic Applications (2026). "
+            "US_COLORADO_ADMT (beta) models Colorado's ADMT Act (SB 26-189). "
+            "US_NYC_LL144 (beta) models New York City Local Law 144 on "
+            "automated employment decision tools. US_CCPA_ADMT (beta) models "
+            "California's CCPA regulations on ADMT and risk assessments. "
+            "ISO_27701 (beta) models ISO/IEC 27701:2025 privacy controls. "
+            "US_CCPA (beta) models the CCPA as amended by the CPRA, "
+            "for businesses processing personal information. "
+            "UK_FCA_AI_CONTROLS (beta) is a twelve-domain control library "
+            "anchored to FCA Handbook rules."
         ),
     ),
     map_to: list[str] | None = typer.Option(
@@ -229,6 +243,17 @@ def gaps_cmd(
     ),
     attestations_remote: bool = typer.Option(
         False, "--attestations-remote", help=_ATTESTATIONS_REMOTE_HELP
+    ),
+    oversight_evidence: bool = typer.Option(
+        False,
+        "--oversight-evidence",
+        help=(
+            "Let the Art. 14 agent row read Met when signed human review records "
+            "(`agents review`) cover every logged approval-gated action"
+        ),
+    ),
+    agent_log: Path | None = typer.Option(
+        None, "--agent-log", help="Agent decision log for --oversight-evidence"
     ),
     custom_pack: Path | None = typer.Option(
         None, "--custom-pack", help=_CUSTOM_PACK_HELP
@@ -330,6 +355,11 @@ def gaps_cmd(
         eval_report=eval_report,
         repo_root=repo_root.resolve(),
         today=today,
+        oversight_evidence=(
+            _load_oversight_evidence(manifest, agent_log)
+            if oversight_evidence
+            else None
+        ),
     )
     _note_attested_unchecked(reports)
 
@@ -369,6 +399,13 @@ def gaps_cmd(
             envelope_payload["frameworks"] = {
                 fw: json.loads(reports[fw].model_dump_json()) for fw in targets
             }
+        extra = {
+            fw: found
+            for fw in targets
+            if fw != EU_AI_ACT and (found := suggestions(fw, manifest, today))
+        }
+        if extra:
+            envelope_payload["suggestions"] = extra
         if regimes:
             envelope_payload["mapped_regimes"] = mapped_payload(regimes)
         if sort is SortOrder.priority:
@@ -397,6 +434,7 @@ def gaps_cmd(
             )
         else:
             _print_framework_gaps(reports[fw], _gate_note(config, fw), sort)
+            _print_suggestions(fw, manifest, today)
     if sort is SortOrder.priority:
         _m.console.print(
             "[dim]Ordered by deadline, severity, effort. "
@@ -407,6 +445,12 @@ def gaps_cmd(
 # Custom packs registered in this process, by resolved path: a run over several
 # manifests (`check -m a -m b`) loads the same file once.
 _CUSTOM_PACKS_LOADED: dict[Path, str] = {}
+
+
+def _load_oversight_evidence(manifest: SystemManifest, agent_log: Path | None):
+    from opencomplai_cli.commands.oversight_log import load_evidence
+
+    return load_evidence(manifest, None, agent_log)
 
 
 def _load_custom_pack_or_exit(path: Path | None) -> str | None:
@@ -737,6 +781,21 @@ def _print_timeline(report: GapReport, today: date | None = None) -> None:
         for line in lines:
             _m.console.print(f"  {escape(line)}")
         _m.console.print()
+
+
+def _print_suggestions(fw: str, manifest: SystemManifest, today: date) -> None:
+    """What the manifest suggests for `fw`: scope answers and prefills. Nothing here
+    changes a row; the person confirms each one."""
+    from opencomplai_cli import main as _m
+
+    found = suggestions(fw, manifest, today)
+    if not found:
+        return
+    _m.console.print("[bold]Suggestions[/bold] [dim](not applied)[/dim]")
+    for rows in found.values():
+        for row in rows:
+            _m.console.print(f"  {escape(row['text'])}")
+    _m.console.print()
 
 
 def _print_framework_gaps(

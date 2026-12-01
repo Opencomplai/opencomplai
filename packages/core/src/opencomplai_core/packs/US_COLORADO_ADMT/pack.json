@@ -1,0 +1,19 @@
+{
+  "id": "US_COLORADO_ADMT",
+  "order": 19,
+  "kind": "native",
+  "name": "Colorado ADMT Act (SB 26-189, C.R.S. 6-1-1701 to 6-1-1709)",
+  "caveat": "not an audit, certification or legal assessment",
+  "status": "beta",
+  "short_name": "Colorado ADMT",
+  "disclaimer_ref": "DISCLAIMER_V2",
+  "docs_page": "frameworks/us-colorado-admt.md",
+  "requirements": "requirements.json",
+  "legacy_file": "us_colorado_admt.json",
+  "data_files": ["timeline.json"],
+  "copyright": "agency",
+  "row_count": 10,
+  "target_machine_share": 5,
+  "timeline": "file",
+  "catalogue": true
+}

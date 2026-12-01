@@ -327,7 +327,7 @@
       "NIS2": {
         "framework": "NIS2",
         "label": "NIS2 Directive (EU) 2022/2555 cybersecurity measures (evaluated, not an audit, certification or legal assessment)",
-        "data_version": "8c3d11d902a6",
+        "data_version": "5007398ba5a3",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,

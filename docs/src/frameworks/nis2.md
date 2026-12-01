@@ -35,6 +35,18 @@ count as evidence. A row reads Met, Partial, Missing or Unverified.
 | Hybrid | 16 |
 | Organisational | 5 |
 
+From 0.18.0, two rows also read the reports your CI already writes. Art. 21(2)(d), supply chain security,
+needs a CycloneDX or SPDX JSON SBOM under 90 days old that lists at least one component
+(`sbom_report`). Art. 21(2)(e), maintenance and vulnerability handling, needs a pip-audit,
+osv-scanner, Trivy or Grype JSON report under 30 days old that scanned something and lists no
+critical, high or unrated finding that has a fix available (`vuln_scan_fixed`). Age is read from
+the report's own timestamp, or the file's modification date when it has none. Both checks are
+`required`: an attested row reads Met, corroborated, only while they pass, and Partial otherwise;
+without an attestation the worst check decides and a file never gives Met on its own. The
+[Cyber Resilience Act page](cra.md) lists the file names, formats and rules. The thresholds are
+this project's choice and are flagged for review. They show that a scan ran and what it found,
+not that the entity meets Art. 21. Because the checks are `required`, an attested row can move from Met to Partial in 0.18.0 where the report is missing, stale or has open findings.
+
 ## Requirements
 
 <!-- rows:start -->
@@ -46,8 +58,8 @@ count as evidence. A row reads Met, Partial, Missing or Unverified.
 | NIS2:Art. 21(2)(a) | Policies on risk analysis and information system security | hybrid | attestation: NIS2:Art. 21(2)(a); artifact: policy_information_security (corroborating) | 365 | mapping not yet reviewed |
 | NIS2:Art. 21(2)(b) | Incident handling | hybrid | attestation: NIS2:Art. 21(2)(b); artifact: incident_response_plan (corroborating) | 365 | mapping not yet reviewed |
 | NIS2:Art. 21(2)(c) | Business continuity, backup, disaster recovery and crisis management | hybrid | attestation: NIS2:Art. 21(2)(c); artifact: continuity_plan (corroborating); artifact: restore_test_report (corroborating) | 180 | mapping not yet reviewed |
-| NIS2:Art. 21(2)(d) | Supply chain security, including direct suppliers and service providers | hybrid | attestation: NIS2:Art. 21(2)(d); artifact: vendor_register (corroborating); artifact: policy_supplier (corroborating) | 365 | mapping not yet reviewed |
-| NIS2:Art. 21(2)(e) | Security in systems acquisition, development, maintenance and vulnerabilities | hybrid | attestation: NIS2:Art. 21(2)(e); artifact: vulnerability_handling_policy (corroborating); artifact: sast_config (corroborating) | 365 | mapping not yet reviewed |
+| NIS2:Art. 21(2)(d) | Supply chain security, including direct suppliers and service providers | hybrid | attestation: NIS2:Art. 21(2)(d); artifact: vendor_register (corroborating); artifact: policy_supplier (corroborating); artifact: sbom_report (corroborating, required) | 365 | mapping not yet reviewed |
+| NIS2:Art. 21(2)(e) | Security in systems acquisition, development, maintenance and vulnerabilities | hybrid | attestation: NIS2:Art. 21(2)(e); artifact: vulnerability_handling_policy (corroborating); artifact: sast_config (corroborating); artifact: vuln_scan_fixed (corroborating, required) | 365 | mapping not yet reviewed |
 | NIS2:Art. 21(2)(f) | Assessing the effectiveness of cybersecurity risk-management measures | hybrid | attestation: NIS2:Art. 21(2)(f); artifact: internal_audit_report (corroborating) | 365 | mapping not yet reviewed |
 | NIS2:Art. 21(2)(g) | Basic cyber hygiene practices and cybersecurity training | hybrid | attestation: NIS2:Art. 21(2)(g); artifact: competence_training_record (corroborating) | 365 | mapping not yet reviewed |
 | NIS2:Art. 21(2)(h) | Cryptography and, where appropriate, encryption | hybrid | attestation: NIS2:Art. 21(2)(h); artifact: policy_cryptography (corroborating) | 365 | mapping not yet reviewed |
@@ -83,11 +95,73 @@ All five entries are marked `mapping not yet reviewed`.
 | Final report on a significant incident, Art. 23(4)(d) | One month after the incident notification |
 | Implementing rules for digital infrastructure and digital providers, Regulation (EU) 2024/2690, Art. 16 | From 7 November 2024 |
 
+## Run it
+
+`NIS2` is an `evaluated` pack: its rows are decided from your repository and your manifest. That is not a certification. To see where a system stands, name the pack with `--target` (it replaces the manifest's `compliance_targets` for that run) and read the gap report:
+
+```sh
+opencomplai gaps --manifest system-manifest.json --target NIS2
+```
+
+To assess it on every run, list it in the manifest instead:
+
+```json
+{
+  "system_id": "loan-decision-model",
+  "intended_purpose": "automated credit scoring for retail lending",
+  "compliance_targets": ["EU_AI_ACT", "NIS2"]
+}
+```
+
+`gaps` prints one row per requirement with its status, source, evidence and rationale, and exits `0`: it reports and never fails the build. On a repository with no evidence yet, a row that only a person can vouch for reads `Unverified`, and a row that looks for a file reads `Missing`. The rationale of a `Missing` row names the file or construct to add.
+
+## What moves a row to Met
+
+An attestation is your statement that a requirement is met, recorded as you write it under `framework_inputs.NIS2.attested`. Nothing checks it. For a row that also looks for a file in the repository (a `hybrid` row), the two together decide:
+
+| You have | The row reads |
+|---|---|
+| Neither | `Missing` |
+| An attestation, no usable file | `Partial` |
+| A usable file, no attestation | `Partial` |
+| Both | `Met` |
+
+A row that only an attestation can decide (`organisational`) reads `Unverified` until you record one, then `Met`. A file does not count while it still holds `_fill in_` placeholders or lacks the content the check looks for. An attestation can carry `valid_until`; from the next day the row falls back.
+
+Worked example, `NIS2:Art. 21(2)(a)` (Policies on risk analysis and information system security):
+
+1. `opencomplai scaffold NIS2 risk_management_measures` writes `docs/policies/information-security.md`.
+2. Replace every `_fill in_` with the policy your organisation actually follows.
+3. Record the attestation in the manifest:
+
+    ```json
+    {
+      "system_id": "loan-decision-model",
+      "intended_purpose": "automated credit scoring for retail lending",
+      "compliance_targets": ["EU_AI_ACT", "NIS2"],
+      "framework_inputs": {
+        "NIS2": {
+          "attested": {
+            "NIS2:Art. 21(2)(a)": {
+              "statement": "Reviewed and approved by the system owner.",
+              "attested_by": "Jane Doe",
+              "attested_at": "2026-12-01"
+            }
+          }
+        }
+      }
+    }
+    ```
+
+4. Run `gaps` again. The row reads `Met`, and its rationale ends `Corroborated by docs/policies/information-security.md (policy_information_security).` With the attestation but no filled file it reads `Partial`, and the rationale says what is missing.
+
 ## Gate in CI
 
 ```sh
-opencomplai check --target NIS2 --gate NIS2 --gate-fail-on missing --repo-root .
+opencomplai check --manifest system-manifest.json --target NIS2 --gate NIS2 --gate-fail-on missing --scan --with-gaps --scan-mode ci
 ```
+
+`--scan` runs the code scan and `--with-gaps` writes the per-row report into `compliance-artifact.json`. `--scan-mode ci` only sets the exit-code policy; it never scans. `check` also applies the EU AI Act gate, so `failed_controls` can list EU AI Act controls (for example `EU_AIA_ART6_HIGH_RISK`, see [Control codes](../concepts/control-codes.md)) next to the `NIS2:` ids. Run `opencomplai gaps --target NIS2` for the per-row detail and `opencomplai recommend` for next steps.
 
 The command exits 1 and lists the requirement ids when a row at the chosen level is found.
 

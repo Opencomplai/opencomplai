@@ -24,9 +24,9 @@ Every `opencomplai check` run can produce a cryptographically signed `ScanStatus
     opencomplai check --sign
     ```
 
-The private signing key is stored at `~/.opencomplai/signing.key` and never transmitted. In CI, where there is no key file, set `SIGNING_KEY_PRIVATE` to the base64-encoded PEM of the private key from your CI secret store; it takes precedence over the key file. `check --sign` exits `2` when neither exists; `check --sign-if-available` signs when a key is present and otherwise warns and writes an unsigned artifact. The GitHub Actions and GitLab CI connectors use `--sign` when `SIGNING_KEY_PRIVATE` is set and `--sign-if-available` otherwise. The public key is registered with the dashboard when you enroll via `opencomplai dashboard enroll`.
+The private signing key is stored at `~/.opencomplai/signing.key` and never transmitted. In CI, where there is no key file, set `SIGNING_KEY_PRIVATE` to the base64-encoded PEM of the private key from your CI secret store; it takes precedence over the key file. `check --sign` exits `2` when neither exists; `check --sign-if-available` signs when a key is present and otherwise warns and writes an unsigned artifact. The GitHub Actions and GitLab CI connectors use `--sign` when `SIGNING_KEY_PRIVATE` is set and `--sign-if-available` otherwise. Anyone you give the public key (`~/.opencomplai/signing.pub`) can check an artifact with `opencomplai verify`; see [Share evidence with an auditor](share-evidence.md).
 
-**Key rotation:** to rotate the signing key, delete `~/.opencomplai/signing.key` and re-run `opencomplai init`. Re-enroll with `opencomplai dashboard enroll` to register the new key.
+**Key rotation:** run `opencomplai keys rotate`. It generates a new keypair in `~/.opencomplai/`, archives the old private key as `signing.key.prev` and prints the new public key fingerprint. Give your reviewers the new public key. See [Key management](../security/key-management.md).
 
 ## Egress control
 
@@ -44,7 +44,7 @@ This is the **default** for a fresh installation.
 - `POSTGRES_PASSWORD` — required; never set it to the default `changeme` value in production.
 - Never commit `infra/compose/.env` to version control. It is in `.gitignore` by default.
 - Never commit `~/.opencomplai/signing.key`. It is not in the repo and should be backed up separately.
-- The `compliance-artifact.json` and `system-manifest.json` output files are in `.gitignore` and should not be committed.
+- Commit `system-manifest.json` with your code: CI reads it (do not put credentials in it). `compliance-artifact.json` is an output of each run; keep it as a CI build artifact instead of committing it. Commit the files under `.opencomplai/acceptances/` that `opencomplai accept` writes, because `check` looks for them in the repository.
 
 ## Supply chain
 

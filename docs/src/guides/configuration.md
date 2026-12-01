@@ -33,6 +33,8 @@ here as unsupported in the current release.
 scan:
   fail_on: critical           # none | new-major | major | critical
   framework_detectors: true   # opt in to AST-level framework-object detection
+  ai_endpoint_policy:         # opt in: flag public AI APIs not approved below
+    approved_providers: []
 gate:
   frameworks: [NIST_AI_RMF]   # target frameworks other than EU_AI_ACT that gate check
   fail_on: missing            # missing (default) | partial | unverified
@@ -44,6 +46,7 @@ attestations:
 |---|---|---|
 | `scan.fail_on` | string | The default for `opencomplai scan --fail-on` |
 | `scan.framework_detectors` | boolean | The default for `opencomplai scan --framework-detectors` |
+| `scan.ai_endpoint_policy.approved_providers` | list of strings | Turns on the unapproved-AI-endpoint check (the mapping must be present, `{}` is enough) and lists the providers allowed to use a public API. A hit exits `1`. See [Unapproved AI endpoints](../cli/scan.md#unapproved-ai-endpoints-opt-in-policy) |
 | `gate.frameworks` | list of strings | The default for `opencomplai check --gate`, and the frameworks `controls status` counts besides `EU_AI_ACT`. See [Gating other frameworks](../cli/check.md#gating-other-frameworks) |
 | `gate.fail_on` | string | The default for `opencomplai check --gate-fail-on` |
 | `attestations.source` | `remote` or `file` | Where `check`, `gaps`, `recommend` and `docs generate` read an attestation bundle from; the default for `--attestations-remote` / `--attestations-file`. Without it, and without a flag, no bundle is read and nothing is fetched. See [Attestation bundles](../frameworks/more-packs.md#attestation-bundles) |

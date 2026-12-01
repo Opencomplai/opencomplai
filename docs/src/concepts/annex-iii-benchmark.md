@@ -40,13 +40,13 @@ speech-to-text notes app, an internal analytics dashboard and a loan calculator.
 | 2 | critical_infrastructure | 3 | 1 | 0 | 2 | 100.0% | 33.3% |
 | 3 | education | 4 | 4 | 0 | 0 | 100.0% | 100.0% |
 | 4 | employment | 4 | 3 | 0 | 1 | 100.0% | 75.0% |
-| 5 | essential_services | 5 | 5 | 8 | 0 | 38.5% | 100.0% |
+| 5 | essential_services | 5 | 5 | 0 | 0 | 100.0% | 100.0% |
 | 6 | law_enforcement | 3 | 2 | 0 | 1 | 100.0% | 66.7% |
 | 7 | migration | 3 | 1 | 0 | 2 | 100.0% | 33.3% |
-| 8 | justice_democracy | 3 | 2 | 0 | 1 | 100.0% | 66.7% |
-| Overall | all areas | 29 | 22 | 8 | 7 | 73.3% | 75.9% |
+| 8 | justice_democracy | 3 | 3 | 0 | 0 | 100.0% | 100.0% |
+| Overall | all areas | 29 | 23 | 0 | 6 | 100.0% | 79.3% |
 
-Programs with no Annex III area that stay clean (no area predicted): 16 of 17.
+Programs with no Annex III area that stay clean (no area predicted): 17 of 17.
 
 ### Default scan path
 
@@ -103,7 +103,9 @@ No program triggered an Article 5 prohibited-practice finding on the intent path
   to the machine-learning list: the program still counts as AI present, and no
   area is proposed from the package alone. Six more vector-store SDKs moved the
   same way in 1.4.0 (see the 1.4.0 table below). The area 5 false positives on
-  the intent path are a different class and were not changed.
+  the intent path are a different class: they came from one generic code
+  signal, `predict_proba`, and are covered in "Essential services: the generic
+  `predict_proba` signal" below.
 
 ## Signal changes in 1.3.0
 
@@ -188,21 +190,21 @@ or wrong. A proposal is a lead for a person to confirm, never a verdict.
 
 | Set | Path | n | TP | FP | FN | Precision (95% CI) | Recall (95% CI) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Training | Intent path | 46 | 22 | 8 | 7 | 73.3% (n=30, 95% CI 55.6-85.8%) | 75.9% (n=29, 95% CI 57.9-87.8%) |
+| Training | Intent path | 46 | 23 | 0 | 6 | 100.0% (n=23, 95% CI 85.7-100.0%) | 79.3% (n=29, 95% CI 61.6-90.2%) |
 | Training | Default scan path | 46 | 6 | 5 | 23 | 54.5% (n=11, 95% CI 28.0-78.7%) | 20.7% (n=29, 95% CI 9.8-38.4%) |
 
 | Set | Path | n | TP | FP | FN | Precision (95% CI) | Recall (95% CI) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| Held-out | Intent path | 24 | 4 | 4 | 8 | 50.0% (n=8, 95% CI 21.5-78.5%) | 33.3% (n=12, 95% CI 13.8-60.9%) |
+| Held-out | Intent path | 24 | 4 | 1 | 8 | 80.0% (n=5, 95% CI 37.6-96.4%) | 33.3% (n=12, 95% CI 13.8-60.9%) |
 | Held-out | Default scan path | 24 | 1 | 3 | 11 | 25.0% (n=4, 95% CI 4.6-69.9%) | 8.3% (n=12, 95% CI 1.5-35.4%) |
 
-Held-out programs with no area that stay clean on the intent path: 10 of 12;
+Held-out programs with no area that stay clean on the intent path: 11 of 12;
 on the default scan path: 9 of 12.
 
 | Set | n | Correct | No proposal | Tie | Wrong | Top-1 accuracy (95% CI) |
 |---|---:|---:|---:|---:|---:|---:|
-| Training | 29 | 13 | 9 | 2 | 5 | 44.8% (n=29, 95% CI 28.4-62.5%) |
-| Held-out | 12 | 1 | 9 | 1 | 1 | 8.3% (n=12, 95% CI 1.5-35.4%) |
+| Training | 29 | 17 | 12 | 0 | 0 | 58.6% (n=29, 95% CI 40.7-74.5%) |
+| Held-out | 12 | 2 | 10 | 0 | 0 | 16.7% (n=12, 95% CI 4.7-44.8%) |
 
 Article 5 on the held-out set (intent path, against the `art5` label):
 
@@ -223,13 +225,15 @@ path):
 - The set is small. 12 area-labelled programs and 12 top-1 trials give wide
   intervals, so read the intervals, not the point estimates, and do not compare
   two rows whose intervals overlap as if they differed.
-- Java and Go programs reach the scan through their manifests only (`pom.xml`,
-  `go.mod`); there is no import or call-site extraction for them. Measured
-  consequence: none of the three area-labelled Java and Go programs had its
-  area predicted on the intent path. The JavaScript and TypeScript programs go
-  through call-site extraction; one of two area-labelled programs was
-  predicted. Three programs are too few to say more. A coverage gap measured
-  here is reported, not fixed.
+- Java and Go programs were measured here when they reached the scan through
+  their manifests only (`pom.xml`, `go.mod`). Measured consequence: none of the
+  three area-labelled Java and Go programs had its area predicted on the intent
+  path. The JavaScript and TypeScript programs go through call-site extraction;
+  one of two area-labelled programs was predicted. Three programs are too few to
+  say more. A scan now also reads `import` statements and, in a file with an SDK
+  import, call sites in `.java` and `.go` files (see "Java and Go source imports"
+  and "Java and Go call sites" below): re-measured, the Java and Go counts above
+  did not move.
 - Four Article 5 programs are too few to estimate a rate.
 - The held-out set was measured before any dictionary change and the numbers
   are pinned by the test suite. It must not be used to tune the dictionary: a
@@ -566,6 +570,108 @@ the same numbers before and after.
 | `pii` | pii_hints | not raised without a personal-data word | kept | documented personal-data hint near a model call | dictionary review | low | yes |
 | `biometric_id` | pii_hints | not raised without a personal-data word | kept | documented personal-data hint near a model call | dictionary review | low | yes |
 
+## Essential services: the generic `predict_proba` signal
+
+All eight intent-path false positives of the training set were area 5 (essential
+services) predictions on programs labelled with another area or none: admissions,
+hiring, attrition, recidivism, suspect ranking, statement credibility, voter
+targeting and customer churn. None of them came from credit, insurance or benefit
+vocabulary. Every one came from a single code signal in the Annex III pack's
+area 5(b) list: `predict_proba`, the probability method of every scikit-learn
+classifier. On a call site it matched with no check of what the model decides, so
+any classifier read as a creditworthiness model. The same signal produced three
+of the four held-out false positives (area 5 on a water-network controller, a
+parole risk estimator and a thermostat) and both false positives of the areas
+3 to 8 set.
+
+The matcher now treats `predict_proba` as a generic signal: it counts for area 5
+only when the text around the call, or the declared purpose, also carries area 5
+vocabulary (the area's own purpose hints: credit, loan, lending, creditworthiness,
+insurance premium). The signal stays in the pack and in the documented examples
+that carry such vocabulary; a bare `predict_proba` no longer proposes essential
+services by itself. The change is in the matcher, not in the dictionary
+(`ai_signals.json` is unchanged and so is its version), and the default scan path
+did not move. It is a heuristic, confidence low, `needs_founder_review: true`.
+
+The rule was chosen from the training programs and the reading of the signal, not
+from the held-out set. The held-out set was measured before and after and was not
+used to pick or adjust it; no program, label or token was edited.
+
+| Measurement | Before | After |
+|---|---|---|
+| Training, intent path, TP / FP / FN | 22 / 8 / 7 | 23 / 0 / 6 |
+| Training, intent path, precision / recall | 73.3% / 75.9% | 100.0% / 79.3% |
+| Training, area 5 precision / recall | 38.5% / 100.0% | 100.0% / 100.0% |
+| Training, no-area programs clean on the intent path | 16 of 17 | 17 of 17 |
+| Training top-1, correct of 29 | 13 | 17 |
+| Held-out, intent path, TP / FP / FN | 4 / 4 / 8 | 4 / 1 / 8 |
+| Held-out, intent path, precision / recall | 50.0% / 33.3% | 80.0% / 33.3% |
+| Held-out, no-area programs clean on the intent path | 10 of 12 | 11 of 12 |
+| Held-out top-1, correct of 12 | 1 | 2 |
+| Areas 3 to 8 set, intent path, TP / FP / FN | 2 / 2 / 17 | 2 / 0 / 17 |
+| Training, default scan path, TP / FP / FN | 6 / 5 / 23 | 6 / 5 / 23 |
+| Held-out, default scan path, TP / FP / FN | 1 / 3 / 11 | 1 / 3 / 11 |
+
+Recall did not fall on any set. The one training program that gained a true
+positive, `voter-microtargeting` (area 8), had been read as area 5 and now reads
+as its own area; held-out recall is unchanged at 4 of 12. The lead tiers follow:
+the area 5 leads of the three sets lose all 13 false positives and keep their 4
+true positives. The area 5 policy stays `lowest_confidence` and the policy of the
+other areas does not change. Area 5 recall is still low on the held-out and areas
+3 to 8 sets (0 of 2 and 0 of 4): the credit and emergency-call programs there do
+not use the pack's vocabulary, which this change does not address.
+
+## Java and Go source imports
+
+`.java` and `.go` files were inventoried but never read: only `pom.xml`,
+`build.gradle` and `go.mod` could show that a Java or Go project uses an AI SDK.
+A scan now also reads the `import` statements of `.java` files and the `import`
+lines and blocks of `.go` files, and reports one import row per line, with
+`file:line`, the same way it does for Python and JavaScript or TypeScript.
+
+An import is reported only when its name matches an SDK or framework token the
+dictionary already holds for Python and JavaScript (`ai_sdks`, `ml_frameworks`,
+`orchestration`, `agent_frameworks`): for example `com.openai.client.OpenAIClient`
+or `github.com/sashabaranov/go-openai`. The generic scoring words and `opencv`
+of the dictionary are not applied to Java and Go imports, because a first-party
+package called `com.acme.credit` is common and `opencv` alone maps to
+biometrics. The extractor is a set of regexes, not a parser: comments are
+skipped and a computed or generated import is invisible. Some well-known Java and
+Go packages are not matched because their names hold a token inside a longer word
+(`langchain4j`, `langchaingo`).
+
+Measured on the benchmark, the tables above did not change. The three
+area-labelled Java and Go programs of the held-out set import libraries that are
+not in the dictionary (`deeplearning4j`, `weka`, `gorgonia`) or, for the one
+that does (`go-openai`), carry no area vocabulary in an import. An import says a
+project uses an AI library; it does not say what the model decides, and the
+intent path reads areas from call sites. Beta, heuristic,
+`needs_founder_review: true`.
+
+## Java and Go call sites
+
+The same two extractors now also read call sites: every method, function or
+constructor call, by its last name segment, as the Python extractor does. A
+declaration (the method or function being defined), a keyword, an annotation and
+anything inside a string or a comment is not a call. Call sites are read only from
+a file that has at least one SDK import as described above, so a first-party
+`creditScore()` or `getScore()` with no AI library in the file adds nothing. A
+modifier-less Java constructor still reads as a call.
+
+The call-site gate now splits a mixed-case name (`creditScore`, `generateContent`)
+into words before it compares the name with the pack's code signals and the
+inference verbs, which it had lost by lower-casing first. Python names in snake
+case are unaffected. A name is still matched as a whole, as for Python: `creditScore`
+matches `credit_score`, `assessCreditRisk` does not match `credit_risk`.
+
+Measured on the benchmark (training, held-out, the areas 3 to 8 set and the
+candidate set), no pinned count moved: before and after are the same, precision
+and recall included. None of the Java and Go programs in those sets has both an SDK
+import the dictionary knows and a call whose name carries Annex III vocabulary, so
+the benchmark cannot show this change; it is covered by unit tests in
+`packages/core/tests/test_java_go_callsites.py` instead. Java and Go area detection
+stays a measured gap on the benchmark. Beta, heuristic, `needs_founder_review: true`.
+
 ## Candidates (leads, not findings)
 
 A candidate is a lead for a person. It points at an AI library that production
@@ -622,11 +728,11 @@ Training set:
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | Lead tier training | 3 | education | 4 | 2 | 0 | 2 | 100.0% | 50.0% |
 | Lead tier training | 4 | employment | 4 | 2 | 0 | 2 | 100.0% | 50.0% |
-| Lead tier training | 5 | essential_services | 5 | 4 | 8 | 1 | 33.3% | 80.0% |
+| Lead tier training | 5 | essential_services | 5 | 4 | 0 | 1 | 100.0% | 80.0% |
 | Lead tier training | 6 | law_enforcement | 3 | 2 | 0 | 1 | 100.0% | 66.7% |
 | Lead tier training | 7 | migration | 3 | 0 | 0 | 3 | n/a | 0.0% |
 | Lead tier training | 8 | justice_democracy | 3 | 2 | 0 | 1 | 100.0% | 66.7% |
-| Lead tier training | Overall | areas 3 to 8 | 22 | 12 | 8 | 10 | 60.0% | 54.5% |
+| Lead tier training | Overall | areas 3 to 8 | 22 | 12 | 0 | 10 | 100.0% | 54.5% |
 
 Held-out set:
 
@@ -634,11 +740,11 @@ Held-out set:
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | Lead tier held-out | 3 | education | 1 | 0 | 0 | 1 | n/a | 0.0% |
 | Lead tier held-out | 4 | employment | 2 | 0 | 0 | 2 | n/a | 0.0% |
-| Lead tier held-out | 5 | essential_services | 2 | 0 | 3 | 2 | 0.0% | 0.0% |
+| Lead tier held-out | 5 | essential_services | 2 | 0 | 0 | 2 | n/a | 0.0% |
 | Lead tier held-out | 6 | law_enforcement | 1 | 1 | 0 | 0 | 100.0% | 100.0% |
 | Lead tier held-out | 7 | migration | 2 | 0 | 0 | 2 | n/a | 0.0% |
 | Lead tier held-out | 8 | justice_democracy | 1 | 0 | 0 | 1 | n/a | 0.0% |
-| Lead tier held-out | Overall | areas 3 to 8 | 9 | 1 | 3 | 8 | 25.0% | 11.1% |
+| Lead tier held-out | Overall | areas 3 to 8 | 9 | 1 | 0 | 8 | 100.0% | 11.1% |
 
 Areas 3 to 8 set:
 
@@ -646,11 +752,11 @@ Areas 3 to 8 set:
 |---|---|---|---:|---:|---:|---:|---:|---:|
 | Lead tier areas 3-8 | 3 | education | 3 | 0 | 0 | 3 | n/a | 0.0% |
 | Lead tier areas 3-8 | 4 | employment | 3 | 0 | 0 | 3 | n/a | 0.0% |
-| Lead tier areas 3-8 | 5 | essential_services | 4 | 0 | 2 | 4 | 0.0% | 0.0% |
+| Lead tier areas 3-8 | 5 | essential_services | 4 | 0 | 0 | 4 | n/a | 0.0% |
 | Lead tier areas 3-8 | 6 | law_enforcement | 3 | 0 | 0 | 3 | n/a | 0.0% |
 | Lead tier areas 3-8 | 7 | migration | 3 | 0 | 0 | 3 | n/a | 0.0% |
 | Lead tier areas 3-8 | 8 | justice_democracy | 3 | 0 | 0 | 3 | n/a | 0.0% |
-| Lead tier areas 3-8 | Overall | areas 3 to 8 | 19 | 0 | 2 | 19 | 0.0% | 0.0% |
+| Lead tier areas 3-8 | Overall | areas 3 to 8 | 19 | 0 | 0 | 19 | n/a | 0.0% |
 
 ### The floor and the policy
 
@@ -659,7 +765,10 @@ intent-path table above has 22 true positives among 30 predictions (TP and FP
 together). A lead needs precision at or above it, checked as the exact
 fraction `TP * 30 >= 22 * (TP + FP)`. The decision on the leads floor leaves
 four points open; this page takes the conservative reading of each, and each is
-`needs_founder_review: true`:
+`needs_founder_review: true`. The floor keeps the value recorded when the policy
+was set (22 of 30). After the essential-services change below the live training
+intent path reads 23 of 23, so the floor is now below the live figure; it is not
+re-derived from it until the founder decides to:
 
 - The figure of an area is pooled over the three sets, because each set alone
   has few programs per area.
@@ -679,11 +788,11 @@ means leads are shown, always at the lowest confidence band.
 |---|---|---|---:|---:|---:|---:|---:|---:|---|
 | Lead tier pooled | 3 | education | 8 | 2 | 0 | 6 | 100.0% | 25.0% | lead |
 | Lead tier pooled | 4 | employment | 9 | 2 | 0 | 7 | 100.0% | 22.2% | lead |
-| Lead tier pooled | 5 | essential_services | 11 | 4 | 13 | 7 | 23.5% | 36.4% | lowest_confidence |
+| Lead tier pooled | 5 | essential_services | 11 | 4 | 0 | 7 | 100.0% | 36.4% | lowest_confidence |
 | Lead tier pooled | 6 | law_enforcement | 7 | 3 | 0 | 4 | 100.0% | 42.9% | lead |
 | Lead tier pooled | 7 | migration | 8 | 0 | 0 | 8 | n/a | 0.0% | notice_only |
 | Lead tier pooled | 8 | justice_democracy | 7 | 2 | 0 | 5 | 100.0% | 28.6% | lead |
-| Lead tier pooled | Overall | areas 3 to 8 | 50 | 13 | 13 | 37 | 50.0% | 26.0% | - |
+| Lead tier pooled | Overall | areas 3 to 8 | 50 | 13 | 0 | 37 | 100.0% | 26.0% | - |
 | Lead tier pooled | Overall without 5 | areas 3, 4, 6, 7, 8 | 39 | 9 | 0 | 30 | 100.0% | 23.1% | on by default |
 
 The policy that follows from the pooled table:
@@ -707,15 +816,15 @@ measurement as the proposal top-1 tables, listed here per set.
 
 | Lead tier set | n | Correct | No proposal | Tie | Wrong | Top-1 accuracy (95% CI) |
 |---|---:|---:|---:|---:|---:|---:|
-| Lead tier training | 29 | 13 | 9 | 2 | 5 | 44.8% (n=29, 95% CI 28.4-62.5%) |
-| Lead tier held-out | 12 | 1 | 9 | 1 | 1 | 8.3% (n=12, 95% CI 1.5-35.4%) |
-| Lead tier areas 3-8 | 19 | 0 | 17 | 0 | 2 | 0.0% (n=19, 95% CI 0.0-16.8%) |
+| Lead tier training | 29 | 17 | 12 | 0 | 0 | 58.6% (n=29, 95% CI 40.7-74.5%) |
+| Lead tier held-out | 12 | 2 | 10 | 0 | 0 | 16.7% (n=12, 95% CI 4.7-44.8%) |
+| Lead tier areas 3-8 | 19 | 0 | 19 | 0 | 0 | 0.0% (n=19, 95% CI 0.0-16.8%) |
 
 Read these numbers with the floor in mind. The pooled precision of the areas
 other than 5 is carried by the training set, the set the signal dictionary was
 tightened against (see the signal-change sections above). On the areas 3 to 8
-set alone, no lead matched a label, and the leads that did appear were for
-area 5. The figures say how the leads behave on synthetic programs written by
+set alone, no lead matched a label; before the essential-services change below,
+the leads that did appear on it were for area 5. The figures say how the leads behave on synthetic programs written by
 one author; they say nothing about how often a real repository gets a useful
 lead.
 

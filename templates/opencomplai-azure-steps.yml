@@ -1,0 +1,118 @@
+# OpenComplAI compliance scan: Azure Pipelines step template.
+#
+# A reusable steps template. Copy it into your repository (or put it in a
+# repository you list under `resources: repositories:`) and call it from a job:
+#
+#   steps:
+#     - template: templates/opencomplai-azure-steps.yml
+#       parameters:
+#         manifest: system-manifest.json
+#         targets: EU_AI_ACT NIST_AI_RMF
+#         gates: NIST_AI_RMF
+#
+# Requires a system-manifest.json in the repository (see `opencomplai init`).
+# The scan needs no key. To publish, set `push: true`, `dashboardUrl`, and add a
+# secret pipeline variable OPENCOMPLAI_API_KEY (Pipelines -> Edit -> Variables ->
+# Keep this value secret). No key is ever written in this file.
+#
+# Exit-code contract (opencomplai check):
+#   0 = pass             scan passed
+#   1 = control_fail     a required control failed
+#   2 = validation_fail  manifest or input validation error
+#   3 = policy_block     prohibited system
+#   4 = trap_detected    substantial-modification freeze
+parameters:
+  - name: pythonVersion
+    type: string
+    default: "3.11"
+  - name: version
+    type: string
+    default: "0.18.0" # exact release, pinned with ==; empty installs the latest
+  - name: manifest
+    type: string
+    default: system-manifest.json
+  - name: targets
+    type: string
+    default: "" # space separated; a gated framework must be listed here too
+  - name: gates
+    type: string
+    default: "" # space separated; failing rows of these frameworks fail the job
+  - name: gateFailOn
+    type: string
+    default: "" # missing | partial | unverified; empty keeps the CLI default
+  - name: failOn
+    type: string
+    default: "" # none | new-major | major | critical; empty keeps the CLI default
+  - name: extraArgs
+    type: string
+    default: "" # extra opencomplai check arguments, split on whitespace
+  - name: push
+    type: boolean
+    default: false
+  - name: dashboardUrl
+    type: string
+    default: "" # your dashboard's ingest endpoint; not a secret
+
+steps:
+  - task: UsePythonVersion@0
+    displayName: Set up Python
+    inputs:
+      versionSpec: ${{ parameters.pythonVersion }}
+
+  - script: |
+      if [ -n "$OC_VERSION" ]; then
+        pip install --quiet "opencomplai==$OC_VERSION"
+      else
+        pip install --quiet opencomplai
+      fi
+    displayName: Install OpenComplAI CLI
+    env:
+      OC_VERSION: ${{ parameters.version }}
+
+  - script: |
+      set +e
+      gate_args=""
+      for t in $OC_TARGETS; do gate_args="$gate_args --target $t"; done
+      for g in $OC_GATES; do gate_args="$gate_args --gate $g"; done
+      if [ -n "$OC_GATE_FAIL_ON" ]; then gate_args="$gate_args --gate-fail-on $OC_GATE_FAIL_ON"; fi
+      if [ -n "$OC_FAIL_ON" ]; then gate_args="$gate_args --fail-on $OC_FAIL_ON"; fi
+      opencomplai check \
+        --manifest "$OC_MANIFEST" \
+        --scan \
+        --with-gaps \
+        --scan-mode ci \
+        --sign-if-available \
+        --report-junit opencomplai-report.xml \
+        --summary-md opencomplai-summary.md \
+        $gate_args $OC_EXTRA_ARGS
+      code=$?
+      if [ "$OC_PUSH" = "True" ] && [ -n "$OPENCOMPLAI_API_KEY" ] && [ "$OPENCOMPLAI_API_KEY" != '$(OPENCOMPLAI_API_KEY)' ]; then
+        opencomplai push || echo "opencomplai push failed; the check verdict is unchanged"
+      fi
+      if [ -f opencomplai-summary.md ]; then
+        echo "##vso[task.uploadsummary]$PWD/opencomplai-summary.md"
+      fi
+      echo "##vso[task.setvariable variable=OC_EXIT]$code"
+    displayName: Run OpenComplAI compliance scan
+    env:
+      OC_MANIFEST: ${{ parameters.manifest }}
+      OC_TARGETS: ${{ parameters.targets }}
+      OC_GATES: ${{ parameters.gates }}
+      OC_GATE_FAIL_ON: ${{ parameters.gateFailOn }}
+      OC_FAIL_ON: ${{ parameters.failOn }}
+      OC_EXTRA_ARGS: ${{ parameters.extraArgs }}
+      OC_PUSH: ${{ parameters.push }}
+      OPENCOMPLAI_DASHBOARD_URL: ${{ parameters.dashboardUrl }}
+      # Secret pipeline variable; never commit the key itself.
+      OPENCOMPLAI_API_KEY: $(OPENCOMPLAI_API_KEY)
+
+  - task: PublishTestResults@2
+    displayName: Publish JUnit result
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: opencomplai-report.xml
+
+  - script: exit $(OC_EXIT)
+    displayName: Fail the job on a failed check
+    condition: succeededOrFailed()

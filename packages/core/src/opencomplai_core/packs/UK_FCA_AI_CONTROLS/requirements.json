@@ -1,0 +1,485 @@
+{
+  "UK_FCA_AI_CONTROLS:DIS-01": {
+    "title": "Customers told they are dealing with an AI",
+    "note": "Evidence that customers are told, in plain words and before they rely on it, that an AI system is answering or acting, what it can and cannot do, and how to reach a person.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:DIS-01"
+      },
+      {
+        "kind": "artifact",
+        "ref": "transparency_notice_evidence",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 50", "Art. 13"],
+    "source": "FCA Handbook PRIN 2A.5.3R, PRIN 2A.2.1R and PRIN 2A.6.2R, https://handbook.fca.org.uk/handbook/prin2a/prin2as5, https://handbook.fca.org.uk/handbook/prin2a/prin2as2, https://handbook.fca.org.uk/handbook/prin2a/prin2as6 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid",
+    "scope_out": [
+      ["customer_facing"]
+    ]
+  },
+  "UK_FCA_AI_CONTROLS:CON-01": {
+    "title": "Customer agreement before an AI-initiated action",
+    "note": "Evidence that a customer's agreement is asked for and recorded before an AI system takes an action on their behalf that binds or affects them, and that they can say no.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:CON-01"
+      }
+    ],
+    "eu_ai_act": ["Art. 13", "Art. 14"],
+    "source": "FCA Handbook PRIN 2A.5.3R and PRIN 2A.2.1R, with the Payment Services Regulations 2017 reg. 67 for payment tools, https://handbook.fca.org.uk/handbook/prin2a/prin2as5, https://handbook.fca.org.uk/handbook/prin2a/prin2as2 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Whether a customer agreed is a fact of the live journey; no repository file settles it.",
+    "scope_out": [
+      ["customer_facing"]
+    ]
+  },
+  "UK_FCA_AI_CONTROLS:PAY-01": {
+    "title": "Approval gate or limit on payment and credit actions",
+    "note": "Evidence that every action that can move money, extend credit or trade has a human approval step or a value or frequency limit, and that the limit is enforced outside the model.",
+    "default_ttl_days": 90,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:PAY-01"
+      }
+    ],
+    "eu_ai_act": ["Art. 9", "Art. 14"],
+    "source": "FCA Handbook PRIN 2A.2.8R, PRIN 2A.6.2R and SYSC 4.1.1R, with the Payment Services Regulations 2017 reg. 67 and reg. 100 for payment tools, https://handbook.fca.org.uk/handbook/prin2a/prin2as2, https://handbook.fca.org.uk/handbook/prin2a/prin2as6, https://handbook.fca.org.uk/handbook/sysc4/sysc4s1 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "The gate or limit lives in the payment system; the manifest check in UK_AGENTIC UKA-01 only reads a declaration.",
+    "scope_out": [
+      ["moves_money"]
+    ]
+  },
+  "UK_FCA_AI_CONTROLS:PRM-01": {
+    "title": "Financial promotions made or approved by AI are checked",
+    "note": "Evidence that a promotion written, changed or approved by an AI system is reviewed by a competent person against the fair, clear and not misleading rule before it is communicated, and that the approval is recorded.",
+    "default_ttl_days": 90,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:PRM-01"
+      }
+    ],
+    "eu_ai_act": ["Art. 50", "Art. 14"],
+    "source": "FCA Handbook COBS 4.2.1R and COBS 4.10.1G, https://handbook.fca.org.uk/handbook/cobs4/cobs4s2, https://handbook.fca.org.uk/handbook/cobs4/cobs4s10 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Approving a promotion is a sign-off by a named person; the tool cannot see it. Other promotion regimes, for example for consumer credit, are not modelled.",
+    "scope_out": [
+      ["financial_promotions"]
+    ]
+  },
+  "UK_FCA_AI_CONTROLS:PRM-02": {
+    "title": "Customer-facing AI output is screened for misleading content",
+    "note": "Evidence that what an AI system tells customers is checked for statements that could mislead them, such as wrong figures, overstated benefits or missing limits, that a flagged output is held or corrected, and that the results of the check are kept.",
+    "default_ttl_days": 90,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:PRM-02"
+      }
+    ],
+    "eu_ai_act": ["Art. 50", "Art. 15"],
+    "source": "FCA Handbook PRIN 2A.5.3R and COBS 4.2.1R, https://handbook.fca.org.uk/handbook/prin2a/prin2as5, https://handbook.fca.org.uk/handbook/cobs4/cobs4s2 (references already used by DIS-01 and PRM-01 in this pack; not re-checked for this row; title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Screening happens in the live journey and in reviewers' records; a detector in code does not show it works.",
+    "scope_out": [
+      ["customer_facing"]
+    ]
+  },
+  "UK_FCA_AI_CONTROLS:OVR-01": {
+    "title": "Human oversight and escalation thresholds",
+    "note": "Evidence that a named person can review, correct and override what the AI system does, and that the cases it must hand to a person are written down.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:OVR-01"
+      },
+      {
+        "kind": "artifact",
+        "ref": "human_oversight_construct",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 14"],
+    "source": "FCA Handbook PRIN 2.1.1R (Principle 3), SYSC 4.1.1R and PRIN 2A.2.8R, https://handbook.fca.org.uk/handbook/prin2/prin2s1, https://handbook.fca.org.uk/handbook/sysc4/sysc4s1, https://handbook.fca.org.uk/handbook/prin2a/prin2as2 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "UK_FCA_AI_CONTROLS:OVR-02": {
+    "title": "Stop control that has been tried",
+    "note": "Evidence that the AI system can be paused or stopped quickly, who may do it, and that the stop was tested in the last 90 days.",
+    "default_ttl_days": 90,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:OVR-02"
+      },
+      {
+        "kind": "artifact",
+        "ref": "human_oversight_construct",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 14", "Art. 15"],
+    "source": "FCA Handbook SYSC 15A.2.9R, SYSC 15A.5.3R and SYSC 4.1.6R, https://handbook.fca.org.uk/handbook/sysc15a, https://handbook.fca.org.uk/handbook/sysc4/sysc4s1 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "UK_FCA_AI_CONTROLS:OVR-03": {
+    "title": "Vulnerable customers are recognised and passed to a person",
+    "note": "Evidence that signs a customer may be vulnerable or in difficulty are recognised, that the conversation is handed to a trained person, and that the AI system does not carry on an action that could harm that customer.",
+    "default_ttl_days": 90,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:OVR-03"
+      }
+    ],
+    "eu_ai_act": ["Art. 14", "Art. 9"],
+    "source": "FCA Handbook PRIN 2A.2.1R and PRIN 2A.6.2R, https://handbook.fca.org.uk/handbook/prin2a/prin2as2, https://handbook.fca.org.uk/handbook/prin2a/prin2as6 (references already used by DIS-01 and PAY-01 in this pack; not re-checked for this row; title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Spotting and handling a vulnerable customer is done by people and live routing; no file shows it.",
+    "scope_out": [
+      ["customer_facing"]
+    ]
+  },
+  "UK_FCA_AI_CONTROLS:CHG-01": {
+    "title": "Change management for models, prompts and tools",
+    "note": "Evidence that a change to a model, prompt, tool or its permissions is reviewed, tested and approved by someone other than the author before release, and can be rolled back.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:CHG-01"
+      },
+      {
+        "kind": "artifact",
+        "ref": "policy_change_management",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "code_review_rules",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "ci_test_workflow",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 9", "Art. 17"],
+    "source": "FCA Handbook SYSC 4.1.1R, SYSC 7.1 and PRIN 2.1.1R (Principle 3), https://handbook.fca.org.uk/handbook/sysc4/sysc4s1, https://handbook.fca.org.uk/handbook/sysc7/sysc7s1, https://handbook.fca.org.uk/handbook/prin2/prin2s1 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "UK_FCA_AI_CONTROLS:INC-01": {
+    "title": "Incident handling for AI failures",
+    "note": "Evidence that a written plan says how an AI incident is detected, classified, contained, escalated to the right senior person and reviewed afterwards.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:INC-01"
+      },
+      {
+        "kind": "artifact",
+        "ref": "incident_response_plan",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "incident_notification_template",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 73", "Art. 26"],
+    "source": "FCA Handbook PRIN 2A.2.5R, SYSC 4.1.6R and SYSC 4.1.7R, https://handbook.fca.org.uk/handbook/prin2a/prin2as2, https://handbook.fca.org.uk/handbook/sysc4/sysc4s1 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "UK_FCA_AI_CONTROLS:INC-02": {
+    "title": "Complaints about AI-assisted decisions are traced",
+    "note": "Evidence that a complaint about an AI-assisted decision is recognised, linked to the decision record, investigated for its root cause and fed back into the controls.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:INC-02"
+      }
+    ],
+    "eu_ai_act": ["Art. 26", "Art. 12"],
+    "source": "FCA Handbook DISP 1.3.1R and DISP 1.3.3R, https://handbook.fca.org.uk/handbook/disp1 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Complaint handling sits in the complaints system and its case notes, not in the repository.",
+    "scope_out": [
+      ["customer_facing"]
+    ]
+  },
+  "UK_FCA_AI_CONTROLS:INC-03": {
+    "title": "Customers harmed by an AI output are put right",
+    "note": "Evidence that when an AI system's output or action has left a customer worse off, there is a route to correct it, remedy it and reach other customers affected, and that each case is recorded.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:INC-03"
+      }
+    ],
+    "eu_ai_act": ["Art. 26", "Art. 12"],
+    "source": "FCA Handbook DISP 1.3.1R and DISP 1.3.3R, https://handbook.fca.org.uk/handbook/disp1 (references already used by INC-02 in this pack; not re-checked for this row; title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Redress is decided and paid in case-handling and finance systems, not in the repository.",
+    "scope_out": [
+      ["customer_facing"]
+    ]
+  },
+  "UK_FCA_AI_CONTROLS:RES-01": {
+    "title": "Continuity of an important business service that uses AI",
+    "note": "Evidence that, where an AI system supports an important business service, the service is mapped, has an impact tolerance, and has continuity and recovery arrangements that are tested.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:RES-01"
+      },
+      {
+        "kind": "artifact",
+        "ref": "continuity_plan",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "restore_test_report",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 15"],
+    "source": "FCA Handbook SYSC 15A.2.9R, SYSC 15A.4.1R and SYSC 15A.5.3R, https://handbook.fca.org.uk/handbook/sysc15a (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid",
+    "scope_out": [
+      ["important_business_service"]
+    ]
+  },
+  "UK_FCA_AI_CONTROLS:RES-02": {
+    "title": "Fallback when the AI or its provider is unavailable",
+    "note": "Evidence that a fallback exists, such as a second model from a different provider or a manual process, and that the exit from the provider has been planned.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:RES-02"
+      },
+      {
+        "kind": "artifact",
+        "ref": "exit_plan",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "continuity_plan",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 15", "Art. 25"],
+    "source": "FCA Handbook SYSC 8.1.8R(11) and (12), SYSC 15A.5.3R, https://handbook.fca.org.uk/handbook/sysc8/sysc8s1, https://handbook.fca.org.uk/handbook/sysc15a (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid",
+    "scope_out": [
+      ["outsourced_ai", "important_business_service"]
+    ]
+  },
+  "UK_FCA_AI_CONTROLS:TPR-01": {
+    "title": "Oversight of third-party and outsourced AI",
+    "note": "Evidence that each third party that supplies a model, platform or data to the AI system is listed, held to a contract with audit, exit and incident terms, and supervised.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:TPR-01"
+      },
+      {
+        "kind": "artifact",
+        "ref": "vendor_register",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "contract_checklist",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "policy_supplier",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 25", "Art. 26"],
+    "source": "FCA Handbook SYSC 8.1.1R and SYSC 8.1.8R(5), https://handbook.fca.org.uk/handbook/sysc8/sysc8s1 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid",
+    "scope_out": [
+      ["outsourced_ai"]
+    ]
+  },
+  "UK_FCA_AI_CONTROLS:DAT-01": {
+    "title": "Data used by the AI system is known and controlled",
+    "note": "Evidence that the customer data the AI system reads, stores or learns from is recorded with its purpose, source and retention, and that access is limited to what the task needs.",
+    "default_ttl_days": 365,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:DAT-01"
+      },
+      {
+        "kind": "artifact",
+        "ref": "data_provenance_sheet",
+        "role": "corroborating"
+      },
+      {
+        "kind": "artifact",
+        "ref": "record_of_processing",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 10"],
+    "source": "FCA Handbook SYSC 4.1.1R, SYSC 7.1 and PRIN 2.1.1R (Principle 3); data protection law is the ICO's and is covered by the GDPR pack, https://handbook.fca.org.uk/handbook/sysc4/sysc4s1, https://handbook.fca.org.uk/handbook/sysc7/sysc7s1, https://handbook.fca.org.uk/handbook/prin2/prin2s1 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid",
+    "scope_out": [
+      ["holds_customer_data"]
+    ]
+  },
+  "UK_FCA_AI_CONTROLS:AUD-01": {
+    "title": "Decision log that can be relied on",
+    "note": "Evidence that the AI system's actions and decisions are written to a log that is kept, cannot be altered unnoticed and lets a firm reconstruct what happened.",
+    "default_ttl_days": 90,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:AUD-01"
+      },
+      {
+        "kind": "artifact",
+        "ref": "event_log_evidence",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 12", "Art. 26"],
+    "source": "FCA Handbook SYSC 9.1 and SYSC 9.1.2-AR (MiFID business only), https://handbook.fca.org.uk/handbook/sysc9/sysc9s1 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "UK_FCA_AI_CONTROLS:AUD-02": {
+    "title": "Record that a human approved the action",
+    "note": "Evidence that each action that needed a person's approval carries a reference to who approved it and when, so that review is shown and not assumed.",
+    "default_ttl_days": 90,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:AUD-02"
+      },
+      {
+        "kind": "artifact",
+        "ref": "event_log_evidence",
+        "role": "corroborating"
+      }
+    ],
+    "eu_ai_act": ["Art. 12", "Art. 14"],
+    "source": "FCA Handbook SYSC 4.1.1R, PRIN 2A.8 and COCON 2.2 (SC1, senior managers only), https://handbook.fca.org.uk/handbook/sysc4/sysc4s1, https://handbook.fca.org.uk/handbook/prin2a/prin2as8, https://handbook.fca.org.uk/handbook/cocon2 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "hybrid"
+  },
+  "UK_FCA_AI_CONTROLS:GOV-01": {
+    "title": "Accountable senior owner for the AI system",
+    "note": "Evidence that a named senior person owns the AI system's outcomes, that business and technical owners are recorded, and that the owner reviews its performance.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:GOV-01"
+      }
+    ],
+    "eu_ai_act": ["Art. 26", "Art. 17"],
+    "source": "FCA Handbook COCON 2.2 (SC1 and SC3), SYSC 25, SYSC 26 and PRIN 2A.8; SYSC 24.2.6R lists no prescribed responsibility specific to AI, https://handbook.fca.org.uk/handbook/cocon2, https://handbook.fca.org.uk/handbook/sysc24, https://handbook.fca.org.uk/handbook/sysc25, https://handbook.fca.org.uk/handbook/sysc26, https://handbook.fca.org.uk/handbook/prin2a/prin2as8 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Who is accountable is a decision of the firm's governing body; no file proves it."
+  },
+  "UK_FCA_AI_CONTROLS:GOV-02": {
+    "title": "Customer outcomes of the AI system are monitored and reported",
+    "note": "Evidence that the outcomes customers get from the AI system are measured against what was intended, reported to the accountable senior owner at a set interval, and acted on when they fall short.",
+    "default_ttl_days": 90,
+    "sources": [
+      {
+        "kind": "attestation",
+        "ref": "UK_FCA_AI_CONTROLS:GOV-02"
+      }
+    ],
+    "eu_ai_act": ["Art. 72", "Art. 26"],
+    "source": "FCA Handbook PRIN 2A.8 and PRIN 2A.2.5R, https://handbook.fca.org.uk/handbook/prin2a/prin2as8, https://handbook.fca.org.uk/handbook/prin2a/prin2as2 (references already used by AUD-02, GOV-01 and INC-01 in this pack; not re-checked for this row; title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "own_wording": true,
+    "evidence_class": "organisational",
+    "why_attestation": "Outcome reports are management information and board papers; no file shows they exist or were acted on.",
+    "scope_out": [
+      ["customer_facing"]
+    ]
+  }
+}

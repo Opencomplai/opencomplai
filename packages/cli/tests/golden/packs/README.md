@@ -50,3 +50,7 @@ OPENCOMPLAI_UPDATE_PACK_GOLDEN=<KEY> uv run pytest packages/cli/tests/test_pack_
 
 This rewrites that key's directory and nothing else. It is not the variable of
 the flat EU AI Act and NIST goldens, which are never regenerated.
+
+The harness pins `OPENCOMPLAI_NOW` to 2026-11-30, because fixture SBOMs and scan
+reports carry dates that the freshness check compares with today. A fixture report
+should be dated within 30 days before that.

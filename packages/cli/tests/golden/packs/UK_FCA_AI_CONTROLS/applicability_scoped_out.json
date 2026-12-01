@@ -1,0 +1,28 @@
+{
+  "framework": "UK_FCA_AI_CONTROLS",
+  "outcome": "applies",
+  "reason": "",
+  "scope": {
+    "customer_facing": false,
+    "moves_money": false,
+    "financial_promotions": false,
+    "outsourced_ai": false,
+    "important_business_service": false,
+    "holds_customer_data": false
+  },
+  "scoped_out": {
+    "UK_FCA_AI_CONTROLS:DIS-01": "Not applicable: the manifest's scope says the system has no customer-facing use (framework_inputs.UK_FCA_AI_CONTROLS.scope.customer_facing = false).",
+    "UK_FCA_AI_CONTROLS:CON-01": "Not applicable: the manifest's scope says the system has no customer-facing use (framework_inputs.UK_FCA_AI_CONTROLS.scope.customer_facing = false).",
+    "UK_FCA_AI_CONTROLS:PAY-01": "Not applicable: the manifest's scope says the system cannot move money or extend credit (framework_inputs.UK_FCA_AI_CONTROLS.scope.moves_money = false).",
+    "UK_FCA_AI_CONTROLS:PRM-01": "Not applicable: the manifest's scope says the system does not produce or approve financial promotions (framework_inputs.UK_FCA_AI_CONTROLS.scope.financial_promotions = false).",
+    "UK_FCA_AI_CONTROLS:PRM-02": "Not applicable: the manifest's scope says the system has no customer-facing use (framework_inputs.UK_FCA_AI_CONTROLS.scope.customer_facing = false).",
+    "UK_FCA_AI_CONTROLS:OVR-03": "Not applicable: the manifest's scope says the system has no customer-facing use (framework_inputs.UK_FCA_AI_CONTROLS.scope.customer_facing = false).",
+    "UK_FCA_AI_CONTROLS:INC-02": "Not applicable: the manifest's scope says the system has no customer-facing use (framework_inputs.UK_FCA_AI_CONTROLS.scope.customer_facing = false).",
+    "UK_FCA_AI_CONTROLS:INC-03": "Not applicable: the manifest's scope says the system has no customer-facing use (framework_inputs.UK_FCA_AI_CONTROLS.scope.customer_facing = false).",
+    "UK_FCA_AI_CONTROLS:RES-01": "Not applicable: the manifest's scope says the system supports no important business service (framework_inputs.UK_FCA_AI_CONTROLS.scope.important_business_service = false).",
+    "UK_FCA_AI_CONTROLS:RES-02": "Not applicable: the manifest's scope says the system uses no third-party model, platform or data and supports no important business service (framework_inputs.UK_FCA_AI_CONTROLS.scope.outsourced_ai = false, framework_inputs.UK_FCA_AI_CONTROLS.scope.important_business_service = false).",
+    "UK_FCA_AI_CONTROLS:TPR-01": "Not applicable: the manifest's scope says the system uses no third-party model, platform or data (framework_inputs.UK_FCA_AI_CONTROLS.scope.outsourced_ai = false).",
+    "UK_FCA_AI_CONTROLS:DAT-01": "Not applicable: the manifest's scope says the system handles no customer data (framework_inputs.UK_FCA_AI_CONTROLS.scope.holds_customer_data = false).",
+    "UK_FCA_AI_CONTROLS:GOV-02": "Not applicable: the manifest's scope says the system has no customer-facing use (framework_inputs.UK_FCA_AI_CONTROLS.scope.customer_facing = false)."
+  }
+}

@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from opencomplai_core import pack_registry
+from opencomplai_core import pack_registry, report_evidence
 
 SHARED_PROBES_DIR = Path(__file__).resolve().parent / "probes"
 PACK_PROBES_FILE = "probes.json"
@@ -23,6 +23,8 @@ _FLAG_BITS = {"i": re.IGNORECASE, "m": re.MULTILINE, "s": re.DOTALL}
 _PROBE_KEYS = {"patterns", "markers", "code_hint", "provenance"}
 _CLAUSE_PROBE_KEYS = {"type", "patterns", "noun", "provenance", "clauses"}
 _CLAUSE_DOCUMENT = "clause_document"
+_REPORT = "report"
+_REPORT_PROBE_KEYS = {"type", "patterns", "noun", "provenance", "report"}
 _CLAUSE_ID = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 ().,/-]*$")
 _MARKER_KEYS = {
     "all",
@@ -52,6 +54,8 @@ class ProbeDef:
     # "markers": [(pattern, flags), ...]} in file order.
     noun: str | None = None
     clauses: dict[str, dict[str, Any]] | None = None
+    # Report probes only: {"kind", "rule" (or None), "max_age_days"}.
+    report: dict[str, Any] | None = None
 
 
 def flags_to_int(flags: str) -> int:
@@ -200,6 +204,48 @@ def _parse_clause_document(path: Path, ref: str, body: dict[str, Any]) -> ProbeD
     )
 
 
+def _parse_report(path: Path, ref: str, body: dict[str, Any]) -> ProbeDef:
+    unknown = set(body) - _REPORT_PROBE_KEYS
+    if unknown:
+        raise ValueError(
+            f"{path}: probe {ref!r}: unknown key(s) {sorted(unknown)} "
+            "for a report probe"
+        )
+    missing = {"noun", "provenance", "report"} - set(body)
+    if missing:
+        raise ValueError(f"{path}: probe {ref!r}: report probe needs {sorted(missing)}")
+    spec = body["report"]
+    if not isinstance(spec, dict) or set(spec) - {"kind", "rule", "max_age_days"}:
+        raise ValueError(
+            f"{path}: probe {ref!r}: report must be an object with kind, rule, "
+            "max_age_days"
+        )
+    kind, rule, days = spec.get("kind"), spec.get("rule"), spec.get("max_age_days")
+    if kind not in report_evidence.KINDS:
+        raise ValueError(
+            f"{path}: probe {ref!r}: report.kind must be one of "
+            f"{list(report_evidence.KINDS)}"
+        )
+    if (kind == "vuln_scan") != (rule is not None) or (
+        rule is not None and rule not in report_evidence.RULES
+    ):
+        raise ValueError(
+            f"{path}: probe {ref!r}: report.rule is required for vuln_scan "
+            f"(one of {list(report_evidence.RULES)}) and not allowed for sbom"
+        )
+    if not isinstance(days, int) or isinstance(days, bool) or not 1 <= days <= 3650:
+        raise ValueError(
+            f"{path}: probe {ref!r}: report.max_age_days must be 1 to 3650"
+        )
+    return ProbeDef(
+        ref=ref,
+        patterns=_patterns(path, ref, body.get("patterns")),
+        provenance=_parse_provenance(path, ref, body["provenance"]),
+        noun=_text(path, ref, "noun", body["noun"], required=True),
+        report={"kind": kind, "rule": rule, "max_age_days": days},
+    )
+
+
 def _patterns(path: Path, ref: str, patterns: Any) -> tuple[str, ...]:
     if (
         not isinstance(patterns, list)
@@ -262,11 +308,14 @@ def parse_probe_file(path: Path, prefix: str | None = None) -> dict[str, ProbeDe
         if not isinstance(body, dict):
             raise ValueError(f"{path}: probe {ref!r} must be an object")
         kind = body.get("type")
+        if kind == _REPORT:
+            out[ref] = _parse_report(path, ref, body)
+            continue
         if kind is not None:
             if kind != _CLAUSE_DOCUMENT:
                 raise ValueError(
                     f"{path}: probe {ref!r}: unknown type {kind!r} "
-                    f"(only {_CLAUSE_DOCUMENT!r})"
+                    f"(only {_CLAUSE_DOCUMENT!r} or {_REPORT!r})"
                 )
             out[ref] = _parse_clause_document(path, ref, body)
             continue

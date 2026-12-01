@@ -1,6 +1,13 @@
 # Configuration
 
-All runtime configuration is provided through environment variables in `infra/compose/.env` (copied from `infra/compose/.env.example`).
+Runtime configuration for the Docker Compose stack is set in `infra/compose/.env` (copied from `infra/compose/.env.example`).
+
+!!! note "How a variable reaches a container"
+    Compose reads `.env` only to fill in the `${VAR}` references in `docker-compose.yml`. A
+    variable reaches a container only if the compose file lists it under that service's
+    `environment:`. The tables below mark a variable **compose edit** when it works only after you
+    add it to the service's `environment:` in `infra/compose/docker-compose.yml` (or in an override
+    file). Setting it in `.env` alone changes nothing.
 
 ## Environment variable reference
 
@@ -17,7 +24,24 @@ All runtime configuration is provided through environment variables in `infra/co
 | Variable | Default | Description |
 |---|---|---|
 | `GATEWAY_PORT` | `8080` | Host port for the gateway API. Change if 8080 is in use. |
-| `PROXY_TIMEOUT_MS` | `30000` | How long the gateway waits for an internal service before it answers `503` (`DEPENDENCY_UNAVAILABLE`), in milliseconds. A value that is not a positive number falls back to the default. The gateway also stops waiting when the client closes the connection. |
+| `PROXY_TIMEOUT_MS` | `30000` | **Compose edit.** How long the gateway waits for an internal service before it answers `503` (`DEPENDENCY_UNAVAILABLE`), in milliseconds. A value that is not a positive number falls back to the default. The gateway also stops waiting when the client closes the connection. |
+| `STATUS_CHECK_TIMEOUT_MS`, `STATUS_CACHE_TTL_MS` | `2000`, `5000` | **Compose edit.** Probe timeout and cache time of `GET /v1/status`; see [Observability](observability.md#get-v1status). |
+| `OPENCOMPLAI_RATE_LIMIT_MAX` | `1000` in the compose stack (`300` in the gateway itself) | Requests per client per window. |
+| `OPENCOMPLAI_RATE_LIMIT_WINDOW_MS` | `60000` | **Compose edit.** Rate-limit window in milliseconds. |
+| `LOG_LEVEL` | `INFO` | Log level of the four Python services. See [Observability](observability.md#logs). |
+
+### Gateway authentication
+
+The gateway exits at startup unless one of these is set. See [Authentication](authentication.md).
+
+| Variable | Default | Description |
+|---|---|---|
+| `OPENCOMPLAI_API_KEY` | *(empty)* | Shared secret. Every request except `GET /health` must send it as `x-api-key`. |
+| `OPENCOMPLAI_AUTH_DISABLED` | *(unset)* | `1` starts the gateway with no authentication. Local development only. |
+| `OPENCOMPLAI_API_KEY_TENANT_ID` | `oss-default` | **Compose edit.** Tenant the shared key authenticates as. |
+| `OIDC_JWKS_URI` | *(empty)* | Switches the gateway to OIDC JWT mode and ignores `OPENCOMPLAI_API_KEY`. |
+| `OIDC_ISSUER`, `OIDC_AUDIENCE`, `OIDC_TENANT_CLAIM` | *(none)* | **Compose edit.** All three are required when `OIDC_JWKS_URI` is set, or the gateway refuses to start. The reference compose file does not pass them on, so OIDC mode needs these added to `gateway-api` `environment:`. |
+| `OPENCOMPLAI_AUTH_FAILURE_RATE_LIMIT_MAX`, `OPENCOMPLAI_AUTH_FAILURE_RATE_LIMIT_WINDOW_MS` | `10`, `60000` | **Compose edit.** Budget for failed authentication attempts. |
 
 ### Internal service auth (required)
 
@@ -31,7 +55,16 @@ All runtime configuration is provided through environment variables in `infra/co
 |---|---|---|
 | `EGRESS_ALLOWED_DESTINATIONS` | *(empty)* | Comma-separated list of allowed outbound destinations for metadata sync. Leave empty for fully air-gapped mode. Example: `https://dashboard.opencomplai.org` |
 
+### Evidence vault
+
+| Variable | Default | Description |
+|---|---|---|
+| `EVIDENCE_VAULT_SKIP_MIGRATIONS` | `0` | `1` skips the `alembic upgrade head` the container runs at boot. See [Deployment Quickstart](quickstart.md#database-migrations). |
+| `OSS_BADGE_PUBLIC_KEY_PATH` | *(empty)* | Public key the vault checks badge signatures against. When set, `POST /v1/pro/badges/issue` requires a valid `signature`. |
+
 ### Signing
+
+These are read by the `opencomplai` CLI on the machine that runs `check`, not by the stack.
 
 | Variable | Default | Description |
 |---|---|---|
@@ -71,17 +104,17 @@ see [the checker email section](#eu-ai-act-checker-email-on-the-docs-site).
 | `OBSERVABILITY_BIND_ADDR` | `127.0.0.1` | Host address the Prometheus and Grafana ports are published on. Loopback by default; set `0.0.0.0` (every IPv4 interface; `::` is the IPv6 equivalent) to expose them to other hosts — see [Observability](observability.md#network-exposure) first, Prometheus has no authentication. |
 | `PROMETHEUS_HOST_PORT` | `9090` | Host port for the Prometheus UI. |
 | `GRAFANA_HOST_PORT` | `3001` | Host port for the Grafana dashboards. |
-| `OTEL_EXPORTER_OTLP_ENDPOINT` | *(unset)* | OpenTelemetry collector endpoint. Leave unset to disable trace export. |
-| `OTEL_SERVICE_NAME` | *(unset)* | Service name reported to the OTel collector. |
+| `OTEL_EXPORTER_OTLP_ENDPOINT` | *(unset)* | **Compose edit.** OTLP gRPC endpoint for traces from the Python services, for example `http://otel-collector:4317`. The line in `.env.example` has no effect until a service lists it. |
+| `OTEL_SERVICE_NAME` | the service's own name | Service name on logs and telemetry. The compose file sets it for `gateway-api` only; the Python services default to `risk-engine`, `evidence-vault`, `doc-generator` and `egress-proxy`. |
 
 ## CLI environment variables
 
-The `opencomplai` CLI also reads one environment variable:
+The `opencomplai` CLI also reads these environment variables:
 
 | Variable | Description |
 |---|---|
-| `OPENCOMPLAI_API_URL` | When set, `opencomplai check` routes through the gateway API instead of running locally. Set to the gateway-api URL, e.g. `http://localhost:8080`. |
-| `OPENCOMPLAI_OFFLINE` | Fail-closed network kill switch for the AI plugin. When set (`1`/`true`/`yes`/`on`), no code snippet is sent anywhere and no model is downloaded — operations that would need the network raise instead of degrading quietly. Overrides configuration and any recorded consent. |
+| `OPENCOMPLAI_API_URL` | When set, `opencomplai check` routes through the gateway API instead of running locally. Set to the gateway-api URL, e.g. `http://localhost:8080`. The CLI sends no API key, so this works only against a gateway that has authentication switched off; see [Deployment Quickstart](quickstart.md#run-a-compliance-check). |
+| `OPENCOMPLAI_OFFLINE` | Fail-closed network kill switch for the AI plugin. When set (`1`/`true`/`yes`/`on`), no code snippet is sent anywhere and no model is downloaded — operations that would need the network raise instead of degrading quietly. Overrides configuration and any recorded consent. A model file already in the cache still loads, which is how an [air-gapped site stages models](airgap.md#ai-plugin-pre-staged-models). |
 
 ### AI plugin data egress
 
@@ -154,7 +187,9 @@ address would be the visitor's own machine.
 ```bash
 POSTGRES_PASSWORD=use_a_strong_random_password_here
 INTERNAL_SERVICE_TOKEN_SECRET=use_a_strong_random_secret_here
+OPENCOMPLAI_API_KEY=use_a_strong_random_api_key_here
 ```
 
-These two are fail-closed with no default — the stack will not start without
-them. All other variables have safe defaults.
+The first two have no default: `docker compose` fails before any service starts if either is
+empty. The third is checked by the gateway, which exits at startup without it (or without
+`OPENCOMPLAI_AUTH_DISABLED=1` for local development). All other variables have safe defaults.

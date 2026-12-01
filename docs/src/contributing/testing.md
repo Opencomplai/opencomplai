@@ -1,6 +1,6 @@
 # Testing
 
-Opencomplai uses `pytest` for Python tests and `pnpm test` for the Node.js gateway service. This page covers how to run the full test suite, where tests live, and what to write for new contributions.
+Opencomplai uses `pytest` for Python tests and `pnpm test` (vitest) for the Node.js gateway service. This page covers how to run the test suite, where tests live, and what to write for new contributions. Set up first with [Development Setup](development-setup.md).
 
 ---
 
@@ -25,6 +25,8 @@ Opencomplai uses `pytest` for Python tests and `pnpm test` for the Node.js gatew
     uv run pytest packages/core/
     uv run pytest packages/cli/
     uv run pytest packages/sdk-python/
+    uv run pytest packages/ai/
+    uv run pytest services/risk-engine services/evidence-vault services/doc-generator services/egress-proxy
     ```
 
 === "Windows (PowerShell)"
@@ -32,6 +34,8 @@ Opencomplai uses `pytest` for Python tests and `pnpm test` for the Node.js gatew
     uv run pytest packages/core/
     uv run pytest packages/cli/
     uv run pytest packages/sdk-python/
+    uv run pytest packages/ai/
+    uv run pytest services/risk-engine services/evidence-vault services/doc-generator services/egress-proxy
     ```
 
 ### Run a specific test file
@@ -46,46 +50,59 @@ Opencomplai uses `pytest` for Python tests and `pnpm test` for the Node.js gatew
     uv run pytest packages/core/tests/test_engine.py -v
     ```
 
+The last line should read `9 passed`.
+
 ### Run with coverage
 
 === "macOS / Linux"
     ```bash
-    uv run pytest packages/ --cov=packages --cov-report=term-missing
+    uv run pytest packages/core --cov=opencomplai_core --cov-report=term-missing
+    uv run pytest packages/cli --cov=opencomplai_cli --cov-report=term-missing
     ```
 
 === "Windows (PowerShell)"
     ```powershell
-    uv run pytest packages/ --cov=packages --cov-report=term-missing
+    uv run pytest packages/core --cov=opencomplai_core --cov-report=term-missing
+    uv run pytest packages/cli --cov=opencomplai_cli --cov-report=term-missing
     ```
+
+`--cov` takes the importable module name, not a folder.
 
 ---
 
 ## Test layout
 
-Tests mirror the source structure under each package:
+Each package keeps its tests in a `tests/` folder next to `src/`, as `test_<topic>.py`. The files are
+named after the module or command they cover:
 
 ```
 packages/
   core/
     src/opencomplai_core/     source
     tests/
-      test_engine.py          engine + rule tests
-      test_models.py          Pydantic model validation tests
+      test_engine.py          the rule engine and the four rules
+      test_acceptance.py      one file per module or feature, and many more
   cli/
     src/opencomplai_cli/
     tests/
-      test_main.py            CLI command tests (via typer.testing.CliRunner)
+      test_accept_cmd.py      one file per command or feature
   sdk-python/
     src/opencomplai/
     tests/
-      test_sdk.py             SDK public API tests
+      test_sdk.py             the public API
+      test_runtime_reporter.py
+  ai/
+    tests/                    includes the benchmark under tests/benchmark/
+services/<name>/tests/        service tests
 ```
+
+Look for an existing file on the same topic before you add a new one; most features already have one.
 
 ---
 
 ## Writing tests for a new rule
 
-When you add a rule, add tests to `packages/core/tests/test_engine.py`. Use the `_make_input` helper pattern:
+When you add a rule, add tests to `packages/core/tests/test_engine.py`. Use the `_make_input` helper pattern. This example checks the existing `EU_AIA_ART6_HIGH_RISK` rule; use your own rule id:
 
 ```python
 from opencomplai_core.engine import assess
@@ -106,16 +123,16 @@ def _make_input(use_case: str, answers: dict | None = None) -> AssessmentInput:
 
 
 def test_my_rule_passes():
-    result = assess(_make_input("safe use case"))
-    rule = next(r for r in result.rule_results if r.rule_id == "EU_AIA_MY_RULE")
+    result = assess(_make_input("customer support chatbot"))
+    rule = next(r for r in result.rule_results if r.rule_id == "EU_AIA_ART6_HIGH_RISK")
     assert rule.passed
 
 
 def test_my_rule_fails():
-    result = assess(_make_input("triggering use case"))
-    rule = next(r for r in result.rule_results if r.rule_id == "EU_AIA_MY_RULE")
+    result = assess(_make_input("automated credit scoring for retail lending"))
+    rule = next(r for r in result.rule_results if r.rule_id == "EU_AIA_ART6_HIGH_RISK")
     assert not rule.passed
-    assert "keyword" in rule.rationale  # verify the rationale is informative
+    assert "Annex III" in rule.rationale  # verify the rationale is informative
 ```
 
 ---
@@ -160,22 +177,24 @@ def test_validate_manifest_missing_file(tmp_path):
     pnpm test
     ```
 
-The gateway-api uses Jest. Test files live under `services/gateway-api/src/__tests__/`.
+The gateway-api uses vitest (`pnpm test` runs `vitest run`). Test files are `*.test.ts` under `services/gateway-api/src/tests/`.
 
 ---
 
 ## CI matrix
 
-Tests run automatically on every pull request via `.github/workflows/ci-python.yml` and `.github/workflows/ci-node.yml`. The matrix covers:
+Tests run automatically on every pull request. The workflows you will meet most:
 
-| Workflow | Scope | Tools |
+| Workflow | Scope | What it runs |
 |---|---|---|
-| `ci-python.yml` | All Python packages | `uv run pytest`, `ruff check`, `ruff format --check` |
-| `ci-node.yml` | `services/gateway-api` | `pnpm test`, `pnpm lint` |
+| `ci-python.yml` | All Python packages and services | `uv sync --locked --all-packages`, `ruff check .`, `ruff format --check .`, the mypy gate, `pytest` per package and for the services, a local `opencomplai check`, and the wheel smoke test |
+| `ci-node.yml` | `services/gateway-api` | `pnpm lint`, `pnpm format:check`, `pnpm exec tsc --noEmit`, `pnpm test`, `pnpm build` |
 | `ci-docker.yml` | Docker Compose build and health check; Trivy scan of the five service images on pull requests and weekly | `docker compose build`, `up -d`, health wait, Trivy |
+| `docs-build.yml` | Documentation | a strict MkDocs build |
+| `dco.yml` | Commit sign-off | every commit needs a `Signed-off-by:` line (`git commit -s`) |
 
-Both must be green before a PR can merge. The Docker Compose stack is built and
-health-checked in `ci-docker.yml`.
+All of them must be green before a maintainer applies a pull request. Run `uv run ruff check .`,
+`uv run ruff format --check .` and the tests of the package you touched before you push.
 
 The test suites import from source, so they cannot see a module, dependency or data file
 the published wheels fail to ship. `bash scripts/smoke_wheel_install.sh` covers that: it
@@ -211,7 +230,7 @@ The project uses `pre-commit` to run checks before each commit. Install once:
     pre-commit install
     ```
 
-Hooks run `ruff check`, `ruff format`, and other checks on changed files. Run manually:
+The hooks in `.pre-commit-config.yaml` run `ruff` (with `--fix`) and `ruff-format`, trailing-whitespace and end-of-file fixes, YAML and TOML checks, a merge-conflict check, a private-key check and a 500 KB file-size limit. They run on changed files at commit time. Run them on everything:
 
 === "macOS / Linux"
     ```bash

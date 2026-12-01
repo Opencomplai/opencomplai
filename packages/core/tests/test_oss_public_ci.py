@@ -44,10 +44,10 @@ def _make_source(tmp_path: Path, *, with_oss_public: bool = True) -> Path:
     (src / CONFIG_YML).parent.mkdir(parents=True)
     (src / CONFIG_YML).write_text("blank_issues_enabled: false\n", encoding="utf-8")
     if with_oss_public:
-        for name in ("ci.yml", "actionlint.yml"):
-            dst = src / "oss-public" / ".github" / "workflows" / name
+        for p in sorted((SRC_CI / "workflows").glob("*.yml")):
+            dst = src / "oss-public" / ".github" / "workflows" / p.name
             dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(SRC_CI / "workflows" / name, dst)
+            shutil.copyfile(p, dst)
     # Byte-exact archives even where a global core.autocrlf would rewrite them.
     (src / ".gitattributes").write_text("* -text\n", encoding="utf-8")
     _git(tmp_path, "init", "-q", str(src))
@@ -99,6 +99,20 @@ def test_oss_public_workflows_have_required_jobs() -> None:
     assert "actionlint" in lint
     # Without `branches`, a push filter never fires for branch pushes.
     assert "branches:" in lint
+    docs = (SRC_CI / "workflows" / "docs.yml").read_text(encoding="utf-8")
+    for needle in ("pull_request:", "mkdocs build --strict", "sync/check-links.py"):
+        assert needle in docs, needle
+    matrix = (SRC_CI / "workflows" / "test-matrix.yml").read_text(encoding="utf-8")
+    for needle in (
+        "macos-latest",
+        "windows-latest",
+        '"3.12"',
+        '"3.13"',
+        "pull_request:",
+    ):
+        assert needle in matrix, needle
+    # Unlike ci.yml, these are not held back: they must reach the public repo.
+    assert not {"workflows/docs.yml", "workflows/test-matrix.yml"} & HELD_BACK
 
 
 def test_oss_public_sources_reference_no_private_paths() -> None:

@@ -31,7 +31,8 @@ The only input the customer provides is a **system manifest** describing one AI 
 
 ### Step 2 — initialise a manifest per AI system
 
-A minimal MINIMAL-risk system needs only two flags:
+`init` needs only two flags. (The purpose below is an Annex III credit-scoring system, so it is high-risk; a
+customer-support chatbot would be a lower tier.)
 
 === "macOS / Linux"
     ```bash
@@ -45,7 +46,8 @@ A minimal MINIMAL-risk system needs only two flags:
     opencomplai init --system-id "loan-decision-model" --intended-purpose "automated credit scoring for retail lending"
     ```
 
-This creates `system-manifest.json`:
+This creates `system-manifest.json` (the first lines are shown; the file goes on to list the Annex IV fields
+as `null` or empty, ready for you to fill in):
 
 ```json
 {
@@ -53,9 +55,14 @@ This creates `system-manifest.json`:
   "intended_purpose": "automated credit scoring for retail lending",
   "compliance_target": "EU_AI_ACT",
   "high_risk_presumption": false,
-  "commit_ref": "HEAD"
+  "commit_ref": "HEAD",
+  "training_data_description": null,
+  "model_architecture": null,
+  ...
 }
 ```
+
+Running `init` again overwrites the manifest but keeps your signing key.
 
 For **HIGH-risk** systems (anything that maps to Annex III, including the credit-scoring example above), the manifest **must** carry the real Annex IV Section 2 and 3 content. Either pass them inline:
 
@@ -199,7 +206,49 @@ A `decision_autonomy=autonomous` + `subject_type=natural_person` classification 
 
 For the full model catalogue and a walkthrough of the under-declared example fixtures, see the [scanner guide](../getting-started/scanner.md#local-ai-intent-analysis-ai-intent) and [scan command reference](../cli/scan.md#ai-intent-analysis-ai-intent).
 
-### Step 3 — run a check against the running stack
+### Step 3 — run a check (no Docker needed)
+
+Run the check with the scan and the gap report. This is the same command you put in CI:
+
+=== "macOS / Linux"
+    ```bash
+    opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci
+    ```
+
+=== "Windows (PowerShell)"
+    ```powershell
+    opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci
+    ```
+
+- `--scan` runs the code scan; `--with-gaps` adds the per-article gap report to `compliance-artifact.json`.
+- `--scan-mode ci` only sets the exit-code policy (a degraded result exits `1`). It never scans.
+- Without `--scan` and `--with-gaps` you get the verdict and the failed control IDs only, with `gap_report` `null`.
+
+For this credit-scoring example the result is `CONTROL_FAIL` (exit `1`) with two failed controls:
+`EU_AIA_ART6_HIGH_RISK` (the manifest describes an Annex III high-risk system, so the high-risk obligations
+apply) and `EU_AIA_ART6_PROFILING` (the purpose is scoring of people, so the Art. 6(3) derogation cannot
+apply). That is the expected finding, not an error. Now read the per-article gaps and the next steps:
+
+=== "macOS / Linux"
+    ```bash
+    opencomplai gaps --sort priority    # one row per article: Met / Partial / Missing / Unverified
+    opencomplai recommend               # copy-paste templates for each gap, written to ./fixes
+    ```
+
+=== "Windows (PowerShell)"
+    ```powershell
+    opencomplai gaps --sort priority    # one row per article: Met / Partial / Missing / Unverified
+    opencomplai recommend               # copy-paste templates for each gap, written to .\fixes
+    ```
+
+Work through the Missing rows, add the evidence, and re-run the check. [Fix a failed check](fix-a-failed-check.md)
+shows the loop end to end, and [Share evidence with an auditor](share-evidence.md) shows how to sign and hand
+over the result.
+
+### Step 4 — (optional) run a check against the running stack
+
+The steps from here on use the Docker Compose stack. Skip to the [checklist](#the-customers-operating-checklist)
+if you only need the local check.
 
 === "macOS / Linux"
     ```bash
@@ -214,7 +263,11 @@ For the full model catalogue and a walkthrough of the under-declared example fix
 
 The 10-step service-backed workflow runs: validate manifest classify run control checks generate Annex IV dossier append events to the evidence ledger. This is the step that actually populates the `evidence-vault` database and Grafana metrics.
 
-### Step 4 — generate the Annex IV dossier (per release)
+### Step 5 — generate the Annex IV dossier (per release)
+
+This works locally too: leave `OPENCOMPLAI_API_URL` unset and the command writes `dossier_<id>.json` to
+`--output-dir` (default: the current directory) and prints `schema: valid` or the reason it is not. The
+examples below run it against the stack.
 
 === "macOS / Linux"
     ```bash
@@ -234,7 +287,10 @@ The 10-step service-backed workflow runs: validate manifest classify run control
 
 Passing `--manifest` ensures the Section 2/3 inputs from `opencomplai init` reach the dossier generator. Without it, those sections fall back to placeholder stubs — acceptable only for MINIMAL-risk systems.
 
-### Step 5 — verify the evidence chain
+### Step 6 — verify the evidence chain (stack only)
+
+The evidence ledger exists only when you run the Docker Compose stack, so this step does not apply to a local
+check.
 
 === "macOS / Linux"
     ```bash
@@ -252,8 +308,8 @@ Opencomplai produces exactly four artifacts. There is no scheduled email, no com
 
 | # | Artifact | Where | Purpose |
 |---|---|---|---|
-| 1 | Human assessment table | `opencomplai check` stdout | Quick read: risk level + per-rule pass/fail + rationale. |
-| 2 | `compliance-artifact.json` (`ScanStatusArtifact`) | working directory | Machine-readable CI gate result. Fields: `result`, `failed_controls`, `evidence_hashes`, `rationale_hash`, `signature`. |
+| 1 | Human summary | `opencomplai check` stdout | Quick read: the result and the failed control IDs. The per-article table comes from `opencomplai gaps`. |
+| 2 | `compliance-artifact.json` (`ScanStatusArtifact`) | working directory | Machine-readable CI gate result. Fields: `result`, `failed_controls`, `evidence_hashes`, `rationale_hash`, `signature`, and, with `--with-gaps`, `gap_report`. |
 | 3 | `dossier_<id>.json` (Annex IV technical documentation) | `--output-dir` or evidence-vault CAS | The deliverable a regulator or notified body asks for under Article 11. Five sections: (1) system description, (2) development process + training data, (3) human oversight & monitoring, (4) logging, (5) risk management. SHA-256 `bundle_checksum`. |
 | 4 | hash-chained ledger events | `evidence-vault` PostgreSQL | Tamper-evident audit trail (`compliance_check_started`, `compliance_check_completed`, …). Independently verifiable. |
 
@@ -272,7 +328,7 @@ Opencomplai produces exactly four artifacts. There is no scheduled email, no com
 Opencomplai gives you evidence and rule outputs — it does **not** make you compliant on its own. A realistic operating checklist:
 
 1. **One manifest per AI system**, committed alongside that system's code. `intended_purpose` must be accurate — it drives Annex III classification.
-2. **`opencomplai check` runs in CI on every PR**, with exit codes `1`/`3`/`4` blocking merges.
+2. **`opencomplai check --manifest system-manifest.json --scan --with-gaps --scan-mode ci` runs in CI on every PR** (or the [GitHub Action](github-action.md) with `strict: "true"`), with exit codes `1`/`3`/`4` blocking merges. When it fails, run `opencomplai gaps` and `opencomplai recommend`.
 3. **`opencomplai docs generate` runs on every release tag**, producing the Annex IV dossier for that version. Store `dossier_<id>.json` + `bundle_checksum` as a release artifact.
 4. **For HIGH-risk systems** (Annex III match), the team owes the *real* substance behind the dossier — these fields are NOT auto-filled by the engine:
    - **Section 2**: training-data description, model architecture, performance metrics, known limitations. Supply via `opencomplai init --training-data-description ... --model-architecture ...` or `--section-extras-file`.
@@ -281,7 +337,7 @@ Opencomplai gives you evidence and rule outputs — it does **not** make you com
    When the manifest does not provide these, the generator falls back to stubs (`"Not specified in this release."`) and the dossier's `signature_status` makes the trust level explicit so an auditor cannot mistake the artifact for a fully populated one.
 5. **Run `verify-ledger` periodically** (weekly, and before any audit). If the chain breaks, evidence is no longer trustworthy.
 6. **Declare your Article 12 record keeping in the manifest** (`record_keeping`: `logging_enabled`, `log_retention_days`, `evidence_vault_enabled`). The dossier repeats exactly what you declare; if you declare nothing it says logging is off and shows no retention period. Keeping the logs for as long as the Regulation requires is your responsibility.
-7. **If `EU_AIA_ART25_MODIFICATION_TRAP` fires** (substantial modification declared), do not redeploy until a fresh conformity assessment is signed off. The system enforces this with exit code 4.
+7. **If `EU_AIA_ART25_MODIFICATION_TRAP` fires** (substantial modification declared), do not redeploy until a fresh conformity assessment is signed off. The system enforces this with exit code 4; see [Handle a modification halt](handle-a-modification-halt.md).
 8. **Air-gap mode** — set `EGRESS_ALLOWED_DESTINATIONS=` (empty) in `infra/compose/.env` if the customer needs to prove no data leaves their network during assessments.
 
 ## Gateway authentication and dossier signing modes

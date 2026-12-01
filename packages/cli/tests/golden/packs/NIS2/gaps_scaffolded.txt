@@ -23,10 +23,9 @@ NIS2 Directive (EU) 2022/2555 cybersecurity measures (evaluated, not an audit, c
 │ NIS2:Art. 21(2)(d) │ Supply chain security, including direct suppliers and │ PARTIAL    │ artifact    │ docs/vendor-register.md               │ Found 'docs/vendor-register.md' but it still         │
 │                    │ service providers                                     │            │             │                                       │ contains 14 unfilled scaffold placeholder(s) ('_fill │
 │                    │                                                       │            │             │                                       │ in_') — a scaffold is not a filled vendor register.  │
-│ NIS2:Art. 21(2)(e) │ Security in systems acquisition, development,         │ PARTIAL    │ artifact    │ docs/vulnerability-handling.md        │ Found 'docs/vulnerability-handling.md' but it still  │
-│                    │ maintenance and vulnerabilities                       │            │             │                                       │ contains 5 unfilled scaffold placeholder(s) ('_fill  │
-│                    │                                                       │            │             │                                       │ in_') — a scaffold is not a filled vulnerability     │
-│                    │                                                       │            │             │                                       │ handling policy.                                     │
+│ NIS2:Art. 21(2)(e) │ Security in systems acquisition, development,         │ MISSING    │ artifact    │ vuln_scan_fixed                       │ No conventional documentation/code probe matched for │
+│                    │ maintenance and vulnerabilities                       │            │             │                                       │ 'vuln_scan_fixed'. Add the expected file or          │
+│                    │                                                       │            │             │                                       │ construct, then re-run gaps.                         │
 │ NIS2:Art. 21(2)(f) │ Assessing the effectiveness of cybersecurity          │ PARTIAL    │ artifact    │ docs/internal-audit.md                │ Found 'docs/internal-audit.md' but it still contains │
 │                    │ risk-management measures                              │            │             │                                       │ 8 unfilled scaffold placeholder(s) ('_fill in_') — a │
 │                    │                                                       │            │             │                                       │ scaffold is not a filled internal audit report.      │
