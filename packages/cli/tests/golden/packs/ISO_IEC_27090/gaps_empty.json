@@ -327,7 +327,7 @@
       "ISO_IEC_27090": {
         "framework": "ISO_IEC_27090",
         "label": "ISO/IEC 27090:2026 AI security guidance (evaluated, guidance, not a certification)",
-        "data_version": "dee850edb932",
+        "data_version": "13605a4d16e4",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,

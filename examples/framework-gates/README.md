@@ -24,9 +24,11 @@ opencomplai check --with-gaps --report-junit report.xml --sarif-output results.s
 | `ETSI_EN_304_223` | [`ETSI_EN_304_223/opencomplai.yaml`](ETSI_EN_304_223/opencomplai.yaml) |
 | `ISO_IEC_42005` | [`ISO_IEC_42005/opencomplai.yaml`](ISO_IEC_42005/opencomplai.yaml) |
 | `ISO_IEC_23894` | [`ISO_IEC_23894/opencomplai.yaml`](ISO_IEC_23894/opencomplai.yaml) |
+| `UK_AGENTIC` (beta) | [`UK_AGENTIC/opencomplai.yaml`](UK_AGENTIC/opencomplai.yaml) |
 
 Every key except `EU_AI_ACT` gates on `fail_on: missing`. `EU_AI_ACT` has no `gate` section,
-because its rules gate already; its example sets `scan: {fail_on: major}`.
+because its rules gate already; its example sets `scan: {fail_on: major}`. `UK_AGENTIC` fails
+only on its fail-capable rows (UKA-02 to UKA-05); its warn-only rows never fail a gate.
 
 A Missing or Partial row is a finding about files in the repository, not a legal assessment.
 See the [guide](../../docs/src/guides/framework-gates.md).

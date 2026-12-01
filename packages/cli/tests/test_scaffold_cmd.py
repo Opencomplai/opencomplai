@@ -110,3 +110,15 @@ def test_exit_2_cases(packs, tmp_path, args):
     result = _run(*args, "--output-dir", str(out))
     assert result.exit_code == 2, result.output
     assert not out.exists()
+
+
+def test_list_points_to_the_commands_that_write_the_event_log():
+    result = _run("ISO_IEC_42001", "--list")
+    assert result.exit_code == 0, result.output
+    assert "docs/risk-register.md" in result.output
+    assert "event_log_evidence" in result.output
+    assert "opencomplai approve" in result.output
+    data = json.loads(_run("ISO_IEC_42001", "--list", "--output", "json").output)
+    assert data["notes"][0]["id"] == "event_log_evidence"
+    # A pack whose rows do not cite the log lists no note.
+    assert "notes" not in json.loads(_run("GDPR", "--list", "--output", "json").output)

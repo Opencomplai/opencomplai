@@ -8,6 +8,6 @@ httpx==0.28.1
 pydantic==2.13.3
 cryptography==50.0.1
 prometheus-client==0.25.0
-opentelemetry-sdk==1.45.1
-opentelemetry-exporter-prometheus==0.66b1
-opentelemetry-instrumentation-fastapi==0.66b1
+opentelemetry-sdk==1.45.2
+opentelemetry-exporter-prometheus==0.66b2
+opentelemetry-instrumentation-fastapi==0.66b2

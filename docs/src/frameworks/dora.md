@@ -68,6 +68,8 @@ Every row takes a provider attestation. 24 of 37 requirements checked from evide
 
 Two starting documents are written into the repository on request: a register of information on ICT third-party arrangements (`docs/ict/register-of-information.md`) and a major-incident classification and report outline (`docs/incidents/major-incident-report.md`). They have `_fill in_` placeholders. Three record templates help with ICT risk measures, incident reporting and third-party arrangements. They are drafts, not legal advice.
 
+From 0.17.0 it also writes a risk register (`docs/risk-register.md`). An unfilled one does not count as evidence.
+
 ## Timeline
 
 All four entries are marked `mapping not yet reviewed`.

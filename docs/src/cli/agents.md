@@ -129,6 +129,8 @@ the customer.
 | --- | --- |
 | `--format` | `markdown` (default) or `json` |
 | `--output` | Write to this file instead of stdout |
+| `--profile` | `uk`: print the UK_AGENTIC (beta) checks instead, with the local detail behind each result (tool and provider names stay on this machine) and the related UK references. A reference such as the Payment Services Regulations appears only when a tool declares `action_class` `payment` or `transfer`. A check with no agent in scope shows *Not in scope*; UKA-08 with no agent log shows *Not evaluated* |
+| `--agent-log` | With `--profile uk`: the agent decision log to read (default `agent-log.jsonl` when it exists) |
 
 The report carries no timestamp, so the same inputs produce the same bytes.
 

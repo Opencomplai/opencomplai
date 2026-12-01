@@ -43,7 +43,7 @@
     "soc2": ["CC1.3", "CC5.3"],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -69,7 +69,7 @@
     "soc2": ["CC6.1", "CC6.2", "CC6.3"],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -100,7 +100,7 @@
     "soc2": ["CC8.1"],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -126,7 +126,7 @@
     "soc2": ["CC6.8", "CC7.1", "CC9.1", "CC9.2"],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -152,7 +152,7 @@
     "soc2": ["CC3.2"],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -247,7 +247,7 @@
     "soc2": ["CC7.1"],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -276,7 +276,7 @@
     ],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -305,7 +305,7 @@
     ],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -334,7 +334,7 @@
     ],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -365,7 +365,7 @@
     "soc2": ["CC6.8", "CC8.1", "CC9.2"],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -390,7 +390,7 @@
     "soc2": ["C1.1", "C1.2", "CC6.1", "CC6.6", "CC6.7", "CC9.2"],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "machine"
   },
@@ -415,7 +415,7 @@
     "soc2": ["CC6.6", "CC6.7", "CC7.1", "CC8.1", "PI1.3"],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "machine"
   },
@@ -441,7 +441,7 @@
     "soc2": ["CC6.6", "CC6.7", "CC7.1", "CC8.1", "PI1.3"],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -462,7 +462,7 @@
     "soc2": ["A1.1", "CC6.1", "CC6.2", "CC6.3", "CC7.2"],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "organisational",
     "why_attestation": "Only a person can vouch that the organisation weighed the AI-specific threat in this row across the life cycle."
@@ -506,7 +506,7 @@
     "soc2": ["CC8.1"],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "organisational",
     "why_attestation": "Only a person can vouch that the organisation's security practice in this row is applied day to day."
@@ -533,7 +533,7 @@
     "soc2": ["CC7.1"],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -559,7 +559,7 @@
     "soc2": ["CC7.2", "CC7.3", "CC7.4", "CC7.5"],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -588,7 +588,7 @@
     ],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -614,7 +614,7 @@
     "soc2": ["CC6.6"],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -643,7 +643,7 @@
     ],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -667,7 +667,7 @@
     ],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "organisational",
     "why_attestation": "Only a person can vouch that the response to this threat is decided and followed, not just written down."
@@ -697,7 +697,7 @@
     ],
     "source": "ISO/IEC 27090:2026 Annex B (informative) (title matches the standard's defined term; the B.x number comes from the CISO Assistant outline and is not yet checked against the standard text; the note is the project's own wording)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -723,7 +723,7 @@
     "soc2": ["CC6.8", "CC7.1", "CC9.1", "CC9.2"],
     "source": "ISO/IEC 27090:2026 Annex B (informative) (title matches the standard's defined term; the B.x number comes from the CISO Assistant outline and is not yet checked against the standard text; the note is the project's own wording)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -749,7 +749,7 @@
     "soc2": ["CC6.8", "CC8.1", "CC9.2"],
     "source": "ISO/IEC 27090:2026 Annex B (informative) (title matches the standard's defined term; the B.x number comes from the CISO Assistant outline and is not yet checked against the standard text; the note is the project's own wording)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -775,7 +775,7 @@
     "soc2": ["CC6.1", "CC6.2", "CC6.3", "CC7.2"],
     "source": "ISO/IEC 27090:2026 Annex B (informative) (title matches the standard's defined term; the B.x number comes from the CISO Assistant outline and is not yet checked against the standard text; the note is the project's own wording)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -804,7 +804,7 @@
     ],
     "source": "ISO/IEC 27090:2026 Annex B (informative) (title matches the standard's defined term; the B.x number comes from the CISO Assistant outline and is not yet checked against the standard text; the note is the project's own wording)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -825,7 +825,7 @@
     "soc2": ["C1.1", "C1.2", "CC6.1", "CC6.6", "CC6.7", "CC9.2"],
     "source": "ISO/IEC 27090:2026 Annex B (informative) (title matches the standard's defined term; the B.x number comes from the CISO Assistant outline and is not yet checked against the standard text; the note is the project's own wording)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "own_wording": true,
     "evidence_class": "organisational",
     "why_attestation": "Only a person can vouch that the organisation weighed this annex topic and acted on it."

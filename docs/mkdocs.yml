@@ -123,10 +123,12 @@ nav:
     - Requirements: getting-started/requirements.md
     - Installation: getting-started/installation.md
     - Upgrading to 0.9: getting-started/upgrading-to-0.9.md
+    - Upgrading to 0.17: getting-started/upgrading-to-0.17.md
     - Quick Start: getting-started/quick-start.md
     - Deployment Journey: getting-started/deployment-journey.md
     - First Project: getting-started/first-project.md
     - Detect AI in your code: getting-started/scanner.md
+    - UK agentic quick start: getting-started/uk-agentic-quickstart.md
 
   # Pages stay where they are: `opencomplai checker --web` opens
   # /getting-started/eu-ai-act-checker/.
@@ -151,6 +153,8 @@ nav:
     - "ETSI EN 304 223 baseline cyber security for AI": frameworks/etsi-en-304-223.md
     - "ISO/IEC 42005:2025 AI system impact assessment": frameworks/iso-iec-42005.md
     - "ISO/IEC 23894:2023 AI risk management guidance": frameworks/iso-iec-23894.md
+    - "UK agentic (beta): controls for AI agents": frameworks/uk-agentic.md
+    - UK agentic manifest fields: reference/uk-agentic-manifest-fields.md
     - More framework packs: frameworks/more-packs.md
     - Custom controls pack: reference/custom-pack-format.md
     - Framework mappings: frameworks/mappings.md

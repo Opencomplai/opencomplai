@@ -17,7 +17,15 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    SerializerFunctionWrapHandler,
+    field_validator,
+    model_serializer,
+    model_validator,
+)
 
 _Str = Annotated[str, Field(min_length=1)]
 _TOOL_PREFIX = "tool:"
@@ -36,18 +44,62 @@ class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-class AgentTool(_Strict):
+class _OmitNew(_Strict):
+    """A model whose 0.17 UK_AGENTIC fields (``_NEW``) are left out of a dump
+    while unset, so a manifest without them serialises exactly as in 0.16."""
+
+    _NEW: tuple[str, ...] = ()
+
+    @model_serializer(mode="wrap")
+    def _omit_unset_new(self, handler: SerializerFunctionWrapHandler) -> dict:
+        data = handler(self)
+        for name in self._NEW:
+            if getattr(self, name) is None:
+                data.pop(name, None)
+        return data
+
+
+# UK_AGENTIC (0.17.0) vocabularies. Literal on purpose: a typo is a manifest
+# error (exit 2), not a silent pass (engineering review D-25).
+ActionClass = Literal[
+    "payment",
+    "credit",
+    "investment",
+    "transfer",
+    "promotion",
+    "advice",
+    "information",
+    "other",
+]
+Autonomy = Literal["assistive", "supervised", "autonomous"]
+
+
+class AgentTool(_OmitNew):
+    _NEW = ("action_class",)
+
     name: _Str
     kind: Literal["mcp", "function", "api"]
     scope: str | None = None
     side_effects: bool | None = None
     requires_approval: bool | None = None
+    action_class: ActionClass | None = None
 
 
-class AgentModelRef(_Strict):
+class AgentModelFallback(_Strict):
+    """The model an agent falls back to (UKA-07); same shape as AgentModelRef."""
+
     provider: _Str
     model: _Str
     via: str | None = None
+
+
+class AgentModelRef(_OmitNew):
+    _NEW = ("fallback",)
+
+    provider: _Str
+    model: _Str
+    via: str | None = None
+    fallback: AgentModelFallback | None = None
 
 
 class AgentMandate(_Strict):
@@ -83,7 +135,46 @@ class AgentLogging(_Strict):
     captures_intent: bool | None = None
 
 
-class AgentSpec(_Strict):
+class AgentStopControl(_Strict):
+    """How the agent is paused or stopped (UKA-04). ``mechanism`` stays a free
+    string so an unknown value is a UKA-04 finding, not a load error (D-25)."""
+
+    mechanism: _Str
+    evidence_ref: str | None = None
+    last_tested: str | None = None
+
+    _iso = field_validator("last_tested")(_check_iso)
+
+
+class AgentDisclosures(_Strict):
+    """AI-interaction disclosures of a consumer-facing agent (UKA-05)."""
+
+    ai_interaction: bool | None = None
+    limits_of_advice: bool | None = None
+    human_route: bool | None = None
+    evidence_ref: str | None = None
+
+
+_Role = Annotated[str, Field(max_length=120)]
+
+
+class AgentAccountability(_Strict):
+    """Role titles (never personal names) that own the agent (UKA-06)."""
+
+    business_owner_role: _Role | None = None
+    technical_owner_role: _Role | None = None
+    deployer_accountable_role: _Role | None = None
+
+
+class AgentSpec(_OmitNew):
+    _NEW = (
+        "autonomy",
+        "consumer_facing",
+        "stop_control",
+        "disclosures",
+        "accountability",
+    )
+
     id: _Str
     name: _Str
     parent_id: str | None = Field(None, min_length=1)
@@ -93,6 +184,12 @@ class AgentSpec(_Strict):
     delegation: AgentDelegation | None = None
     guardrails: list[AgentGuardrail] = Field(default_factory=list)
     logging: AgentLogging | None = None
+    # UK_AGENTIC (0.17.0): optional, omitted from a dump while unset.
+    autonomy: Autonomy | None = None
+    consumer_facing: bool | None = None
+    stop_control: AgentStopControl | None = None
+    disclosures: AgentDisclosures | None = None
+    accountability: AgentAccountability | None = None
 
     @model_validator(mode="after")
     def _unique_tool_names(self) -> AgentSpec:

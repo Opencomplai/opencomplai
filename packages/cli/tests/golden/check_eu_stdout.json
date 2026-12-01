@@ -269,7 +269,7 @@
   "controls": null,
   "rule_set_version": "1.6.0",
   "cli_version": "<VERSION>",
-  "schema_version": "1",
+  "schema_version": "1.1",
   "manifest_sha256": "9a5a1c3fd6fa56346d0135e29662d6636dfab1690b1dd4e287181e8c0244c655",
   "timestamp": "<TIMESTAMP>",
   "policy_bundle_version": "<POLICY_BUNDLE>"

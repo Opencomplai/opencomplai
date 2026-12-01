@@ -5,7 +5,8 @@ Source of truth: eu-ai-act/references/risk-classification.md (Art. 5 section).
 All 10 practices of Art. 5(1) are listed: points (a) to (h), which apply from
 2 Feb 2025, and points (ba) and (bb), inserted by Regulation (EU) 2026/1744
 (Digital Omnibus on AI), Art. 1(7), which apply from 2 Dec 2026 (AI Act
-Art. 113(a) as amended by Art. 1(40)(a)). There is no point (i).
+Art. 113, third paragraph, point (a), as amended by Art. 1(40)(a)). There is
+no point (i).
 
 Bundled into core (not the optional opencomplai-ai plugin) so
 opencomplai_core.rules always has a non-empty ruleset to classify against.

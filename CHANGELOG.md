@@ -9,6 +9,72 @@ project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.17.0] — 2026-12-01
+
+### Breaking
+
+- An attested requirement that names a corroborating check now reads Unverified, not Met, when no check ran
+  (no repository root, no report). `check --gate-fail-on unverified` fails such rows; run with the
+  repository root so the checks can run.
+- A CLI older than 0.17.0 rejects a manifest that uses any of the new agent fields below ("Extra inputs are not permitted", exit 2), because the
+  agent models reject unknown keys. Upgrade every CLI that reads a shared manifest before adding them. A manifest
+  without the new fields is unchanged. See "Upgrading to 0.17".
+
+### Added
+
+- `opencomplai scaffold` writes a risk register, instructions for use and a human oversight record for the
+  packs whose rows cite them (`docs/risk-register.md`, `docs/instructions-for-use.md`,
+  `docs/human_oversight.md`). A file that still holds `_fill in_` never counts as evidence. For the signed
+  event log, `scaffold --list` points to `approve` and `resume`, which write it.
+- `UK_AGENTIC`, a beta pack of eight checks on declared AI agents (UKA-01 to UKA-08): money or credit tools
+  without an approval gate or value limit, unlogged agent actions, an incomplete inventory or stale mandate, no
+  stop control, missing AI disclaimers on consumer-facing agents, no accountable owner, a single model provider
+  without a fallback, and approval-gated tools with no evidence of approval. A declaration reads Partial at most,
+  never Met. UKA-02 to UKA-05 can read Missing and fail `check` only when the pack is gated
+  (`--gate UK_AGENTIC` or `gate.frameworks`). UKA-01 and UKA-06 to UKA-08 are warn only in the beta
+  (provisional): they never read Missing, and show as WARN in the CLI table and in the JSON artifact's report rows (`status` with `warning_codes`). JUnit and SARIF
+  report gate failures only (failing UKA-02 to UKA-05). UK waivers are GA only: in the beta an `excluded` entry for a UK check is
+  rejected when the manifest loads (exit 2). `--gate UK_AGENTIC` adds `UK_AGENTIC`
+  as a target by itself; gates on other frameworks are unchanged. Every heuristic is flagged
+  `needs_founder_review`. The pack is not an audit, certification or legal assessment, and its references to UK
+  rules and FCA publications are pending legal review.
+- Optional manifest fields on the agent inventory: `tools[].action_class`, and on each agent `consumer_facing`,
+  `autonomy`, `stop_control`, `disclosures` and `accountability`; `models[].fallback` (an object). SDK decision-log entries gain an optional `approval_ref` (an opaque
+  approval id, never a name or email), which UKA-08 reads.
+  All optional and additive; the manifest has no version key. A 0.16.x CLI exits 2 ("Extra inputs are not permitted")
+  on a manifest that uses them, so upgrade the CLI first.
+- New reference pages: "UK agentic (beta)", "UK agentic manifest fields", "Upgrading to 0.17" and a UK agentic
+  quick start. A `UK_AGENTIC` gate example under `examples/framework-gates/` and a demo under
+  `examples/uk-agentic-demo/`.
+- `agents report --profile uk` adds a UK section with the UKA results (`markdown` or `json`).
+
+### Changed
+
+- CLI: the command bodies of `opencomplai report`, `gaps`, `recommend`, `fria`, `scan`, `eval`, `init`,
+  `validate-manifest`, `version`, `info`, `check`, `checker`, `serve`, `push`, `risk`, `verify-output`, `docs`,
+  `sync` and `keys` and the `ai` commands moved out of `main.py` into modules under
+  `opencomplai_cli/commands/`; `main.py` shrinks from about 215 KB to about 21 KB and keeps the app wiring.
+  No change in behaviour, options or output. Closes #69 and #127 to #132.
+- Gateway: the OpenTelemetry resource detectors default to `env` only (`OTEL_NODE_RESOURCE_DETECTORS`), so the
+  metrics port's `target_info` carries no host, OS or process-argument labels; process arguments can hold secrets. An
+  explicit value is kept. Set it to restore the other detectors.
+- `check` and `gaps` print a one-line note on stderr when attested rows read Unverified because no corroborating
+  check ran, with the fix (run from the repository root, or pass `--repo-root`, with `--scan`).
+- The agents summary in a signed `check` artifact gains additive counts and booleans (UKA failures, agents with a
+  stop control); no free text. Artifacts (the signed `check` artifact and the pushed scan JSON) move to
+  `schema_version` `1.1` (additive).
+
+### Fixed
+
+- EU AI Act pack: the regulatory timeline cites AI Act Art. 113 correctly (#137). Every date that depends
+  on Regulation (EU) 2026/1744 was checked against its Official Journal text; no date changes. The Art. 50
+  entry now cites the second paragraph of Art. 113 ("It shall apply from 2 August 2026"), not the first,
+  which is the entry-into-force clause, and sources and notes use the Official Journal form ("Art. 113,
+  third paragraph, point (a)" rather than "Art. 113(a)").
+  **If you pin pack versions:** the EU AI Act `data_version` changes from `ddf4cd4e03f5` to `d61d26a4ca25`.
+  Update any pin, baseline or allow-list that names the old value. Dates and check outcomes are unchanged;
+  only the cited sources and notes differ.
+
 ## [0.16.0] — 2026-11-16
 
 ### Added
@@ -1608,6 +1674,7 @@ pip install -e packages/core -e packages/cli -e packages/sdk-python
 See [Contributing — Release Process](docs/src/contributing/release-process.md) for the
 release/publish workflow.
 
+[0.17.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.17.0
 [0.16.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.16.0
 [0.15.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.15.0
 [0.14.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.14.0

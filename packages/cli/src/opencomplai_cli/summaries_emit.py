@@ -114,8 +114,12 @@ def build_agents(
     agent_log: Path | None,
     scan_report: Any,
     as_of: date | None = None,
+    uk_rows: list[Any] | None = None,
 ) -> tuple[AgentsSummary | None, list[str]]:
     """None without a declared inventory: the required counts would be invented.
+
+    `uk_rows` are the UK_AGENTIC rows of this run; the nine UK counts are added
+    only when they are given, so a run without the pack keeps today's bytes.
 
     `as_of` is the reference day for `expiring_soon`; without it that count is
     omitted. `earliest_mandate_expiry` needs no reference day.
@@ -152,6 +156,15 @@ def build_agents(
         if report.chain.count:
             fields["log_head_sha256"] = _leaf(report.chain.head)
             anchors.append(report.chain.head)
+    if uk_rows is not None:
+        from opencomplai_core.uk_agentic import load_agent_log, uk_agent_counts
+
+        log_input = (
+            load_agent_log(agent_log, inventory)
+            if agent_log is not None and agent_log.is_file()
+            else None
+        )
+        fields.update(uk_agent_counts(manifest, uk_rows, log_input))
     return AgentsSummary(**fields), anchors
 
 
@@ -213,6 +226,7 @@ def with_summaries(
     agent_log: Path | None,
     incident_register: Path | None,
     warn: Callable[[str], None],
+    uk_rows: list[Any] | None = None,
 ) -> ScanStatusArtifact:
     """Add the four summaries, keeping `packs`; the same object when none applies.
 
@@ -228,7 +242,9 @@ def with_summaries(
     anchors: list[str] = []
     sources = {
         "oversight": lambda: build_oversight(oversight_log, sid),
-        "agents": lambda: build_agents(manifest, agent_log, scan_report, as_of),
+        "agents": lambda: build_agents(
+            manifest, agent_log, scan_report, as_of, uk_rows
+        ),
         "qms": lambda: (build_qms(repo_root, manifest), []),
         "incidents": lambda: build_incidents(incident_register, sid),
     }

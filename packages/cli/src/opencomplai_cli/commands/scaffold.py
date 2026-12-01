@@ -14,6 +14,27 @@ from typing import NoReturn
 import typer
 from rich.markup import escape
 
+# The signed, chained log has no template: these commands write it.
+EVENT_LOG_NOTE = {
+    "id": "event_log_evidence",
+    "message": (
+        "no template; `opencomplai approve` and `opencomplai resume` write the "
+        "signed, chained oversight-log.json"
+    ),
+}
+
+
+def _cites_event_log(framework: str) -> bool:
+    from opencomplai_core.pack_registry import pack_file
+
+    path = pack_file(framework, "requirements.json")
+    try:
+        return path is not None and '"event_log_evidence"' in path.read_text(
+            encoding="utf-8"
+        )
+    except OSError:
+        return False
+
 
 class ScaffoldFormat(StrEnum):
     human = "human"
@@ -65,13 +86,22 @@ def scaffold_cmd(
                 {"id": i, "title": e["title"], "target": e["target"]}
                 for i, e in entries.items()
             ]
-            typer.echo(
-                json.dumps({"framework": framework, "documents": documents}, indent=2)
-            )
+            listing: dict[str, object] = {
+                "framework": framework,
+                "documents": documents,
+            }
+            if _cites_event_log(framework):
+                listing["notes"] = [EVENT_LOG_NOTE]
+            typer.echo(json.dumps(listing, indent=2))
         else:
             for i, e in entries.items():
                 console.print(
                     escape(f"{i}\t{e['title']}\t{e['target']}"), soft_wrap=True
+                )
+            if _cites_event_log(framework):
+                console.print(
+                    escape(f"{EVENT_LOG_NOTE['id']}\t{EVENT_LOG_NOTE['message']}"),
+                    soft_wrap=True,
                 )
         return
 

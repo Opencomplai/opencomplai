@@ -36,6 +36,7 @@ from opencomplai_core.models import (
     SystemManifest,
 )
 from opencomplai_core.rules import RULE_REGISTRY
+from opencomplai_core.uk_agentic import UK_AGENTIC_SOURCE_REF
 
 FIXTURE_REQUIREMENTS = (
     Path(__file__).parent / "fixtures" / "framework_pack" / "requirements.json"
@@ -64,7 +65,7 @@ def _known_refs() -> dict[str, set[str]]:
         "record": {"art_6_3_exemption_record"},
         "manifest": set(STUB_SOURCE_REFS["manifest"])
         | MANIFEST_SOURCE_REFS
-        | {AGENT_SOURCE_REF},
+        | {AGENT_SOURCE_REF, UK_AGENTIC_SOURCE_REF},
     }
 
 
@@ -237,7 +238,7 @@ def test_registry_data_versions_differ():
 
 def test_registry_data_versions_are_pairwise_distinct():
     versions = [data_version(pack) for pack in FRAMEWORKS.values()]
-    assert len(versions) == 15
+    assert len(versions) == 16
     assert len(set(versions)) == len(versions)
 
 

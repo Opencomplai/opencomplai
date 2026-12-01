@@ -42,11 +42,11 @@
       },
       {
         "article": "Art. 9",
-        "status": "missing",
+        "status": "partial",
         "source": "artifact",
-        "evidence_ref": "risk_register",
-        "rationale": "No conventional documentation/code probe matched for 'risk_register'. Add the expected file or construct, then re-run gaps.",
-        "confidence": 0.4,
+        "evidence_ref": "docs/risk-register.md",
+        "rationale": "Found 'docs/risk-register.md' but it still contains 5 unfilled scaffold placeholder(s) ('_fill in_') — a scaffold is not a filled risk register.",
+        "confidence": 0.35,
         "confidence_label": "heuristic_estimate",
         "disclaimer_ref": "DISCLAIMER_V1"
       },
@@ -471,11 +471,11 @@
             },
             {
               "article": "SOC_2:CC3.2",
-              "status": "missing",
+              "status": "partial",
               "source": "artifact",
-              "evidence_ref": "risk_register",
-              "rationale": "No conventional documentation/code probe matched for 'risk_register'. Add the expected file or construct, then re-run gaps.",
-              "confidence": 0.4,
+              "evidence_ref": "docs/risk-register.md",
+              "rationale": "Found 'docs/risk-register.md' but it still contains 5 unfilled scaffold placeholder(s) ('_fill in_') — a scaffold is not a filled risk register.",
+              "confidence": 0.35,
               "confidence_label": "heuristic_estimate",
               "disclaimer_ref": "DISCLAIMER_V2",
               "evidence_class": "hybrid"

@@ -1277,7 +1277,7 @@
     "NIST_AI_RMF": {
       "framework": "NIST_AI_RMF",
       "label": "NIST AI RMF 1.0 (evaluated, own evidence plus EU AI Act evidence, not a certification)",
-      "data_version": "fceb8d396983",
+      "data_version": "bce4dee789c7",
       "derived_from": "EU_AI_ACT",
       "disclaimer_ref": "DISCLAIMER_V2",
       "gated": false,
@@ -2091,7 +2091,7 @@
   },
   "rule_set_version": "1.6.0",
   "cli_version": "<VERSION>",
-  "schema_version": "1",
+  "schema_version": "1.1",
   "manifest_sha256": "8a17bfc01ee6b2feffeca295204de49791010ec1b1d6ef70e9dc6abf656300f5",
   "timestamp": "<TIMESTAMP>",
   "policy_bundle_version": "<POLICY_BUNDLE>"

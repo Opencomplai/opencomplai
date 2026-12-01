@@ -1,0 +1,279 @@
+# UK_AGENTIC framework mappings (machine-readable): DRAFT v0.2, 27 Nov 2026 (gate default provisional: UKA-02..05 fail-capable; UKA-01, 06..08 warn only)
+# NOT LEGAL ADVICE. Not an audit, certification or legal assessment. All user-facing
+# wording is pending legal review by an external UK law firm (not yet engaged or contacted).
+#
+# v0.2 reshape for the Python Engineer's loader (engineering-spec-review.md section 2, D-34/D-35):
+# - rows.<id> holds ONLY requirements.json row keys. Generator tools/packs/gen_uk_agentic.py
+#   copies each row as-is. Everything at the top level (schema_version, gate_default, pack_json,
+#   eu_ai_act_detail, ...) is read by the generator and NOT copied into requirements.json.
+# - Row keys: title, note, default_ttl_days, sources, eu_ai_act, source, confidence,
+#   needs_founder_review, evidence_class, own_wording (existing FIELDS), plus the optional
+#   validator extensions fail_capable (bool), severity (low|medium|high),
+#   gate_questions (checker question ids, see triage-questions.md) and uk_mappings (below).
+# - sources: [{kind: manifest, ref: uk_agentic}] on every row (UK_AGENTIC_SOURCE_REF). There is
+#   no attestation source: pack_json.attestable = false is the validator exemption, because an
+#   attestation could let a not-run row read Met. No evaluator or artifact refs: log checks and
+#   the Art. 50 probe (transparency_notice_evidence) run inside uk_agentic.py.
+# - eu_ai_act: only ids present in data/gap_article_map.json. Art. 19 (UKA-02) is kept only in
+#   the top-level eu_ai_act_detail, which is not copied into requirements.json.
+# - uk_mappings[] item:
+#     label:      rule_anchor | guidance | legislation | fca_page | fca_publication | drcf | good_practice
+#                 (guidance, legislation and fca_publication extend the PE's proposed enum.
+#                 Mapping them to rule_anchor would overstate them.)
+#     title:      display text only (no internal notes). ref: citation string.
+#     condition:  optional short display string saying when the ref applies (exported).
+#     note:       internal note, NOT exported by the generator.
+#     applies_to: deployer | vendor | both   (who the obligation is on; OQ-12)
+#     strength:   strong | moderate | weak | contextual. contextual requires condition; any ref that is a rule only for some firms carries one.
+#     verified:   true | false. false = [UNVERIFIED]: never displayed anywhere (display all never)
+#     legal_review: pending
+#     show_when:  optional {action_class: [payment|credit|investment|transfer|promotion|advice|information|other]}
+#     display:    optional {docs_static|cli_report|dashboard: always|conditional|scoping_note|never,
+#                 finding_text: never}. A missing surface means always (if verified). finding_text is
+#                 always never: no uk_mappings text may reach a rationale, finding or remediation.
+# - Agent fields are read from the agent_inventory block in system-manifest.json
+#   (not opencomplai.yaml, which is tool-behaviour config only).
+# - warning_codes (top level, not copied into requirements.json): the closed 0.17.0 warning-code enum
+#   (30 codes, same order as uka-check-specs.md §0.6) and the GA-only codes.
+# - check_mappings.py (same folder) validates this file with the repo's validate_pack.validate_rows.
+schema_version: uk_agentic_mappings/0.2
+pack: UK_AGENTIC
+status: draft
+prepared: '2026-11-27'
+prepared_by: OpenComplAI UK compliance SME role (AI agent)
+disclaimer: Not legal advice. Pending legal review. Not an audit, certification or legal assessment.
+legal_review_status: pending
+gate_default: {fail_capable: [UKA-02, UKA-03, UKA-04, UKA-05], warn_only: [UKA-01, UKA-06, UKA-07, UKA-08], decision: D2, status: provisional_coordinator_default_awaiting_haytham, promotable: {UKA-01: F1 (classified money tools) only; condition in uka-check-specs.md UKA-01 Promotion}}
+warning_codes:
+  settled: '2026-11-27 11:50 (compliance decision)'
+  beta_0_17_0: [mandate_expiring, stop_control_untested, no_review_cadence, human_route_missing, heuristic_match, business_owner_missing, technical_owner_missing, deployer_role_unset, deployer_role_vendor_set, single_provider, no_fallback, approval_not_evidenced, provider_undeclared, count_limit_only, evidence_empty, limit_key_nonstandard, consumer_facing_unset, no_gate_no_limit, unclassified_money_tool, limit_zero, evidence_url_unchecked, scan_not_run, possible_regulated_activity, limit_unresolved, limit_implausible, prohibited_but_declared, log_no_entries, intent_not_captured, role_looks_personal, undeclared_in_sample_path]
+  ga_only: [declared_not_detected, no_granted_by, autonomy_unset, fallback_same_provider, no_models]
+  fail_codes_note: mechanism_not_allowed is a fail code (UKA-04 F2), not a warning code
+pack_json:
+  status: beta
+  attestable: false
+  gate_adds_target: true
+eu_ai_act_detail:
+  UK_AGENTIC:UKA-01:
+  - {article: Art. 9, strength: weak, note: risk management measures; high-risk only; applies 2 Dec 2027 (Annex III) per Reg (EU) 2026/1744}
+  - {article: Art. 14, strength: moderate, note: human oversight measures commensurate with autonomy (14(3))}
+  UK_AGENTIC:UKA-02:
+  - {article: Art. 12, strength: strong, note: automatic recording of events (logs); high-risk; 2 Dec 2027}
+  - {article: Art. 19, strength: moderate, note: provider keeps automatically generated logs}
+  - {article: Art. 26, strength: moderate, note: 26(6) deployer keeps logs at least six months}
+  UK_AGENTIC:UKA-03:
+  - {article: Art. 9, strength: weak}
+  - {article: Art. 13, strength: moderate, note: information to deployers on capabilities and limitations}
+  - {article: Art. 26, strength: weak, note: use per instructions (26(1))}
+  UK_AGENTIC:UKA-04:
+  - {article: Art. 14, strength: strong, note: '14(4)(e) stop button or similar procedure, halt in a safe state'}
+  - {article: Art. 15, strength: weak}
+  - {article: Art. 26, strength: weak, note: deployer monitoring and suspension (26(5))}
+  UK_AGENTIC:UKA-05:
+  - {article: Art. 50, strength: strong, note: 50(1) inform persons they interact with AI unless obvious; applies from 2 Aug 2026}
+  - {article: Art. 13, strength: weak}
+  UK_AGENTIC:UKA-06:
+  - {article: Art. 26, strength: moderate, note: 26(2) assign oversight to competent persons}
+  - {article: Art. 4, strength: weak, note: AI literacy}
+  - {article: Art. 17, strength: weak, note: QMS accountability framework; sub-point UNVERIFIED}
+  UK_AGENTIC:UKA-07:
+  - {article: Art. 15, strength: weak, note: robustness; redundancy/fail-safe paragraph number UNVERIFIED}
+  - {article: Art. 25, strength: weak, note: value chain responsibilities}
+  UK_AGENTIC:UKA-08:
+  - {article: Art. 14, strength: strong, note: 14(4)(b) automation bias; (d) override}
+  - {article: Art. 26, strength: moderate, note: 26(2)}
+  - {article: Art. 12, strength: weak}
+rows:
+  UK_AGENTIC:UKA-01:
+    title: Approval gate or value limit for money and credit actions
+    note: Every tool that can move money, extend credit, trade or transfer value declares a human approval gate or a value or frequency limit. Declared, not verified. Warn only in beta (provisional).
+    default_ttl_days: 90
+    sources:
+    - {kind: manifest, ref: uk_agentic}
+    eu_ai_act: [Art. 9, Art. 14]
+    source: Project design from fca-action-plan-v2.md section 4.2. Rule refs checked on handbook.fca.org.uk on 27 Nov 2026. Keyword rules (v0.2 tightened per QA fp-review) and limit parser are heuristics.
+    confidence: low
+    needs_founder_review: true
+    evidence_class: hybrid
+    own_wording: true
+    fail_capable: false
+    severity: high
+    gate_questions: [uk_t_actions_money, uk_p_payment_initiation]
+    uk_mappings:
+    - {label: rule_anchor, title: 'Principle 2: skill, care and diligence (PRIN 2.1.1R)', ref: PRIN 2.1.1R (Principle 2), applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Principle 3: adequate risk management systems (PRIN 2.1.1R)', ref: PRIN 2.1.1R (Principle 3), applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Consumer Duty: avoid causing foreseeable harm (PRIN 2A.2.8R)', ref: PRIN 2A.2.8R, condition: Where the Consumer Duty applies (products and services for retail customers), applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Consumer Duty: appropriate friction in customer journeys (PRIN 2A.6.2R(3))', ref: PRIN 2A.6.2R(3), condition: Where the Consumer Duty applies (products and services for retail customers), applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Systems and controls: risk management and internal control (SYSC 4.1.1R)', ref: SYSC 4.1.1R, applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: Risk control (SYSC 7.1), ref: SYSC 7.1, condition: Rule for common platform firms; guidance for other firms, applies_to: deployer, strength: weak, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: legislation, title: 'Payment Services Regulations 2017: consent (reg. 67) and strong customer authentication (reg. 100)', ref: Payment Services Regulations 2017 reg. 67 and reg. 100, condition: Payment or transfer tools of a payment service provider only, applies_to: deployer, strength: contextual, verified: true, legal_review: pending, show_when: {action_class: [payment, transfer]}, display: {docs_static: scoping_note, cli_report: conditional, dashboard: conditional, finding_text: never}, note: 'Context only, not a rule anchor. Never in finding text. reg 67(1),(2)(b); reg 100(1)(b). Checked on legislation.gov.uk 27 Nov 2026. LQ-07.'}
+    - {label: fca_page, title: 'FCA: Our approach to agentic AI (24 Nov 2026)', ref: FCA Our approach to Agentic AI (24 Nov 2026), applies_to: both, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: drcf, title: 'DRCF: how authority to act is given', ref: 'DRCF joint statement (30 Oct 2026): authority to act', applies_to: both, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: good_practice, title: 'FCA good practice: thresholds for human intervention and escalation', ref: FCA AI good practice (Oct 2026) s3.4-3.5 thresholds, applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}, note: s3.4-3.5}
+  UK_AGENTIC:UKA-02:
+    title: Agent action logging
+    note: 'Every side-effect agent references a decision log in the repo; with a log supplied (--agent-log or default agent-log.jsonl), the hash chain verifies and no recomputed out-of-mandate entries exist. Signatures: opencomplai verify.'
+    default_ttl_days: 90
+    sources:
+    - {kind: manifest, ref: uk_agentic}
+    eu_ai_act: [Art. 12, Art. 26]
+    source: Project design from fca-action-plan-v2.md section 4.2; rule refs checked 27 Nov 2026.
+    confidence: low
+    needs_founder_review: true
+    evidence_class: hybrid
+    own_wording: true
+    fail_capable: true
+    severity: high
+    gate_questions: [uk_t_actions_any, uk_t_complaints]
+    uk_mappings:
+    - {label: rule_anchor, title: Record-keeping (SYSC 9.1), ref: SYSC 9.1, applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: Records that let key stages be reconstituted and can't be altered (SYSC 9.1.2-AR), ref: SYSC 9.1.2-AR, condition: MiFID business only, applies_to: deployer, strength: contextual, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: Complaints handling procedures (DISP 1.3.1R), ref: DISP 1.3.1R, applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: Root-cause analysis of complaints (DISP 1.3.3R), ref: DISP 1.3.3R, applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Consumer Duty: monitoring consumer outcomes (PRIN 2A.9)', ref: PRIN 2A.9, condition: Where the Consumer Duty applies (products and services for retail customers), applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Consumer Duty: put right foreseeable harm (PRIN 2A.2.5R)', ref: PRIN 2A.2.5R, condition: Where the Consumer Duty applies (products and services for retail customers), applies_to: deployer, strength: weak, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Systems and controls: risk management and internal control (SYSC 4.1.1R)', ref: SYSC 4.1.1R, applies_to: deployer, strength: weak, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: fca_publication, title: 'FCA AI Update (2024): complaints about AI decisions', ref: FCA AI Update (2024) para 3.46, applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}, note: para 3.46}
+    - {label: good_practice, title: 'FCA good practice: logging and audit trails of AI interactions', ref: 'FCA AI good practice s2.2, s3.2 logging and auditable records', applies_to: deployer, strength: strong, verified: true, legal_review: pending, display: {finding_text: never}, note: 's2.2, s3.2'}
+    - {label: drcf, title: 'DRCF: accountability and redress', ref: 'DRCF: accountability and redress', applies_to: both, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+  UK_AGENTIC:UKA-03:
+    title: Agent inventory and mandates
+    note: Inventory consistent with the scan (agent frameworks and MCP servers; undeclared model providers warn); every side-effect agent has an unexpired mandate.
+    default_ttl_days: 90
+    sources:
+    - {kind: manifest, ref: uk_agentic}
+    eu_ai_act: [Art. 9, Art. 13, Art. 26]
+    source: Project design from fca-action-plan-v2.md section 4.2 (pure reuse of check_inventory, cross_check, expired_mandates, expiring_mandates).
+    confidence: low
+    needs_founder_review: true
+    evidence_class: machine
+    own_wording: true
+    fail_capable: true
+    severity: high
+    gate_questions: [uk_t_role, uk_t_ibs]
+    uk_mappings:
+    - {label: good_practice, title: 'FCA good practice: a central inventory of agents', ref: FCA AI good practice s3.5 central agent inventory, applies_to: deployer, strength: strong, verified: true, legal_review: pending, display: {finding_text: never}, note: s3.5}
+    - {label: rule_anchor, title: 'Principle 3: adequate risk management systems (PRIN 2.1.1R)', ref: PRIN 2.1.1R (Principle 3), applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Systems and controls: clear lines of responsibility (SYSC 4.1.1R)', ref: SYSC 4.1.1R, applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Operational resilience: mapping important business services (SYSC 15A.4.1R)', ref: SYSC 15A.4.1R, condition: Only where SYSC 15A applies and the agent supports an important business service, applies_to: deployer, strength: contextual, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Outsourcing: supervising outsourced functions (SYSC 8.1.8R(5))', ref: SYSC 8.1.8R(5), condition: Rule for common platform firms; guidance for other firms, applies_to: deployer, strength: weak, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: fca_page, title: 'FCA: understand your systems and their autonomy', ref: 'FCA Our approach to Agentic AI: demonstrate understanding of systems and their autonomy (regulated firms)', applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}, note: regulated firms}
+    - {label: drcf, title: 'DRCF: how authority to act is given', ref: 'DRCF: authority to act', applies_to: both, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+  UK_AGENTIC:UKA-04:
+    title: Stop control
+    note: Autonomous or side-effect agents declare an allowed stop or pause mechanism, with repo evidence; a test date within 90 days is expected (warning otherwise).
+    default_ttl_days: 90
+    sources:
+    - {kind: manifest, ref: uk_agentic}
+    eu_ai_act: [Art. 14, Art. 15, Art. 26]
+    # internal: 'kill switch' is OpenComplAI's term, not the FCA's; never in exported or user-facing text.
+    source: Project design from fca-action-plan-v2.md section 4.2. The 90-day window and mechanism allow-list are heuristics.
+    confidence: low
+    needs_founder_review: true
+    evidence_class: hybrid
+    own_wording: true
+    fail_capable: true
+    severity: high
+    gate_questions: [uk_t_autonomy, uk_t_ibs]
+    uk_mappings:
+    - {label: fca_page, title: 'FCA: controls to manage risks in real time and in stress situations', ref: 'FCA Our approach to Agentic AI: controls in real time and in stress situations', applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: good_practice, title: 'FCA good practice: temporary shutdown and stopping use cases', ref: 'FCA AI good practice Case study M (temporary shutdown); s3.5 (limited, strengthened or stopped)', applies_to: deployer, strength: strong, verified: true, legal_review: pending, display: {finding_text: never}, note: Case study M; s3.5}
+    - {label: rule_anchor, title: 'Principle 3: adequate risk management systems (PRIN 2.1.1R)', ref: PRIN 2.1.1R (Principle 3), applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Operational resilience: remain within impact tolerance (SYSC 15A.2.9R)', ref: SYSC 15A.2.9R, condition: Only where SYSC 15A applies and the agent supports an important business service, applies_to: deployer, strength: contextual, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Operational resilience: scenario testing (SYSC 15A.5.3R)', ref: SYSC 15A.5.3R, condition: Only where SYSC 15A applies and the agent supports an important business service, applies_to: deployer, strength: contextual, verified: true, legal_review: pending, display: {finding_text: never}, note: links to last_tested}
+    - {label: rule_anchor, title: 'Business continuity (SYSC 4.1.6R, 4.1.7R)', ref: 'SYSC 4.1.6R, SYSC 4.1.7R', condition: Rule for common platform firms; guidance for other firms, applies_to: deployer, strength: weak, verified: true, legal_review: pending, display: {finding_text: never}, note: numbers seen in SYSC 4.1 table and SUP 10C.6B.4G}
+    - {label: fca_publication, title: 'FCA AI Update (2024): AI that supports an important business service', ref: FCA AI Update (2024) para 3.14, condition: Only where SYSC 15A applies and the agent supports an important business service, applies_to: deployer, strength: contextual, verified: true, legal_review: pending, display: {finding_text: never}, note: para 3.14}
+  UK_AGENTIC:UKA-05:
+    title: AI disclosure for consumer-facing agents
+    note: Consumer-facing agents declare an AI-interaction notice and a limits-of-advice notice backed by a repo file (or a non-empty Art. 50 transparency notice file); a route to a human is expected.
+    default_ttl_days: 90
+    sources:
+    - {kind: manifest, ref: uk_agentic}
+    eu_ai_act: [Art. 50, Art. 13]
+    source: Project design from fca-action-plan-v2.md section 4.2. FCA page statement on disclaimers checked live 27 Nov 2026. PRIN 2A.5 guidance to avoid unnecessary disclaimers noted as a counter-weight.
+    confidence: low
+    needs_founder_review: true
+    evidence_class: hybrid
+    own_wording: true
+    fail_capable: true
+    severity: high
+    gate_questions: [uk_t_consumer_facing, uk_p_advice, uk_p_information_service]
+    uk_mappings:
+    - {label: fca_page, title: 'FCA: clear, proportionate disclaimers backed by operational safeguards', ref: 'FCA Our approach to Agentic AI: clear, proportionate and consistent disclaimers plus operational safeguards', applies_to: vendor, strength: strong, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Consumer Duty: consumer understanding (PRIN 2A.5.3R)', ref: PRIN 2A.5.3R, condition: Where the Consumer Duty applies (products and services for retail customers), applies_to: deployer, strength: strong, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: guidance, title: 'Consumer Duty guidance: avoid unnecessary disclaimers (PRIN 2A.5)', ref: 'PRIN 2A.5 guidance: avoid unnecessary disclaimers', condition: Where the Consumer Duty applies (products and services for retail customers), applies_to: deployer, strength: moderate, verified: false, legal_review: pending, display: {docs_static: never, cli_report: never, dashboard: never, finding_text: never}, note: text verified; provision number UNVERIFIED}
+    - {label: rule_anchor, title: 'Consumer Duty: act in good faith (PRIN 2A.2.1R)', ref: PRIN 2A.2.1R, condition: Where the Consumer Duty applies (products and services for retail customers), applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}, note: AI Update cites 2A.2.2R (definition); open-questions C3}
+    - {label: rule_anchor, title: 'Consumer Duty: consumer support (PRIN 2A.6.2R)', ref: PRIN 2A.6.2R, condition: Where the Consumer Duty applies (products and services for retail customers), applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}, note: links to human_route}
+    - {label: rule_anchor, title: 'Principle 7: communications with clients (PRIN 2.1.1R)', ref: PRIN 2.1.1R (Principle 7), condition: Where the Consumer Duty does not apply, applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: good_practice, title: 'FCA good practice: explain what the AI can and can''t do', ref: FCA AI good practice s2.2-2.3, applies_to: deployer, strength: strong, verified: true, legal_review: pending, display: {finding_text: never}, note: s2.2-2.3}
+    - {label: drcf, title: 'DRCF: when and how an agent acts on someone''s behalf', ref: 'DRCF: when and how an agent acts on their behalf', applies_to: both, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+  UK_AGENTIC:UKA-06:
+    title: Accountable owner
+    note: Agents declare business and technical owner roles and leave a slot for the deployer's accountable senior manager. Warn only.
+    default_ttl_days: 180
+    sources:
+    - {kind: manifest, ref: uk_agentic}
+    eu_ai_act: [Art. 26, Art. 4, Art. 17]
+    source: 'Project design from fca-action-plan-v2.md section 4.2. SYSC 24.2.6R checked 27 Nov 2026: there is no FCA-prescribed responsibility for AI.'
+    confidence: low
+    needs_founder_review: true
+    evidence_class: hybrid
+    own_wording: true
+    fail_capable: false
+    severity: medium
+    gate_questions: [uk_t_smcr]
+    uk_mappings:
+    - {label: fca_page, title: 'FCA: senior managers are responsible for AI models in their area', ref: 'FCA Our approach to Agentic AI: senior managers responsible for AI models in their area', applies_to: deployer, strength: strong, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: Senior Manager Conduct Rules SC1 and SC3 (COCON 2.2), ref: 'COCON 2.2 SC1, SC3', condition: Only firms under the Senior Managers and Certification Regime, applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: Management responsibilities maps (SYSC 25), ref: SYSC 25 management responsibilities maps, condition: Only firms under the Senior Managers and Certification Regime that must keep a management responsibilities map, applies_to: deployer, strength: weak, verified: true, legal_review: pending, display: {finding_text: never}, note: scope of SYSC 25 by firm type to confirm in legal review}
+    - {label: rule_anchor, title: Overall responsibility (SYSC 26), ref: SYSC 26 overall responsibility, condition: Only firms under the Senior Managers and Certification Regime in scope of SYSC 26, applies_to: deployer, strength: weak, verified: true, legal_review: pending, display: {finding_text: never}, note: scope of SYSC 26 by firm type to confirm in legal review}
+    - {label: rule_anchor, title: 'Chief operations function, SMF24 (SUP 10C.6B.2R)', ref: SUP 10C.6B.2R (SMF24 chief operations function), condition: Only where your firm has a chief operations function (SMF24), applies_to: deployer, strength: contextual, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: guidance, title: 'SMF24: operational continuity, resilience and outsourcing (SUP 10C.6B.4G)', ref: SUP 10C.6B.4G, condition: Only where your firm has a chief operations function (SMF24), applies_to: deployer, strength: contextual, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Prescribed responsibilities (SYSC 24.2.6R): none is specific to AI', ref: SYSC 24.2.6R (no AI-specific prescribed responsibility), condition: Only firms under the Senior Managers and Certification Regime, applies_to: deployer, strength: weak, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: Statements of responsibilities (SUP 10C), ref: SUP 10C statements of responsibilities (provision number), condition: Only firms under the Senior Managers and Certification Regime, applies_to: deployer, strength: moderate, verified: false, legal_review: pending, display: {docs_static: never, cli_report: never, dashboard: never, finding_text: never}, note: provision number UNVERIFIED}
+    - {label: rule_anchor, title: 'Consumer Duty: customer outcomes as a central focus of governance (PRIN 2A.8)', ref: PRIN 2A.8, condition: Where the Consumer Duty applies (products and services for retail customers), applies_to: deployer, strength: weak, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: good_practice, title: 'FCA good practice: business and model owners', ref: 'FCA AI good practice s3.3, Case study L', applies_to: deployer, strength: strong, verified: true, legal_review: pending, display: {finding_text: never}, note: 's3.3, Case study L'}
+  UK_AGENTIC:UKA-07:
+    title: Model provider fallback
+    note: Side-effect agents declare a fallback model, preferably from a different provider. Warn only.
+    default_ttl_days: 180
+    sources:
+    - {kind: manifest, ref: uk_agentic}
+    eu_ai_act: [Art. 15, Art. 25]
+    source: Project design from fca-action-plan-v2.md section 4.2; 'single provider' rule is a heuristic.
+    confidence: low
+    needs_founder_review: true
+    evidence_class: hybrid
+    own_wording: true
+    fail_capable: false
+    severity: medium
+    gate_questions: [uk_t_outsourcing, uk_t_ibs]
+    uk_mappings:
+    - {label: good_practice, title: 'FCA good practice: reducing single-vendor dependence, fallback and exit plans', ref: 'FCA AI good practice s4.2 single-vendor dependence, fallback and exit; Case studies Q, T', applies_to: deployer, strength: strong, verified: true, legal_review: pending, display: {finding_text: never}, note: 's4.2; Case studies Q, T'}
+    - {label: rule_anchor, title: 'Outsourcing: avoid undue operational risk (SYSC 8.1.1R)', ref: SYSC 8.1.1R, applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Outsourcing: contingency plans and continuity on termination (SYSC 8.1.8R(11), (12))', ref: 'SYSC 8.1.8R(11),(12)', condition: Rule for common platform firms; guidance for other firms, applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Operational resilience: mapping important business services (SYSC 15A.4.1R)', ref: SYSC 15A.4.1R, condition: Only where SYSC 15A applies and the agent supports an important business service, applies_to: deployer, strength: contextual, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Operational resilience: scenario testing, including unavailable third-party services (SYSC 15A.5.3R)', ref: SYSC 15A.5.3R, condition: Only where SYSC 15A applies and the agent supports an important business service, applies_to: deployer, strength: contextual, verified: true, legal_review: pending, display: {finding_text: never}, note: 'was ''SYSC 15A.5 (scenario: unavailability of third party services)'' labelled guidance; relabelled per copy review R-31'}
+    - {label: fca_publication, title: 'FCA AI Update (2024): third-party AI and resilience', ref: FCA AI Update (2024) para 3.15, applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}, note: para 3.15}
+    - {label: fca_page, title: 'FCA: resilience of platforms and commercial partners', ref: 'FCA Our approach to Agentic AI: resilience of platforms and commercial partners', applies_to: both, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+  UK_AGENTIC:UKA-08:
+    title: Approval references for approval-gated tools
+    note: With a decision log supplied, each successful action of an approval-gated tool carries a non-empty approval_ref (mandate_ref never counts). Warn only in beta.
+    default_ttl_days: 90
+    sources:
+    - {kind: manifest, ref: uk_agentic}
+    eu_ai_act: [Art. 14, Art. 26, Art. 12]
+    source: 'Project design from fca-action-plan-v2.md section 4.2, tightened: mandate_ref alone is not accepted as an approval (open question OQ-05).'
+    confidence: low
+    needs_founder_review: true
+    evidence_class: machine
+    own_wording: true
+    fail_capable: false
+    severity: medium
+    gate_questions: [uk_t_actions_money, uk_t_autonomy]
+    uk_mappings:
+    - {label: good_practice, title: 'FCA good practice: record whether human review happened', ref: FCA AI good practice s3.3 smaller firms (record whether review happened), applies_to: deployer, strength: strong, verified: true, legal_review: pending, display: {finding_text: never}, note: s3.3 smaller firms}
+    - {label: good_practice, title: 'FCA good practice: avoid box-ticking oversight', ref: 'FCA AI good practice s3.4, Case study O (box-ticking)', applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}, note: 's3.4, Case study O'}
+    - {label: rule_anchor, title: Senior Manager Conduct Rule SC1 (COCON 2.2), ref: COCON 2.2 SC1, condition: Only firms under the Senior Managers and Certification Regime, applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Systems and controls: internal control (SYSC 4.1.1R)', ref: SYSC 4.1.1R, applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Consumer Duty: customer outcomes as a central focus of governance (PRIN 2A.8)', ref: PRIN 2A.8, condition: Where the Consumer Duty applies (products and services for retail customers), applies_to: deployer, strength: weak, verified: true, legal_review: pending, display: {finding_text: never}}

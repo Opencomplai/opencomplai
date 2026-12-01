@@ -7,6 +7,7 @@ is pinned too.
 
 from __future__ import annotations
 
+import json
 from datetime import date
 from pathlib import Path
 
@@ -158,11 +159,20 @@ def test_only_the_annex_b_titles_say_the_numbering_is_provisional() -> None:
 # --- flags ----------------------------------------------------------------------
 
 
-def test_every_iso_row_stays_flagged_for_founder_review() -> None:
+REVIEWED = set(
+    json.loads(
+        (
+            Path(__file__).resolve().parents[3] / "tools/packs/review_provenance.json"
+        ).read_text("utf-8")
+    )["rows"]
+)  # rows the external reviewer cleared
+
+
+def test_every_iso_row_stays_flagged_unless_the_reviewer_cleared_it() -> None:
     for rows in (_iso42(), _iso27()):
         assert rows
         for rid, row in rows.items():
-            assert row["needs_founder_review"] is True, rid
+            assert row["needs_founder_review"] is (rid not in REVIEWED), rid
 
 
 # --- behaviour: ISO/IEC 27090 evaluators ----------------------------------------
@@ -232,9 +242,35 @@ def test_a_failing_adversarial_check_makes_prompt_injection_missing() -> None:
     assert _iso27_status("6.9", report) is GapStatus.MISSING
 
 
-def test_injected_output_is_met_when_attested_whatever_the_lexical_check_says() -> None:
+def test_injected_output_without_a_repo_root_reads_unverified() -> None:
+    # 6.10 corroborates by an artifact: with no repo root no check ran.
     report = _eval_report(adversarial=PASS, lexical=FAIL)
-    assert _iso27_status("6.10", report) is GapStatus.MET
+    assert _iso27_status("6.10", report) is GapStatus.UNVERIFIED
+
+
+def test_injected_output_stays_met_when_the_lexical_check_fails(tmp_path) -> None:
+    # A matching artifact corroborates; the failing lexical check does not lower it.
+    rid = f"{ISO27}:6.10"
+    (tmp_path / "guardrails.yaml").write_text(
+        "input:\n  max_length: 4000\n  blocklist:\n    - ignore previous instructions\n",
+        encoding="utf-8",
+    )
+    manifest = SystemManifest(
+        system_id="sys",
+        intended_purpose="support chatbot",
+        framework_inputs={ISO27: FrameworkInputs(attested={rid: _ATTESTATION})},
+    )
+    report = evaluate_targets(
+        manifest,
+        [ISO27],
+        commit_ref="HEAD",
+        eval_report=_eval_report(adversarial=PASS, lexical=FAIL),
+        repo_root=tmp_path,
+        today=TODAY,
+    )[ISO27]
+    row = {r.article: r for r in report.report.articles}[rid]
+    assert row.status is GapStatus.MET
+    assert row.corroborated is True
 
 
 # --- behaviour: NIST rows that take an attestation ------------------------------
@@ -353,3 +389,12 @@ def test_manage_2_4_takes_no_attestation_of_its_own(tmp_path: Path) -> None:
             repo_root=tmp_path,
             today=TODAY,
         )
+
+
+def test_cleared_row_counts_per_pack_are_pinned():
+    # Guards the matcher output itself: the flag checks above compare the data with its own provenance.
+    counts = {
+        pack: sum(1 for rid in REVIEWED if rid.startswith(pack + ":"))
+        for pack in ("NIST_AI_RMF", "ISO_IEC_42001", "ISO_IEC_27090")
+    }
+    assert counts == {"NIST_AI_RMF": 63, "ISO_IEC_42001": 62, "ISO_IEC_27090": 27}

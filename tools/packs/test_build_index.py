@@ -17,8 +17,8 @@ def test_check_passes() -> None:
     assert build_index.main(["--check"]) == 0
 
 
-def test_fifteen_entries_in_registry_order() -> None:
-    assert len(INDEX) == 15
+def test_sixteen_entries_in_registry_order() -> None:
+    assert len(INDEX) == 16
     assert [e["key"] for e in INDEX] == [m["id"] for m in discover_packs()]
 
 

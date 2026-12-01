@@ -1,0 +1,73 @@
+{
+  "system_id": "uk-agentic-demo",
+  "intended_purpose": "customer support assistant that answers order questions and issues refunds for staff",
+  "compliance_target": "EU_AI_ACT",
+  "commit_ref": "HEAD",
+  "agent_inventory": {
+    "agents": [
+      {
+        "id": "support-agent",
+        "name": "Support agent",
+        "tools": [
+          {
+            "name": "lookup_order",
+            "kind": "function",
+            "scope": "Read an order by id",
+            "side_effects": false
+          },
+          {
+            "name": "refund_customer",
+            "kind": "function",
+            "scope": "Refund a customer order to the original payment method",
+            "side_effects": true,
+            "action_class": "payment",
+            "requires_approval": true
+          }
+        ],
+        "models": [
+          {
+            "provider": "openai",
+            "model": "gpt-4.1",
+            "fallback": {
+              "provider": "anthropic",
+              "model": "claude-sonnet-4"
+            }
+          }
+        ],
+        "mandate": {
+          "permitted_actions": [
+            "tool:lookup_order",
+            "tool:refund_customer"
+          ],
+          "prohibited_actions": [],
+          "granted_by": "Head of Customer Operations",
+          "granted_at": "2026-11-01",
+          "expires_at": "2027-11-30",
+          "review_cadence": "quarterly"
+        },
+        "guardrails": [
+          {
+            "kind": "refund_policy",
+            "evidence_ref": "docs/refund-policy.md"
+          }
+        ],
+        "logging": {
+          "decision_log_ref": "agent-log.jsonl",
+          "captures_intent": true
+        },
+        "autonomy": "supervised",
+        "consumer_facing": false,
+        "stop_control": {
+          "mechanism": "halt_state",
+          "evidence_ref": "docs/runbooks/stop-agent.md",
+          "last_tested": "2026-11-20"
+        },
+        "accountability": {
+          "business_owner_role": "Head of Customer Operations",
+          "technical_owner_role": "Platform Engineering Lead",
+          "deployer_accountable_role": "Chief Operating Officer"
+        }
+      }
+    ]
+  }
+}

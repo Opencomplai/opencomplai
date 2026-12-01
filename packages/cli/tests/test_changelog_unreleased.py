@@ -51,11 +51,18 @@ def _text() -> str:
     return CHANGELOG.read_text(encoding="utf-8").replace("\r\n", "\n")
 
 
+def _pending() -> str:
+    m = re.search(r"^## \[Unreleased\]\n(.*?)(?=^## \[)", _text(), re.S | re.M)
+    assert m, "no [Unreleased] block"
+    return m.group(1)
+
+
 def _unreleased() -> str:
     text = _text()
     m = re.search(r"^## \[Unreleased\]\n(.*?)(?=^## \[)", text, re.S | re.M)
-    # A bare "### Fixed" added after the release is not the release-notes block.
-    if m and "\n### Breaking" in "\n" + m.group(1):
+    # Later entries under [Unreleased], even a "### Breaking" one, are not the
+    # 0.9.0 release-notes block; only a block with its keyless-signing entry is.
+    if m and "sign-if-available" in m.group(1):
         return m.group(1)
     m = re.search(r"^## \[0\.9\.0\][^\n]*\n(.*?)(?=^## \[)", text, re.S | re.M)
     assert m, "no entries under [Unreleased] or [0.9.0]"
@@ -151,7 +158,7 @@ def test_unreleased_heading_kept_once():
 
 
 def test_unreleased_uses_only_known_headings_in_order():
-    heads = re.findall(r"^### (.+?)\s*$", _unreleased(), re.M)
+    heads = re.findall(r"^### (.+?)\s*$", _pending(), re.M)
     assert len(heads) == len(set(heads)), f"duplicate headings: {heads}"
     assert all(h in ORDER for h in heads), f"unknown heading in {heads}"
     assert heads == sorted(heads, key=ORDER.index), f"wrong order: {heads}"
@@ -175,6 +182,7 @@ def test_release_notes_have_no_internal_content(kind):
     pattern = re.compile(INTERNAL[kind], re.I | re.M)
     for name, text in (
         ("release block", _unreleased()),
+        ("pending block", _pending()),
         ("latest release block", _latest_release()),
         ("upgrade guide", _guide()),
     ):

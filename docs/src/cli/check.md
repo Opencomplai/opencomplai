@@ -53,7 +53,7 @@ does not clear anything.
 | `--change-context` | *(none)* | Declared reason for this deployment's change, such as `model_retrain`, `purpose_change` or `capability_extension`. A recognised value trips the Article 25 substantial-modification trap (exit `4`) and freezes deployment pending review. See [Exit codes](exit-codes.md). |
 | `--target` | manifest | Framework `--with-gaps` and `--gate` assess; repeat for several. Replaces the manifest's `compliance_targets`, else its `compliance_target`. `NIST_AI_RMF` attaches `nist_rmf_report`. Any set other than exactly `EU_AI_ACT` or exactly `NIST_AI_RMF` also attaches `framework_reports`, one report per target. |
 | `--gate` | `opencomplai.yaml` | Target framework other than the EU AI Act whose failing rows fail the check; repeat for several. Replaces `gate.frameworks` from `opencomplai.yaml`. See [Gating other frameworks](#gating-other-frameworks). |
-| `--gate-fail-on` | `missing` | `missing`, `partial` or `unverified`: which rows of a gated framework fail. `unverified` also fails a row that only an attestation can decide while it has no current attestation. Replaces `gate.fail_on` from `opencomplai.yaml`. |
+| `--gate-fail-on` | `missing` | `missing`, `partial` or `unverified`: which rows of a gated framework fail. `unverified` also fails a row that only an attestation can decide while it has no current attestation; from 0.17.0 it also fails an attested row that no corroborating check backed. Replaces `gate.fail_on` from `opencomplai.yaml`. |
 | `--attestations-file` | *(none)* | Read an attestation bundle from this file and merge it into the manifest's `framework_inputs` for this run. Offline. [`attestations pull`](attestations.md) writes one. Replaces `attestations` in `opencomplai.yaml`. See [Attestation bundles](../frameworks/more-packs.md#attestation-bundles). |
 | `--attestations-remote` | off | Fetch the attestation bundle from the endpoint configured in `OPENCOMPLAI_DASHBOARD_URL`, with `OPENCOMPLAI_API_KEY`, and merge it the same way. Without this flag, `--attestations-file` or an `attestations` section in `opencomplai.yaml`, no bundle is read and nothing is fetched. If the fetch fails the run goes on with the manifest alone and the artifact records `attestation_bundle: unavailable`. Passing it with `--attestations-file` exits `2`. |
 | `--custom-pack` | *(none)* | A custom controls pack, a JSON or YAML file of your own attestation-led controls, to assess as a further framework `CUSTOM_<key>`, next to the targets. Available from 0.16.0. A file that cannot be used exits `2`. See [Custom controls pack](../reference/custom-pack-format.md). |
@@ -348,6 +348,9 @@ fail, and neither do **Unverified** or **Met** rows, except with `fail_on: unver
 there a row that only an attestation can decide also fails while it is **Unverified**, that
 is while it has no attestation or the one recorded has expired (see
 [Attestation bundles](../frameworks/more-packs.md#failing-a-build-on-unattested-rows)).
+From 0.17.0, a row that is attested but names a corroborating check reads
+**Unverified** when no check ran (no repository root, no report), and fails the same way;
+run with the repository root so the check can run.
 NIST AI RMF rows never fail on being Unverified. From 0.16.0, a NIST AI RMF
 row fails only through a link at `medium` confidence or better: where an article linked
 at `low` confidence reads Missing or Partial, the row reads Unverified instead. Failing ids, prefixed

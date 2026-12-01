@@ -92,6 +92,8 @@ Every row takes a provider attestation. 32 of 61 requirements checked from evide
 
 Two starting documents are written into the repository on request: a system description (`docs/assurance/system-description.md`) and a control matrix (`docs/assurance/control-matrix.md`). They have `_fill in_` placeholders. Four record templates help with governance, security operation, availability and privacy evidence. They are drafts, not legal advice.
 
+From 0.17.0 it also writes a risk register (`docs/risk-register.md`). An unfilled one does not count as evidence.
+
 ## Timeline
 
 This pack has no timeline: a standard without legal application dates.

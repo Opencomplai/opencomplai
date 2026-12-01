@@ -1,0 +1,8 @@
+# Gate example for UK_AGENTIC (beta).
+# A fail-capable UKA row that is Missing (UKA-02..05) fails `opencomplai check`
+# with exit 1. Warn-only rows (UKA-01, UKA-06..08) never fail the gate.
+# Gating adds the UK_AGENTIC target; with no agents in scope the gate passes.
+# Copy this file to the repository root as opencomplai.yaml.
+gate:
+  frameworks: [UK_AGENTIC]
+  fail_on: missing

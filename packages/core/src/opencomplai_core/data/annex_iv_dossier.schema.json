@@ -1,5 +1,52 @@
 {
   "$defs": {
+    "AgentAccountability": {
+      "additionalProperties": false,
+      "description": "Role titles (never personal names) that own the agent (UKA-06).",
+      "properties": {
+        "business_owner_role": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Business Owner Role"
+        },
+        "deployer_accountable_role": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Deployer Accountable Role"
+        },
+        "technical_owner_role": {
+          "anyOf": [
+            {
+              "maxLength": 120,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Technical Owner Role"
+        }
+      },
+      "title": "AgentAccountability",
+      "type": "object"
+    },
     "AgentDelegation": {
       "additionalProperties": false,
       "properties": {
@@ -26,6 +73,62 @@
         }
       },
       "title": "AgentDelegation",
+      "type": "object"
+    },
+    "AgentDisclosures": {
+      "additionalProperties": false,
+      "description": "AI-interaction disclosures of a consumer-facing agent (UKA-05).",
+      "properties": {
+        "ai_interaction": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ai Interaction"
+        },
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "human_route": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Human Route"
+        },
+        "limits_of_advice": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Limits Of Advice"
+        }
+      },
+      "title": "AgentDisclosures",
       "type": "object"
     },
     "AgentGuardrail": {
@@ -205,9 +308,54 @@
       "title": "AgentMandate",
       "type": "object"
     },
+    "AgentModelFallback": {
+      "additionalProperties": false,
+      "description": "The model an agent falls back to (UKA-07); same shape as AgentModelRef.",
+      "properties": {
+        "model": {
+          "minLength": 1,
+          "title": "Model",
+          "type": "string"
+        },
+        "provider": {
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "via": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Via"
+        }
+      },
+      "required": [
+        "provider",
+        "model"
+      ],
+      "title": "AgentModelFallback",
+      "type": "object"
+    },
     "AgentModelRef": {
       "additionalProperties": false,
       "properties": {
+        "fallback": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AgentModelFallback"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "model": {
           "minLength": 1,
           "title": "Model",
@@ -241,10 +389,61 @@
     "AgentSpec": {
       "additionalProperties": false,
       "properties": {
+        "accountability": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AgentAccountability"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "autonomy": {
+          "anyOf": [
+            {
+              "enum": [
+                "assistive",
+                "supervised",
+                "autonomous"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Autonomy"
+        },
+        "consumer_facing": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Consumer Facing"
+        },
         "delegation": {
           "anyOf": [
             {
               "$ref": "#/$defs/AgentDelegation"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "disclosures": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AgentDisclosures"
             },
             {
               "type": "null"
@@ -311,6 +510,17 @@
           "default": null,
           "title": "Parent Id"
         },
+        "stop_control": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AgentStopControl"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "tools": {
           "items": {
             "$ref": "#/$defs/AgentTool"
@@ -326,9 +536,71 @@
       "title": "AgentSpec",
       "type": "object"
     },
+    "AgentStopControl": {
+      "additionalProperties": false,
+      "description": "How the agent is paused or stopped (UKA-04). ``mechanism`` stays a free\nstring so an unknown value is a UKA-04 finding, not a load error (D-25).",
+      "properties": {
+        "evidence_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Ref"
+        },
+        "last_tested": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Last Tested"
+        },
+        "mechanism": {
+          "minLength": 1,
+          "title": "Mechanism",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mechanism"
+      ],
+      "title": "AgentStopControl",
+      "type": "object"
+    },
     "AgentTool": {
       "additionalProperties": false,
       "properties": {
+        "action_class": {
+          "anyOf": [
+            {
+              "enum": [
+                "payment",
+                "credit",
+                "investment",
+                "transfer",
+                "promotion",
+                "advice",
+                "information",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Class"
+        },
         "kind": {
           "enum": [
             "mcp",
@@ -1333,7 +1605,7 @@
     "section4",
     "section5"
   ],
-  "schema_version": "1",
+  "schema_version": "1.1",
   "title": "AnnexIVDossier",
   "type": "object"
 }

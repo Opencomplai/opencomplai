@@ -9,6 +9,14 @@ the inventory does not declare is a gap); it never produces MET either.
 
 Row text carries counts and a fixed vocabulary only: declared agent ids, tool
 names and model names never reach a gap row (they reach the dashboard).
+
+One exception, for the UK_AGENTIC pack only (`uk_agentic.py`, engineering review
+D-36): a UK_AGENTIC row may carry `agent_findings[].agent_id`, and only when the
+id is a slug (1 to 128 characters of ``[A-Za-z0-9._:-]``, starting with a letter
+or digit); any other id is left out of the row. Tool, model and provider names,
+owner roles and evidence refs never reach a UK_AGENTIC row or the ingest payload,
+and its row text is fixed rationale plus counts, with closed-enum
+`warning_codes`/`fail_codes`. The rows built here are unchanged.
 """
 
 from __future__ import annotations

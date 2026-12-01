@@ -13,11 +13,21 @@ const METRICS_PORT = Number(process.env.PROMETHEUS_METRICS_PORT) || 9464;
 
 let started = false;
 
+// NodeSDK 0.301 runs every default resource detector, which adds host_name, os_*, process_command and
+// process_command_args to target_info on the metrics port. Process arguments can carry secrets, so the
+// default is the env detector only. An explicit OTEL_NODE_RESOURCE_DETECTORS value is kept as is.
+export function applyDefaultResourceDetectors(): void {
+  if (process.env.OTEL_NODE_RESOURCE_DETECTORS === undefined) {
+    process.env.OTEL_NODE_RESOURCE_DETECTORS = 'env';
+  }
+}
+
 export function configureTelemetry(): void {
   if (started) {
     return;
   }
   started = true;
+  applyDefaultResourceDetectors();
 
   type SdkInstance = { start(): void; shutdown(): Promise<void> };
   type NodeSDKCtor = new (opts: {

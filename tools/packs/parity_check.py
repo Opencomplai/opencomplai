@@ -57,7 +57,7 @@ REPORT_GOLDENS = (
 )
 FIXTURE_ENTRIES = ("manifest.json", "empty", "scaffolded", "evidenced")
 PLACEHOLDER_REASON = "not yet assessed"
-MAX_SCAFFOLDS = 4
+MAX_SCAFFOLDS = 8
 _MONTHS = (
     "January|February|March|April|May|June|July|August|September|October|"
     "November|December"
@@ -392,7 +392,7 @@ def check_p10(ctx: Ctx) -> Result:
 
 
 def check_p11(ctx: Ctx) -> Result:
-    """Scaffolds: one to four documents that resolve, carry the marker, name a probe."""
+    """Scaffolds: one to eight documents that resolve, carry the marker, name a probe."""
     path = ctx.pack_path / "scaffolds" / "scaffolds.json"
     if not path.is_file():
         return FAIL, "no scaffolds/scaffolds.json"
@@ -535,6 +535,9 @@ def write_status(key: str, report: dict[str, Any]) -> str | None:
         return None
     path = pack_registry.pack_dir(key) / pack_registry.PACK_FILE
     meta = _read(path)
+    if meta.get("status") == "beta":
+        # A beta pack keeps its status until it is promoted by hand.
+        return None
     if _clean(report):
         new = "evaluated"
     elif meta.get("status") == "evaluated":

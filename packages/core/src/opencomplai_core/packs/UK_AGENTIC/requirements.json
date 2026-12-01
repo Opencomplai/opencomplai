@@ -1,0 +1,517 @@
+{
+  "UK_AGENTIC:UKA-01": {
+    "title": "Approval gate or value limit for money and credit actions",
+    "note": "Every tool that can move money, extend credit, trade or transfer value declares a human approval gate or a value or frequency limit. Declared, not verified. Warn only in beta (provisional).",
+    "default_ttl_days": 90,
+    "sources": [
+      {
+        "kind": "manifest",
+        "ref": "uk_agentic"
+      }
+    ],
+    "eu_ai_act": ["Art. 9", "Art. 14"],
+    "source": "Project design from fca-action-plan-v2.md section 4.2. Rule refs checked on handbook.fca.org.uk on 27 Nov 2026. Keyword rules (v0.2 tightened per QA fp-review) and limit parser are heuristics.",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "evidence_class": "hybrid",
+    "own_wording": true,
+    "fail_capable": false,
+    "severity": "high",
+    "gate_questions": ["uk_t_actions_money", "uk_p_payment_initiation"],
+    "uk_mappings": [
+      {
+        "label": "rule_anchor",
+        "title": "Principle 2: skill, care and diligence (PRIN 2.1.1R)",
+        "ref": "PRIN 2.1.1R (Principle 2)"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Principle 3: adequate risk management systems (PRIN 2.1.1R)",
+        "ref": "PRIN 2.1.1R (Principle 3)"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Consumer Duty: avoid causing foreseeable harm (PRIN 2A.2.8R)",
+        "ref": "PRIN 2A.2.8R",
+        "condition": "Where the Consumer Duty applies (products and services for retail customers)"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Consumer Duty: appropriate friction in customer journeys (PRIN 2A.6.2R(3))",
+        "ref": "PRIN 2A.6.2R(3)",
+        "condition": "Where the Consumer Duty applies (products and services for retail customers)"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Systems and controls: risk management and internal control (SYSC 4.1.1R)",
+        "ref": "SYSC 4.1.1R"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Risk control (SYSC 7.1)",
+        "ref": "SYSC 7.1",
+        "condition": "Rule for common platform firms; guidance for other firms"
+      },
+      {
+        "label": "legislation",
+        "title": "Payment Services Regulations 2017: consent (reg. 67) and strong customer authentication (reg. 100)",
+        "ref": "Payment Services Regulations 2017 reg. 67 and reg. 100",
+        "condition": "Payment or transfer tools of a payment service provider only"
+      },
+      {
+        "label": "fca_page",
+        "title": "FCA: Our approach to agentic AI (24 Nov 2026)",
+        "ref": "FCA Our approach to Agentic AI (24 Nov 2026)"
+      },
+      {
+        "label": "drcf",
+        "title": "DRCF: how authority to act is given",
+        "ref": "DRCF joint statement (30 Oct 2026): authority to act"
+      },
+      {
+        "label": "good_practice",
+        "title": "FCA good practice: thresholds for human intervention and escalation",
+        "ref": "FCA AI good practice (Oct 2026) s3.4-3.5 thresholds"
+      }
+    ]
+  },
+  "UK_AGENTIC:UKA-02": {
+    "title": "Agent action logging",
+    "note": "Every side-effect agent references a decision log in the repo; with a log supplied (--agent-log or default agent-log.jsonl), the hash chain verifies and no recomputed out-of-mandate entries exist. Signatures: opencomplai verify.",
+    "default_ttl_days": 90,
+    "sources": [
+      {
+        "kind": "manifest",
+        "ref": "uk_agentic"
+      }
+    ],
+    "eu_ai_act": ["Art. 12", "Art. 26"],
+    "source": "Project design from fca-action-plan-v2.md section 4.2; rule refs checked 27 Nov 2026.",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "evidence_class": "hybrid",
+    "own_wording": true,
+    "fail_capable": true,
+    "severity": "high",
+    "gate_questions": ["uk_t_actions_any", "uk_t_complaints"],
+    "uk_mappings": [
+      {
+        "label": "rule_anchor",
+        "title": "Record-keeping (SYSC 9.1)",
+        "ref": "SYSC 9.1"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Records that let key stages be reconstituted and can't be altered (SYSC 9.1.2-AR)",
+        "ref": "SYSC 9.1.2-AR",
+        "condition": "MiFID business only"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Complaints handling procedures (DISP 1.3.1R)",
+        "ref": "DISP 1.3.1R"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Root-cause analysis of complaints (DISP 1.3.3R)",
+        "ref": "DISP 1.3.3R"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Consumer Duty: monitoring consumer outcomes (PRIN 2A.9)",
+        "ref": "PRIN 2A.9",
+        "condition": "Where the Consumer Duty applies (products and services for retail customers)"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Consumer Duty: put right foreseeable harm (PRIN 2A.2.5R)",
+        "ref": "PRIN 2A.2.5R",
+        "condition": "Where the Consumer Duty applies (products and services for retail customers)"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Systems and controls: risk management and internal control (SYSC 4.1.1R)",
+        "ref": "SYSC 4.1.1R"
+      },
+      {
+        "label": "fca_publication",
+        "title": "FCA AI Update (2024): complaints about AI decisions",
+        "ref": "FCA AI Update (2024) para 3.46"
+      },
+      {
+        "label": "good_practice",
+        "title": "FCA good practice: logging and audit trails of AI interactions",
+        "ref": "FCA AI good practice s2.2, s3.2 logging and auditable records"
+      },
+      {
+        "label": "drcf",
+        "title": "DRCF: accountability and redress",
+        "ref": "DRCF: accountability and redress"
+      }
+    ]
+  },
+  "UK_AGENTIC:UKA-03": {
+    "title": "Agent inventory and mandates",
+    "note": "Inventory consistent with the scan (agent frameworks and MCP servers; undeclared model providers warn); every side-effect agent has an unexpired mandate.",
+    "default_ttl_days": 90,
+    "sources": [
+      {
+        "kind": "manifest",
+        "ref": "uk_agentic"
+      }
+    ],
+    "eu_ai_act": ["Art. 9", "Art. 13", "Art. 26"],
+    "source": "Project design from fca-action-plan-v2.md section 4.2 (pure reuse of check_inventory, cross_check, expired_mandates, expiring_mandates).",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "evidence_class": "machine",
+    "own_wording": true,
+    "fail_capable": true,
+    "severity": "high",
+    "gate_questions": ["uk_t_role", "uk_t_ibs"],
+    "uk_mappings": [
+      {
+        "label": "good_practice",
+        "title": "FCA good practice: a central inventory of agents",
+        "ref": "FCA AI good practice s3.5 central agent inventory"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Principle 3: adequate risk management systems (PRIN 2.1.1R)",
+        "ref": "PRIN 2.1.1R (Principle 3)"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Systems and controls: clear lines of responsibility (SYSC 4.1.1R)",
+        "ref": "SYSC 4.1.1R"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Operational resilience: mapping important business services (SYSC 15A.4.1R)",
+        "ref": "SYSC 15A.4.1R",
+        "condition": "Only where SYSC 15A applies and the agent supports an important business service"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Outsourcing: supervising outsourced functions (SYSC 8.1.8R(5))",
+        "ref": "SYSC 8.1.8R(5)",
+        "condition": "Rule for common platform firms; guidance for other firms"
+      },
+      {
+        "label": "fca_page",
+        "title": "FCA: understand your systems and their autonomy",
+        "ref": "FCA Our approach to Agentic AI: demonstrate understanding of systems and their autonomy (regulated firms)"
+      },
+      {
+        "label": "drcf",
+        "title": "DRCF: how authority to act is given",
+        "ref": "DRCF: authority to act"
+      }
+    ]
+  },
+  "UK_AGENTIC:UKA-04": {
+    "title": "Stop control",
+    "note": "Autonomous or side-effect agents declare an allowed stop or pause mechanism, with repo evidence; a test date within 90 days is expected (warning otherwise).",
+    "default_ttl_days": 90,
+    "sources": [
+      {
+        "kind": "manifest",
+        "ref": "uk_agentic"
+      }
+    ],
+    "eu_ai_act": ["Art. 14", "Art. 15", "Art. 26"],
+    "source": "Project design from fca-action-plan-v2.md section 4.2. The 90-day window and mechanism allow-list are heuristics.",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "evidence_class": "hybrid",
+    "own_wording": true,
+    "fail_capable": true,
+    "severity": "high",
+    "gate_questions": ["uk_t_autonomy", "uk_t_ibs"],
+    "uk_mappings": [
+      {
+        "label": "fca_page",
+        "title": "FCA: controls to manage risks in real time and in stress situations",
+        "ref": "FCA Our approach to Agentic AI: controls in real time and in stress situations"
+      },
+      {
+        "label": "good_practice",
+        "title": "FCA good practice: temporary shutdown and stopping use cases",
+        "ref": "FCA AI good practice Case study M (temporary shutdown); s3.5 (limited, strengthened or stopped)"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Principle 3: adequate risk management systems (PRIN 2.1.1R)",
+        "ref": "PRIN 2.1.1R (Principle 3)"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Operational resilience: remain within impact tolerance (SYSC 15A.2.9R)",
+        "ref": "SYSC 15A.2.9R",
+        "condition": "Only where SYSC 15A applies and the agent supports an important business service"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Operational resilience: scenario testing (SYSC 15A.5.3R)",
+        "ref": "SYSC 15A.5.3R",
+        "condition": "Only where SYSC 15A applies and the agent supports an important business service"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Business continuity (SYSC 4.1.6R, 4.1.7R)",
+        "ref": "SYSC 4.1.6R, SYSC 4.1.7R",
+        "condition": "Rule for common platform firms; guidance for other firms"
+      },
+      {
+        "label": "fca_publication",
+        "title": "FCA AI Update (2024): AI that supports an important business service",
+        "ref": "FCA AI Update (2024) para 3.14",
+        "condition": "Only where SYSC 15A applies and the agent supports an important business service"
+      }
+    ]
+  },
+  "UK_AGENTIC:UKA-05": {
+    "title": "AI disclosure for consumer-facing agents",
+    "note": "Consumer-facing agents declare an AI-interaction notice and a limits-of-advice notice backed by a repo file (or a non-empty Art. 50 transparency notice file); a route to a human is expected.",
+    "default_ttl_days": 90,
+    "sources": [
+      {
+        "kind": "manifest",
+        "ref": "uk_agentic"
+      }
+    ],
+    "eu_ai_act": ["Art. 50", "Art. 13"],
+    "source": "Project design from fca-action-plan-v2.md section 4.2. FCA page statement on disclaimers checked live 27 Nov 2026. PRIN 2A.5 guidance to avoid unnecessary disclaimers noted as a counter-weight.",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "evidence_class": "hybrid",
+    "own_wording": true,
+    "fail_capable": true,
+    "severity": "high",
+    "gate_questions": ["uk_t_consumer_facing", "uk_p_advice", "uk_p_information_service"],
+    "uk_mappings": [
+      {
+        "label": "fca_page",
+        "title": "FCA: clear, proportionate disclaimers backed by operational safeguards",
+        "ref": "FCA Our approach to Agentic AI: clear, proportionate and consistent disclaimers plus operational safeguards"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Consumer Duty: consumer understanding (PRIN 2A.5.3R)",
+        "ref": "PRIN 2A.5.3R",
+        "condition": "Where the Consumer Duty applies (products and services for retail customers)"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Consumer Duty: act in good faith (PRIN 2A.2.1R)",
+        "ref": "PRIN 2A.2.1R",
+        "condition": "Where the Consumer Duty applies (products and services for retail customers)"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Consumer Duty: consumer support (PRIN 2A.6.2R)",
+        "ref": "PRIN 2A.6.2R",
+        "condition": "Where the Consumer Duty applies (products and services for retail customers)"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Principle 7: communications with clients (PRIN 2.1.1R)",
+        "ref": "PRIN 2.1.1R (Principle 7)",
+        "condition": "Where the Consumer Duty does not apply"
+      },
+      {
+        "label": "good_practice",
+        "title": "FCA good practice: explain what the AI can and can't do",
+        "ref": "FCA AI good practice s2.2-2.3"
+      },
+      {
+        "label": "drcf",
+        "title": "DRCF: when and how an agent acts on someone's behalf",
+        "ref": "DRCF: when and how an agent acts on their behalf"
+      }
+    ]
+  },
+  "UK_AGENTIC:UKA-06": {
+    "title": "Accountable owner",
+    "note": "Agents declare business and technical owner roles and leave a slot for the deployer's accountable senior manager. Warn only.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "manifest",
+        "ref": "uk_agentic"
+      }
+    ],
+    "eu_ai_act": ["Art. 26", "Art. 4", "Art. 17"],
+    "source": "Project design from fca-action-plan-v2.md section 4.2. SYSC 24.2.6R checked 27 Nov 2026: there is no FCA-prescribed responsibility for AI.",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "evidence_class": "hybrid",
+    "own_wording": true,
+    "fail_capable": false,
+    "severity": "medium",
+    "gate_questions": ["uk_t_smcr"],
+    "uk_mappings": [
+      {
+        "label": "fca_page",
+        "title": "FCA: senior managers are responsible for AI models in their area",
+        "ref": "FCA Our approach to Agentic AI: senior managers responsible for AI models in their area"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Senior Manager Conduct Rules SC1 and SC3 (COCON 2.2)",
+        "ref": "COCON 2.2 SC1, SC3",
+        "condition": "Only firms under the Senior Managers and Certification Regime"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Management responsibilities maps (SYSC 25)",
+        "ref": "SYSC 25 management responsibilities maps",
+        "condition": "Only firms under the Senior Managers and Certification Regime that must keep a management responsibilities map"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Overall responsibility (SYSC 26)",
+        "ref": "SYSC 26 overall responsibility",
+        "condition": "Only firms under the Senior Managers and Certification Regime in scope of SYSC 26"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Chief operations function, SMF24 (SUP 10C.6B.2R)",
+        "ref": "SUP 10C.6B.2R (SMF24 chief operations function)",
+        "condition": "Only where your firm has a chief operations function (SMF24)"
+      },
+      {
+        "label": "guidance",
+        "title": "SMF24: operational continuity, resilience and outsourcing (SUP 10C.6B.4G)",
+        "ref": "SUP 10C.6B.4G",
+        "condition": "Only where your firm has a chief operations function (SMF24)"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Prescribed responsibilities (SYSC 24.2.6R): none is specific to AI",
+        "ref": "SYSC 24.2.6R (no AI-specific prescribed responsibility)",
+        "condition": "Only firms under the Senior Managers and Certification Regime"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Consumer Duty: customer outcomes as a central focus of governance (PRIN 2A.8)",
+        "ref": "PRIN 2A.8",
+        "condition": "Where the Consumer Duty applies (products and services for retail customers)"
+      },
+      {
+        "label": "good_practice",
+        "title": "FCA good practice: business and model owners",
+        "ref": "FCA AI good practice s3.3, Case study L"
+      }
+    ]
+  },
+  "UK_AGENTIC:UKA-07": {
+    "title": "Model provider fallback",
+    "note": "Side-effect agents declare a fallback model, preferably from a different provider. Warn only.",
+    "default_ttl_days": 180,
+    "sources": [
+      {
+        "kind": "manifest",
+        "ref": "uk_agentic"
+      }
+    ],
+    "eu_ai_act": ["Art. 15", "Art. 25"],
+    "source": "Project design from fca-action-plan-v2.md section 4.2; 'single provider' rule is a heuristic.",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "evidence_class": "hybrid",
+    "own_wording": true,
+    "fail_capable": false,
+    "severity": "medium",
+    "gate_questions": ["uk_t_outsourcing", "uk_t_ibs"],
+    "uk_mappings": [
+      {
+        "label": "good_practice",
+        "title": "FCA good practice: reducing single-vendor dependence, fallback and exit plans",
+        "ref": "FCA AI good practice s4.2 single-vendor dependence, fallback and exit; Case studies Q, T"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Outsourcing: avoid undue operational risk (SYSC 8.1.1R)",
+        "ref": "SYSC 8.1.1R"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Outsourcing: contingency plans and continuity on termination (SYSC 8.1.8R(11), (12))",
+        "ref": "SYSC 8.1.8R(11),(12)",
+        "condition": "Rule for common platform firms; guidance for other firms"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Operational resilience: mapping important business services (SYSC 15A.4.1R)",
+        "ref": "SYSC 15A.4.1R",
+        "condition": "Only where SYSC 15A applies and the agent supports an important business service"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Operational resilience: scenario testing, including unavailable third-party services (SYSC 15A.5.3R)",
+        "ref": "SYSC 15A.5.3R",
+        "condition": "Only where SYSC 15A applies and the agent supports an important business service"
+      },
+      {
+        "label": "fca_publication",
+        "title": "FCA AI Update (2024): third-party AI and resilience",
+        "ref": "FCA AI Update (2024) para 3.15"
+      },
+      {
+        "label": "fca_page",
+        "title": "FCA: resilience of platforms and commercial partners",
+        "ref": "FCA Our approach to Agentic AI: resilience of platforms and commercial partners"
+      }
+    ]
+  },
+  "UK_AGENTIC:UKA-08": {
+    "title": "Approval references for approval-gated tools",
+    "note": "With a decision log supplied, each successful action of an approval-gated tool carries a non-empty approval_ref (mandate_ref never counts). Warn only in beta.",
+    "default_ttl_days": 90,
+    "sources": [
+      {
+        "kind": "manifest",
+        "ref": "uk_agentic"
+      }
+    ],
+    "eu_ai_act": ["Art. 14", "Art. 26", "Art. 12"],
+    "source": "Project design from fca-action-plan-v2.md section 4.2, tightened: mandate_ref alone is not accepted as an approval (open question OQ-05).",
+    "confidence": "low",
+    "needs_founder_review": true,
+    "evidence_class": "machine",
+    "own_wording": true,
+    "fail_capable": false,
+    "severity": "medium",
+    "gate_questions": ["uk_t_actions_money", "uk_t_autonomy"],
+    "uk_mappings": [
+      {
+        "label": "good_practice",
+        "title": "FCA good practice: record whether human review happened",
+        "ref": "FCA AI good practice s3.3 smaller firms (record whether review happened)"
+      },
+      {
+        "label": "good_practice",
+        "title": "FCA good practice: avoid box-ticking oversight",
+        "ref": "FCA AI good practice s3.4, Case study O (box-ticking)"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Senior Manager Conduct Rule SC1 (COCON 2.2)",
+        "ref": "COCON 2.2 SC1",
+        "condition": "Only firms under the Senior Managers and Certification Regime"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Systems and controls: internal control (SYSC 4.1.1R)",
+        "ref": "SYSC 4.1.1R"
+      },
+      {
+        "label": "rule_anchor",
+        "title": "Consumer Duty: customer outcomes as a central focus of governance (PRIN 2A.8)",
+        "ref": "PRIN 2A.8",
+        "condition": "Where the Consumer Duty applies (products and services for retail customers)"
+      }
+    ]
+  }
+}

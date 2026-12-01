@@ -1,0 +1,22 @@
+{
+  "id": "UK_AGENTIC",
+  "order": 16,
+  "kind": "native",
+  "name": "UK agentic AI controls (FCA-aligned)",
+  "caveat": "not an audit, certification or legal assessment",
+  "status": "beta",
+  "short_name": "UK agentic",
+  "disclaimer_ref": "DISCLAIMER_V2",
+  "docs_page": "frameworks/uk-agentic.md",
+  "requirements": "requirements.json",
+  "legacy_file": "uk_agentic.json",
+  "data_files": [],
+  "copyright": "restricted",
+  "row_count": 8,
+  "target_machine_share": 2,
+  "timeline": "none",
+  "timeline_reason": "OpenComplAI's own controls, aligned with FCA statements; no legal application dates",
+  "catalogue": true,
+  "attestable": false,
+  "gate_adds_target": true
+}

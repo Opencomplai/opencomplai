@@ -1,0 +1,241 @@
+{
+ "_meta": {
+  "source": "Codes and order: opencomplai_core/uk_agentic.py FAIL_CODES (feat/uk-agentic-pack 8917bc2f, 0.17.0; 19 codes) = gap_report/scan_status `fail_codes` enum. Meanings: where each code fires in uk_agentic.py, compliance/uka-check-specs.md F-conditions and finding/remediation wording (27 Nov 14:32), team/engineering-spec-review.md D-37 list.",
+  "status": "Reviewed by the compliance expert (SME) 27 Nov 2026 (compliance/fail-codes-review.md); pending legal review. Codes, order and check numbers confirmed by the Python engineer against the code (27 Nov 16:02).",
+  "detail_format": "Plain text; `backticks` mark inline code. No tool, agent, model, provider, role, path or date values are interpolated (D-36, §0.0).",
+  "unknown_code": "Render \"Needs review ({code})\"; the row status is still Missing (status comes from `status`, not from the code).",
+  "where_shown": "Row-level `fail_codes` on a Missing fail-capable row (UKA-02..05): drawer, drill-in, Pipelines failed-control list. Agent findings carry only status + warning_codes, so per-agent cells show no fail-code copy.",
+  "copy_rules": "Neutral and factual: never \"FCA requires\", \"compliant\" or \"FCA-ready\", and no slang for stop controls (R-14).",
+  "warn_only_note": "no_gate_no_limit and unclassified_money_tool are in both enums. In the beta they only arrive as warning codes (UKA-01 warn-only, H9). Per spec, unclassified_money_tool stays a warning even after promotion."
+ },
+ "beta_0_17_0": [
+  {
+   "code": "no_gate_no_limit",
+   "order": 1,
+   "label": "Money tool with no approval gate and no limit",
+   "detail": "A tool classified as a money or credit tool (payment, credit, investment or transfer) has no approval gate and no value or frequency limit declared. Add an approval step (`requires_approval: true`) or a value or frequency limit.",
+   "checks": [
+    "UKA-01"
+   ],
+   "beta": true,
+   "notes": "UKA-01 F1. Fires only when `action_class` is set. `side_effects: false` doesn't exempt a tool with a money `action_class`. Warn-only in the beta (H9): the engine caps UKA-01 at Partial and sends this code in `warning_codes`, never in `fail_codes`, so the beta UI shows the warning-codes.json copy. This entry is for after promotion (fail-capable UKA-01).",
+   "legal_review": "pending"
+  },
+  {
+   "code": "unclassified_money_tool",
+   "order": 2,
+   "label": "Classify this tool: matched by keyword",
+   "detail": "A tool name matched our money keywords and has no `action_class`. Set `action_class`, or `side_effects: false` if it can't move value. This match is a heuristic.",
+   "checks": [
+    "UKA-01"
+   ],
+   "beta": true,
+   "notes": "UKA-01 F2. In the enum for completeness. Per spec UKA-01 F2 it stays a warning after promotion, so this copy is used from `warning_codes`. Always with the Heuristic · low confidence tag. Never sent with `heuristic_match`.",
+   "legal_review": "pending"
+  },
+  {
+   "code": "no_decision_log",
+   "order": 3,
+   "label": "No decision log declared",
+   "detail": "This agent can take actions, but no decision log is declared (`logging.decision_log_ref`). Point it to the log file, or its schema, in this repository.",
+   "checks": [
+    "UKA-02"
+   ],
+   "beta": true,
+   "notes": "UKA-02 F1 (`logging` absent, or `decision_log_ref` absent or blank). Read-only agents (`side_effects: false` on every tool) are out of scope.",
+   "legal_review": "pending"
+  },
+  {
+   "code": "log_ref_missing",
+   "order": 4,
+   "label": "Decision log not found in the repository",
+   "detail": "The declared decision log path doesn't point to a file in this repository. Correct the path, or commit the log schema or a fixture and point to that.",
+   "checks": [
+    "UKA-02"
+   ],
+   "beta": true,
+   "notes": "UKA-02 F2 (`_decision_log_problem` = missing). Never echo the path on the dashboard (no `evidence_ref`, §0.0).",
+   "legal_review": "pending"
+  },
+  {
+   "code": "log_anchor_missing",
+   "order": 5,
+   "label": "Decision log section not found",
+   "detail": "The decision log file exists, but the section named after `#` in its path wasn't found in it. Correct the anchor or add the section.",
+   "checks": [
+    "UKA-02"
+   ],
+   "beta": true,
+   "notes": "UKA-02 F2 (`_decision_log_problem` = anchor).",
+   "legal_review": "pending"
+  },
+  {
+   "code": "log_chain_broken",
+   "order": 6,
+   "label": "Decision log chain broken",
+   "detail": "The supplied decision log failed its hash-chain check, so we can't confirm it is complete and unchanged. The CLI report gives the reason. Check how the log is written and stored, then supply an intact log with `--agent-log`.",
+   "checks": [
+    "UKA-02"
+   ],
+   "beta": true,
+   "notes": "UKA-02 F3. Needs a log: `--agent-log <path>`, or `./agent-log.jsonl`, which `check` reads automatically when it exists. A `--agent-log` path that doesn't exist counts as no log (no code). When present on UKA-02, the UKA-08 row is omitted and its Not evaluated reason reads \"decision log chain broken; see UKA-02\" (lower case; SPEC §0.1, v3.7.1). Signatures are checked by `opencomplai verify`, not by `check`.",
+   "legal_review": "pending"
+  },
+  {
+   "code": "out_of_mandate",
+   "order": 7,
+   "label": "Logged actions outside the declared mandate",
+   "detail": "Some logged actions don't fit this agent's declared mandate: for example a prohibited or undeclared tool, a tool not in the permitted actions, an action after the mandate expired, an unreadable timestamp, or an entry the log marks as outside the mandate. Review them before release. Then correct the agent, or, if the mandate is out of date, update and re-approve it.",
+   "checks": [
+    "UKA-02"
+   ],
+   "beta": true,
+   "notes": "UKA-02 F4 (needs a log). The engine recomputes the result: a false or missing `outside_mandate` flag isn't trusted, but `outside_mandate: true` does trigger the code. Applies only to agents with side-effect tools; read-only agents are never flagged. Counts only on the dashboard; the entries are in the CLI report. May fire on test logs with deliberate negative cases.",
+   "legal_review": "pending"
+  },
+  {
+   "code": "unknown_agent_in_log",
+   "order": 8,
+   "label": "Log has entries from an undeclared or unnamed agent",
+   "detail": "The decision log has entries for an agent that isn't declared in the inventory, or has entries with no agent id. Declare that agent, or check which process writes to this log.",
+   "checks": [
+    "UKA-02"
+   ],
+   "beta": true,
+   "notes": "UKA-02 F4, row level (`row_fails`, not per agent). Needs a log whose chain verifies, so it can't fire when the chain is broken (`log_chain_broken`) or when UKA-02 is N/A. Never echo the agent id from the log.",
+   "legal_review": "pending"
+  },
+  {
+   "code": "inventory_error",
+   "order": 9,
+   "label": "Agent inventory has errors",
+   "detail": "The agent inventory has structural errors, such as a parent or delegate that isn't declared, a parent loop, a delegation deeper than its declared limit, or a mandate action that names a tool the agent doesn't declare. Fix the inventory.",
+   "checks": [
+    "UKA-03"
+   ],
+   "beta": true,
+   "notes": "UKA-03 F1 (`check_inventory()` returned errors). Row level. Duplicate agent ids or tool names never produce this code: the manifest fails to load instead (exit 2). The per-error list is in `opencomplai agents report --profile uk`; `check` shows only the code.",
+   "legal_review": "pending"
+  },
+  {
+   "code": "undeclared_framework",
+   "order": 10,
+   "label": "Agent framework or MCP server not declared",
+   "detail": "The scan found an agent framework or MCP server in this repository that isn't declared in the agent inventory. Declare the agent with its tools and a mandate, or declare the MCP server as a tool with `kind: mcp`.",
+   "checks": [
+    "UKA-03"
+   ],
+   "beta": true,
+   "notes": "UKA-03 F2, row level; not a per-agent comparison. Fires only with `--scan`, in three cases: no inventory and a framework or MCP server found in shipped code; a framework found but no agents declared; or an MCP server found but no tool has `kind: mcp`. Findings only under `examples/`, `example/`, `samples/`, `sample/`, `demo/` or `demos/` are the warning `undeclared_in_sample_path` instead; findings only under `tests/` or `test/` are dropped. Never echo the framework name on the dashboard.",
+   "legal_review": "pending"
+  },
+  {
+   "code": "mandate_expired",
+   "order": 11,
+   "label": "Mandate expired",
+   "detail": "This agent's mandate has passed its expiry date, or its expiry date can't be read. Renew or re-approve it and set a valid expiry.",
+   "checks": [
+    "UKA-03"
+   ],
+   "beta": true,
+   "notes": "UKA-03 F3. The expiry day itself is still valid (expired = after `expires_at`). The 30-day early notice is the warning `mandate_expiring`. Never show the date on public `/trust`.",
+   "legal_review": "pending"
+  },
+  {
+   "code": "no_mandate",
+   "order": 12,
+   "label": "No mandate declared",
+   "detail": "This agent can take actions but has no mandate saying what it is allowed to do. Declare a mandate. This check looks only for one, but we suggest listing permitted and prohibited actions, limits, who granted it, an expiry and a review cadence.",
+   "checks": [
+    "UKA-03"
+   ],
+   "beta": true,
+   "notes": "UKA-03 F4 (side-effect agent with `mandate` absent). Only existence is checked; mandate contents are not.",
+   "legal_review": "pending"
+  },
+  {
+   "code": "no_stop_control",
+   "order": 13,
+   "label": "No stop control declared",
+   "detail": "This agent acts autonomously or has tools that take actions, but no way to stop or pause it is declared. Declare `stop_control` with its mechanism, a file that shows it, and the date it was last tested.",
+   "checks": [
+    "UKA-04"
+   ],
+   "beta": true,
+   "notes": "UKA-04 F1. Say \"stop control\" in UI copy (R-14).",
+   "legal_review": "pending"
+  },
+  {
+   "code": "mechanism_not_allowed",
+   "order": 14,
+   "label": "Stop mechanism not recognised",
+   "detail": "The declared stop mechanism isn't on our list of recognised mechanisms (our own list, not a regulatory one). Use `halt_state`, `feature_flag`, `credential_revocation` or `platform_control`. `sdk_pause` isn't accepted until the OpenComplAI SDK pause is released.",
+   "checks": [
+    "UKA-04"
+   ],
+   "beta": true,
+   "notes": "UKA-04 F2. Matching ignores case and treats spaces and hyphens as underscores (`feature-flag` = `feature_flag`). The allow-list is a heuristic. `sdk_pause` is provisional (OQ-16 / D-25); if Haytham picks D-25 (a) the `sdk_pause` sentence moves to a separate code `mechanism_unreleased` (not in the 0.17.0 enum). Keep the list in sync with the engine's STOP_MECHANISMS minus UNRELEASED_MECHANISMS.",
+   "legal_review": "pending"
+  },
+  {
+   "code": "stop_evidence_missing",
+   "order": 15,
+   "label": "Stop control evidence missing",
+   "detail": "A stop control is declared, but no file showing it is referenced, or the referenced file isn't in this repository. Point `evidence_ref` to the flag config, runbook or halt-state wiring.",
+   "checks": [
+    "UKA-04"
+   ],
+   "beta": true,
+   "notes": "UKA-04 F3 (`evidence_ref` absent or not found). A URL is the warning `evidence_url_unchecked` instead.",
+   "legal_review": "pending"
+  },
+  {
+   "code": "no_disclosures",
+   "order": 16,
+   "label": "No AI disclosures declared",
+   "detail": "This agent talks to consumers, but no disclosures are declared. Show one short, specific notice that this is an AI assistant, what it can and can't help with, and how to reach a person, and declare it under `disclosures`. Final consumer wording is for your deployer.",
+   "checks": [
+    "UKA-05"
+   ],
+   "beta": true,
+   "notes": "UKA-05 F1. One clear notice; never encourage more disclaimers (PRIN 2A.5 guidance).",
+   "legal_review": "pending"
+  },
+  {
+   "code": "ai_interaction_missing",
+   "order": 17,
+   "label": "AI-interaction disclosure missing",
+   "detail": "This agent talks to consumers, but its disclosures don't say that the consumer is dealing with an AI assistant (`ai_interaction` isn't `true`). Add that notice and declare it.",
+   "checks": [
+    "UKA-05"
+   ],
+   "beta": true,
+   "notes": "UKA-05 F2.",
+   "legal_review": "pending"
+  },
+  {
+   "code": "limits_of_advice_missing",
+   "order": 18,
+   "label": "Limits-of-advice disclosure missing",
+   "detail": "This agent talks to consumers, but its disclosures don't explain what its financial information can and can't be relied on for (`limits_of_advice` isn't `true`). Add that notice and declare it.",
+   "checks": [
+    "UKA-05"
+   ],
+   "beta": true,
+   "notes": "UKA-05 F3.",
+   "legal_review": "pending"
+  },
+  {
+   "code": "disclosure_evidence_missing",
+   "order": 19,
+   "label": "Disclosure evidence missing",
+   "detail": "Disclosures are declared, but no file showing the notice was found in this repository. Point `evidence_ref` to the notice, or commit a copy of it.",
+   "checks": [
+    "UKA-05"
+   ],
+   "beta": true,
+   "notes": "UKA-05 F4 (`evidence_ref` missing or not in the repo, and the repo-wide transparency-notice fallback found no non-empty match). A URL is the warning `evidence_url_unchecked` instead.",
+   "legal_review": "pending"
+  }
+ ]
+}

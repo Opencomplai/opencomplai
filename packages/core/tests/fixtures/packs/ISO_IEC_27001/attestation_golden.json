@@ -326,7 +326,7 @@
       "framework": "ISO_IEC_27001",
       "bundle_id": "ISO_IEC_27001:A.6.3",
       "attestation_only": false,
-      "engine_status": "met",
+      "engine_status": "unverified",
       "engine_record_id": "rec-active"
     },
     {
@@ -407,7 +407,7 @@
       "framework": "ISO_IEC_27001",
       "bundle_id": "ISO_IEC_27001:A.5.9",
       "attestation_only": false,
-      "engine_status": "met",
+      "engine_status": "unverified",
       "engine_record_id": "rec-system-only"
     },
     {

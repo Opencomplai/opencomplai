@@ -19,6 +19,7 @@ from pydantic import (
     Field,
     SerializationInfo,
     SerializerFunctionWrapHandler,
+    field_validator,
     model_serializer,
     model_validator,
 )
@@ -485,6 +486,12 @@ def unknown_manifest_keys(raw: Mapping[str, Any]) -> list[str]:
     return sorted(k for k in raw if k not in SystemManifest.model_fields)
 
 
+# Compliance ruling (T42c): exact wording.
+UK_AGENTIC_WAIVER_ERROR = (
+    "UK_AGENTIC rows can't be excluded in the beta; UK waivers are planned for GA."
+)
+
+
 class SystemManifest(BaseModel):
     """
     System-of-record description of an AI system under compliance assessment.
@@ -515,6 +522,19 @@ class SystemManifest(BaseModel):
             "registry key. Left out of the serialised manifest when empty."
         ),
     )
+
+    @field_validator("framework_inputs")
+    @classmethod
+    def _no_uk_agentic_waivers(
+        cls, value: dict[str, FrameworkInputs]
+    ) -> dict[str, FrameworkInputs]:
+        # 0.17 beta: the UK_AGENTIC pack has no waivers (Compliance v0.2). Only
+        # this key is checked; `excluded` for every other framework is unchanged.
+        uk = value.get("UK_AGENTIC")
+        if uk is not None and uk.excluded:
+            raise ValueError(UK_AGENTIC_WAIVER_ERROR)
+        return value
+
     high_risk_presumption: bool = Field(
         False,
         description="True if the provider presumes the system is high-risk pending classification",
@@ -803,7 +823,25 @@ _ARTIFACT_OMIT = {
     "tree_dirty": OMIT_NONE,
     "summaries": OMIT_NONE,
     "attestation_bundle": OMIT_NONE,
+    "gates": OMIT_NONE,
 }
+
+
+class GateResult(BaseModel):
+    """One gated framework's outcome in a `check` run (UK_AGENTIC, 0.17.0).
+
+    `failed_controls` is this framework's subset of the artifact's
+    `failed_controls`; `waived_controls` are its manifest exclusions. Pipelines
+    read it for one badge per gated framework; `result` is unchanged."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    framework: str
+    gated: bool = True
+    passed: bool
+    fail_on: Literal["missing", "partial", "unverified"]
+    failed_controls: list[str] = Field(default_factory=list)
+    waived_controls: list[str] = Field(default_factory=list)
 
 
 class ScanStatusArtifact(BaseModel):
@@ -892,6 +930,14 @@ class ScanStatusArtifact(BaseModel):
                 "or why none could be used; omitted when no bundle was configured"
             ),
         )
+    )
+
+    gates: list[GateResult] | None = Field(
+        None,
+        description=(
+            "One entry per gated framework (--gate / opencomplai.yaml gate); "
+            "omitted when nothing is gated"
+        ),
     )
 
     @model_serializer(mode="wrap")
@@ -1669,7 +1715,27 @@ class ConfidenceLabel(StrEnum):
 
 
 # Add a row here to omit a new optional field when it is unset.
-_ARTICLE_GAP_STATUS_OMIT = {"corroborated": OMIT_NONE, "evidence_class": OMIT_NONE}
+_ARTICLE_GAP_STATUS_OMIT = {
+    "corroborated": OMIT_NONE,
+    "evidence_class": OMIT_NONE,
+    "warning_codes": OMIT_NONE,
+    "fail_codes": OMIT_NONE,
+    "run_state": OMIT_NONE,
+    "agent_findings": OMIT_NONE,
+}
+
+
+class UkAgentFinding(BaseModel):
+    """One agent's verdict inside a UK_AGENTIC row (D-36: the id is a slug-style
+    label, never free text; tool and model names never appear)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    agent_id: str = Field(
+        ..., max_length=128, pattern=r"^[A-Za-z0-9][A-Za-z0-9._:\-]{0,127}$"
+    )
+    status: GapStatus
+    warning_codes: list[str] = Field(default_factory=list)
 
 
 class ArticleGapStatus(BaseModel):
@@ -1704,6 +1770,23 @@ class ArticleGapStatus(BaseModel):
             "attestation) or organisational (attestation by nature); omitted "
             "when None"
         ),
+    )
+    # UK_AGENTIC (0.17.0), all omitted when None so legacy bytes hold.
+    warning_codes: list[str] | None = Field(
+        default=None,
+        description="Closed enum of warning codes (UK_AGENTIC); omitted when None",
+    )
+    fail_codes: list[str] | None = Field(
+        default=None,
+        description="Closed enum of fail codes (UK_AGENTIC); omitted when None",
+    )
+    run_state: Literal["not_run", "error"] | None = Field(
+        default=None,
+        description="Set on an Unverified row whose check could not run; omitted when None",
+    )
+    agent_findings: list[UkAgentFinding] | None = Field(
+        default=None,
+        description="Per-agent verdicts (UK_AGENTIC drill-in); omitted when None",
     )
 
     @model_serializer(mode="wrap")

@@ -325,7 +325,11 @@ class RuntimeReporter:
         outcome: str,
         tool_input: object,
         mandate_ref: str | None = None,
+        approval_ref: str | None = None,
     ) -> None:
+        """``approval_ref`` (0.17.0): opaque id of the human approval record
+        (ticket, approval-token id or ``sha256:<hex>``), never a name or email.
+        Sent only when set; an ingest older than 0.17.0 rejects events with it."""
         self._record(
             "decision_log",
             agent_id=_label(agent_id, "agent_id"),
@@ -333,6 +337,7 @@ class RuntimeReporter:
             outcome=_choice(outcome, _OUTCOMES, "outcome"),
             input_hash=_input_hash(tool_input),
             **_mandate(mandate_ref),
+            **_approval(approval_ref),
         )
 
     def out_of_mandate(
@@ -583,6 +588,18 @@ def _dumps(value: object) -> str:
     """Compact JSON as it is posted: UTF-8 characters stay as they are, so a label of
     astral characters is 4 bytes each and not a 12-byte escape pair."""
     return json.dumps(value, separators=(",", ":"), allow_nan=False, ensure_ascii=False)
+
+
+_MAX_APPROVAL_REF = 128
+
+
+def _approval(approval_ref: str | None) -> dict[str, Any]:
+    if approval_ref is None:
+        return {}
+    value = _label(approval_ref, "approval_ref", maximum=_MAX_APPROVAL_REF)
+    if "@" in value:
+        raise ValueError("approval_ref must be an opaque id, not an email address")
+    return {"approval_ref": value}
 
 
 def _mandate(mandate_ref: str | None) -> dict[str, Any]:

@@ -17,8 +17,8 @@ from typer.testing import CliRunner
 
 runner = CliRunner()
 SOURCES = (
-    "Reg. (EU) 2024/1689, Art. 113(c)(i) as amended by Reg. (EU) 2026/1744, Art. 1(40)(b)",
-    "Reg. (EU) 2024/1689, Art. 113(c)(ii) as amended by Reg. (EU) 2026/1744, Art. 1(40)(b)",
+    "Reg. (EU) 2024/1689, Art. 113, third paragraph, point (c)(i) as amended by Reg. (EU) 2026/1744, Art. 1(40)(b)",
+    "Reg. (EU) 2024/1689, Art. 113, third paragraph, point (c)(ii) as amended by Reg. (EU) 2026/1744, Art. 1(40)(b)",
 )
 
 

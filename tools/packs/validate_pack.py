@@ -55,6 +55,11 @@ FIELDS = {
     "nist_ai_rmf",
     "soc2",
     "iso_27090",
+    # Optional row extensions (UK_AGENTIC, 0.17.0); absent in every older pack.
+    "fail_capable",
+    "severity",
+    "gate_questions",
+    "uk_mappings",
 }
 REQUIRED = {
     "title",
@@ -81,6 +86,46 @@ CORROBORATING_KINDS = {"artifact", "evaluator", "scan"}
 CLASSES = {"machine", "hybrid", "organisational"}
 DOC_SUFFIXES = (".md", ".txt", ".pdf", ".docx")
 WHY_MAX = 160
+SEVERITIES = {"low", "medium", "high"}
+MAPPING_LABELS = {
+    "rule_anchor",
+    "guidance",
+    "legislation",
+    "fca_page",
+    "fca_publication",
+    "drcf",
+    "good_practice",
+}
+# Pack entries are {label, title, ref, condition?} (spec amendment 11:34): the
+# generator drops unverified refs and keeps the YAML metadata out of the pack.
+# The Compliance source YAML carries that metadata, and is validated with the
+# same function, so the metadata keys are accepted (and shape-checked) too.
+MAPPING_KEYS = {"label", "title", "ref", "condition"}
+MAPPING_SOURCE_KEYS = {
+    "applies_to",
+    "strength",
+    "verified",
+    "legal_review",
+    "show_when",
+    "display",
+    "note",
+}
+APPLIES_TO = {"deployer", "vendor", "both"}
+STRENGTHS = {"strong", "moderate", "weak", "contextual"}
+DISPLAY_SURFACES = {"docs_static", "cli_report", "dashboard", "finding_text"}
+DISPLAY_MODES = {"always", "conditional", "scoping_note", "never"}
+SHOW_WHEN_KEYS = {"action_class"}
+ACTION_CLASSES = {
+    "payment",
+    "credit",
+    "investment",
+    "transfer",
+    "promotion",
+    "advice",
+    "information",
+    "other",
+}
+GATE_QUESTION = re.compile(r"^[a-z][a-z0-9_]*$")
 
 
 def _load(path: Path) -> Any:
@@ -124,6 +169,14 @@ def pack_keys() -> list[str]:
     )
 
 
+def _reviewed_rows() -> set[str]:
+    """Row ids cleared by the external review (tools/packs/review_provenance.json)."""
+    path = Path(__file__).with_name("review_provenance.json")
+    if not path.is_file():
+        return set()
+    return set(json.loads(path.read_text(encoding="utf-8")).get("rows", {}))
+
+
 def validate_rows(
     key: str,
     rows: Any,
@@ -131,8 +184,10 @@ def validate_rows(
     strict: bool = False,
     copyright_: str | None = None,
     scope_keys: set[str] | None = None,
+    attestable: bool = True,
 ) -> list[str]:
-    """Problems found in the requirement rows of pack `key`."""
+    """Problems found in the requirement rows of pack `key`. With `attestable`
+    false (pack.json `"attestable": false`) a row takes no attestation source."""
     if not isinstance(rows, dict) or not rows:
         return ["file must be a non-empty JSON object"]
     if scope_keys is None:
@@ -150,7 +205,16 @@ def validate_rows(
             continue
         errs.extend(
             _row_problems(
-                key, rid, row, strict, copyright_, scope_keys, eu, iso42, evaluators
+                key,
+                rid,
+                row,
+                strict,
+                copyright_,
+                scope_keys,
+                eu,
+                iso42,
+                evaluators,
+                attestable,
             )
         )
     if strict and len(rows) > 10:
@@ -163,7 +227,7 @@ def validate_rows(
 
 
 def _row_problems(
-    key, rid, row, strict, copyright_, scope_keys, eu, iso42, evaluators
+    key, rid, row, strict, copyright_, scope_keys, eu, iso42, evaluators, attestable
 ) -> list[str]:
     errs: list[str] = []
     if missing := REQUIRED - set(row):
@@ -181,7 +245,8 @@ def _row_problems(
         errs.append(f"{rid}: note must be one non-empty line")
     if row.get("default_ttl_days") not in TTLS:
         errs.append(f"{rid}: default_ttl_days must be one of {list(TTLS)}")
-    errs.extend(_source_problems(key, rid, row, evaluators))
+    errs.extend(_source_problems(key, rid, row, evaluators, attestable))
+    errs.extend(_extension_problems(rid, row))
     if "evidence_class" in row and row["evidence_class"] not in CLASSES:
         errs.append(f"{rid}: evidence_class must be one of {sorted(CLASSES)}")
     if "why_attestation" in row and not _one_line(row["why_attestation"]):
@@ -219,7 +284,7 @@ def _row_problems(
         )
     if not isinstance(row.get("source"), str) or not row["source"].strip():
         errs.append(f"{rid}: source must be a non-empty string")
-    if row.get("needs_founder_review") is not True:
+    if row.get("needs_founder_review") is not True and rid not in _reviewed_rows():
         errs.append(f"{rid}: needs_founder_review must stay true")
     conf = row.get("confidence")
     if conf not in ("low", "medium", "high"):
@@ -231,7 +296,70 @@ def _row_problems(
     return errs
 
 
-def _source_problems(key, rid, row, evaluators) -> list[str]:
+def _mapping_problems(rid: str, i: int, m: Any) -> list[str]:
+    where = f"{rid}: uk_mappings[{i}]"
+    if not isinstance(m, dict):
+        return [f"{where} must be an object"]
+    errs: list[str] = []
+    if extra := set(m) - MAPPING_KEYS - MAPPING_SOURCE_KEYS:
+        errs.append(f"{where}: unknown keys {sorted(extra)}")
+    if m.get("label") not in MAPPING_LABELS:
+        errs.append(f"{where}: label must be one of {sorted(MAPPING_LABELS)}")
+    for name in ("title", "ref"):
+        if not _one_line(m.get(name)):
+            errs.append(f"{where}: {name} must be one non-empty line")
+    if "condition" in m and not _one_line(m["condition"]):
+        errs.append(f"{where}: condition must be one non-empty line")
+    if m.get("strength") == "contextual" and "condition" not in m:
+        errs.append(f"{where}: a contextual mapping needs a condition")
+    if "applies_to" in m and m["applies_to"] not in APPLIES_TO:
+        errs.append(f"{where}: applies_to must be one of {sorted(APPLIES_TO)}")
+    if "strength" in m and m["strength"] not in STRENGTHS:
+        errs.append(f"{where}: strength must be one of {sorted(STRENGTHS)}")
+    if "verified" in m and not isinstance(m["verified"], bool):
+        errs.append(f"{where}: verified must be true or false")
+    show = m.get("show_when")
+    if show is not None:
+        if not isinstance(show, dict) or set(show) - SHOW_WHEN_KEYS:
+            errs.append(f"{where}: show_when keys must be {sorted(SHOW_WHEN_KEYS)}")
+        elif not all(
+            isinstance(v, list) and set(v) <= ACTION_CLASSES for v in show.values()
+        ):
+            errs.append(f"{where}: show_when.action_class must list action classes")
+    display = m.get("display")
+    if display is not None:
+        if not isinstance(display, dict) or set(display) - DISPLAY_SURFACES:
+            errs.append(f"{where}: display keys must be {sorted(DISPLAY_SURFACES)}")
+        elif not set(display.values()) <= DISPLAY_MODES:
+            errs.append(f"{where}: display modes must be {sorted(DISPLAY_MODES)}")
+        elif display.get("finding_text", "never") != "never":
+            errs.append(f"{where}: display.finding_text must be never")
+    return errs
+
+
+def _extension_problems(rid: str, row: dict) -> list[str]:
+    errs: list[str] = []
+    if "fail_capable" in row and not isinstance(row["fail_capable"], bool):
+        errs.append(f"{rid}: fail_capable must be true or false")
+    if "severity" in row and row["severity"] not in SEVERITIES:
+        errs.append(f"{rid}: severity must be one of {sorted(SEVERITIES)}")
+    if "gate_questions" in row:
+        qs = row["gate_questions"]
+        if not isinstance(qs, list) or not all(
+            isinstance(q, str) and GATE_QUESTION.match(q) for q in qs
+        ):
+            errs.append(f"{rid}: gate_questions must be a list of snake_case ids")
+    if "uk_mappings" in row:
+        maps = row["uk_mappings"]
+        if not isinstance(maps, list) or not maps:
+            errs.append(f"{rid}: uk_mappings must be a non-empty list")
+        else:
+            for i, m in enumerate(maps):
+                errs.extend(_mapping_problems(rid, i, m))
+    return errs
+
+
+def _source_problems(key, rid, row, evaluators, attestable=True) -> list[str]:
     errs: list[str] = []
     sources = row.get("sources")
     if not isinstance(sources, list) or not all(isinstance(s, dict) for s in sources):
@@ -240,7 +368,7 @@ def _source_problems(key, rid, row, evaluators) -> list[str]:
     if len(att) == 1:
         if att[0].get("ref") != rid:
             errs.append(f"{rid}: the attestation source must have ref '{rid}'")
-    elif not (key == NIST_KEY and not att):
+    elif not ((key == NIST_KEY or not attestable) and not att):
         errs.append(
             f"{rid}: exactly one attestation source is required, found {len(att)}"
         )
@@ -315,10 +443,13 @@ def validate(key: str, strict: bool = False) -> list[str]:
     except ValueError as exc:
         return [f"{path}: cannot read: {exc}"]
     copyright_ = None
+    attestable = True
     meta_path = pack_dir / "pack.json"
     if meta_path.is_file():
         try:
-            copyright_ = _load(meta_path).get("copyright")
+            meta = _load(meta_path)
+            copyright_ = meta.get("copyright")
+            attestable = meta.get("attestable", True) is not False
         except (ValueError, AttributeError) as exc:
             return [f"{meta_path}: cannot read: {exc}"]
     errs: list[str] = []
@@ -328,7 +459,14 @@ def validate(key: str, strict: bool = False) -> list[str]:
         errs.append(f"{key}: applicability.json: {exc}")
         scope = set(applicability.load_scope_keys())
     errs.extend(
-        validate_rows(key, rows, strict=strict, copyright_=copyright_, scope_keys=scope)
+        validate_rows(
+            key,
+            rows,
+            strict=strict,
+            copyright_=copyright_,
+            scope_keys=scope,
+            attestable=attestable,
+        )
     )
     return errs
 

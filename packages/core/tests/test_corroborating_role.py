@@ -136,12 +136,18 @@ def test_valid_attestation_with_nothing_found_is_partial_not_missing(tmp_path):
     assert row.rationale == "Attested, no supporting evidence found (risk_register)."
 
 
-def test_valid_attestation_without_repo_root_is_the_plain_attested_row():
+def test_valid_attestation_without_repo_root_reads_unverified():
     row = _build(_row(_artifact("risk_register")), None)
-    assert row.status == GapStatus.MET
+    assert row.status == GapStatus.UNVERIFIED
     assert row.source.value == "attestation"
     assert row.corroborated is False
-    assert row.rationale == "Reviewed by the security lead."
+    assert row.rationale.startswith("Attested; no corroborating check ran")
+
+
+def test_valid_attestation_with_matching_artifact_still_reads_met(evidenced_repo):
+    row = _build(_row(_artifact("risk_register")), evidenced_repo)
+    assert row.status == GapStatus.MET
+    assert row.corroborated is True
 
 
 def test_no_attestation_the_probe_decides(tmp_path, evidenced_repo, bare_file_repo):
@@ -214,7 +220,7 @@ def test_evaluator_corroboration():
         "evaluator",
     )
     no_report = _build(row, None)
-    assert no_report.status == GapStatus.MET
+    assert no_report.status == GapStatus.UNVERIFIED
     assert no_report.corroborated is False
 
 
@@ -264,3 +270,47 @@ def test_gate_lists_the_unattested_missing_row(tmp_path):
         )
     }
     assert gate_failures(wrapped, [FW], "missing") == [f"{FW}:1"]
+
+
+def test_gate_fails_an_attested_row_no_check_backed_only_on_unverified():
+    rid = f"{FW}:1"
+    report = build_gap_report(
+        "sys",
+        "HEAD",
+        repo_root=None,
+        requirements={rid: _row(_artifact("risk_register"))},
+        attestations={rid: _attestation()},
+        today=TODAY,
+    )
+    assert report.articles[0].status == GapStatus.UNVERIFIED
+    wrapped = {
+        FW: FrameworkReport(
+            framework=FW, label="x", data_version="v", disclaimer_ref="D", report=report
+        )
+    }
+    assert gate_failures(wrapped, [FW], "unverified") == [rid]
+    assert gate_failures(wrapped, [FW], "partial") == []
+    assert gate_failures(wrapped, [FW], "missing") == []
+
+
+def test_nist_attested_row_without_repo_root_never_fails_on_unverified():
+    rid = "NIST_AI_RMF:MANAGE 1.3"
+    report = build_gap_report(
+        "sys",
+        "HEAD",
+        repo_root=None,
+        requirements={rid: _row(_artifact("risk_register"))},
+        attestations={rid: _attestation()},
+        today=TODAY,
+    )
+    assert report.articles[0].status == GapStatus.UNVERIFIED
+    wrapped = {
+        "NIST_AI_RMF": FrameworkReport(
+            framework="NIST_AI_RMF",
+            label="x",
+            data_version="v",
+            disclaimer_ref="D",
+            report=report,
+        )
+    }
+    assert gate_failures(wrapped, ["NIST_AI_RMF"], "unverified") == []

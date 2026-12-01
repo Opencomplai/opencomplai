@@ -327,7 +327,7 @@
       "ISO_IEC_42001": {
         "framework": "ISO_IEC_42001",
         "label": "ISO/IEC 42001:2023 AI management system (evaluated, not a certification)",
-        "data_version": "22bf3c416fec",
+        "data_version": "ee1705cbd527",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,

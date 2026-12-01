@@ -451,6 +451,17 @@ def _spec_met(spec: _ContentSpec, candidate: Path) -> tuple[bool, int]:
     return all(marker.search(text) for marker in spec.patterns), 0
 
 
+def _placeholder_count(candidate: Path) -> int:
+    try:
+        if candidate.stat().st_size > 1_048_576:
+            return 0
+        return candidate.read_text(encoding="utf-8", errors="replace").count(
+            SCAFFOLD_PLACEHOLDER
+        )
+    except OSError:
+        return 0
+
+
 def _content_markers_met(
     repo_root: Path, found_paths: list[str], ref: str
 ) -> tuple[bool | None, int]:
@@ -710,6 +721,16 @@ def run_artifact_probe(ref: str, repo_root: Path | None) -> ProbeResult:
     hint = _CODE_HINTS.get(ref)
     if hint is not None:
         code_hits = _scan_code_hints(repo_root, hint)
+    if spec is None:
+        # No content test to refuse an unfilled template: a file that still holds
+        # the placeholder is not found, and alone it reads as unfilled.
+        unfilled = sum(_placeholder_count(repo_root / p) for p in paths)
+        kept = [p for p in paths if not _placeholder_count(repo_root / p)]
+        if unfilled and not kept and not code_hits:
+            return ProbeResult(
+                found_paths=paths, content_markers_met=False, scaffold_hits=unfilled
+            )
+        paths = kept
     met, scaffold_hits = _content_markers_met(repo_root, paths, ref)
     return ProbeResult(
         found_paths=paths,
@@ -761,14 +782,16 @@ def _probe_row(
                 confidence=0.6,
                 confidence_label=ConfidenceLabel.HEURISTIC_ESTIMATE,
             )
-        if result.content_markers_met is False and spec is not None:
+        if result.content_markers_met is False:
+            noun = spec.noun if spec is not None else "document"
             if result.scaffold_hits:
                 rationale = (
                     f"Found '{evidence}' but it still contains {result.scaffold_hits} "
                     f"unfilled scaffold placeholder(s) ('{SCAFFOLD_PLACEHOLDER}') — "
-                    f"a scaffold is not a filled {spec.noun}."
+                    f"a scaffold is not a filled {noun}."
                 )
             else:
+                assert spec is not None  # only a scaffold-holding file has no spec
                 rationale = (
                     f"Found '{evidence}' but it lacks {spec.lacks_label} "
                     f"content markers — a bare or empty file is not a {spec.noun}."

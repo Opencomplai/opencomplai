@@ -158,6 +158,8 @@ The table is generated from `requirements.json` by `tools/packs/pack_doc.py`. A 
 security policy set and a risk treatment plan. A scaffold is a prompt to fill in. An unfilled scaffold
 does not count as evidence.
 
+From 0.17.0 it also writes a risk register (`docs/risk-register.md`). An unfilled one does not count as evidence.
+
 ## Timeline
 
 None. This is a standard without legal application dates.

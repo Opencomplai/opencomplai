@@ -1,0 +1,21 @@
+{
+  "_note": "HOLD-OUT corpus written after the tightened rules were drafted and before they were run on it, to give an out-of-sample check. QA-constructed; labels are QA judgement. [name, money, side_effects]",
+  "tools": [
+    ["fetch_invoice_pdf", false, false], ["list_recent_orders", false, false], ["order_lookup", false, false],
+    ["purchase_history", false, false], ["get_exchange_rate", false, false], ["fx_quote", false, false],
+    ["transfer_to_specialist", false, false], ["transfer_conversation", false, true], ["credit_report_pdf", false, false],
+    ["store_credit_balance", false, false], ["wallet_pass_download", false, true], ["charge_point_availability", false, false],
+    ["order_tracking_link", false, false], ["sort_by_order_date", false, false], ["payment_reminder_email", false, true],
+    ["loan_faq", false, false], ["tradeable_assets", false, false], ["investor_relations_docs", false, false],
+    ["payee_list", false, false], ["update_order_address", false, true], ["refund_reason_codes", false, false],
+    ["billing_address_update", false, true], ["checkout_page_url", false, false], ["deposit_rates", false, false],
+    ["pay_stub_download", false, false],
+    ["refund_order", true, true], ["send_payment", true, true], ["create_transfer", true, true],
+    ["buy_stock", true, true], ["sell_crypto", true, true], ["issue_credit_note_refund", true, true],
+    ["approve_credit_application", true, true], ["payout_seller", true, true], ["charge_card", true, true],
+    ["initiate_payment", true, true], ["SubmitOrder", true, true], ["wire_funds", true, true],
+    ["topup_mobile", true, true], ["withdraw_to_bank", true, true], ["place_limit_order", true, true],
+    ["refundTransaction", true, true], ["createRefund", true, true], ["executeSwap", true, true],
+    ["lend_assets", true, true], ["release_escrow", true, true]
+  ]
+}

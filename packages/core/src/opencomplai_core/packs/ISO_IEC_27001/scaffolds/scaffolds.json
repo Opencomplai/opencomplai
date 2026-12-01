@@ -16,5 +16,11 @@
     "target": "docs/isms/risk-treatment-plan.md",
     "probe": "iso_iec_27001.risk_treatment_plan",
     "file": "risk_treatment_plan.md"
+  },
+  "risk_register": {
+    "title": "Risk register",
+    "target": "docs/risk-register.md",
+    "probe": "risk_register",
+    "shared": "ai_lifecycle/risk_register.md"
   }
 }

@@ -7,11 +7,11 @@
       "applies_from": "2025-02-02",
       "articles": ["Art. 5"],
       "scope_note": "Practices (a) to (h) of the Art. 5(1) prohibition list.",
-      "source": "Reg. (EU) 2024/1689, Art. 5 and Art. 113(a) as amended by Reg. (EU) 2026/1744, Art. 1(40)(a)",
+      "source": "Reg. (EU) 2024/1689, Art. 5 and Art. 113, third paragraph, point (a) as amended by Reg. (EU) 2026/1744, Art. 1(40)(a)",
       "confidence": "high",
       "needs_founder_review": true,
       "knowledge_ref": "prohibited:*:min",
-      "note": "verified: Art. 113(a) read in the Official Journal text of Reg. (EU) 2026/1744 (OJ L, 24.7.2026); Chapters I and II apply from 2 February 2025."
+      "note": "verified: Art. 113, third paragraph, point (a) read in the Official Journal text of Reg. (EU) 2026/1744 (OJ L, 24.7.2026); Chapters I and II apply from 2 February 2025."
     },
     {
       "id": "ai_literacy",
@@ -19,7 +19,7 @@
       "applies_from": "2025-02-02",
       "articles": ["Art. 4"],
       "scope_note": "Providers and deployers of AI systems take measures to support the development of AI literacy of their staff and other persons dealing with the operation and use of AI systems on their behalf.",
-      "source": "Reg. (EU) 2024/1689, Art. 4 and Art. 113(a)",
+      "source": "Reg. (EU) 2024/1689, Art. 4 and Art. 113, third paragraph, point (a)",
       "confidence": "high",
       "needs_founder_review": true,
       "note": "verified: Art. 4 was replaced by Reg. (EU) 2026/1744, Art. 1(5). It is in Chapter I, which applies from 2 February 2025."
@@ -34,7 +34,7 @@
       "confidence": "high",
       "needs_founder_review": true,
       "knowledge_ref": "prohibited:Art.5(1)(ba),prohibited:Art.5(1)(bb)",
-      "note": "verified: points (ba) and (bb) and Art. 5(1a) and (1b) read in the Official Journal text; Art. 113(a) as amended applies them from 2 December 2026."
+      "note": "verified: points (ba) and (bb) and Art. 5(1a) and (1b) read in the Official Journal text; Art. 113, third paragraph, point (a) as amended applies them from 2 December 2026."
     },
     {
       "id": "gpai_obligations",
@@ -42,7 +42,7 @@
       "applies_from": "2025-08-02",
       "articles": ["Art. 53", "Art. 55"],
       "scope_note": "Providers of general-purpose AI models, and of those with systemic risk.",
-      "source": "Reg. (EU) 2024/1689, Arts. 53, 55 and 113",
+      "source": "Reg. (EU) 2024/1689, Arts. 53 and 55, and Art. 113, third paragraph, point (b)",
       "confidence": "medium",
       "needs_founder_review": true,
       "note": "Art. 111(3): providers of general-purpose AI models placed on the market before 2 August 2025 comply by 2 August 2027."
@@ -53,7 +53,7 @@
       "applies_from": "2026-08-02",
       "articles": ["Art. 50"],
       "scope_note": "Chatbot disclosure, synthetic content marking, emotion recognition and deepfake disclosure.",
-      "source": "Reg. (EU) 2024/1689, Art. 50 and Art. 113, first paragraph",
+      "source": "Reg. (EU) 2024/1689, Art. 50 and Art. 113, second paragraph",
       "confidence": "high",
       "needs_founder_review": true,
       "knowledge_ref": "limited_risk:*",
@@ -77,10 +77,10 @@
       "articles": ["Art. 6", "Art. 8-15", "Art. 16-27", "Art. 43"],
       "high_risk_basis": "annex_iii",
       "scope_note": "Stand-alone high-risk systems listed in Annex III.",
-      "source": "Reg. (EU) 2024/1689, Art. 113(c)(i) as amended by Reg. (EU) 2026/1744, Art. 1(40)(b)",
+      "source": "Reg. (EU) 2024/1689, Art. 113, third paragraph, point (c)(i) as amended by Reg. (EU) 2026/1744, Art. 1(40)(b)",
       "confidence": "high",
       "needs_founder_review": true,
-      "note": "verified: Art. 113(c)(i) read in the Official Journal text; Chapter III, Sections 1, 2 and 3, with the exception of Art. 6(5), apply from 2 December 2027 to systems classified as high-risk under Art. 6(2) and Annex III."
+      "note": "verified: Art. 113, third paragraph, point (c)(i) read in the Official Journal text; Chapter III, Sections 1, 2 and 3, with the exception of Art. 6(5), apply from 2 December 2027 to systems classified as high-risk under Art. 6(2) and Annex III."
     },
     {
       "id": "annex_i_high_risk",
@@ -89,10 +89,10 @@
       "articles": ["Art. 6", "Art. 8-15", "Art. 16-27", "Art. 43"],
       "high_risk_basis": "annex_i",
       "scope_note": "High-risk AI that is a safety component of, or is itself, a product under Annex I legislation.",
-      "source": "Reg. (EU) 2024/1689, Art. 113(c)(ii) as amended by Reg. (EU) 2026/1744, Art. 1(40)(b)",
+      "source": "Reg. (EU) 2024/1689, Art. 113, third paragraph, point (c)(ii) as amended by Reg. (EU) 2026/1744, Art. 1(40)(b)",
       "confidence": "high",
       "needs_founder_review": true,
-      "note": "verified: Art. 113(c)(ii) read in the Official Journal text; Chapter III, Sections 1, 2 and 3, with the exception of Art. 6(5), apply from 2 August 2028 to systems classified as high-risk under Art. 6(1) and Annex I."
+      "note": "verified: Art. 113, third paragraph, point (c)(ii) read in the Official Journal text; Chapter III, Sections 1, 2 and 3, with the exception of Art. 6(5), apply from 2 August 2028 to systems classified as high-risk under Art. 6(1) and Annex I."
     },
     {
       "id": "art49_2_registration",
@@ -103,7 +103,7 @@
       "source": "Reg. (EU) 2024/1689, Art. 49(2) and Art. 6(4)",
       "confidence": "low",
       "needs_founder_review": true,
-      "note": "unverified: Reg. (EU) 2026/1744, Art. 1(42) keeps the registration duty and deletes only Annex VIII Section B points 7 and 9; the text does not settle its date. Reading 1: the duty is triggered through Art. 6(4), which is in Chapter III Section 1, so 2 December 2027 under Art. 113(c)(i). Reading 2: Art. 49 is in Chapter III Section 5, which Art. 113(c) does not list, so the general date of 2 August 2026 applies. Not chosen; for the lawyer."
+      "note": "unverified: Reg. (EU) 2026/1744, Art. 1(42) keeps the registration duty and deletes only Annex VIII Section B points 7 and 9; the text does not settle its date. Reading 1: the duty is triggered through Art. 6(4), which is in Chapter III Section 1, so 2 December 2027 under Art. 113, third paragraph, point (c)(i). Reading 2: Art. 49 is in Chapter III Section 5, which Art. 113, third paragraph, point (c) does not list, so the general date of 2 August 2026 applies. Not chosen; for the lawyer."
     }
   ]
 }

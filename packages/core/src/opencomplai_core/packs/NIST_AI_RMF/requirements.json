@@ -14,7 +14,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:GOVERN 1.2": {
@@ -41,7 +41,7 @@
     "iso_27090": ["ISO_IEC_27090:5.2"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:GOVERN 1.3": {
@@ -68,7 +68,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:GOVERN 1.4": {
@@ -95,7 +95,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:GOVERN 1.5": {
@@ -122,7 +122,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:GOVERN 1.6": {
@@ -144,7 +144,7 @@
     "iso_27090": ["ISO_IEC_27090:5.2"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "organisational",
     "why_attestation": "Only a person can say whether the organisation keeps a current inventory of its AI systems and decides what is in scope."
   },
@@ -167,7 +167,7 @@
     "iso_27090": ["ISO_IEC_27090:7.3"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "organisational",
     "why_attestation": "Only a person can say whether decommissioning and phase-out of AI systems is planned so that it is safe and keeps accountability."
   },
@@ -190,7 +190,7 @@
     "iso_27090": ["ISO_IEC_27090:5.2"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:GOVERN 2.2": {
@@ -239,7 +239,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:GOVERN 3.1": {
@@ -261,7 +261,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "organisational",
     "why_attestation": "Only a person can say whether decisions about AI risk are taken by a diverse group with the right mix of roles and backgrounds."
   },
@@ -306,7 +306,7 @@
     "iso_27090": ["ISO_IEC_27090:5.4"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "organisational",
     "why_attestation": "Only a person can say whether the culture of the organisation encourages critical thinking and a safety-first mindset in design and use."
   },
@@ -330,7 +330,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:GOVERN 4.3": {
@@ -357,7 +357,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:GOVERN 5.1": {
@@ -379,7 +379,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:GOVERN 5.2": {
@@ -401,7 +401,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:GOVERN 6.1": {
@@ -429,7 +429,7 @@
     "iso_27090": ["ISO_IEC_27090:5.5", "ISO_IEC_27090:B.3"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine",
     "scope_out": [
       ["uses_third_party_models"]
@@ -481,7 +481,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MAP 1.2": {
@@ -503,7 +503,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "organisational",
     "why_attestation": "Only a person can say whether the organisation weighs context and risk tolerance when it decides how a system is framed."
   },
@@ -526,7 +526,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "organisational",
     "why_attestation": "Only a person can confirm that stakeholders and domain experts were consulted when the system was framed."
   },
@@ -549,7 +549,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "organisational",
     "why_attestation": "Only a person can confirm that business value and the intended context of use were reviewed and agreed with stakeholders."
   },
@@ -604,7 +604,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MAP 2.1": {
@@ -631,7 +631,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MAP 2.2": {
@@ -654,7 +654,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MAP 2.3": {
@@ -681,7 +681,7 @@
     "iso_27090": ["ISO_IEC_27090:6.2"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MAP 3.1": {
@@ -703,7 +703,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "organisational",
     "why_attestation": "Only a person can say whether the benefits and costs of the system were weighed against what the organisation expects of it."
   },
@@ -731,7 +731,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MAP 3.3": {
@@ -754,7 +754,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MAP 3.4": {
@@ -776,7 +776,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MAP 3.5": {
@@ -799,7 +799,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MAP 4.1": {
@@ -822,7 +822,7 @@
     "iso_27090": ["ISO_IEC_27090:5.5", "ISO_IEC_27090:B.3"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "scope_out": [
       ["uses_third_party_models"]
     ],
@@ -848,7 +848,7 @@
     "iso_27090": ["ISO_IEC_27090:5.5"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "scope_out": [
       ["uses_third_party_models"]
     ],
@@ -878,7 +878,7 @@
     "iso_27090": ["ISO_IEC_27090:5.6"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MAP 5.2": {
@@ -905,7 +905,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MEASURE 1.1": {
@@ -928,7 +928,7 @@
     "iso_27090": ["ISO_IEC_27090:5.6"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MEASURE 1.2": {
@@ -950,7 +950,7 @@
     "iso_27090": ["ISO_IEC_27090:7.2"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MEASURE 1.3": {
@@ -972,7 +972,7 @@
     "iso_27090": ["ISO_IEC_27090:5.7"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "organisational",
     "why_attestation": "Whether assessors are independent of the build team is an organisational fact that files cannot show."
   },
@@ -1045,7 +1045,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MEASURE 2.4": {
@@ -1067,7 +1067,7 @@
     "iso_27090": ["ISO_IEC_27090:7.4", "ISO_IEC_27090:7.5"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MEASURE 2.5": {
@@ -1090,7 +1090,7 @@
     "iso_27090": ["ISO_IEC_27090:6.3"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MEASURE 2.6": {
@@ -1112,7 +1112,7 @@
     "iso_27090": ["ISO_IEC_27090:5.7", "ISO_IEC_27090:6.3"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MEASURE 2.7": {
@@ -1139,7 +1139,7 @@
     "iso_27090": ["ISO_IEC_27090:5.1", "ISO_IEC_27090:5.3", "ISO_IEC_27090:5.4", "ISO_IEC_27090:5.6", "ISO_IEC_27090:5.7", "ISO_IEC_27090:6.2", "ISO_IEC_27090:6.3", "ISO_IEC_27090:6.4", "ISO_IEC_27090:6.5", "ISO_IEC_27090:6.6", "ISO_IEC_27090:6.7", "ISO_IEC_27090:6.8", "ISO_IEC_27090:6.9", "ISO_IEC_27090:6.10", "ISO_IEC_27090:6.11", "ISO_IEC_27090:7.6", "ISO_IEC_27090:7.7", "ISO_IEC_27090:7.8", "ISO_IEC_27090:7.9", "ISO_IEC_27090:B.2", "ISO_IEC_27090:B.4", "ISO_IEC_27090:B.5"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MEASURE 2.8": {
@@ -1162,7 +1162,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MEASURE 2.9": {
@@ -1185,7 +1185,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MEASURE 2.10": {
@@ -1266,7 +1266,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "organisational",
     "why_attestation": "Environmental impact judgement is an organisational assessment; no scanner or artifact in this pack shows it."
   },
@@ -1289,7 +1289,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "organisational",
     "why_attestation": "Whether the evaluation process itself is reviewed for effectiveness is a management decision only a person can vouch for."
   },
@@ -1313,7 +1313,7 @@
     "iso_27090": ["ISO_IEC_27090:7.4"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MEASURE 3.2": {
@@ -1335,7 +1335,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "organisational",
     "why_attestation": "Tracking risks that are hard to assess needs a person's judgement of where measurement is infeasible."
   },
@@ -1358,7 +1358,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "organisational",
     "why_attestation": "How end-user and community feedback is gathered and acted on is an organisational process only a person can vouch for."
   },
@@ -1381,7 +1381,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "organisational",
     "why_attestation": "Whether measurement results are checked with domain experts and end users is an organisational practice only a person can vouch for."
   },
@@ -1409,7 +1409,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "hybrid"
   },
   "NIST_AI_RMF:MEASURE 4.3": {
@@ -1431,7 +1431,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MANAGE 1.1": {
@@ -1453,7 +1453,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MANAGE 1.2": {
@@ -1480,7 +1480,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MANAGE 1.3": {
@@ -1507,7 +1507,7 @@
     "iso_27090": ["ISO_IEC_27090:5.1", "ISO_IEC_27090:7.2"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MANAGE 1.4": {
@@ -1552,7 +1552,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "organisational",
     "why_attestation": "Whether non-AI alternatives and resources were weighed in the response plan is a management decision only a person can vouch for."
   },
@@ -1580,7 +1580,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MANAGE 2.3": {
@@ -1607,7 +1607,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MANAGE 2.4": {
@@ -1629,7 +1629,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MANAGE 3.1": {
@@ -1652,7 +1652,7 @@
     "iso_27090": ["ISO_IEC_27090:5.5"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine",
     "scope_out": [
       ["uses_third_party_models"]
@@ -1682,7 +1682,7 @@
     "iso_27090": ["ISO_IEC_27090:5.5", "ISO_IEC_27090:6.7", "ISO_IEC_27090:B.3", "ISO_IEC_27090:B.4"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "hybrid",
     "scope_out": [
       ["uses_third_party_models"]
@@ -1712,7 +1712,7 @@
     "iso_27090": ["ISO_IEC_27090:7.3", "ISO_IEC_27090:7.5"],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MANAGE 4.2": {
@@ -1739,7 +1739,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   },
   "NIST_AI_RMF:MANAGE 4.3": {
@@ -1771,7 +1771,7 @@
     "iso_27090": [],
     "source": "NIST AI 100-1, AI RMF 1.0 core, Tables 1-4 (public domain)",
     "confidence": "low",
-    "needs_founder_review": true,
+    "needs_founder_review": false,
     "evidence_class": "machine"
   }
 }

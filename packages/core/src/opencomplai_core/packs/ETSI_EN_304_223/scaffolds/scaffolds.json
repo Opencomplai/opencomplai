@@ -22,5 +22,23 @@
     "target": "docs/end-of-life.md",
     "probe": "etsi_en_304_223.end_of_life_note",
     "file": "end_of_life_note.md"
+  },
+  "risk_register": {
+    "title": "Risk register",
+    "target": "docs/risk-register.md",
+    "probe": "risk_register",
+    "shared": "ai_lifecycle/risk_register.md"
+  },
+  "deployer_instructions": {
+    "title": "Instructions for use",
+    "target": "docs/instructions-for-use.md",
+    "probe": "deployer_instructions",
+    "shared": "ai_lifecycle/instructions_for_use.md"
+  },
+  "human_oversight": {
+    "title": "Human oversight",
+    "target": "docs/human_oversight.md",
+    "probe": "human_oversight_construct",
+    "shared": "ai_lifecycle/human_oversight.md"
   }
 }

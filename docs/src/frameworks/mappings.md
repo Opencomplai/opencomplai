@@ -30,7 +30,7 @@ links and statuses here are not in 0.15.0.
 - **Every other link** is this project's own mapping, at low confidence.
 - **ISO/IEC 42001 and ISO/IEC 27090** rows show clause ids and short headings only, never
   standard text.
-- Every mapping is flagged for founder review. A link says two requirements cover related
+- Mappings not yet confirmed by the external reviewer are flagged for review. A link says two requirements cover related
   ground. It is not a claim that meeting one meets the other.
 
 
@@ -40,30 +40,30 @@ Key `EU_AI_ACT`.
 
 | Id | Sources | Evidence class | Review |
 |---|---|---|---|
-| Art. 4 | attestation | â€” | â€” |
-| Art. 5 | obligation, rule | â€” | â€” |
-| Art. 6 | rule, scan | â€” | â€” |
-| Art. 9 | artifact, obligation | â€” | â€” |
-| Art. 10 | evaluator, scan | â€” | â€” |
-| Art. 11 | artifact | â€” | â€” |
-| Art. 12 | artifact, manifest | â€” | â€” |
-| Art. 13 | artifact, manifest | â€” | â€” |
-| Art. 14 | artifact, manifest, scan | â€” | â€” |
-| Art. 15 | evaluator, manifest, scan | â€” | â€” |
-| Art. 16 | artifact | â€” | â€” |
-| Art. 17 | artifact | â€” | â€” |
-| Art. 20 | attestation | â€” | not yet reviewed |
-| Art. 24 | artifact | â€” | â€” |
-| Art. 25 | rule | â€” | â€” |
-| Art. 26 | artifact, manifest | â€” | not yet reviewed |
-| Art. 27 | artifact, obligation | â€” | â€” |
-| Art. 43 | artifact | â€” | â€” |
-| Art. 49 | artifact, record | â€” | not yet reviewed |
-| Art. 50 | artifact, obligation | â€” | â€” |
-| Art. 53 | artifact, obligation | â€” | â€” |
-| Art. 55 | artifact, obligation | â€” | â€” |
-| Art. 72 | artifact | â€” | not yet reviewed |
-| Art. 73 | artifact | â€” | not yet reviewed |
+| Art. 4 | attestation | — | — |
+| Art. 5 | obligation, rule | — | — |
+| Art. 6 | rule, scan | — | — |
+| Art. 9 | artifact, obligation | — | — |
+| Art. 10 | evaluator, scan | — | — |
+| Art. 11 | artifact | — | — |
+| Art. 12 | artifact, manifest | — | — |
+| Art. 13 | artifact, manifest | — | — |
+| Art. 14 | artifact, manifest, scan | — | — |
+| Art. 15 | evaluator, manifest, scan | — | — |
+| Art. 16 | artifact | — | — |
+| Art. 17 | artifact | — | — |
+| Art. 20 | attestation | — | not yet reviewed |
+| Art. 24 | artifact | — | — |
+| Art. 25 | rule | — | — |
+| Art. 26 | artifact, manifest | — | not yet reviewed |
+| Art. 27 | artifact, obligation | — | — |
+| Art. 43 | artifact | — | — |
+| Art. 49 | artifact, record | — | not yet reviewed |
+| Art. 50 | artifact, obligation | — | — |
+| Art. 53 | artifact, obligation | — | — |
+| Art. 55 | artifact, obligation | — | — |
+| Art. 72 | artifact | — | not yet reviewed |
+| Art. 73 | artifact | — | not yet reviewed |
 
 ## NIST AI RMF 1.0
 
@@ -73,78 +73,78 @@ Key `NIST_AI_RMF`.
 
 | Subcategory | EU AI Act (confidence) | Why | ISO/IEC 42001 | ISO/IEC 27090 | Evidence class | Review |
 |---|---|---|---|---|---|---|
-| GOVERN 1.1 | Art. 5 (low), Art. 6 (low), Art. 16 (low) | Knowing which legal duties apply: prohibited-practice screening, risk classification and the provider duties. | Clause 4.1, Clause 6.2, A.2.2, A.2.4 | — | machine | not yet reviewed |
-| GOVERN 1.2 | Art. 17 (low) | The quality management system is where trustworthiness goals become policy. | Clause 4.4, Clause 5.2, A.2.2, A.6.1.2, A.6.1.3, A.9.3, A.10.3 | 5.2 | machine | not yet reviewed |
-| GOVERN 1.3 | Art. 9 (low) | The risk management system sets how much risk work a system needs. | Clause 6.1.1, Clause 6.1.2, Clause 6.1.3 | — | machine | not yet reviewed |
-| GOVERN 1.4 | Art. 9 (medium), Art. 17 (low) | Risk management system and its documented procedures. | Clause 6.1.2, Clause 6.1.3, Clause 8.3 | — | machine | not yet reviewed |
-| GOVERN 1.5 | Art. 9 (low), Art. 72 (low) | Art. 9 requires regular review of the risk process; post-market monitoring feeds it. | Clause 8.2, Clause 8.3, Clause 8.4 | — | machine | not yet reviewed |
-| GOVERN 1.6 | none: attestation | Registration under Art. 49 binds only Annex III high-risk systems, and only when they are placed on the market, so it is no evidence of an inventory. The row takes an attestation. | A.4.2, A.4.3, A.4.4, A.4.5, A.4.6 | 5.2 | organisational | not yet reviewed |
-| GOVERN 1.7 | none: attestation | The EU AI Act evidence the tool gathers has no decommissioning record. | A.6.2.6 | 7.3 | organisational | not yet reviewed |
-| GOVERN 2.1 | Art. 17 (low) | The quality management system includes an accountability framework. | Clause 5.3, Clause 7.1, Clause 7.2, Clause 7.3, Clause 7.4, Clause 9.1, A.3.2 | 5.2 | machine | not yet reviewed |
+| GOVERN 1.1 | Art. 5 (low), Art. 6 (low), Art. 16 (low) | Knowing which legal duties apply: prohibited-practice screening, risk classification and the provider duties. | Clause 4.1, Clause 6.2, A.2.2, A.2.4 | — | machine | reviewed |
+| GOVERN 1.2 | Art. 17 (low) | The quality management system is where trustworthiness goals become policy. | Clause 4.4, Clause 5.2, A.2.2, A.6.1.2, A.6.1.3, A.9.3, A.10.3 | 5.2 | machine | reviewed |
+| GOVERN 1.3 | Art. 9 (low) | The risk management system sets how much risk work a system needs. | Clause 6.1.1, Clause 6.1.2, Clause 6.1.3 | — | machine | reviewed |
+| GOVERN 1.4 | Art. 9 (medium), Art. 17 (low) | Risk management system and its documented procedures. | Clause 6.1.2, Clause 6.1.3, Clause 8.3 | — | machine | reviewed |
+| GOVERN 1.5 | Art. 9 (low), Art. 72 (low) | Art. 9 requires regular review of the risk process; post-market monitoring feeds it. | Clause 8.2, Clause 8.3, Clause 8.4 | — | machine | reviewed |
+| GOVERN 1.6 | none: attestation | Registration under Art. 49 binds only Annex III high-risk systems, and only when they are placed on the market, so it is no evidence of an inventory. The row takes an attestation. | A.4.2, A.4.3, A.4.4, A.4.5, A.4.6 | 5.2 | organisational | reviewed |
+| GOVERN 1.7 | none: attestation | The EU AI Act evidence the tool gathers has no decommissioning record. | A.6.2.6 | 7.3 | organisational | reviewed |
+| GOVERN 2.1 | Art. 17 (low) | The quality management system includes an accountability framework. | Clause 5.3, Clause 7.1, Clause 7.2, Clause 7.3, Clause 7.4, Clause 9.1, A.3.2 | 5.2 | machine | reviewed |
 | GOVERN 2.2 | Art. 4 (medium) | AI literacy measures for staff and others operating the system. | Clause 7.2 | — | machine | not yet reviewed |
-| GOVERN 2.3 | Art. 17 (low) | Management responsibility is part of the accountability framework of the QMS. | Clause 5.1, Clause 5.2, Clause 9.3 | — | machine | not yet reviewed |
-| GOVERN 3.1 | none: attestation | No EU AI Act evidence covers team diversity. | A.4.6, A.5.4 | — | organisational | not yet reviewed |
+| GOVERN 2.3 | Art. 17 (low) | Management responsibility is part of the accountability framework of the QMS. | Clause 5.1, Clause 5.2, Clause 9.3 | — | machine | reviewed |
+| GOVERN 3.1 | none: attestation | No EU AI Act evidence covers team diversity. | A.4.6, A.5.4 | — | organisational | reviewed |
 | GOVERN 3.2 | Art. 14 (medium), Art. 26 (low) | Human oversight design (provider) and assigning oversight to competent people (deployer). | Clause 7.2, Clause 9.3, A.4.6, A.5.3, A.6.1.3, A.9.3 | 6.11 | machine | not yet reviewed |
-| GOVERN 4.1 | none: attestation | Organisational culture is outside the EU AI Act evidence. | A.5.2, A.5.4, A.6.1.2, A.6.1.3, A.9.2, A.9.3, A.10.3 | 5.4 | organisational | not yet reviewed |
-| GOVERN 4.2 | Art. 9 (low), Art. 13 (low), Art. 27 (low) | Documented risks, information to deployers and the fundamental rights impact assessment. | Clause 6.1.4, Clause 7.4, A.5.4, A.5.5, A.8.5 | — | machine | not yet reviewed |
-| GOVERN 4.3 | Art. 9 (low), Art. 73 (low) | Testing within risk management and serious-incident handling. | A.6.1.2, A.6.1.3, A.6.2.4, A.6.2.6, A.6.2.7, A.8.2, A.8.3, A.8.4, A.8.5 | — | machine | not yet reviewed |
-| GOVERN 5.1 | Art. 72 (low) | Post-market monitoring collects experience from deployers; wider external feedback is not covered. | A.5.3, A.5.4, A.8.3, A.10.4 | — | machine | not yet reviewed |
-| GOVERN 5.2 | Art. 72 (low) | Post-market monitoring results feed back into the system. | A.5.4, A.5.5, A.6.1.3, A.6.2.6, A.8.3, A.10.4 | — | machine | not yet reviewed |
-| GOVERN 6.1 | Art. 25 (low), Art. 53 (low) | Written agreements with suppliers (Art. 25(4)) are the core link. Art. 53 counts only for providers of general-purpose AI models. Distributor duties do not describe a provider checking its own suppliers and are not linked. | A.10.2, A.10.3 | 5.5, B.3 | machine | not yet reviewed |
+| GOVERN 4.1 | none: attestation | Organisational culture is outside the EU AI Act evidence. | A.5.2, A.5.4, A.6.1.2, A.6.1.3, A.9.2, A.9.3, A.10.3 | 5.4 | organisational | reviewed |
+| GOVERN 4.2 | Art. 9 (low), Art. 13 (low), Art. 27 (low) | Documented risks, information to deployers and the fundamental rights impact assessment. | Clause 6.1.4, Clause 7.4, A.5.4, A.5.5, A.8.5 | — | machine | reviewed |
+| GOVERN 4.3 | Art. 9 (low), Art. 73 (low) | Testing within risk management and serious-incident handling. | A.6.1.2, A.6.1.3, A.6.2.4, A.6.2.6, A.6.2.7, A.8.2, A.8.3, A.8.4, A.8.5 | — | machine | reviewed |
+| GOVERN 5.1 | Art. 72 (low) | Post-market monitoring collects experience from deployers; wider external feedback is not covered. | A.5.3, A.5.4, A.8.3, A.10.4 | — | machine | reviewed |
+| GOVERN 5.2 | Art. 72 (low) | Post-market monitoring results feed back into the system. | A.5.4, A.5.5, A.6.1.3, A.6.2.6, A.8.3, A.10.4 | — | machine | reviewed |
+| GOVERN 6.1 | Art. 25 (low), Art. 53 (low) | Written agreements with suppliers (Art. 25(4)) are the core link. Art. 53 counts only for providers of general-purpose AI models. Distributor duties do not describe a provider checking its own suppliers and are not linked. | A.10.2, A.10.3 | 5.5, B.3 | machine | reviewed |
 | GOVERN 6.2 | Art. 25 (low) | Written agreements with suppliers along the value chain. | A.10.2, A.10.3 | 5.5 | machine | not yet reviewed |
-| MAP 1.1 | Art. 6 (low), Art. 11 (low), Art. 13 (low) | Intended purpose drives classification and is stated in the documentation and instructions. | Clause 6.1.4, A.5.2, A.5.3, A.5.4, A.5.5 | — | machine | not yet reviewed |
-| MAP 1.2 | none: attestation | Team composition is outside the EU AI Act evidence. | Clause 7.2, A.4.6 | — | organisational | not yet reviewed |
-| MAP 1.3 | none: attestation | Mission and goals are outside the EU AI Act evidence. | Clause 4.1, Clause 5.2, Clause 6.2, Clause 7.3, Clause 7.4, Clause 7.5 | — | organisational | not yet reviewed |
-| MAP 1.4 | none: attestation | Business value is outside the EU AI Act evidence. | Clause 4.1, Clause 5.1, A.5.2, A.6.2.2, A.9.4, A.10.4 | — | organisational | not yet reviewed |
+| MAP 1.1 | Art. 6 (low), Art. 11 (low), Art. 13 (low) | Intended purpose drives classification and is stated in the documentation and instructions. | Clause 6.1.4, A.5.2, A.5.3, A.5.4, A.5.5 | — | machine | reviewed |
+| MAP 1.2 | none: attestation | Team composition is outside the EU AI Act evidence. | Clause 7.2, A.4.6 | — | organisational | reviewed |
+| MAP 1.3 | none: attestation | Mission and goals are outside the EU AI Act evidence. | Clause 4.1, Clause 5.2, Clause 6.2, Clause 7.3, Clause 7.4, Clause 7.5 | — | organisational | reviewed |
+| MAP 1.4 | none: attestation | Business value is outside the EU AI Act evidence. | Clause 4.1, Clause 5.1, A.5.2, A.6.2.2, A.9.4, A.10.4 | — | organisational | reviewed |
 | MAP 1.5 | Art. 9 (low) | Art. 9 requires residual risk to be judged acceptable. | Clause 6.1.1 | — | machine | not yet reviewed |
-| MAP 1.6 | Art. 17 (low) | Design control procedures in the QMS. | A.5.4, A.5.5, A.6.2.2 | — | machine | not yet reviewed |
-| MAP 2.1 | Art. 11 (low) | The technical documentation describes the system's tasks and methods. | A.4.2, A.4.3, A.4.4, A.4.5, A.4.6, A.6.2.3 | — | machine | not yet reviewed |
-| MAP 2.2 | Art. 13 (medium), Art. 14 (low) | Instructions state limitations and how output is used and overseen. | A.6.2.7, A.8.2, A.9.3 | — | machine | not yet reviewed |
-| MAP 2.3 | Art. 10 (medium) | Data governance covers collection, selection and representativeness. | A.6.1.3, A.6.2.4, A.6.2.7, A.7.2, A.7.3, A.7.4, A.7.5, A.7.6 | 6.2 | machine | not yet reviewed |
-| MAP 3.1 | none: attestation | Benefits are outside the EU AI Act evidence. | A.5.2, A.5.3, A.5.4, A.5.5 | — | organisational | not yet reviewed |
-| MAP 3.2 | Art. 9 (low) | Risk estimation covers the costs of errors. | Clause 8.2, Clause 8.3, Clause 8.4, A.5.2, A.5.3, A.5.4, A.5.5 | — | machine | not yet reviewed |
-| MAP 3.3 | Art. 6 (low), Art. 13 (low) | Scope follows from classification and the stated intended purpose. | Clause 4.3, A.5.2, A.5.3, A.5.4, A.5.5 | — | machine | not yet reviewed |
-| MAP 3.4 | Art. 4 (low), Art. 26 (low) | AI literacy and deployers' competent operators. | Clause 7.2, A.4.6 | — | machine | not yet reviewed |
-| MAP 3.5 | Art. 14 (medium) | Human oversight measures. | A.6.1.3, A.6.2.7, A.8.2 | — | machine | not yet reviewed |
-| MAP 4.1 | Art. 25 (low), Art. 53 (low) | Third-party components along the value chain; GPAI copyright policy. | Clause 4.1, A.2.2, A.9.2, A.9.4 | 5.5, B.3 | machine | not yet reviewed |
-| MAP 4.2 | Art. 9 (low), Art. 25 (low) | Risk controls including those for supplied components. | A.6.2.7, A.8.2, A.10.3 | 5.5 | machine | not yet reviewed |
-| MAP 5.1 | Art. 9 (medium), Art. 27 (low) | Risk estimation and the fundamental rights impact assessment. | Clause 6.1.2, A.5.2 | 5.6 | machine | not yet reviewed |
-| MAP 5.2 | Art. 72 (low) | Post-market monitoring gathers experience from users of the system. | A.6.1.3, A.6.2.6, A.8.3 | — | machine | not yet reviewed |
-| MEASURE 1.1 | Art. 9 (low), Art. 15 (low) | Risk management selects measures; Art. 15 requires declared accuracy metrics. | Clause 6.1.1, Clause 6.1.2 | 5.6 | machine | not yet reviewed |
-| MEASURE 1.2 | Art. 9 (low), Art. 72 (low) | Review of measures and post-market evaluation. | A.5.2, A.5.4, A.5.5, A.6.2.4 | 7.2 | machine | not yet reviewed |
-| MEASURE 1.3 | none: attestation | For Annex III points 2 to 8 the conformity route is internal control (Annex VI), not an independent assessment, so Art. 43 is no evidence for this subcategory. The row takes an attestation. | Clause 6.1.2, Clause 9.2, A.5.2, A.5.4, A.5.5 | 5.7 | organisational | not yet reviewed |
+| MAP 1.6 | Art. 17 (low) | Design control procedures in the QMS. | A.5.4, A.5.5, A.6.2.2 | — | machine | reviewed |
+| MAP 2.1 | Art. 11 (low) | The technical documentation describes the system's tasks and methods. | A.4.2, A.4.3, A.4.4, A.4.5, A.4.6, A.6.2.3 | — | machine | reviewed |
+| MAP 2.2 | Art. 13 (medium), Art. 14 (low) | Instructions state limitations and how output is used and overseen. | A.6.2.7, A.8.2, A.9.3 | — | machine | reviewed |
+| MAP 2.3 | Art. 10 (medium) | Data governance covers collection, selection and representativeness. | A.6.1.3, A.6.2.4, A.6.2.7, A.7.2, A.7.3, A.7.4, A.7.5, A.7.6 | 6.2 | machine | reviewed |
+| MAP 3.1 | none: attestation | Benefits are outside the EU AI Act evidence. | A.5.2, A.5.3, A.5.4, A.5.5 | — | organisational | reviewed |
+| MAP 3.2 | Art. 9 (low) | Risk estimation covers the costs of errors. | Clause 8.2, Clause 8.3, Clause 8.4, A.5.2, A.5.3, A.5.4, A.5.5 | — | machine | reviewed |
+| MAP 3.3 | Art. 6 (low), Art. 13 (low) | Scope follows from classification and the stated intended purpose. | Clause 4.3, A.5.2, A.5.3, A.5.4, A.5.5 | — | machine | reviewed |
+| MAP 3.4 | Art. 4 (low), Art. 26 (low) | AI literacy and deployers' competent operators. | Clause 7.2, A.4.6 | — | machine | reviewed |
+| MAP 3.5 | Art. 14 (medium) | Human oversight measures. | A.6.1.3, A.6.2.7, A.8.2 | — | machine | reviewed |
+| MAP 4.1 | Art. 25 (low), Art. 53 (low) | Third-party components along the value chain; GPAI copyright policy. | Clause 4.1, A.2.2, A.9.2, A.9.4 | 5.5, B.3 | machine | reviewed |
+| MAP 4.2 | Art. 9 (low), Art. 25 (low) | Risk controls including those for supplied components. | A.6.2.7, A.8.2, A.10.3 | 5.5 | machine | reviewed |
+| MAP 5.1 | Art. 9 (medium), Art. 27 (low) | Risk estimation and the fundamental rights impact assessment. | Clause 6.1.2, A.5.2 | 5.6 | machine | reviewed |
+| MAP 5.2 | Art. 72 (low) | Post-market monitoring gathers experience from users of the system. | A.6.1.3, A.6.2.6, A.8.3 | — | machine | reviewed |
+| MEASURE 1.1 | Art. 9 (low), Art. 15 (low) | Risk management selects measures; Art. 15 requires declared accuracy metrics. | Clause 6.1.1, Clause 6.1.2 | 5.6 | machine | reviewed |
+| MEASURE 1.2 | Art. 9 (low), Art. 72 (low) | Review of measures and post-market evaluation. | A.5.2, A.5.4, A.5.5, A.6.2.4 | 7.2 | machine | reviewed |
+| MEASURE 1.3 | none: attestation | For Annex III points 2 to 8 the conformity route is internal control (Annex VI), not an independent assessment, so Art. 43 is no evidence for this subcategory. The row takes an attestation. | Clause 6.1.2, Clause 9.2, A.5.2, A.5.4, A.5.5 | 5.7 | organisational | reviewed |
 | MEASURE 2.1 | Art. 9 (low), Art. 11 (low) | Testing under risk management, documented in the technical documentation. | A.4.2, A.6.2.4, A.6.2.7, A.8.4 | — | machine | not yet reviewed |
 | MEASURE 2.2 | none: attestation | Human-subject evaluation is outside the EU AI Act evidence the tool gathers. | A.6.2.4 | — | organisational | not yet reviewed |
-| MEASURE 2.3 | Art. 15 (medium) | Accuracy levels and metrics. | A.6.2.6, A.7.4 | — | machine | not yet reviewed |
-| MEASURE 2.4 | Art. 12 (low), Art. 26 (low), Art. 72 (medium) | Logs, deployer monitoring and post-market monitoring. | Clause 9.1, A.6.2.6, A.6.2.8 | 7.4, 7.5 | machine | not yet reviewed |
-| MEASURE 2.5 | Art. 13 (low), Art. 15 (low) | Robustness and the documented limits of the system. | A.6.2.4, A.6.2.5, A.6.2.7, A.8.2 | 6.3 | machine | not yet reviewed |
-| MEASURE 2.6 | Art. 9 (low), Art. 15 (low) | Risk management and resilience to errors and faults (fail-safe plans). | Clause 8.2, A.6.2.4, A.6.2.6, A.6.2.8 | 5.7, 6.3 | machine | not yet reviewed |
-| MEASURE 2.7 | Art. 15 (medium), Art. 55 (low) | Cybersecurity of high-risk systems; adversarial testing and cybersecurity for GPAI with systemic risk. | A.2.3, A.3.2, A.5.2, A.6.1.2, A.6.2.3, A.7.2, A.9.3 | 5.1, 5.3, 5.4, 5.6, 5.7, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11, 7.6, 7.7, 7.8, 7.9, B.2, B.4, B.5 | machine | not yet reviewed |
-| MEASURE 2.8 | Art. 13 (low), Art. 50 (low) | Transparency to deployers and to people interacting with the system. | Clause 6.1.2, A.5.4, A.5.5, A.6.1.2, A.7.2, A.9.3 | — | machine | not yet reviewed |
-| MEASURE 2.9 | Art. 13 (low), Art. 14 (low) | Instructions and oversight measures help interpret output. | A.6.2.5, A.6.2.7, A.7.5, A.8.2 | — | machine | not yet reviewed |
+| MEASURE 2.3 | Art. 15 (medium) | Accuracy levels and metrics. | A.6.2.6, A.7.4 | — | machine | reviewed |
+| MEASURE 2.4 | Art. 12 (low), Art. 26 (low), Art. 72 (medium) | Logs, deployer monitoring and post-market monitoring. | Clause 9.1, A.6.2.6, A.6.2.8 | 7.4, 7.5 | machine | reviewed |
+| MEASURE 2.5 | Art. 13 (low), Art. 15 (low) | Robustness and the documented limits of the system. | A.6.2.4, A.6.2.5, A.6.2.7, A.8.2 | 6.3 | machine | reviewed |
+| MEASURE 2.6 | Art. 9 (low), Art. 15 (low) | Risk management and resilience to errors and faults (fail-safe plans). | Clause 8.2, A.6.2.4, A.6.2.6, A.6.2.8 | 5.7, 6.3 | machine | reviewed |
+| MEASURE 2.7 | Art. 15 (medium), Art. 55 (low) | Cybersecurity of high-risk systems; adversarial testing and cybersecurity for GPAI with systemic risk. | A.2.3, A.3.2, A.5.2, A.6.1.2, A.6.2.3, A.7.2, A.9.3 | 5.1, 5.3, 5.4, 5.6, 5.7, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11, 7.6, 7.7, 7.8, 7.9, B.2, B.4, B.5 | machine | reviewed |
+| MEASURE 2.8 | Art. 13 (low), Art. 50 (low) | Transparency to deployers and to people interacting with the system. | Clause 6.1.2, A.5.4, A.5.5, A.6.1.2, A.7.2, A.9.3 | — | machine | reviewed |
+| MEASURE 2.9 | Art. 13 (low), Art. 14 (low) | Instructions and oversight measures help interpret output. | A.6.2.5, A.6.2.7, A.7.5, A.8.2 | — | machine | reviewed |
 | MEASURE 2.10 | Art. 10 (low) | Safeguards for special categories of personal data in data governance. | A.2.3, A.5.2, A.7.2, A.7.3 | 6.4, 6.6, 6.8, B.6, B.7 | machine | not yet reviewed |
 | MEASURE 2.11 | Art. 10 (medium) | Data governance requires examination of possible biases. | A.5.4, A.5.5 | — | machine | not yet reviewed |
-| MEASURE 2.12 | none: attestation | The energy disclosure in Annex XI binds providers of general-purpose AI models only. For every other system the row takes an attestation and never reads Met or Missing by default. | A.4.5, A.5.5 | — | organisational | not yet reviewed |
-| MEASURE 2.13 | none: attestation | Evaluating the test process itself is outside the EU AI Act evidence. | A.6.2.4, A.6.2.6 | — | organisational | not yet reviewed |
-| MEASURE 3.1 | Art. 9 (low), Art. 12 (low), Art. 72 (low) | Ongoing risk identification, logs and post-market monitoring. | Clause 4.4, Clause 8.2, Clause 8.4 | 7.4 | machine | not yet reviewed |
-| MEASURE 3.2 | none: attestation | No EU AI Act evidence for risks that cannot yet be measured. | Clause 10.1, A.6.2.6, A.6.2.8 | — | organisational | not yet reviewed |
-| MEASURE 3.3 | none: attestation | End-user appeal channels are outside the EU AI Act evidence the tool gathers. | A.8.2, A.8.3, A.8.4 | — | organisational | not yet reviewed |
-| MEASURE 4.1 | none: attestation | Consulting domain experts is outside the EU AI Act evidence. | Clause 9.1, A.5.4, A.5.5, A.6.2.4 | — | organisational | not yet reviewed |
-| MEASURE 4.2 | none: attestation | Expert validation of results is outside the EU AI Act evidence. | Clause 9.1, Clause 9.2, A.8.2, A.8.3 | — | hybrid | not yet reviewed |
-| MEASURE 4.3 | Art. 72 (low) | Post-market monitoring uses field data on performance. | Clause 9.3, A.6.2.6, A.6.2.7 | — | machine | not yet reviewed |
-| MANAGE 1.1 | Art. 9 (low), Art. 43 (low) | Risk acceptance and conformity assessment before placing on the market. | A.6.1.3, A.6.2.4, A.9.2, A.9.3, A.9.4 | — | machine | not yet reviewed |
-| MANAGE 1.2 | Art. 9 (low) | Risk management prioritises measures. | Clause 6.1.2, Clause 6.1.3, Clause 6.1.4, Clause 9.3 | — | machine | not yet reviewed |
-| MANAGE 1.3 | Art. 9 (medium) | Risk management measures for identified risks. | Clause 6.1.1, Clause 6.1.2, Clause 6.1.3, Clause 6.1.4 | 5.1, 7.2 | machine | not yet reviewed |
+| MEASURE 2.12 | none: attestation | The energy disclosure in Annex XI binds providers of general-purpose AI models only. For every other system the row takes an attestation and never reads Met or Missing by default. | A.4.5, A.5.5 | — | organisational | reviewed |
+| MEASURE 2.13 | none: attestation | Evaluating the test process itself is outside the EU AI Act evidence. | A.6.2.4, A.6.2.6 | — | organisational | reviewed |
+| MEASURE 3.1 | Art. 9 (low), Art. 12 (low), Art. 72 (low) | Ongoing risk identification, logs and post-market monitoring. | Clause 4.4, Clause 8.2, Clause 8.4 | 7.4 | machine | reviewed |
+| MEASURE 3.2 | none: attestation | No EU AI Act evidence for risks that cannot yet be measured. | Clause 10.1, A.6.2.6, A.6.2.8 | — | organisational | reviewed |
+| MEASURE 3.3 | none: attestation | End-user appeal channels are outside the EU AI Act evidence the tool gathers. | A.8.2, A.8.3, A.8.4 | — | organisational | reviewed |
+| MEASURE 4.1 | none: attestation | Consulting domain experts is outside the EU AI Act evidence. | Clause 9.1, A.5.4, A.5.5, A.6.2.4 | — | organisational | reviewed |
+| MEASURE 4.2 | none: attestation | Expert validation of results is outside the EU AI Act evidence. | Clause 9.1, Clause 9.2, A.8.2, A.8.3 | — | hybrid | reviewed |
+| MEASURE 4.3 | Art. 72 (low) | Post-market monitoring uses field data on performance. | Clause 9.3, A.6.2.6, A.6.2.7 | — | machine | reviewed |
+| MANAGE 1.1 | Art. 9 (low), Art. 43 (low) | Risk acceptance and conformity assessment before placing on the market. | A.6.1.3, A.6.2.4, A.9.2, A.9.3, A.9.4 | — | machine | reviewed |
+| MANAGE 1.2 | Art. 9 (low) | Risk management prioritises measures. | Clause 6.1.2, Clause 6.1.3, Clause 6.1.4, Clause 9.3 | — | machine | reviewed |
+| MANAGE 1.3 | Art. 9 (medium) | Risk management measures for identified risks. | Clause 6.1.1, Clause 6.1.2, Clause 6.1.3, Clause 6.1.4 | 5.1, 7.2 | machine | reviewed |
 | MANAGE 1.4 | Art. 9 (low), Art. 13 (low) | Residual risks are judged and communicated to deployers. | A.5.3, A.5.4, A.6.2.7, A.8.2 | — | machine | not yet reviewed |
-| MANAGE 2.1 | none: attestation | Resourcing and non-AI alternatives are outside the EU AI Act evidence. | Clause 7.1, A.4.2 | — | organisational | not yet reviewed |
-| MANAGE 2.2 | Art. 72 (low) | Post-market monitoring keeps the system performing as intended. | Clause 7.1, Clause 10.1, A.3.3, A.6.1.2, A.6.1.3, A.6.2.4, A.6.2.6, A.7.2 | — | machine | not yet reviewed |
-| MANAGE 2.3 | Art. 20 (low), Art. 72 (low), Art. 73 (low) | Corrective action and the duty to inform when a new risk is found, post-market monitoring and serious-incident handling. | Clause 6.1.1, Clause 6.1.2, Clause 6.1.3, Clause 10.2 | — | machine | not yet reviewed |
-| MANAGE 2.4 | Art. 14 (medium), Art. 20 (low) | Oversight includes the ability to stop or override the system (Art. 14(4)(e)); Art. 20 covers corrective action, including withdrawal and recall. | A.6.1.3, A.6.2.7, A.8.2, A.9.4 | — | machine | not yet reviewed |
-| MANAGE 3.1 | Art. 25 (low) | Duties shared with third parties along the value chain. | A.10.2, A.10.3 | 5.5 | machine | not yet reviewed |
-| MANAGE 3.2 | none: attestation | The duty to inform downstream providers (Art. 53(1)(b)) binds the upstream provider of a general-purpose AI model, so it is no evidence for a downstream provider. Supplier agreements sit under GOVERN 6.1 and 6.2. The row takes an attestation. | A.4.4, A.6.2.6 | 5.5, 6.7, B.3, B.4 | hybrid | not yet reviewed |
-| MANAGE 4.1 | Art. 72 (medium), Art. 73 (low) | Post-market monitoring plan and incident reporting. | Clause 9.2, A.6.2.6, A.8.3, A.10.4 | 7.3, 7.5 | machine | not yet reviewed |
-| MANAGE 4.2 | Art. 17 (low), Art. 72 (low) | QMS improvement and post-market monitoring. | Clause 9.3, A.6.2.4, A.6.2.6 | — | machine | not yet reviewed |
-| MANAGE 4.3 | Art. 73 (medium) | Reporting of serious incidents. | Clause 9.3, A.6.2.6, A.8.5 | — | machine | not yet reviewed |
+| MANAGE 2.1 | none: attestation | Resourcing and non-AI alternatives are outside the EU AI Act evidence. | Clause 7.1, A.4.2 | — | organisational | reviewed |
+| MANAGE 2.2 | Art. 72 (low) | Post-market monitoring keeps the system performing as intended. | Clause 7.1, Clause 10.1, A.3.3, A.6.1.2, A.6.1.3, A.6.2.4, A.6.2.6, A.7.2 | — | machine | reviewed |
+| MANAGE 2.3 | Art. 20 (low), Art. 72 (low), Art. 73 (low) | Corrective action and the duty to inform when a new risk is found, post-market monitoring and serious-incident handling. | Clause 6.1.1, Clause 6.1.2, Clause 6.1.3, Clause 10.2 | — | machine | reviewed |
+| MANAGE 2.4 | Art. 14 (medium), Art. 20 (low) | Oversight includes the ability to stop or override the system (Art. 14(4)(e)); Art. 20 covers corrective action, including withdrawal and recall. | A.6.1.3, A.6.2.7, A.8.2, A.9.4 | — | machine | reviewed |
+| MANAGE 3.1 | Art. 25 (low) | Duties shared with third parties along the value chain. | A.10.2, A.10.3 | 5.5 | machine | reviewed |
+| MANAGE 3.2 | none: attestation | The duty to inform downstream providers (Art. 53(1)(b)) binds the upstream provider of a general-purpose AI model, so it is no evidence for a downstream provider. Supplier agreements sit under GOVERN 6.1 and 6.2. The row takes an attestation. | A.4.4, A.6.2.6 | 5.5, 6.7, B.3, B.4 | hybrid | reviewed |
+| MANAGE 4.1 | Art. 72 (medium), Art. 73 (low) | Post-market monitoring plan and incident reporting. | Clause 9.2, A.6.2.6, A.8.3, A.10.4 | 7.3, 7.5 | machine | reviewed |
+| MANAGE 4.2 | Art. 17 (low), Art. 72 (low) | QMS improvement and post-market monitoring. | Clause 9.3, A.6.2.4, A.6.2.6 | — | machine | reviewed |
+| MANAGE 4.3 | Art. 73 (medium) | Reporting of serious incidents. | Clause 9.3, A.6.2.6, A.8.5 | — | machine | reviewed |
 
 ## ISO/IEC 42001:2023
 
@@ -154,71 +154,71 @@ Key `ISO_IEC_42001`.
 
 | Id | Heading | EU AI Act | NIST AI RMF | ISO/IEC 27090 | Evidence class | Review |
 |---|---|---|---|---|---|---|
-| Clause 4.1 | Understanding the organization and its context | — | GOVERN 1.1, MAP 1.3, MAP 1.4, MAP 4.1 | — | organisational | not yet reviewed |
-| Clause 4.2 | Understanding the needs and expectations of interested parties | — | — | — | organisational | not yet reviewed |
-| Clause 4.3 | Determining the scope of the AI management system | Art. 6 | MAP 3.3 | — | hybrid | not yet reviewed |
-| Clause 4.4 | AI management system | Art. 17 | GOVERN 1.2, MEASURE 3.1 | — | organisational | not yet reviewed |
-| Clause 5.1 | Leadership and commitment | Art. 17 | GOVERN 2.3, MAP 1.4 | 5.2 | organisational | not yet reviewed |
-| Clause 5.2 | AI policy | Art. 17 | GOVERN 1.2, GOVERN 2.3, MAP 1.3 | — | hybrid | not yet reviewed |
-| Clause 5.3 | Roles, responsibilities and authorities | Art. 17 | GOVERN 2.1 | — | organisational | not yet reviewed |
-| Clause 6.1.1 | General | Art. 9 | GOVERN 1.3, MAP 1.5, MEASURE 1.1, MANAGE 1.3, MANAGE 2.3 | — | organisational | not yet reviewed |
-| Clause 6.1.2 | AI risk assessment | Art. 9 | GOVERN 1.3, GOVERN 1.4, MAP 5.1, MEASURE 1.1, MEASURE 1.3, MEASURE 2.8, MANAGE 1.2, MANAGE 1.3, MANAGE 2.3 | 5.6 | hybrid | not yet reviewed |
-| Clause 6.1.3 | AI risk treatment | Art. 9 | GOVERN 1.3, GOVERN 1.4, MANAGE 1.2, MANAGE 1.3, MANAGE 2.3 | 5.1, 7.2 | hybrid | not yet reviewed |
-| Clause 6.1.4 | AI system impact assessment | Art. 9, Art. 27 | GOVERN 4.2, MAP 1.1, MANAGE 1.2, MANAGE 1.3 | — | hybrid | not yet reviewed |
-| Clause 6.2 | AI objectives and planning to achieve them | — | GOVERN 1.1, MAP 1.3 | — | hybrid | not yet reviewed |
-| Clause 6.3 | Planning of changes | Art. 17 | — | — | organisational | not yet reviewed |
-| Clause 7.1 | Resources | — | GOVERN 2.1, MANAGE 2.1, MANAGE 2.2 | — | organisational | not yet reviewed |
-| Clause 7.2 | Competence | Art. 4 | GOVERN 2.1, GOVERN 2.2, GOVERN 3.2, MAP 1.2, MAP 3.4 | — | hybrid | not yet reviewed |
-| Clause 7.3 | Awareness | Art. 4 | GOVERN 2.1, MAP 1.3 | — | organisational | not yet reviewed |
+| Clause 4.1 | Understanding the organization and its context | — | GOVERN 1.1, MAP 1.3, MAP 1.4, MAP 4.1 | — | organisational | reviewed |
+| Clause 4.2 | Understanding the needs and expectations of interested parties | — | — | — | organisational | reviewed |
+| Clause 4.3 | Determining the scope of the AI management system | Art. 6 | MAP 3.3 | — | hybrid | reviewed |
+| Clause 4.4 | AI management system | Art. 17 | GOVERN 1.2, MEASURE 3.1 | — | organisational | reviewed |
+| Clause 5.1 | Leadership and commitment | Art. 17 | GOVERN 2.3, MAP 1.4 | 5.2 | organisational | reviewed |
+| Clause 5.2 | AI policy | Art. 17 | GOVERN 1.2, GOVERN 2.3, MAP 1.3 | — | hybrid | reviewed |
+| Clause 5.3 | Roles, responsibilities and authorities | Art. 17 | GOVERN 2.1 | — | organisational | reviewed |
+| Clause 6.1.1 | General | Art. 9 | GOVERN 1.3, MAP 1.5, MEASURE 1.1, MANAGE 1.3, MANAGE 2.3 | — | organisational | reviewed |
+| Clause 6.1.2 | AI risk assessment | Art. 9 | GOVERN 1.3, GOVERN 1.4, MAP 5.1, MEASURE 1.1, MEASURE 1.3, MEASURE 2.8, MANAGE 1.2, MANAGE 1.3, MANAGE 2.3 | 5.6 | hybrid | reviewed |
+| Clause 6.1.3 | AI risk treatment | Art. 9 | GOVERN 1.3, GOVERN 1.4, MANAGE 1.2, MANAGE 1.3, MANAGE 2.3 | 5.1, 7.2 | hybrid | reviewed |
+| Clause 6.1.4 | AI system impact assessment | Art. 9, Art. 27 | GOVERN 4.2, MAP 1.1, MANAGE 1.2, MANAGE 1.3 | — | hybrid | reviewed |
+| Clause 6.2 | AI objectives and planning to achieve them | — | GOVERN 1.1, MAP 1.3 | — | hybrid | reviewed |
+| Clause 6.3 | Planning of changes | Art. 17 | — | — | organisational | reviewed |
+| Clause 7.1 | Resources | — | GOVERN 2.1, MANAGE 2.1, MANAGE 2.2 | — | organisational | reviewed |
+| Clause 7.2 | Competence | Art. 4 | GOVERN 2.1, GOVERN 2.2, GOVERN 3.2, MAP 1.2, MAP 3.4 | — | hybrid | reviewed |
+| Clause 7.3 | Awareness | Art. 4 | GOVERN 2.1, MAP 1.3 | — | organisational | reviewed |
 | Clause 7.4 | Communication | Art. 13, Art. 50 | GOVERN 2.1, GOVERN 4.2, MAP 1.3 | — | organisational | not yet reviewed |
-| Clause 7.5 | Documented information | Art. 11 | MAP 1.3 | — | organisational | not yet reviewed |
-| Clause 8.1 | Operational planning and control | Art. 17 | — | 7.3 | organisational | not yet reviewed |
-| Clause 8.2 | AI risk assessment | Art. 9 | GOVERN 1.5, MAP 3.2, MEASURE 2.6, MEASURE 3.1 | 5.6 | hybrid | not yet reviewed |
-| Clause 8.3 | AI risk treatment | Art. 9 | GOVERN 1.4, GOVERN 1.5, MAP 3.2 | — | hybrid | not yet reviewed |
-| Clause 8.4 | AI system impact assessment | Art. 9, Art. 27 | GOVERN 1.5, MAP 3.2, MEASURE 3.1 | — | hybrid | not yet reviewed |
-| Clause 9.1 | Monitoring, measurement, analysis and evaluation | Art. 12, Art. 72 | GOVERN 2.1, MEASURE 2.4, MEASURE 4.1, MEASURE 4.2 | 7.4 | hybrid | not yet reviewed |
-| Clause 9.2 | Internal audit | Art. 17, Art. 43 | MEASURE 1.3, MEASURE 4.2, MANAGE 4.1 | — | hybrid | not yet reviewed |
-| Clause 9.3 | Management review | Art. 17 | GOVERN 2.3, GOVERN 3.2, MEASURE 4.3, MANAGE 1.2, MANAGE 4.2, MANAGE 4.3 | — | hybrid | not yet reviewed |
-| Clause 10.1 | Continual improvement | Art. 17, Art. 72 | MEASURE 3.2, MANAGE 2.2 | — | organisational | not yet reviewed |
-| Clause 10.2 | Nonconformity and corrective action | Art. 20, Art. 73 | MANAGE 2.3 | — | hybrid | not yet reviewed |
-| A.2.2 | AI policy | Art. 17 | GOVERN 1.1, GOVERN 1.2, MAP 4.1 | 5.2 | hybrid | not yet reviewed |
-| A.2.3 | Alignment with other organizational policies | Art. 17 | MEASURE 2.7, MEASURE 2.10 | — | organisational | not yet reviewed |
-| A.2.4 | Review of the AI policy | — | GOVERN 1.1 | — | organisational | not yet reviewed |
-| A.3.2 | AI roles and responsibilities | Art. 17, Art. 26 | GOVERN 2.1, MEASURE 2.7 | 5.2 | organisational | not yet reviewed |
+| Clause 7.5 | Documented information | Art. 11 | MAP 1.3 | — | organisational | reviewed |
+| Clause 8.1 | Operational planning and control | Art. 17 | — | 7.3 | organisational | reviewed |
+| Clause 8.2 | AI risk assessment | Art. 9 | GOVERN 1.5, MAP 3.2, MEASURE 2.6, MEASURE 3.1 | 5.6 | hybrid | reviewed |
+| Clause 8.3 | AI risk treatment | Art. 9 | GOVERN 1.4, GOVERN 1.5, MAP 3.2 | — | hybrid | reviewed |
+| Clause 8.4 | AI system impact assessment | Art. 9, Art. 27 | GOVERN 1.5, MAP 3.2, MEASURE 3.1 | — | hybrid | reviewed |
+| Clause 9.1 | Monitoring, measurement, analysis and evaluation | Art. 12, Art. 72 | GOVERN 2.1, MEASURE 2.4, MEASURE 4.1, MEASURE 4.2 | 7.4 | hybrid | reviewed |
+| Clause 9.2 | Internal audit | Art. 17, Art. 43 | MEASURE 1.3, MEASURE 4.2, MANAGE 4.1 | — | hybrid | reviewed |
+| Clause 9.3 | Management review | Art. 17 | GOVERN 2.3, GOVERN 3.2, MEASURE 4.3, MANAGE 1.2, MANAGE 4.2, MANAGE 4.3 | — | hybrid | reviewed |
+| Clause 10.1 | Continual improvement | Art. 17, Art. 72 | MEASURE 3.2, MANAGE 2.2 | — | organisational | reviewed |
+| Clause 10.2 | Nonconformity and corrective action | Art. 20, Art. 73 | MANAGE 2.3 | — | hybrid | reviewed |
+| A.2.2 | AI policy | Art. 17 | GOVERN 1.1, GOVERN 1.2, MAP 4.1 | 5.2 | hybrid | reviewed |
+| A.2.3 | Alignment with other organizational policies | Art. 17 | MEASURE 2.7, MEASURE 2.10 | — | organisational | reviewed |
+| A.2.4 | Review of the AI policy | — | GOVERN 1.1 | — | organisational | reviewed |
+| A.3.2 | AI roles and responsibilities | Art. 17, Art. 26 | GOVERN 2.1, MEASURE 2.7 | 5.2 | organisational | reviewed |
 | A.3.3 | Reporting of concerns | — | MANAGE 2.2 | — | organisational | not yet reviewed |
-| A.4.2 | Resource documentation | Art. 11 | GOVERN 1.6, MAP 2.1, MEASURE 2.1, MANAGE 2.1 | — | hybrid | not yet reviewed |
-| A.4.3 | Data resources | Art. 10 | GOVERN 1.6, MAP 2.1 | — | hybrid | not yet reviewed |
-| A.4.4 | Tooling resources | Art. 11 | GOVERN 1.6, MAP 2.1, MANAGE 3.2 | 7.6 | organisational | not yet reviewed |
-| A.4.5 | System and computing resources | Art. 11 | GOVERN 1.6, MAP 2.1, MEASURE 2.12 | B.2 | organisational | not yet reviewed |
-| A.4.6 | Human resources | Art. 4, Art. 14 | GOVERN 1.6, GOVERN 3.1, GOVERN 3.2, MAP 1.2, MAP 2.1, MAP 3.4 | — | hybrid | not yet reviewed |
-| A.5.2 | AI system impact assessment process | Art. 9, Art. 27 | GOVERN 4.1, MAP 1.1, MAP 1.4, MAP 3.1, MAP 3.2, MAP 3.3, MAP 5.1, MEASURE 1.2, MEASURE 1.3, MEASURE 2.7, MEASURE 2.10 | — | hybrid | not yet reviewed |
-| A.5.3 | Documentation of AI system impact assessments | Art. 9, Art. 27 | GOVERN 3.2, GOVERN 5.1, MAP 1.1, MAP 3.1, MAP 3.2, MAP 3.3, MANAGE 1.4 | — | hybrid | not yet reviewed |
-| A.5.4 | Assessing AI system impact on individuals or groups of individuals | Art. 9, Art. 27 | GOVERN 3.1, GOVERN 4.1, GOVERN 4.2, GOVERN 5.1, GOVERN 5.2, MAP 1.1, MAP 1.6, MAP 3.1, MAP 3.2, MAP 3.3, MEASURE 1.2, MEASURE 1.3, MEASURE 2.8, MEASURE 2.11, MEASURE 4.1, MANAGE 1.4 | — | hybrid | not yet reviewed |
-| A.5.5 | Assessing societal impacts of AI systems | Art. 9, Art. 27 | GOVERN 4.2, GOVERN 5.2, MAP 1.1, MAP 1.6, MAP 3.1, MAP 3.2, MAP 3.3, MEASURE 1.2, MEASURE 1.3, MEASURE 2.8, MEASURE 2.11, MEASURE 2.12, MEASURE 4.1 | — | hybrid | not yet reviewed |
-| A.6.1.2 | Objectives for responsible development of AI system | Art. 17 | GOVERN 1.2, GOVERN 4.1, GOVERN 4.3, MEASURE 2.7, MEASURE 2.8, MANAGE 2.2 | — | hybrid | not yet reviewed |
-| A.6.1.3 | Processes for responsible AI system design and development | Art. 17 | GOVERN 1.2, GOVERN 3.2, GOVERN 4.1, GOVERN 4.3, GOVERN 5.2, MAP 2.3, MAP 3.5, MAP 5.2, MANAGE 1.1, MANAGE 2.2, MANAGE 2.4 | 5.4 | organisational | not yet reviewed |
-| A.6.2.2 | AI system requirements and specification | Art. 11 | MAP 1.4, MAP 1.6 | — | hybrid | not yet reviewed |
-| A.6.2.3 | Documentation of AI system design and development | Art. 11 | MAP 2.1, MEASURE 2.7 | 5.1, 5.5, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10 | hybrid | not yet reviewed |
-| A.6.2.4 | AI system verification and validation | Art. 9, Art. 15 | GOVERN 4.3, MAP 2.3, MEASURE 1.2, MEASURE 2.1, MEASURE 2.2, MEASURE 2.5, MEASURE 2.6, MEASURE 2.13, MEASURE 4.1, MANAGE 1.1, MANAGE 2.2, MANAGE 4.2 | 5.4, 5.7, 6.3 | hybrid | not yet reviewed |
+| A.4.2 | Resource documentation | Art. 11 | GOVERN 1.6, MAP 2.1, MEASURE 2.1, MANAGE 2.1 | — | hybrid | reviewed |
+| A.4.3 | Data resources | Art. 10 | GOVERN 1.6, MAP 2.1 | — | hybrid | reviewed |
+| A.4.4 | Tooling resources | Art. 11 | GOVERN 1.6, MAP 2.1, MANAGE 3.2 | 7.6 | organisational | reviewed |
+| A.4.5 | System and computing resources | Art. 11 | GOVERN 1.6, MAP 2.1, MEASURE 2.12 | B.2 | organisational | reviewed |
+| A.4.6 | Human resources | Art. 4, Art. 14 | GOVERN 1.6, GOVERN 3.1, GOVERN 3.2, MAP 1.2, MAP 2.1, MAP 3.4 | — | hybrid | reviewed |
+| A.5.2 | AI system impact assessment process | Art. 9, Art. 27 | GOVERN 4.1, MAP 1.1, MAP 1.4, MAP 3.1, MAP 3.2, MAP 3.3, MAP 5.1, MEASURE 1.2, MEASURE 1.3, MEASURE 2.7, MEASURE 2.10 | — | hybrid | reviewed |
+| A.5.3 | Documentation of AI system impact assessments | Art. 9, Art. 27 | GOVERN 3.2, GOVERN 5.1, MAP 1.1, MAP 3.1, MAP 3.2, MAP 3.3, MANAGE 1.4 | — | hybrid | reviewed |
+| A.5.4 | Assessing AI system impact on individuals or groups of individuals | Art. 9, Art. 27 | GOVERN 3.1, GOVERN 4.1, GOVERN 4.2, GOVERN 5.1, GOVERN 5.2, MAP 1.1, MAP 1.6, MAP 3.1, MAP 3.2, MAP 3.3, MEASURE 1.2, MEASURE 1.3, MEASURE 2.8, MEASURE 2.11, MEASURE 4.1, MANAGE 1.4 | — | hybrid | reviewed |
+| A.5.5 | Assessing societal impacts of AI systems | Art. 9, Art. 27 | GOVERN 4.2, GOVERN 5.2, MAP 1.1, MAP 1.6, MAP 3.1, MAP 3.2, MAP 3.3, MEASURE 1.2, MEASURE 1.3, MEASURE 2.8, MEASURE 2.11, MEASURE 2.12, MEASURE 4.1 | — | hybrid | reviewed |
+| A.6.1.2 | Objectives for responsible development of AI system | Art. 17 | GOVERN 1.2, GOVERN 4.1, GOVERN 4.3, MEASURE 2.7, MEASURE 2.8, MANAGE 2.2 | — | hybrid | reviewed |
+| A.6.1.3 | Processes for responsible AI system design and development | Art. 17 | GOVERN 1.2, GOVERN 3.2, GOVERN 4.1, GOVERN 4.3, GOVERN 5.2, MAP 2.3, MAP 3.5, MAP 5.2, MANAGE 1.1, MANAGE 2.2, MANAGE 2.4 | 5.4 | organisational | reviewed |
+| A.6.2.2 | AI system requirements and specification | Art. 11 | MAP 1.4, MAP 1.6 | — | hybrid | reviewed |
+| A.6.2.3 | Documentation of AI system design and development | Art. 11 | MAP 2.1, MEASURE 2.7 | 5.1, 5.5, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10 | hybrid | reviewed |
+| A.6.2.4 | AI system verification and validation | Art. 9, Art. 15 | GOVERN 4.3, MAP 2.3, MEASURE 1.2, MEASURE 2.1, MEASURE 2.2, MEASURE 2.5, MEASURE 2.6, MEASURE 2.13, MEASURE 4.1, MANAGE 1.1, MANAGE 2.2, MANAGE 4.2 | 5.4, 5.7, 6.3 | hybrid | reviewed |
 | A.6.2.5 | AI system deployment | Art. 43 | MEASURE 2.5, MEASURE 2.9 | — | organisational | not yet reviewed |
-| A.6.2.6 | AI system operation and monitoring | Art. 26, Art. 72 | GOVERN 1.7, GOVERN 4.3, GOVERN 5.2, MAP 5.2, MEASURE 2.3, MEASURE 2.4, MEASURE 2.6, MEASURE 2.13, MEASURE 3.2, MEASURE 4.3, MANAGE 2.2, MANAGE 3.2, MANAGE 4.1, MANAGE 4.2, MANAGE 4.3 | 5.1, 5.5, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 7.3, 7.4, 7.5 | hybrid | not yet reviewed |
-| A.6.2.7 | AI system technical documentation | Art. 11 | GOVERN 4.3, MAP 2.2, MAP 2.3, MAP 3.5, MAP 4.2, MEASURE 2.1, MEASURE 2.5, MEASURE 2.9, MEASURE 4.3, MANAGE 1.4, MANAGE 2.4 | — | hybrid | not yet reviewed |
-| A.6.2.8 | AI system recording of event logs | Art. 12 | MEASURE 2.4, MEASURE 2.6, MEASURE 3.2 | 7.5 | hybrid | not yet reviewed |
-| A.7.2 | Data for development and enhancement of AI system | Art. 10 | MAP 2.3, MEASURE 2.7, MEASURE 2.8, MEASURE 2.10, MANAGE 2.2 | B.6 | hybrid | not yet reviewed |
-| A.7.3 | Acquisition of data | Art. 10 | MAP 2.3, MEASURE 2.10 | 6.2 | hybrid | not yet reviewed |
-| A.7.4 | Quality of data for AI systems | Art. 10 | MAP 2.3, MEASURE 2.3 | 6.2 | hybrid | not yet reviewed |
-| A.7.5 | Data provenance | Art. 10 | MAP 2.3, MEASURE 2.9 | 5.5, 6.2, 6.11 | hybrid | not yet reviewed |
-| A.7.6 | Data preparation | Art. 10 | MAP 2.3 | — | organisational | not yet reviewed |
-| A.8.2 | System documentation and information for users | Art. 13 | GOVERN 4.3, MAP 2.2, MAP 3.5, MAP 4.2, MEASURE 2.5, MEASURE 2.9, MEASURE 3.3, MEASURE 4.2, MANAGE 1.4, MANAGE 2.4 | — | hybrid | not yet reviewed |
-| A.8.3 | External reporting | Art. 73 | GOVERN 4.3, GOVERN 5.1, GOVERN 5.2, MAP 5.2, MEASURE 3.3, MEASURE 4.2, MANAGE 4.1 | — | organisational | not yet reviewed |
-| A.8.4 | Communication of incidents | Art. 73 | GOVERN 4.3, MEASURE 2.1, MEASURE 3.3 | — | hybrid | not yet reviewed |
-| A.8.5 | Information for interested parties | Art. 13, Art. 50 | GOVERN 4.2, GOVERN 4.3, MANAGE 4.3 | — | hybrid | not yet reviewed |
-| A.9.2 | Processes for responsible use of AI systems | Art. 26 | GOVERN 4.1, MAP 4.1, MANAGE 1.1 | — | hybrid | not yet reviewed |
-| A.9.3 | Objectives for responsible use of AI system | Art. 26 | GOVERN 1.2, GOVERN 3.2, GOVERN 4.1, MAP 2.2, MEASURE 2.7, MEASURE 2.8, MANAGE 1.1 | — | organisational | not yet reviewed |
-| A.9.4 | Intended use of the AI system | Art. 13, Art. 26 | MAP 1.4, MAP 4.1, MANAGE 1.1, MANAGE 2.4 | — | hybrid | not yet reviewed |
-| A.10.2 | Allocating responsibilities | Art. 25 | GOVERN 6.1, GOVERN 6.2, MANAGE 3.1 | 5.5 | organisational | not yet reviewed |
-| A.10.3 | Suppliers | Art. 25 | GOVERN 1.2, GOVERN 4.1, GOVERN 6.1, GOVERN 6.2, MAP 4.2, MANAGE 3.1 | 5.5, 6.7, B.3, B.7 | hybrid | not yet reviewed |
-| A.10.4 | Customers | Art. 13, Art. 25 | GOVERN 5.1, GOVERN 5.2, MAP 1.4, MANAGE 4.1 | — | organisational | not yet reviewed |
+| A.6.2.6 | AI system operation and monitoring | Art. 26, Art. 72 | GOVERN 1.7, GOVERN 4.3, GOVERN 5.2, MAP 5.2, MEASURE 2.3, MEASURE 2.4, MEASURE 2.6, MEASURE 2.13, MEASURE 3.2, MEASURE 4.3, MANAGE 2.2, MANAGE 3.2, MANAGE 4.1, MANAGE 4.2, MANAGE 4.3 | 5.1, 5.5, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 7.3, 7.4, 7.5 | hybrid | reviewed |
+| A.6.2.7 | AI system technical documentation | Art. 11 | GOVERN 4.3, MAP 2.2, MAP 2.3, MAP 3.5, MAP 4.2, MEASURE 2.1, MEASURE 2.5, MEASURE 2.9, MEASURE 4.3, MANAGE 1.4, MANAGE 2.4 | — | hybrid | reviewed |
+| A.6.2.8 | AI system recording of event logs | Art. 12 | MEASURE 2.4, MEASURE 2.6, MEASURE 3.2 | 7.5 | hybrid | reviewed |
+| A.7.2 | Data for development and enhancement of AI system | Art. 10 | MAP 2.3, MEASURE 2.7, MEASURE 2.8, MEASURE 2.10, MANAGE 2.2 | B.6 | hybrid | reviewed |
+| A.7.3 | Acquisition of data | Art. 10 | MAP 2.3, MEASURE 2.10 | 6.2 | hybrid | reviewed |
+| A.7.4 | Quality of data for AI systems | Art. 10 | MAP 2.3, MEASURE 2.3 | 6.2 | hybrid | reviewed |
+| A.7.5 | Data provenance | Art. 10 | MAP 2.3, MEASURE 2.9 | 5.5, 6.2, 6.11 | hybrid | reviewed |
+| A.7.6 | Data preparation | Art. 10 | MAP 2.3 | — | organisational | reviewed |
+| A.8.2 | System documentation and information for users | Art. 13 | GOVERN 4.3, MAP 2.2, MAP 3.5, MAP 4.2, MEASURE 2.5, MEASURE 2.9, MEASURE 3.3, MEASURE 4.2, MANAGE 1.4, MANAGE 2.4 | — | hybrid | reviewed |
+| A.8.3 | External reporting | Art. 73 | GOVERN 4.3, GOVERN 5.1, GOVERN 5.2, MAP 5.2, MEASURE 3.3, MEASURE 4.2, MANAGE 4.1 | — | organisational | reviewed |
+| A.8.4 | Communication of incidents | Art. 73 | GOVERN 4.3, MEASURE 2.1, MEASURE 3.3 | — | hybrid | reviewed |
+| A.8.5 | Information for interested parties | Art. 13, Art. 50 | GOVERN 4.2, GOVERN 4.3, MANAGE 4.3 | — | hybrid | reviewed |
+| A.9.2 | Processes for responsible use of AI systems | Art. 26 | GOVERN 4.1, MAP 4.1, MANAGE 1.1 | — | hybrid | reviewed |
+| A.9.3 | Objectives for responsible use of AI system | Art. 26 | GOVERN 1.2, GOVERN 3.2, GOVERN 4.1, MAP 2.2, MEASURE 2.7, MEASURE 2.8, MANAGE 1.1 | — | organisational | reviewed |
+| A.9.4 | Intended use of the AI system | Art. 13, Art. 26 | MAP 1.4, MAP 4.1, MANAGE 1.1, MANAGE 2.4 | — | hybrid | reviewed |
+| A.10.2 | Allocating responsibilities | Art. 25 | GOVERN 6.1, GOVERN 6.2, MANAGE 3.1 | 5.5 | organisational | reviewed |
+| A.10.3 | Suppliers | Art. 25 | GOVERN 1.2, GOVERN 4.1, GOVERN 6.1, GOVERN 6.2, MAP 4.2, MANAGE 3.1 | 5.5, 6.7, B.3, B.7 | hybrid | reviewed |
+| A.10.4 | Customers | Art. 13, Art. 25 | GOVERN 5.1, GOVERN 5.2, MAP 1.4, MANAGE 4.1 | — | organisational | reviewed |
 
 ## ISO/IEC 27090:2026
 
@@ -231,36 +231,36 @@ ISO/IEC 27001 Annex A and SOC 2 columns give control ids only, for teams that al
 | Id | Heading | What we look for | Checks | EU AI Act | NIST AI RMF | ISO/IEC 42001 | ISO/IEC 27001 Annex A | SOC 2 | Evidence class | Review |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 5.1 | General | Conventional security controls are chosen from a risk assessment, and the AI-specific threats in clause 6 are considered at every life-cycle stage. | — | Art. 9, Art. 15 | MEASURE 2.7, MANAGE 1.3 | Clause 6.1.3, A.6.2.3, A.6.2.6 | A.8.15, A.8.16, A.8.27 | CC3.2, CC5.1 | organisational | not yet reviewed |
-| 5.2 | AI governance programme | AI security is owned by the organisation's AI governance, and every AI system in use is known and accounted for. | policy_ai (probe) | Art. 17 | GOVERN 1.2, GOVERN 1.6, GOVERN 2.1 | Clause 5.1, A.2.2, A.3.2 | A.5.1, A.5.2 | CC1.3, CC5.3 | hybrid | not yet reviewed |
-| 5.3 | Zero trust principles | Models, agents and the tools they call get only the access they need, and every request to them is authenticated and authorised. | iso_iec_27090.model_access_control (probe) | Art. 15 | MEASURE 2.7 | — | A.5.15, A.8.2, A.8.5, A.8.27 | CC6.1, CC6.2, CC6.3 | hybrid | not yet reviewed |
-| 5.4 | Applying software engineering best practices to AI | Secure development practice (review, testing, change control) covers models, data pipelines and the code around them. | sast_config (probe), code_review_rules (probe) | Art. 15, Art. 17 | GOVERN 4.1, MEASURE 2.7 | A.6.1.3, A.6.2.4 | A.8.25, A.8.28, A.8.29 | CC8.1 | hybrid | not yet reviewed |
-| 5.5 | Supply chain management | Third-party models, datasets, libraries and hosted AI services are vetted, pinned and tracked, with security expectations agreed with their providers. | ai_supply_chain_pins (probe) | Art. 25 | GOVERN 6.1, GOVERN 6.2, MAP 4.1, MAP 4.2, MANAGE 3.1, MANAGE 3.2 | A.6.2.3, A.6.2.6, A.7.5, A.10.2, A.10.3 | A.5.19, A.5.20, A.5.21, A.5.22, A.5.23, A.8.8 | CC6.8, CC7.1, CC9.1, CC9.2 | hybrid | not yet reviewed |
-| 5.6 | Threat modelling | Each AI system has a threat model that includes AI-specific attacks, feeds the risk assessment and is updated when the system changes. | ai_threat_model (probe) | Art. 9, Art. 15 | MAP 5.1, MEASURE 1.1, MEASURE 2.7 | Clause 6.1.2, Clause 8.2 | A.8.25, A.8.27 | CC3.2 | hybrid | not yet reviewed |
+| 5.2 | AI governance programme | AI security is owned by the organisation's AI governance, and every AI system in use is known and accounted for. | policy_ai (probe) | Art. 17 | GOVERN 1.2, GOVERN 1.6, GOVERN 2.1 | Clause 5.1, A.2.2, A.3.2 | A.5.1, A.5.2 | CC1.3, CC5.3 | hybrid | reviewed |
+| 5.3 | Zero trust principles | Models, agents and the tools they call get only the access they need, and every request to them is authenticated and authorised. | iso_iec_27090.model_access_control (probe) | Art. 15 | MEASURE 2.7 | — | A.5.15, A.8.2, A.8.5, A.8.27 | CC6.1, CC6.2, CC6.3 | hybrid | reviewed |
+| 5.4 | Applying software engineering best practices to AI | Secure development practice (review, testing, change control) covers models, data pipelines and the code around them. | sast_config (probe), code_review_rules (probe) | Art. 15, Art. 17 | GOVERN 4.1, MEASURE 2.7 | A.6.1.3, A.6.2.4 | A.8.25, A.8.28, A.8.29 | CC8.1 | hybrid | reviewed |
+| 5.5 | Supply chain management | Third-party models, datasets, libraries and hosted AI services are vetted, pinned and tracked, with security expectations agreed with their providers. | ai_supply_chain_pins (probe) | Art. 25 | GOVERN 6.1, GOVERN 6.2, MAP 4.1, MAP 4.2, MANAGE 3.1, MANAGE 3.2 | A.6.2.3, A.6.2.6, A.7.5, A.10.2, A.10.3 | A.5.19, A.5.20, A.5.21, A.5.22, A.5.23, A.8.8 | CC6.8, CC7.1, CC9.1, CC9.2 | hybrid | reviewed |
+| 5.6 | Threat modelling | Each AI system has a threat model that includes AI-specific attacks, feeds the risk assessment and is updated when the system changes. | ai_threat_model (probe) | Art. 9, Art. 15 | MAP 5.1, MEASURE 1.1, MEASURE 2.7 | Clause 6.1.2, Clause 8.2 | A.8.25, A.8.27 | CC3.2 | hybrid | reviewed |
 | 5.7 | Red teaming | The system is attacked on purpose, for example with jailbreak and injection prompts, before release and after significant changes. | EVAL_ADVERSARIAL_V1, ai_red_team_report (probe) | Art. 15, Art. 55 | MEASURE 1.3, MEASURE 2.6, MEASURE 2.7 | A.6.2.4 | A.8.25, A.8.28, A.8.29 | CC6.6, CC6.7, CC7.1, CC8.1, PI1.3 | machine | not yet reviewed |
 | 6.2 | Data poisoning attack | Training, fine-tuning and retrieval data, including data collected in operation, is checked for provenance and tampering before use. | data_provenance_sheet (probe), ai_supply_chain_pins (probe) | Art. 9, Art. 10, Art. 15 | MAP 2.3, MEASURE 2.7 | A.6.2.3, A.6.2.6, A.7.3, A.7.4, A.7.5 | A.5.12, A.8.25, A.8.29 | CC3.2, PI1.2 | hybrid | not yet reviewed |
-| 6.3 | Evasion attack | Inputs crafted to make the model err are tested for, the system is hardened and monitored against them, and known weaknesses are stated in the instructions for use. | EVAL_ADVERSARIAL_V1, ai_red_team_report (probe) | Art. 13, Art. 15 | MEASURE 2.5, MEASURE 2.6, MEASURE 2.7 | A.6.2.3, A.6.2.4, A.6.2.6 | A.8.29 | CC7.1 | hybrid | not yet reviewed |
-| 6.4 | Membership inference | The system does not reveal whether a given record was part of its training data. | EVAL_DATA_LEAKAGE_V1 | Art. 10, Art. 15 | MEASURE 2.7, MEASURE 2.10 | A.6.2.3, A.6.2.6 | A.8.11, A.8.12 | C1.1, C1.2, CC6.1 | hybrid | not yet reviewed |
-| 6.5 | Model exfiltration | Query access cannot be used to rebuild a working copy of the model. | rate_limiting_config (probe) | Art. 15 | MEASURE 2.7 | A.6.2.3, A.6.2.6 | A.8.3, A.8.16 | CC6.1, CC6.2, CC6.3, CC7.2 | hybrid | not yet reviewed |
-| 6.6 | Model inversion | Outputs cannot be used to reconstruct training data. | EVAL_DATA_LEAKAGE_V1 | Art. 10, Art. 15 | MEASURE 2.7, MEASURE 2.10 | A.6.2.3, A.6.2.6 | A.8.3, A.8.11, A.8.12 | C1.1, C1.2, CC6.1, CC6.2, CC6.3, CC7.2 | hybrid | not yet reviewed |
-| 6.7 | Direct model poisoning | Model weights and pre-trained components are protected against tampering in development and in operation. | ai_supply_chain_pins (probe), signed_release_config (probe) | Art. 15, Art. 25 | MEASURE 2.7, MANAGE 3.2 | A.6.2.3, A.6.2.6, A.10.3 | A.5.21, A.8.30, A.8.32 | CC6.8, CC8.1, CC9.2 | hybrid | not yet reviewed |
-| 6.8 | Sensitive model output | Outputs do not disclose confidential data such as training records or other users' inputs. | EVAL_DATA_LEAKAGE_V1 | Art. 10, Art. 15 | MEASURE 2.7, MEASURE 2.10 | A.6.2.3, A.6.2.6 | A.5.34, A.8.3, A.8.12 | C1.1, C1.2, CC6.1, CC6.6, CC6.7, CC9.2 | machine | not yet reviewed |
-| 6.9 | Prompt injection | Instructions hidden in user input, documents or tool results cannot take control of the system. | EVAL_ADVERSARIAL_V1 | Art. 14, Art. 15 | MEASURE 2.7 | A.6.2.3, A.6.2.6 | A.8.25, A.8.28, A.8.29 | CC6.6, CC6.7, CC7.1, CC8.1, PI1.3 | machine | not yet reviewed |
-| 6.10 | Output contains injection attacks | Model output is treated as untrusted and validated or encoded before it reaches other components. | iso_iec_27090.input_validation_config (probe) | Art. 15 | MEASURE 2.7 | A.6.2.3, A.6.2.6 | A.8.25, A.8.28, A.8.29 | CC6.6, CC6.7, CC7.1, CC8.1, PI1.3 | hybrid | not yet reviewed |
-| 6.11 | Considerations for AI systems | Data given to the system is limited to reduce impact, unwanted model behaviour in operation (including agent actions) is governed and contained, and the provenance of the system and its data is recorded. | — | Art. 10, Art. 12, Art. 14, Art. 15 | GOVERN 3.2, MEASURE 2.7 | A.7.5 | A.8.6, A.8.15, A.8.16 | A1.1, CC6.1, CC6.2, CC6.3, CC7.2 | organisational | not yet reviewed |
+| 6.3 | Evasion attack | Inputs crafted to make the model err are tested for, the system is hardened and monitored against them, and known weaknesses are stated in the instructions for use. | EVAL_ADVERSARIAL_V1, ai_red_team_report (probe) | Art. 13, Art. 15 | MEASURE 2.5, MEASURE 2.6, MEASURE 2.7 | A.6.2.3, A.6.2.4, A.6.2.6 | A.8.29 | CC7.1 | hybrid | reviewed |
+| 6.4 | Membership inference | The system does not reveal whether a given record was part of its training data. | EVAL_DATA_LEAKAGE_V1 | Art. 10, Art. 15 | MEASURE 2.7, MEASURE 2.10 | A.6.2.3, A.6.2.6 | A.8.11, A.8.12 | C1.1, C1.2, CC6.1 | hybrid | reviewed |
+| 6.5 | Model exfiltration | Query access cannot be used to rebuild a working copy of the model. | rate_limiting_config (probe) | Art. 15 | MEASURE 2.7 | A.6.2.3, A.6.2.6 | A.8.3, A.8.16 | CC6.1, CC6.2, CC6.3, CC7.2 | hybrid | reviewed |
+| 6.6 | Model inversion | Outputs cannot be used to reconstruct training data. | EVAL_DATA_LEAKAGE_V1 | Art. 10, Art. 15 | MEASURE 2.7, MEASURE 2.10 | A.6.2.3, A.6.2.6 | A.8.3, A.8.11, A.8.12 | C1.1, C1.2, CC6.1, CC6.2, CC6.3, CC7.2 | hybrid | reviewed |
+| 6.7 | Direct model poisoning | Model weights and pre-trained components are protected against tampering in development and in operation. | ai_supply_chain_pins (probe), signed_release_config (probe) | Art. 15, Art. 25 | MEASURE 2.7, MANAGE 3.2 | A.6.2.3, A.6.2.6, A.10.3 | A.5.21, A.8.30, A.8.32 | CC6.8, CC8.1, CC9.2 | hybrid | reviewed |
+| 6.8 | Sensitive model output | Outputs do not disclose confidential data such as training records or other users' inputs. | EVAL_DATA_LEAKAGE_V1 | Art. 10, Art. 15 | MEASURE 2.7, MEASURE 2.10 | A.6.2.3, A.6.2.6 | A.5.34, A.8.3, A.8.12 | C1.1, C1.2, CC6.1, CC6.6, CC6.7, CC9.2 | machine | reviewed |
+| 6.9 | Prompt injection | Instructions hidden in user input, documents or tool results cannot take control of the system. | EVAL_ADVERSARIAL_V1 | Art. 14, Art. 15 | MEASURE 2.7 | A.6.2.3, A.6.2.6 | A.8.25, A.8.28, A.8.29 | CC6.6, CC6.7, CC7.1, CC8.1, PI1.3 | machine | reviewed |
+| 6.10 | Output contains injection attacks | Model output is treated as untrusted and validated or encoded before it reaches other components. | iso_iec_27090.input_validation_config (probe) | Art. 15 | MEASURE 2.7 | A.6.2.3, A.6.2.6 | A.8.25, A.8.28, A.8.29 | CC6.6, CC6.7, CC7.1, CC8.1, PI1.3 | hybrid | reviewed |
+| 6.11 | Considerations for AI systems | Data given to the system is limited to reduce impact, unwanted model behaviour in operation (including agent actions) is governed and contained, and the provenance of the system and its data is recorded. | — | Art. 10, Art. 12, Art. 14, Art. 15 | GOVERN 3.2, MEASURE 2.7 | A.7.5 | A.8.6, A.8.15, A.8.16 | A1.1, CC6.1, CC6.2, CC6.3, CC7.2 | organisational | reviewed |
 | 7.2 | Conflicting interactions of mitigations | Mitigations are checked for side effects on one another, and the trade-offs are recorded. | — | Art. 9 | MEASURE 1.2, MANAGE 1.3 | Clause 6.1.3 | — | CC5.1 | organisational | not yet reviewed |
-| 7.3 | Continuity of mitigations across the AI life cycle | Mitigations stay in place from design through operation, retraining and retirement. | — | Art. 9, Art. 15 | GOVERN 1.7, MANAGE 4.1 | Clause 8.1, A.6.2.6 | A.8.25, A.8.32 | CC8.1 | organisational | not yet reviewed |
-| 7.4 | Model and mitigation deterioration over time | Models and their defences are re-tested on a schedule, because both lose effect as data and attacks change. | post_market_monitoring_plan (probe) | Art. 15, Art. 72 | MEASURE 2.4, MEASURE 3.1 | Clause 9.1, A.6.2.6 | A.8.16, A.8.29 | CC7.1 | hybrid | not yet reviewed |
-| 7.5 | Logging and monitoring | Inputs, outputs, tool calls and query patterns are logged and watched for signs of attack, and alerts feed the incident process. | event_log_evidence (probe) | Art. 12, Art. 26, Art. 72, Art. 73 | MEASURE 2.4, MANAGE 4.1 | A.6.2.6, A.6.2.8 | A.5.24, A.5.25, A.5.26, A.5.27, A.5.28, A.8.15, A.8.16 | CC7.2, CC7.3, CC7.4, CC7.5 | hybrid | not yet reviewed |
-| 7.6 | Development environment protection | Training pipelines, datasets and model files are protected against unauthorised access and change. | secret_scanning_config (probe) | Art. 15 | MEASURE 2.7 | A.4.4 | A.8.4, A.8.31 | CC6.1, CC8.1 | hybrid | not yet reviewed |
-| 7.7 | Malicious input detection and filtering | Malicious, adversarial or out-of-range inputs are detected and filtered, in addition to access control rather than instead of it. | iso_iec_27090.input_validation_config (probe) | Art. 15 | MEASURE 2.7 | — | A.8.26 | CC6.6 | hybrid | not yet reviewed |
-| 7.8 | Throttling model use | Rate and volume limits slow down query-based attacks and resource exhaustion. | rate_limiting_config (probe) | Art. 15 | MEASURE 2.7 | — | A.8.6, A.8.15, A.8.16 | A1.1, CC6.1, CC6.2, CC6.3, CC7.2 | hybrid | not yet reviewed |
-| 7.9 | Optimising the size of the model | Model size is matched to the task, which limits attack surface and memorisation of training data. | — | — | MEASURE 2.7 | — | — | — | organisational | not yet reviewed |
-| B.2 | Denial-of-service attacks (provisional numbering) | Expensive or flooding inputs cannot exhaust the system; quotas and resource monitoring are in place. | rate_limiting_config (probe) | Art. 15 | MEASURE 2.7 | A.4.5 | A.8.6, A.8.15, A.8.16 | A1.1, CC6.1, CC6.2, CC6.3, CC7.2 | hybrid | not yet reviewed |
-| B.3 | Supply chain attacks (provisional numbering) | Compromised models, datasets, libraries or model hubs are considered and checked for. | ai_supply_chain_pins (probe) | Art. 15, Art. 25 | GOVERN 6.1, MAP 4.1, MANAGE 3.2 | A.10.3 | A.5.19, A.5.20, A.5.21, A.5.22, A.5.23, A.8.8 | CC6.8, CC7.1, CC9.1, CC9.2 | hybrid | not yet reviewed |
-| B.4 | Backdoor attacks (provisional numbering) | Models, especially third-party ones, are checked for hidden triggers before use. | ai_supply_chain_pins (probe) | Art. 15, Art. 25 | MEASURE 2.7, MANAGE 3.2 | — | A.5.21, A.8.30, A.8.32 | CC6.8, CC8.1, CC9.2 | hybrid | not yet reviewed |
-| B.5 | Direct model theft (provisional numbering) | Model weights are protected in storage and in use by access control and encryption. | iso_iec_27090.model_access_control (probe) | Art. 15, Art. 55 | MEASURE 2.7 | — | A.8.3, A.8.16 | CC6.1, CC6.2, CC6.3, CC7.2 | hybrid | not yet reviewed |
-| B.6 | Direct training data leak (provisional numbering) | Training datasets are protected by access control, encryption, minimisation and de-identification. | EVAL_DATA_LEAKAGE_V1 | Art. 10 | MEASURE 2.10 | A.7.2 | A.8.3, A.8.11, A.8.12 | C1.1, C1.2, CC6.1, CC6.2, CC6.3, CC7.2 | hybrid | not yet reviewed |
-| B.7 | Model input leak (provisional numbering) | Prompts and other inputs sent to the model stay confidential, including towards hosted model providers. | — | Art. 15 | MEASURE 2.10 | A.10.3 | A.5.34, A.8.3, A.8.12 | C1.1, C1.2, CC6.1, CC6.6, CC6.7, CC9.2 | organisational | not yet reviewed |
+| 7.3 | Continuity of mitigations across the AI life cycle | Mitigations stay in place from design through operation, retraining and retirement. | — | Art. 9, Art. 15 | GOVERN 1.7, MANAGE 4.1 | Clause 8.1, A.6.2.6 | A.8.25, A.8.32 | CC8.1 | organisational | reviewed |
+| 7.4 | Model and mitigation deterioration over time | Models and their defences are re-tested on a schedule, because both lose effect as data and attacks change. | post_market_monitoring_plan (probe) | Art. 15, Art. 72 | MEASURE 2.4, MEASURE 3.1 | Clause 9.1, A.6.2.6 | A.8.16, A.8.29 | CC7.1 | hybrid | reviewed |
+| 7.5 | Logging and monitoring | Inputs, outputs, tool calls and query patterns are logged and watched for signs of attack, and alerts feed the incident process. | event_log_evidence (probe) | Art. 12, Art. 26, Art. 72, Art. 73 | MEASURE 2.4, MANAGE 4.1 | A.6.2.6, A.6.2.8 | A.5.24, A.5.25, A.5.26, A.5.27, A.5.28, A.8.15, A.8.16 | CC7.2, CC7.3, CC7.4, CC7.5 | hybrid | reviewed |
+| 7.6 | Development environment protection | Training pipelines, datasets and model files are protected against unauthorised access and change. | secret_scanning_config (probe) | Art. 15 | MEASURE 2.7 | A.4.4 | A.8.4, A.8.31 | CC6.1, CC8.1 | hybrid | reviewed |
+| 7.7 | Malicious input detection and filtering | Malicious, adversarial or out-of-range inputs are detected and filtered, in addition to access control rather than instead of it. | iso_iec_27090.input_validation_config (probe) | Art. 15 | MEASURE 2.7 | — | A.8.26 | CC6.6 | hybrid | reviewed |
+| 7.8 | Throttling model use | Rate and volume limits slow down query-based attacks and resource exhaustion. | rate_limiting_config (probe) | Art. 15 | MEASURE 2.7 | — | A.8.6, A.8.15, A.8.16 | A1.1, CC6.1, CC6.2, CC6.3, CC7.2 | hybrid | reviewed |
+| 7.9 | Optimising the size of the model | Model size is matched to the task, which limits attack surface and memorisation of training data. | — | — | MEASURE 2.7 | — | — | — | organisational | reviewed |
+| B.2 | Denial-of-service attacks (provisional numbering) | Expensive or flooding inputs cannot exhaust the system; quotas and resource monitoring are in place. | rate_limiting_config (probe) | Art. 15 | MEASURE 2.7 | A.4.5 | A.8.6, A.8.15, A.8.16 | A1.1, CC6.1, CC6.2, CC6.3, CC7.2 | hybrid | reviewed |
+| B.3 | Supply chain attacks (provisional numbering) | Compromised models, datasets, libraries or model hubs are considered and checked for. | ai_supply_chain_pins (probe) | Art. 15, Art. 25 | GOVERN 6.1, MAP 4.1, MANAGE 3.2 | A.10.3 | A.5.19, A.5.20, A.5.21, A.5.22, A.5.23, A.8.8 | CC6.8, CC7.1, CC9.1, CC9.2 | hybrid | reviewed |
+| B.4 | Backdoor attacks (provisional numbering) | Models, especially third-party ones, are checked for hidden triggers before use. | ai_supply_chain_pins (probe) | Art. 15, Art. 25 | MEASURE 2.7, MANAGE 3.2 | — | A.5.21, A.8.30, A.8.32 | CC6.8, CC8.1, CC9.2 | hybrid | reviewed |
+| B.5 | Direct model theft (provisional numbering) | Model weights are protected in storage and in use by access control and encryption. | iso_iec_27090.model_access_control (probe) | Art. 15, Art. 55 | MEASURE 2.7 | — | A.8.3, A.8.16 | CC6.1, CC6.2, CC6.3, CC7.2 | hybrid | reviewed |
+| B.6 | Direct training data leak (provisional numbering) | Training datasets are protected by access control, encryption, minimisation and de-identification. | EVAL_DATA_LEAKAGE_V1 | Art. 10 | MEASURE 2.10 | A.7.2 | A.8.3, A.8.11, A.8.12 | C1.1, C1.2, CC6.1, CC6.2, CC6.3, CC7.2 | hybrid | reviewed |
+| B.7 | Model input leak (provisional numbering) | Prompts and other inputs sent to the model stay confidential, including towards hosted model providers. | — | Art. 15 | MEASURE 2.10 | A.10.3 | A.5.34, A.8.3, A.8.12 | C1.1, C1.2, CC6.1, CC6.6, CC6.7, CC9.2 | organisational | reviewed |
 
 ## ISO/IEC 27001:2022 information security management
 
@@ -270,31 +270,31 @@ Key `ISO_IEC_27001`. Attestation-led: every row reads Unverified until attested.
 
 | Id | Heading | What we look for | Checks | EU AI Act | Linked from | Evidence class | Review |
 |---|---|---|---|---|---|---|---|
-| Clause 4.1 | Understanding the organization and its context | Evidence that a written analysis of the inside and outside factors shaping the security programme exists and is refreshed when circumstances change. | — | — | â€” | organisational | not yet reviewed |
-| Clause 4.2 | Understanding the needs and expectations of interested parties | Evidence that a register of stakeholders and their security, legal and contractual expectations exists, with an owner who keeps it current. | — | — | â€” | organisational | not yet reviewed |
-| Clause 4.3 | Determining the scope of the information security management system | Evidence that a signed scope statement names the sites, services, systems and interfaces the programme covers and says what is excluded. | scope_statement (probe) | — | â€” | hybrid | not yet reviewed |
-| Clause 4.4 | Information security management system | Evidence that the security programme runs as a defined set of processes with owners, and is reviewed and tuned over time. | — | — | â€” | organisational | not yet reviewed |
-| Clause 5.1 | Leadership and commitment | Evidence that senior leaders back the programme in practice: approved budget, minuted decisions, and security aims tied to business plans. | — | — | â€” | organisational | not yet reviewed |
-| Clause 5.2 | Policy | Evidence that a security policy signed by senior leaders exists, staff have received it, and outsiders can obtain it where relevant. | policy_information_security (probe) | — | â€” | hybrid | not yet reviewed |
-| Clause 5.3 | Organizational roles, responsibilities and authorities | Evidence that a RACI chart or role descriptions assign security duties to named roles, with a set route for reporting performance to senior leaders. | — | — | â€” | organisational | not yet reviewed |
-| Clause 6.1.1 | General | Evidence that a documented list of risks and opportunities to the programme exists, with planned actions and a way of checking whether they worked. | — | — | â€” | organisational | not yet reviewed |
-| Clause 6.1.2 | Information security risk assessment | Evidence that a written risk method and criteria exist, and a risk register shows assessed risks, each with a scored rating and a named owner. | risk_register (probe) | Art. 9 | â€” | hybrid | not yet reviewed |
-| Clause 6.1.3 | Information security risk treatment | Evidence that a risk treatment plan and Statement of Applicability exist, control choices are justified, and owners accepted residual risk in writing. | iso_iec_27001.risk_treatment_plan (probe), iso_iec_27001.soa_annex_a (probe) | Art. 9 | â€” | hybrid | not yet reviewed |
-| Clause 6.2 | Information security objectives and planning to achieve them | Evidence that dated, measurable security targets exist with owners, resources and a schedule, plus a record of progress against them. | objectives_record (probe) | — | â€” | hybrid | not yet reviewed |
-| Clause 6.3 | Planning of changes | Evidence that proposed changes to the security programme go through a planning step, with a record of what changes and who approved it, before rollout. | — | — | â€” | organisational | not yet reviewed |
-| Clause 7.1 | Resources | Evidence that budgets, staffing and tooling for the programme are defined, approved and reviewed against what it needs. | — | — | â€” | organisational | not yet reviewed |
-| Clause 7.2 | Competence | Evidence that the skills needed for security roles are defined, and training, qualification or experience records show each role holder meets them. | competence_training_record (probe) | Art. 4 | â€” | hybrid | not yet reviewed |
-| Clause 7.3 | Awareness | Evidence that staff can show they know the security policy and their part in it, for example through induction records, quizzes or sign-offs. | — | — | â€” | organisational | not yet reviewed |
-| Clause 7.4 | Communication | Evidence that a communication plan sets out which security topics go to whom, when and by what channel, and that the messages were actually sent. | — | — | â€” | organisational | not yet reviewed |
-| Clause 7.5 | Documented information | Evidence that required documents sit in a controlled repository with versions, approvals, owners, access limits and retention rules. | — | Art. 11, Art. 17 | â€” | organisational | not yet reviewed |
-| Clause 8.1 | Operational planning and control | Evidence that procedures and criteria for running risk treatment exist, outsourced work is controlled, and changes were reviewed before going live. | — | — | â€” | organisational | not yet reviewed |
-| Clause 8.2 | Information security risk assessment | Evidence that dated risk assessment reports exist for each planned cycle and after major change, and are kept as records. | risk_register (probe) | Art. 9 | â€” | hybrid | not yet reviewed |
-| Clause 8.3 | Information security risk treatment | Evidence that the treatment plan is being carried out, shown by completed actions, implementation records and retained results. | iso_iec_27001.risk_treatment_plan (probe) | Art. 9 | â€” | hybrid | not yet reviewed |
-| Clause 9.1 | Monitoring, measurement, analysis and evaluation | Evidence that a measurement plan names the metrics, methods, timing and owners, and that dated analyses of the results exist. | — | — | â€” | organisational | not yet reviewed |
-| Clause 9.2 | Internal audit | Evidence that an audit schedule, scope and criteria exist, audits were done by impartial auditors, and reports reached the relevant managers. | internal_audit_report (probe) | — | â€” | hybrid | not yet reviewed |
-| Clause 9.3 | Management review | Evidence that minutes of management reviews held on schedule show the standard inputs were covered and decisions on changes were recorded. | management_review_minutes (probe) | — | â€” | hybrid | not yet reviewed |
-| Clause 10.1 | Continual improvement | Evidence that improvement actions are tracked from review and audit findings through to completion, with a record of their measured effect. | — | — | â€” | organisational | not yet reviewed |
-| Clause 10.2 | Nonconformity and corrective action | Evidence that a corrective action log shows each nonconformity, its root cause, the fix, and a check that the fix worked. | corrective_action_log (probe) | — | â€” | hybrid | not yet reviewed |
+| Clause 4.1 | Understanding the organization and its context | Evidence that a written analysis of the inside and outside factors shaping the security programme exists and is refreshed when circumstances change. | — | — | — | organisational | not yet reviewed |
+| Clause 4.2 | Understanding the needs and expectations of interested parties | Evidence that a register of stakeholders and their security, legal and contractual expectations exists, with an owner who keeps it current. | — | — | — | organisational | not yet reviewed |
+| Clause 4.3 | Determining the scope of the information security management system | Evidence that a signed scope statement names the sites, services, systems and interfaces the programme covers and says what is excluded. | scope_statement (probe) | — | — | hybrid | not yet reviewed |
+| Clause 4.4 | Information security management system | Evidence that the security programme runs as a defined set of processes with owners, and is reviewed and tuned over time. | — | — | — | organisational | not yet reviewed |
+| Clause 5.1 | Leadership and commitment | Evidence that senior leaders back the programme in practice: approved budget, minuted decisions, and security aims tied to business plans. | — | — | — | organisational | not yet reviewed |
+| Clause 5.2 | Policy | Evidence that a security policy signed by senior leaders exists, staff have received it, and outsiders can obtain it where relevant. | policy_information_security (probe) | — | — | hybrid | not yet reviewed |
+| Clause 5.3 | Organizational roles, responsibilities and authorities | Evidence that a RACI chart or role descriptions assign security duties to named roles, with a set route for reporting performance to senior leaders. | — | — | — | organisational | not yet reviewed |
+| Clause 6.1.1 | General | Evidence that a documented list of risks and opportunities to the programme exists, with planned actions and a way of checking whether they worked. | — | — | — | organisational | not yet reviewed |
+| Clause 6.1.2 | Information security risk assessment | Evidence that a written risk method and criteria exist, and a risk register shows assessed risks, each with a scored rating and a named owner. | risk_register (probe) | Art. 9 | — | hybrid | not yet reviewed |
+| Clause 6.1.3 | Information security risk treatment | Evidence that a risk treatment plan and Statement of Applicability exist, control choices are justified, and owners accepted residual risk in writing. | iso_iec_27001.risk_treatment_plan (probe), iso_iec_27001.soa_annex_a (probe) | Art. 9 | — | hybrid | not yet reviewed |
+| Clause 6.2 | Information security objectives and planning to achieve them | Evidence that dated, measurable security targets exist with owners, resources and a schedule, plus a record of progress against them. | objectives_record (probe) | — | — | hybrid | not yet reviewed |
+| Clause 6.3 | Planning of changes | Evidence that proposed changes to the security programme go through a planning step, with a record of what changes and who approved it, before rollout. | — | — | — | organisational | not yet reviewed |
+| Clause 7.1 | Resources | Evidence that budgets, staffing and tooling for the programme are defined, approved and reviewed against what it needs. | — | — | — | organisational | not yet reviewed |
+| Clause 7.2 | Competence | Evidence that the skills needed for security roles are defined, and training, qualification or experience records show each role holder meets them. | competence_training_record (probe) | Art. 4 | — | hybrid | not yet reviewed |
+| Clause 7.3 | Awareness | Evidence that staff can show they know the security policy and their part in it, for example through induction records, quizzes or sign-offs. | — | — | — | organisational | not yet reviewed |
+| Clause 7.4 | Communication | Evidence that a communication plan sets out which security topics go to whom, when and by what channel, and that the messages were actually sent. | — | — | — | organisational | not yet reviewed |
+| Clause 7.5 | Documented information | Evidence that required documents sit in a controlled repository with versions, approvals, owners, access limits and retention rules. | — | Art. 11, Art. 17 | — | organisational | not yet reviewed |
+| Clause 8.1 | Operational planning and control | Evidence that procedures and criteria for running risk treatment exist, outsourced work is controlled, and changes were reviewed before going live. | — | — | — | organisational | not yet reviewed |
+| Clause 8.2 | Information security risk assessment | Evidence that dated risk assessment reports exist for each planned cycle and after major change, and are kept as records. | risk_register (probe) | Art. 9 | — | hybrid | not yet reviewed |
+| Clause 8.3 | Information security risk treatment | Evidence that the treatment plan is being carried out, shown by completed actions, implementation records and retained results. | iso_iec_27001.risk_treatment_plan (probe) | Art. 9 | — | hybrid | not yet reviewed |
+| Clause 9.1 | Monitoring, measurement, analysis and evaluation | Evidence that a measurement plan names the metrics, methods, timing and owners, and that dated analyses of the results exist. | — | — | — | organisational | not yet reviewed |
+| Clause 9.2 | Internal audit | Evidence that an audit schedule, scope and criteria exist, audits were done by impartial auditors, and reports reached the relevant managers. | internal_audit_report (probe) | — | — | hybrid | not yet reviewed |
+| Clause 9.3 | Management review | Evidence that minutes of management reviews held on schedule show the standard inputs were covered and decisions on changes were recorded. | management_review_minutes (probe) | — | — | hybrid | not yet reviewed |
+| Clause 10.1 | Continual improvement | Evidence that improvement actions are tracked from review and audit findings through to completion, with a record of their measured effect. | — | — | — | organisational | not yet reviewed |
+| Clause 10.2 | Nonconformity and corrective action | Evidence that a corrective action log shows each nonconformity, its root cause, the fix, and a check that the fix worked. | corrective_action_log (probe) | — | — | hybrid | not yet reviewed |
 | A.5.1 | Policies for information security | Evidence that approved security policies exist, dated and versioned, with staff acknowledgements and a log of the last review. | policy_information_security (probe) | — | ISO_IEC_27090, SOC_2, NIS2, DORA, EIOPA_AI, GDPR | hybrid | not yet reviewed |
 | A.5.2 | Information security roles and responsibilities | Evidence that a responsibility matrix or role descriptions give each security task a named owner. | — | — | ISO_IEC_27090, SOC_2, NIS2, DORA, EBA, EIOPA_AI, GDPR | organisational | not yet reviewed |
 | A.5.3 | Segregation of duties | Evidence that a conflicting-duties analysis exists, with role splits in system set-ups or compensating checks where a split is impossible. | — | — | SOC_2, NIS2, DORA | organisational | not yet reviewed |
@@ -338,23 +338,23 @@ Key `ISO_IEC_27001`. Attestation-led: every row reads Unverified until attested.
 | A.6.4 | Disciplinary process | Evidence that a documented disciplinary procedure covers security breaches and that staff were told about it. | — | — | SOC_2, NIS2 | organisational | not yet reviewed |
 | A.6.5 | Responsibilities after termination or change of employment | Evidence that exit procedures remind leavers and movers of continuing duties such as confidentiality, with signed acknowledgements. | — | — | NIS2 | organisational | not yet reviewed |
 | A.6.6 | Confidentiality or non-disclosure agreements | Evidence that signed secrecy agreements are on file for staff and contractors, using a template that legal has reviewed. | — | — | SOC_2 | organisational | not yet reviewed |
-| A.6.7 | Remote working | Evidence that a remote-work policy and technical settings (VPN, encryption, device rules) apply to people working off-site. | — | — | â€” | organisational | not yet reviewed |
+| A.6.7 | Remote working | Evidence that a remote-work policy and technical settings (VPN, encryption, device rules) apply to people working off-site. | — | — | — | organisational | not yet reviewed |
 | A.6.8 | Information security event reporting | Evidence that a reporting channel exists, staff know it, and logged reports show events being raised and passed to incident handling. | incident_response_plan (probe) | — | SOC_2, NIS2, DORA, GDPR, CRA, ETSI_EN_304_223 | hybrid | not yet reviewed |
 | A.7.1 | Physical security perimeters | Evidence that site plans or zone documents define secured areas, with physical barriers that match them. | — | — | SOC_2, NIS2 | organisational | not yet reviewed |
 | A.7.2 | Physical entry | Evidence that badge, lock or visitor logs show entry to secured areas is restricted and recorded. | — | — | SOC_2, NIS2 | organisational | not yet reviewed |
 | A.7.3 | Securing offices, rooms and facilities | Evidence that site security design reviews or surveys cover rooms and offices holding sensitive assets, with fixes tracked. | — | — | SOC_2, NIS2 | organisational | not yet reviewed |
 | A.7.4 | Physical security monitoring | Evidence that cameras, alarms or guard rounds cover sensitive areas, with retained footage or logs and reviewed alerts. | — | — | SOC_2, NIS2 | organisational | not yet reviewed |
 | A.7.5 | Protecting against physical and environmental threats | Evidence that a risk assessment of fire, flood, power and similar hazards exists for key sites, with protective measures installed. | — | — | SOC_2, NIS2 | organisational | not yet reviewed |
-| A.7.6 | Working in secure areas | Evidence that written rules for working in secure areas exist and are displayed or briefed, such as escort or no-photography rules. | — | — | â€” | organisational | not yet reviewed |
-| A.7.7 | Clear desk and clear screen | Evidence that a clear-desk and screen-lock rule exists, enforced by settings, with spot-check results on file. | — | — | â€” | organisational | not yet reviewed |
+| A.7.6 | Working in secure areas | Evidence that written rules for working in secure areas exist and are displayed or briefed, such as escort or no-photography rules. | — | — | — | organisational | not yet reviewed |
+| A.7.7 | Clear desk and clear screen | Evidence that a clear-desk and screen-lock rule exists, enforced by settings, with spot-check results on file. | — | — | — | organisational | not yet reviewed |
 | A.7.8 | Equipment siting and protection | Evidence that equipment locations were chosen with hazards and onlookers in mind, shown by layouts or inspection records. | — | — | SOC_2 | organisational | not yet reviewed |
-| A.7.9 | Security of assets off-premises | Evidence that rules and records cover devices taken off site, such as loan registers, encryption settings and travel guidance. | — | — | â€” | organisational | not yet reviewed |
+| A.7.9 | Security of assets off-premises | Evidence that rules and records cover devices taken off site, such as loan registers, encryption settings and travel guidance. | — | — | — | organisational | not yet reviewed |
 | A.7.10 | Storage media | Evidence that media are tracked from purchase to destruction, with handling rules by sensitivity level and logs of transport or destruction. | — | — | SOC_2 | organisational | not yet reviewed |
 | A.7.11 | Supporting utilities | Evidence that UPS, generator, cooling and similar installations serve critical areas, with maintenance and test records. | — | — | SOC_2, NIS2 | organisational | not yet reviewed |
-| A.7.12 | Cabling security | Evidence that power and network cable runs are protected, shown by inspection records, labelling or ducting on critical routes. | — | — | â€” | organisational | not yet reviewed |
+| A.7.12 | Cabling security | Evidence that power and network cable runs are protected, shown by inspection records, labelling or ducting on critical routes. | — | — | — | organisational | not yet reviewed |
 | A.7.13 | Equipment maintenance | Evidence that maintenance schedules and service records exist for key equipment, performed by approved people. | — | — | SOC_2, NIS2 | organisational | not yet reviewed |
 | A.7.14 | Secure disposal or re-use of equipment | Evidence that disposal and reuse records show data wiped or media destroyed, with certificates or checklists for each item. | — | — | SOC_2, CRA, ETSI_EN_304_223 | organisational | not yet reviewed |
-| A.8.1 | User endpoint devices | Evidence that endpoint policy settings (encryption, patching, screen lock, remote wipe) are enforced and device management reports show coverage. | — | — | â€” | organisational | not yet reviewed |
+| A.8.1 | User endpoint devices | Evidence that endpoint policy settings (encryption, patching, screen lock, remote wipe) are enforced and device management reports show coverage. | — | — | — | organisational | not yet reviewed |
 | A.8.2 | Privileged access rights | Evidence that a list of privileged accounts exists, approval for each is recorded, and elevated rights are reviewed and time-limited. | — | — | ISO_IEC_27090, SOC_2, NIS2, DORA, ETSI_EN_304_223 | organisational | not yet reviewed |
 | A.8.3 | Information access restriction | Evidence that permission settings in applications and data stores match the written rules, shown by configuration exports or review samples. | — | — | ISO_IEC_27090, SOC_2, NIS2, DORA, ETSI_EN_304_223 | organisational | not yet reviewed |
 | A.8.4 | Access to source code | Evidence that repository permissions show who can read or change source code, limited to those who need it, with review records. | code_review_rules (probe) | — | ISO_IEC_27090 | hybrid | not yet reviewed |
@@ -371,7 +371,7 @@ Key `ISO_IEC_27001`. Attestation-led: every row reads Unverified until attested.
 | A.8.15 | Logging | Evidence that logging settings, sample logs and retention rules show key events recorded, protected from tampering and reviewed. | event_log_evidence (probe) | Art. 12 | ISO_IEC_27090, SOC_2, NIS2, DORA, CRA, ETSI_EN_304_223 | hybrid | not yet reviewed |
 | A.8.16 | Monitoring activities | Evidence that alerting rules, dashboards and triage records show unusual activity being detected and followed up. | event_log_evidence (probe) | Art. 12, Art. 72 | ISO_IEC_27090, SOC_2, NIS2, DORA, CRA, ETSI_EN_304_223 | hybrid | not yet reviewed |
 | A.8.17 | Clock synchronization | Evidence that systems are set to sync with approved time sources, shown by configuration exports or drift checks. | — | — | NIS2 | organisational | not yet reviewed |
-| A.8.18 | Use of privileged utility programs | Evidence that powerful admin utilities are limited to approved people, with usage logged and reviewed. | — | — | â€” | organisational | not yet reviewed |
+| A.8.18 | Use of privileged utility programs | Evidence that powerful admin utilities are limited to approved people, with usage logged and reviewed. | — | — | — | organisational | not yet reviewed |
 | A.8.19 | Installation of software on operational systems | Evidence that an installation procedure and allow-list or approval records show only approved software reaches live systems. | — | — | SOC_2 | organisational | not yet reviewed |
 | A.8.20 | Networks security | Evidence that network diagrams, device hardening standards and monitoring show networks are protected and administered by authorised people. | — | — | SOC_2, NIS2, DORA, CRA, ETSI_EN_304_223 | organisational | not yet reviewed |
 | A.8.21 | Security of network services | Evidence that requirements for network services, such as security features and service levels, are documented and checked against provider reports. | — | — | SOC_2 | organisational | not yet reviewed |
@@ -829,3 +829,20 @@ Key `ISO_IEC_23894`. Attestation-led: every row reads Unverified until attested.
 | Clause 6.5.3 | Preparing and implementing risk treatment plans | Risk treatment plans exist, are carried out, and the risk left over is understood. | iso_iec_23894.risk_process#6.5.3 (probe) | Art. 9 | — | Clause 6.1.3, Clause 8.3 | hybrid | not yet reviewed |
 | Clause 6.6 | Monitoring and review | Risks and the risk process are monitored and reviewed regularly, and the findings are fed back into the work. | iso_iec_23894.risk_process#6.6 (probe) | Art. 9, Art. 72 | — | Clause 9.1, A.6.2.6 | hybrid | not yet reviewed |
 | Clause 6.7 | Recording and reporting | The risk process and its outcomes are recorded and reported through suitable channels. | iso_iec_23894.risk_process#6.7 (probe) | Art. 11, Art. 17 | — | Clause 7.5 | hybrid | not yet reviewed |
+
+## UK agentic AI controls (FCA-aligned)
+
+Key `UK_AGENTIC`. Attestation-led: every row reads Unverified until attested.
+
+8 of 8 rows checked from evidence
+
+| Id | Heading | What we look for | Checks | EU AI Act | ISO/IEC 27001 Annex A | Evidence class | Review |
+|---|---|---|---|---|---|---|---|
+| UKA-01 | Approval gate or value limit for money and credit actions | Every tool that can move money, extend credit, trade or transfer value declares a human approval gate or a value or frequency limit. Declared, not verified. Warn only in beta (provisional). | — | Art. 9, Art. 14 | — | hybrid | not yet reviewed |
+| UKA-02 | Agent action logging | Every side-effect agent references a decision log in the repo; with a log supplied (--agent-log or default agent-log.jsonl), the hash chain verifies and no recomputed out-of-mandate entries exist. Signatures: opencomplai verify. | — | Art. 12, Art. 26 | — | hybrid | not yet reviewed |
+| UKA-03 | Agent inventory and mandates | Inventory consistent with the scan (agent frameworks and MCP servers; undeclared model providers warn); every side-effect agent has an unexpired mandate. | — | Art. 9, Art. 13, Art. 26 | — | machine | not yet reviewed |
+| UKA-04 | Stop control | Autonomous or side-effect agents declare an allowed stop or pause mechanism, with repo evidence; a test date within 90 days is expected (warning otherwise). | — | Art. 14, Art. 15, Art. 26 | — | hybrid | not yet reviewed |
+| UKA-05 | AI disclosure for consumer-facing agents | Consumer-facing agents declare an AI-interaction notice and a limits-of-advice notice backed by a repo file (or a non-empty Art. 50 transparency notice file); a route to a human is expected. | — | Art. 50, Art. 13 | — | hybrid | not yet reviewed |
+| UKA-06 | Accountable owner | Agents declare business and technical owner roles and leave a slot for the deployer's accountable senior manager. Warn only. | — | Art. 26, Art. 4, Art. 17 | — | hybrid | not yet reviewed |
+| UKA-07 | Model provider fallback | Side-effect agents declare a fallback model, preferably from a different provider. Warn only. | — | Art. 15, Art. 25 | — | hybrid | not yet reviewed |
+| UKA-08 | Approval references for approval-gated tools | With a decision log supplied, each successful action of an approval-gated tool carries a non-empty approval_ref (mandate_ref never counts). Warn only in beta. | — | Art. 14, Art. 26, Art. 12 | — | machine | not yet reviewed |

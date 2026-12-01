@@ -455,7 +455,7 @@ def test_scan_page_documents_propose_wording_and_ai_plugin():
     assert "suggests a classification from your code" in text
     assert "optional AI plugin" in text
     # The install hint is whatever `_require_ai_plugin` prints; read it from the source.
-    source = (_SRC / "main.py").read_text(encoding="utf-8")
+    source = (_SRC / "commands" / "ai_cmds.py").read_text(encoding="utf-8")
     hint = re.search(r"Basic:\s+(pip install [\w-]+)", source)
-    assert hint, "main.py lost the install hint printed by _require_ai_plugin"
+    assert hint, "ai_cmds.py lost the install hint printed by _require_ai_plugin"
     assert hint.group(1) in text

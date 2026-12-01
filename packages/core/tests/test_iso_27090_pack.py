@@ -138,6 +138,15 @@ def _eval_report(
     )
 
 
+REVIEWED = set(
+    json.loads(
+        (
+            Path(__file__).resolve().parents[3] / "tools/packs/review_provenance.json"
+        ).read_text("utf-8")
+    )["rows"]
+)  # rows the external reviewer cleared
+
+
 def test_every_row_is_flagged_data_in_table_of_contents_order():
     rows = _rows()
     assert list(rows) == IDS
@@ -146,7 +155,7 @@ def test_every_row_is_flagged_data_in_table_of_contents_order():
         assert row["note"].strip(), rid
         assert row["source"].strip(), rid
         assert row["confidence"] == "low", rid
-        assert row["needs_founder_review"] is True, rid
+        assert row["needs_founder_review"] is (rid not in REVIEWED), rid
 
 
 def test_rows_are_attestation_led_with_evaluators_only_where_they_check_the_row():
@@ -213,7 +222,7 @@ def test_links_the_standard_names_itself():
 
 
 def test_attestation_makes_an_attestation_only_row_met():
-    rid = f"{ISO}:5.5"
+    rid = f"{ISO}:5.1"
     row = {
         r.article: r
         for r in _report(_manifest(framework_inputs=_attest(rid))).report.articles
@@ -463,7 +472,8 @@ def test_an_attested_row_never_drops_below_partial_when_nothing_is_found(
     rid = f"{ISO}:5.6"
     attested = _manifest(framework_inputs=_attest(rid))
     assert _row(_manifest(), rid).status == GapStatus.UNVERIFIED  # no repo root
-    assert _row(attested, rid).status == GapStatus.MET  # no repo root
+    # no repo root: nothing corroborated the attestation
+    assert _row(attested, rid).status == GapStatus.UNVERIFIED
     assert _row(attested, rid, repo_root=tmp_path).status == GapStatus.PARTIAL
     assert _row(_manifest(), rid, repo_root=tmp_path).status == GapStatus.MISSING
 

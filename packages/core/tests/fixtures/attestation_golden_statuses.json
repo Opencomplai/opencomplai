@@ -262,7 +262,8 @@
       "ISO_IEC_23894:Clause 5.4.5",
       "ISO_IEC_23894:Clause 5.5",
       "ISO_IEC_23894:Clause 5.7.1"
-    ]
+    ],
+    "UK_AGENTIC": []
   },
   "mixed_attestable": {
     "NIST_AI_RMF": [
@@ -961,7 +962,7 @@
       "framework": "ISO_IEC_27001",
       "bundle_id": "ISO_IEC_27001:A.6.3",
       "attestation_only": false,
-      "engine_status": "met",
+      "engine_status": "unverified",
       "engine_record_id": "rec-active"
     },
     {
@@ -1051,7 +1052,7 @@
       "framework": "ISO_IEC_27001",
       "bundle_id": "ISO_IEC_27001:A.5.9",
       "attestation_only": false,
-      "engine_status": "met",
+      "engine_status": "unverified",
       "engine_record_id": "rec-system-only"
     },
     {

@@ -67,6 +67,8 @@ assessment (`DPIA.md`, Art. 35) and a record of processing (`docs/ropa.md`, Art.
 `_fill in_` placeholders. Three templates help with the privacy record, the security measure and the
 impact assessment section. They are drafts, not legal advice.
 
+From 0.17.0 it also writes a human oversight record (`docs/human_oversight.md`). An unfilled one does not count as evidence.
+
 ## Timeline
 
 Both entries are marked `mapping not yet reviewed`.

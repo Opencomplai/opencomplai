@@ -59,7 +59,7 @@ from opencomplai_core.models import (
 from opencomplai.agent_log import AgentDecisionLog
 from opencomplai.runtime import RuntimeReporter
 
-__version__ = "0.16.0"
+__version__ = "0.17.0"
 __all__ = [
     "FRAMEWORKS",
     "AgentDecisionLog",

@@ -42,8 +42,19 @@ class _Closed(BaseModel):
 
 # The two expiry fields vanish from the bytes while unset, so an artifact signed
 # before they existed still re-serialises, and verifies, unchanged.
+UK_AGENT_COUNTS = (
+    "autonomous",
+    "consumer_facing",
+    "with_stop_control",
+    "with_disclosures",
+    "with_fallback",
+    "money_tools",
+    "approval_gated_tools",
+    "approvals_missing",
+    "uka_failing_agents",
+)
 _AGENTS_OMIT: dict[str, OmitRule] = dict.fromkeys(
-    ("earliest_mandate_expiry", "expiring_soon"), OMIT_NONE
+    ("earliest_mandate_expiry", "expiring_soon", *UK_AGENT_COUNTS), OMIT_NONE
 )
 
 
@@ -68,6 +79,16 @@ class AgentsSummary(_Closed):
     log_head_sha256: Sha256 | None = None
     earliest_mandate_expiry: Day | None = None
     expiring_soon: Count | None = None
+    # 0.17.0 (UK_AGENTIC): set only when the UK_AGENTIC pack ran.
+    autonomous: Count | None = None
+    consumer_facing: Count | None = None
+    with_stop_control: Count | None = None
+    with_disclosures: Count | None = None
+    with_fallback: Count | None = None
+    money_tools: Count | None = None
+    approval_gated_tools: Count | None = None
+    approvals_missing: Count | None = None
+    uka_failing_agents: Count | None = None
 
     @model_serializer(mode="wrap")
     def _omit_unset(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:

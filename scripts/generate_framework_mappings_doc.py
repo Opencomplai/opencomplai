@@ -56,7 +56,7 @@ links and statuses here are not in 0.15.0.
 - **Every other link** is this project's own mapping, at low confidence.
 - **ISO/IEC 42001 and ISO/IEC 27090** rows show clause ids and short headings only, never
   standard text.
-- Every mapping is flagged for founder review. A link says two requirements cover related
+- Mappings not yet confirmed by the external reviewer are flagged for review. A link says two requirements cover related
   ground. It is not a claim that meeting one meets the other.
 """
 
@@ -76,8 +76,8 @@ def _review_cells(row: dict) -> list[str]:
     cls = row.get("evidence_class")
     flag = row.get("needs_founder_review")
     return [
-        cls or "â€”",
-        "â€”" if flag is None else ("not yet reviewed" if flag else "reviewed"),
+        cls or "—",
+        "—" if flag is None else ("not yet reviewed" if flag else "reviewed"),
     ]
 
 
@@ -216,7 +216,7 @@ def render() -> str:
                     if s["kind"] == "artifact"
                 ]
                 last = (
-                    ", ".join(linked_from.get(rid.split(":", 1)[1], [])) or "â€”"
+                    ", ".join(linked_from.get(rid.split(":", 1)[1], [])) or "—"
                     if is_27001
                     else _ids(row.get("iso_27001", []))
                 )

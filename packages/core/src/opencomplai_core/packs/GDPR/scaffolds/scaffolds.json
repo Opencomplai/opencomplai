@@ -10,5 +10,11 @@
     "target": "docs/ropa.md",
     "probe": "record_of_processing",
     "shared": "privacy_records/record_of_processing.md"
+  },
+  "human_oversight": {
+    "title": "Human oversight",
+    "target": "docs/human_oversight.md",
+    "probe": "human_oversight_construct",
+    "shared": "ai_lifecycle/human_oversight.md"
   }
 }

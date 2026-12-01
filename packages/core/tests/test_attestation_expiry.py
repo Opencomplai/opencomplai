@@ -32,7 +32,7 @@ from opencomplai_core.nist_rmf_report import (
 from pydantic import ValidationError
 
 ISO = "ISO_IEC_27001"
-ROW = f"{ISO}:A.6.3"
+ROW = f"{ISO}:A.5.11"  # attestation-only: no corroborating check
 TODAY = date(2026, 11, 3)
 SHA = "a" * 64
 
@@ -375,4 +375,4 @@ def test_warnings_are_sorted_by_requirement_id() -> None:
         ROW: _att(attested_at="2019-01-01"),
     }
     warnings = stale_attestation_warnings(attestations, REQUIREMENTS, TODAY)
-    assert [w.split(":")[1].split(" ")[0] for w in warnings] == ["A.6.3", "A.6.4"]
+    assert [w.split(":")[1].split(" ")[0] for w in warnings] == ["A.5.11", "A.6.4"]

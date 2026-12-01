@@ -55,7 +55,7 @@ def test_schema_declares_stable_id() -> None:
     assert committed["$id"] == DOSSIER_SCHEMA_ID
     assert DOSSIER_SCHEMA_ID == "https://schemas.opencomplai.dev/annex_iv_dossier/v1"
     assert committed["$schema"] == "https://json-schema.org/draft/2020-12/schema"
-    assert committed["schema_version"] == SCHEMA_VERSION == "1"
+    assert committed["schema_version"] == SCHEMA_VERSION == "1.1"
 
 
 def test_builder_matches_raw_model_apart_from_metadata() -> None:

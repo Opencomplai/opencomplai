@@ -19,11 +19,12 @@ from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from functools import cache
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal, cast
 
 from opencomplai_core.applicability import applicability_outcome, declared_scope_keys
 from opencomplai_core.gap_report import build_gap_report, load_gap_article_map
 from opencomplai_core.models import (
+    ArticleGapStatus,
     Attestation,
     CorroborationReport,
     EvalReport,
@@ -31,6 +32,7 @@ from opencomplai_core.models import (
     FrameworkReport,
     GapReport,
     GapStatus,
+    GateResult,
     RiskResult,
     SystemManifest,
 )
@@ -39,6 +41,7 @@ from opencomplai_core.nist_rmf_report import (
     nist_rmf_as_gap_report,
 )
 from opencomplai_core.pack_registry import discover_packs, pack_dir, pack_label
+from opencomplai_core.uk_agentic import AgentLogInput
 
 _DATA_DIR = Path(__file__).resolve().parent / "data"
 
@@ -72,6 +75,8 @@ class FrameworkPack:
     requirements_data: Mapping[str, Any] | None = field(
         default=None, compare=False, hash=False
     )
+    # pack.json "gate_adds_target": gating the pack makes it a target (UK_AGENTIC).
+    gate_adds_target: bool = False
 
 
 def _build_registry() -> dict[str, FrameworkPack]:
@@ -93,6 +98,7 @@ def _build_registry() -> dict[str, FrameworkPack]:
             attestable=attestable_subcategories if derived or hybrid else None,
             hybrid=hybrid,
             data_files=tuple((base / rel).resolve() for rel in meta["data_files"]),
+            gate_adds_target=meta.get("gate_adds_target") is True,
         )
     return registry
 
@@ -264,6 +270,7 @@ def evaluate_targets(
     eval_report: EvalReport | None = None,
     repo_root: Path | None = None,
     today: date | None = None,
+    agent_log: AgentLogInput | None = None,
 ) -> dict[str, FrameworkReport]:
     """One FrameworkReport per framework, the EU AI Act's always first.
 
@@ -282,6 +289,8 @@ def evaluate_targets(
     exclusion justification. `today` (default: the current UTC date) is the
     date an attestation's `valid_until` is compared with; it is resolved once
     here, so one run never judges an expiry differently per framework.
+    `agent_log` (a decision log verified once by the caller) reaches native
+    packs only (UK_AGENTIC UKA-02/UKA-08); the EU AI Act report never reads it.
     """
     today = today or datetime.now(UTC).date()
     _require_known(targets, "compliance target")
@@ -374,6 +383,7 @@ def evaluate_targets(
                 checker_session=manifest.checker_session,
                 today=today,
                 crosswalk=crosswalk,
+                agent_log=agent_log,
             )
             attestable = (
                 pack.attestable()
@@ -428,6 +438,39 @@ def evaluate_targets(
     return reports
 
 
+def gate_added_targets(frameworks: Sequence[str], targets: Sequence[str]) -> list[str]:
+    """The targets with every gated pack whose pack.json says
+    `"gate_adds_target": true` appended (D-07). Other gates are unchanged, so a
+    gated framework that is not a target still fails `validate_gate`."""
+    added = [
+        fw
+        for fw in frameworks
+        if fw not in targets and fw in FRAMEWORKS and FRAMEWORKS[fw].gate_adds_target
+    ]
+    return list(dict.fromkeys([*targets, *added]))
+
+
+def fail_capable(requirement_id: str) -> bool:
+    """False for a row whose requirements entry says `"fail_capable": false`: it
+    never fails a gate, at any fail_on level. Absent means true (D-08), so every
+    pack without the key behaves exactly as before."""
+    pack = FRAMEWORKS.get(framework_of(requirement_id))
+    requirements = pack_requirements(pack) if pack is not None else None
+    if requirements is None:
+        return True
+    entry = requirements.get(requirement_id)
+    return not (isinstance(entry, dict) and entry.get("fail_capable") is False)
+
+
+def all_rows_fail_capable(fw: str) -> bool:
+    pack = FRAMEWORKS.get(fw)
+    requirements = pack_requirements(pack) if pack is not None else None
+    return requirements is None or all(
+        not (isinstance(e, dict) and e.get("fail_capable") is False)
+        for e in requirements.values()
+    )
+
+
 def validate_gate(
     frameworks: Sequence[str], fail_on: str, targets: Sequence[str]
 ) -> None:
@@ -472,6 +515,15 @@ def attestation_only_ids(fw: str) -> frozenset[str]:
     )
 
 
+def _declared_pass(fw: str, row: ArticleGapStatus) -> bool:
+    """T42p (Compliance): a UK_AGENTIC Partial row with no warning codes is
+    PASS (declared, not verified) and never fails a gate, even under
+    `--gate-fail-on partial`. Other frameworks keep their Partial semantics."""
+    return (
+        fw == "UK_AGENTIC" and row.status is GapStatus.PARTIAL and not row.warning_codes
+    )
+
+
 def gate_failures(
     reports: dict[str, FrameworkReport], frameworks: Sequence[str], fail_on: str
 ) -> list[str]:
@@ -480,9 +532,12 @@ def gate_failures(
     A row fails when it is Missing, or Missing/Partial with fail_on "partial" or
     "unverified". With "unverified" a row that only an attestation can decide
     also fails while it is Unverified, that is when it has no attestation or
-    the attestation has expired. Every other Unverified row, and every NIST AI
-    RMF row, never fails on being Unverified. Excluded rows are no longer in
-    the report, and Met never fails.
+    the attestation has expired, and so does a row that is attested but that no
+    corroborating check backed (it keeps the attestation as its source). Every
+    other Unverified row, and every NIST AI RMF row, never fails on being
+    Unverified. Excluded rows are no longer in the report, and Met never fails.
+    A row whose pack data says `"fail_capable": false` never fails (D-08). A
+    fail-capable row with run_state "error" (its check crashed) always fails.
     """
     validate_gate(frameworks, fail_on, list(reports))
     failing = _FAIL_ON[fail_on]
@@ -493,13 +548,52 @@ def gate_failures(
         unattested = (
             attestation_only_ids(fw) if fail_on == "unverified" else frozenset()
         )
+        check_capable = not all_rows_fail_capable(fw)
         failed.extend(
             row.article
             for row in framework_report.report.articles
-            if row.status in failing
-            or (row.status is GapStatus.UNVERIFIED and row.article in unattested)
+            if (not check_capable or fail_capable(row.article))
+            and (
+                (row.status in failing and not _declared_pass(fw, row))
+                # A gated check that errored never passes silently (whatever
+                # fail_on is); only UK_AGENTIC rows carry run_state.
+                or row.run_state == "error"
+                or (
+                    fail_on == "unverified"
+                    and row.status is GapStatus.UNVERIFIED
+                    and (
+                        row.article in unattested
+                        or (row.corroborated is False and fw != "NIST_AI_RMF")
+                    )
+                )
+            )
         )
     return failed
+
+
+def gate_results(
+    reports: dict[str, FrameworkReport], frameworks: Sequence[str], fail_on: str
+) -> list[GateResult]:
+    """One entry per gated framework for the artifact's optional `gates` field
+    (D-12): `failed_controls` is that framework's subset of `gate_failures`,
+    `waived_controls` its manifest exclusions (none for UK_AGENTIC in the beta)."""
+    failed = gate_failures(reports, frameworks, fail_on)
+    out: list[GateResult] = []
+    for fw in dict.fromkeys(frameworks):
+        if fw not in reports:
+            continue
+        mine = [rid for rid in failed if framework_of(rid) == fw]
+        out.append(
+            GateResult(
+                framework=fw,
+                gated=True,
+                passed=not mine,
+                fail_on=cast("Literal['missing', 'partial', 'unverified']", fail_on),
+                failed_controls=mine,
+                waived_controls=sorted(reports[fw].excluded),
+            )
+        )
+    return out
 
 
 def acceptance_gate_failures(

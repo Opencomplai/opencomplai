@@ -10,5 +10,11 @@
     "target": "docs/incidents/major-incident-report.md",
     "probe": "dora.incident_report",
     "file": "major_incident_report.md"
+  },
+  "risk_register": {
+    "title": "Risk register",
+    "target": "docs/risk-register.md",
+    "probe": "risk_register",
+    "shared": "ai_lifecycle/risk_register.md"
   }
 }

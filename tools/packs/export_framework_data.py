@@ -109,7 +109,12 @@ def build_framework_data() -> dict[str, Any]:
 def standing_line(data: dict[str, Any]) -> str:
     groups: dict[str, list[str]] = {}
     for fw in data["frameworks"]:
-        groups.setdefault(fw["status"], []).append(fw["label"])
+        n = fw["unreviewed_rows"]
+        word = "row" if n == 1 else "rows"
+        label = (
+            f"{fw['label']} ({n} {word}: {pack_doc.UNREVIEWED})" if n else fw["label"]
+        )
+        groups.setdefault(fw["status"], []).append(label)
     parts = [f"{status}: {', '.join(labels)}" for status, labels in groups.items()]
     return f"{len(data['frameworks'])} frameworks by status, {'; '.join(parts)}."
 

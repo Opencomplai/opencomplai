@@ -216,9 +216,53 @@ def report_cmd(
     output_file: Path | None = typer.Option(
         None, "--output", help="Write here instead of stdout"
     ),
+    profile: str | None = typer.Option(
+        None,
+        "--profile",
+        help="uk: the UK_AGENTIC (beta) checks with local detail (tool and "
+        "provider names stay on this machine). Markdown or JSON; no PDF.",
+    ),
+    agent_log_file: Path | None = typer.Option(
+        None,
+        "--agent-log",
+        help="Agent decision log for --profile uk (default: agent-log.jsonl "
+        "when present).",
+    ),
 ) -> None:
     """Inventory, findings and the responsibility map (with review flags)."""
     manifest, scan = _load(manifest_file, scan_report_file)
+    if profile is not None:
+        if profile != "uk":
+            _fail(f"unknown --profile {profile!r} (supported: uk)")
+        from opencomplai_core.uk_agentic import (
+            load_agent_log,
+            render_uk_report_markdown,
+            uk_local_report,
+        )
+
+        log_path = agent_log_file or Path("agent-log.jsonl")
+        log = (
+            load_agent_log(log_path, manifest.agent_inventory)
+            if log_path.is_file()
+            else None
+        )
+        uk = uk_local_report(
+            manifest,
+            scan,
+            today=_today(),
+            repo_root=manifest_file.resolve().parent,
+            agent_log=log,
+        )
+        text = (
+            json.dumps(uk, indent=2) + "\n"
+            if fmt == ReportFormat.json
+            else render_uk_report_markdown(uk)
+        )
+        if output_file is None:
+            typer.echo(text, nl=False)
+        else:
+            output_file.write_text(text, encoding="utf-8")
+        return
     report = build_agent_report(manifest, scan)
     text = (
         json.dumps(report, indent=2, sort_keys=True) + "\n"

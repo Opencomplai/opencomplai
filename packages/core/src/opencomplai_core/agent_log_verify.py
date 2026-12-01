@@ -14,6 +14,8 @@ Design choices, not sourced from any standard (see ``MANDATE_RULES``):
 * Mandate expiry is judged against each entry's own ``ts``, never the clock.
   A naive timestamp is read as UTC.
 * ``mandate.limits`` and the entry's ``mandate_ref`` are NOT evaluated.
+* ``outcome`` and the optional ``approval_ref`` (SDK >= 0.17.0) are read for
+  UK_AGENTIC UKA-08 only; ``mandate_ref`` never counts as a human approval.
 
 Honest ceiling: a chain cannot show that the newest entries were removed; pass
 ``expected_head`` / ``expected_count`` from a stored anchor to catch that.
@@ -63,6 +65,8 @@ def decision_fields(entry: dict) -> dict:
         "agent_id": body.get("agent_id"),
         "tool": body.get("tool"),
         "outside_mandate": body.get("outside_mandate"),
+        "outcome": body.get("outcome"),
+        "approval_ref": body.get("approval_ref"),
         "ts": entry.get("ts", body.get("ts")),
         "seq": entry.get("seq"),
         "hash": entry.get("hash"),

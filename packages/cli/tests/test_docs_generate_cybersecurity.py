@@ -22,7 +22,7 @@ def _manifest(*, targets: bool = True, **extra) -> dict:
             "framework_inputs": {
                 ISO: {
                     "attested": {
-                        f"{ISO}:5.5": {
+                        f"{ISO}:5.1": {
                             "statement": "Third-party models are pinned by hash.",
                             "attested_by": "ciso@example.com",
                             "attested_at": "2026-11-02",
@@ -77,8 +77,8 @@ def test_local_dossier_carries_the_part_when_27090_is_a_target(tmp_path, monkeyp
     assert part["framework"] == ISO
     assert len(part["entries"]) == 30
     by_id = {e["clause_id"]: e for e in part["entries"]}
-    assert by_id[f"{ISO}:5.5"]["status"] == "met"
-    assert by_id[f"{ISO}:5.5"]["evidence_ref"] == (
+    assert by_id[f"{ISO}:5.1"]["status"] == "met"
+    assert by_id[f"{ISO}:5.1"]["evidence_ref"] == (
         "attestation:ciso@example.com@2026-11-02"
     )
     assert part["excluded"] == [

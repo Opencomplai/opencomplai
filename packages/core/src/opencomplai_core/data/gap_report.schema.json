@@ -18,6 +18,22 @@
     "ArticleGapStatus": {
       "description": "Met/Partial/Missing/Unverified status for a single EU AI Act article.",
       "properties": {
+        "agent_findings": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/UkAgentFinding"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Per-agent verdicts (UK_AGENTIC drill-in); omitted when None",
+          "title": "Agent Findings"
+        },
         "article": {
           "description": "EU AI Act article reference, e.g. 'Art. 6'",
           "title": "Article",
@@ -81,16 +97,65 @@
           "title": "Evidence Ref",
           "type": "string"
         },
+        "fail_codes": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Closed enum of fail codes (UK_AGENTIC); omitted when None",
+          "title": "Fail Codes"
+        },
         "rationale": {
           "default": "",
           "title": "Rationale",
           "type": "string"
+        },
+        "run_state": {
+          "anyOf": [
+            {
+              "enum": [
+                "not_run",
+                "error"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Set on an Unverified row whose check could not run; omitted when None",
+          "title": "Run State"
         },
         "source": {
           "$ref": "#/$defs/ArticleGapSource"
         },
         "status": {
           "$ref": "#/$defs/GapStatus"
+        },
+        "warning_codes": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Closed enum of warning codes (UK_AGENTIC); omitted when None",
+          "title": "Warning Codes"
         }
       },
       "required": [
@@ -169,6 +234,34 @@
       },
       "title": "PrincipleSummary",
       "type": "object"
+    },
+    "UkAgentFinding": {
+      "additionalProperties": false,
+      "description": "One agent's verdict inside a UK_AGENTIC row (D-36: the id is a slug-style\nlabel, never free text; tool and model names never appear).",
+      "properties": {
+        "agent_id": {
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/GapStatus"
+        },
+        "warning_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warning Codes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "agent_id",
+        "status"
+      ],
+      "title": "UkAgentFinding",
+      "type": "object"
     }
   },
   "$id": "https://schemas.opencomplai.dev/gap_report/v1",
@@ -227,7 +320,7 @@
     "commit_ref",
     "generated_at"
   ],
-  "schema_version": "1",
+  "schema_version": "1.1",
   "title": "GapReport",
   "type": "object"
 }

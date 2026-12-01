@@ -1,0 +1,429 @@
+{
+  "_meta": {
+    "source": "SPEC.md §0.6 (draft v3.5) = final 0.17.0 enum, compliance/uka-check-specs.md §0.6 and framework-mappings.yaml warning_codes (27 Nov 11:50). Copy 1–20: SPEC v3.3/v3.4 (SME-reviewed); 21–30 and GA: compliance/open-questions.md §1A.",
+    "status": "All label/detail copy is draft, pending legal review.",
+    "detail_format": "Plain text; `backticks` mark inline code; {advice | promotion} is a placeholder filled from the tool's action_class.",
+    "unknown_code": "Render \"Needs review ({code})\" and count as Warn.",
+    "heuristic_tag": "Show the Heuristic · low confidence tag when a finding carries heuristic_match or unclassified_money_tool. Since 0.17.0 the engine never emits heuristic_match alongside unclassified_money_tool (heuristic_match is the read-only keyword path, UKA-01 W2); the tag rule is unchanged.",
+    "copy_fixes_v3_7": "27 Nov: mandate_expiring, stop_control_untested and deployer_role_vendor_set detail copy fixed (SPEC v3.7).",
+    "copy_fixes_v3_7_1": "27 Nov: scan_not_run detail (run with `--scan`) and undeclared_in_sample_path detail (all sample folder names) fixed after the engineer's fail-code review (SPEC v3.7.1).",
+    "not_warning_codes": [
+      "mechanism_not_allowed (fail code, UKA-04 F2)",
+      "mechanism_unreleased (only if Haytham picks D-25 (a), would be code 31)"
+    ],
+    "copy_fixes_v3_7_2": "scan_not_run detail and notes: also gaps / agents report --profile uk without --scan-report; only when agent_inventory is declared (engineer review 27 Nov).",
+    "copy_fixes_v3_8": "27 Nov: after the compliance expert's review (compliance/fail-codes-review.md): deployer_role_vendor_set notes (code and copy public; role value never shown as recorded; warning not on public /trust); no_gate_no_limit detail now says \"no value or frequency limit\" to match the fail copy and UKA-01 F1 (review summary). Labels unchanged. SPEC v3.8."
+  },
+  "beta_0_17_0": [
+    {
+      "code": "mandate_expiring",
+      "order": 1,
+      "label": "Mandate expires within 30 days",
+      "detail": "This agent's mandate expires within 30 days. Renew it or set a new expiry. An expired mandate is reported as Missing on UKA-03, which blocks the build when the UK gate is on.",
+      "checks": [
+        "UKA-03"
+      ],
+      "beta": true,
+      "legal_review": "pending"
+    },
+    {
+      "code": "stop_control_untested",
+      "order": 2,
+      "label": "Stop control not tested in 90 days",
+      "detail": "A stop control is declared, but its last test date is missing, in the future, or more than 90 days old. Consider testing it and recording the date. The 90-day window is our heuristic; the FCA sets no test frequency.",
+      "checks": [
+        "UKA-04"
+      ],
+      "beta": true,
+      "legal_review": "pending"
+    },
+    {
+      "code": "no_review_cadence",
+      "order": 3,
+      "label": "No review cadence",
+      "detail": "The mandate doesn't say how often it is reviewed. Add a review cadence.",
+      "checks": [
+        "UKA-03"
+      ],
+      "beta": true,
+      "legal_review": "pending"
+    },
+    {
+      "code": "human_route_missing",
+      "order": 4,
+      "label": "No route to a person",
+      "detail": "The disclosures don't say how a consumer can reach a person.",
+      "checks": [
+        "UKA-05"
+      ],
+      "beta": true,
+      "legal_review": "pending"
+    },
+    {
+      "code": "heuristic_match",
+      "order": 5,
+      "label": "Heuristic · low confidence",
+      "detail": "This result comes from a keyword, window or allow-list rule and may be wrong. Drives the \"Heuristic · low confidence\" tag and drill-in banner (§0.3).",
+      "checks": [
+        "UKA-01",
+        "UKA-04"
+      ],
+      "beta": true,
+      "legal_review": "pending"
+    },
+    {
+      "code": "business_owner_missing",
+      "order": 6,
+      "label": "Business owner role missing",
+      "detail": "No business owner role is declared for this agent.",
+      "checks": [
+        "UKA-06"
+      ],
+      "beta": true,
+      "legal_review": "pending"
+    },
+    {
+      "code": "technical_owner_missing",
+      "order": 7,
+      "label": "Technical owner role missing",
+      "detail": "No technical owner role is declared for this agent.",
+      "checks": [
+        "UKA-06"
+      ],
+      "beta": true,
+      "legal_review": "pending"
+    },
+    {
+      "code": "deployer_role_unset",
+      "order": 8,
+      "label": "For your deployer to fill",
+      "detail": "For your deployer to fill: the senior manager accountable for this agent.",
+      "checks": [
+        "UKA-06"
+      ],
+      "beta": true,
+      "legal_review": "pending"
+    },
+    {
+      "code": "deployer_role_vendor_set",
+      "order": 9,
+      "label": "Set in the vendor's manifest: confirm with your deployer",
+      "detail": "A deployer accountable role is set in your manifest, but your deployer decides who is accountable, so confirm it with them.",
+      "checks": [
+        "UKA-06"
+      ],
+      "beta": true,
+      "notes": "The code and its copy are public (documented like the others). The vendor-entered role value is never shown as the deployer's recorded accountable role in pushed or shared views, and the warning is not shown on public `/trust`.",
+      "legal_review": "pending"
+    },
+    {
+      "code": "single_provider",
+      "order": 10,
+      "label": "All agents use one model provider",
+      "detail": "Every in-scope agent depends on one model provider and no fallback names another.",
+      "checks": [
+        "UKA-07"
+      ],
+      "beta": true,
+      "legal_review": "pending"
+    },
+    {
+      "code": "no_fallback",
+      "order": 11,
+      "label": "No model fallback",
+      "detail": "This agent has side-effect tools and no fallback model.",
+      "checks": [
+        "UKA-07"
+      ],
+      "beta": true,
+      "legal_review": "pending"
+    },
+    {
+      "code": "approval_not_evidenced",
+      "order": 12,
+      "label": "Approval not evidenced in the log",
+      "detail": "Approval-gated tool calls succeeded without an approval reference in the decision log.",
+      "checks": [
+        "UKA-08"
+      ],
+      "beta": true,
+      "legal_review": "pending"
+    },
+    {
+      "code": "provider_undeclared",
+      "order": 13,
+      "label": "Model provider not declared",
+      "detail": "The scan found a model provider SDK that isn't declared in the inventory. Declare it, or confirm it isn't used by an agent.",
+      "checks": [
+        "UKA-03"
+      ],
+      "beta": true,
+      "legal_review": "pending"
+    },
+    {
+      "code": "count_limit_only",
+      "order": 14,
+      "label": "Only a count limit",
+      "detail": "The only limit caps how many actions run, not how much money moves. Consider a value limit or an approval step.",
+      "checks": [
+        "UKA-01"
+      ],
+      "beta": true,
+      "legal_review": "pending"
+    },
+    {
+      "code": "evidence_empty",
+      "order": 15,
+      "label": "Evidence file is empty",
+      "detail": "The referenced evidence file exists but is empty. Add its content. (Content checks are GA.)",
+      "checks": [
+        "UKA-04",
+        "UKA-05"
+      ],
+      "beta": true,
+      "legal_review": "pending"
+    },
+    {
+      "code": "limit_key_nonstandard",
+      "order": 16,
+      "label": "Limit key not standard",
+      "detail": "A limit is declared under a non-standard key. It counts as a limit; rename it to a recognised key.",
+      "checks": [
+        "UKA-01"
+      ],
+      "beta": true,
+      "legal_review": "pending"
+    },
+    {
+      "code": "consumer_facing_unset",
+      "order": 17,
+      "label": "Consumer-facing not declared",
+      "detail": "This agent's tools suggest it may serve consumers, but `consumer_facing` isn't declared. Declare it.",
+      "checks": [
+        "UKA-05"
+      ],
+      "beta": true,
+      "legal_review": "pending"
+    },
+    {
+      "code": "no_gate_no_limit",
+      "order": 18,
+      "label": "Money tool with no approval gate and no limit",
+      "detail": "A tool classified as a money or credit tool (payment, credit, investment or transfer) has no approval gate and no value or frequency limit declared. In the beta this is a warning and doesn't fail the build.",
+      "checks": [
+        "UKA-01"
+      ],
+      "beta": true,
+      "notes": "Fires **only when `action_class` is set** (PE-29). Warn-only cap (PE-26). Never co-occurs with `unclassified_money_tool` on the same tool.",
+      "legal_review": "pending"
+    },
+    {
+      "code": "unclassified_money_tool",
+      "order": 19,
+      "label": "Classify this tool: matched by keyword",
+      "detail": "A tool name matched our money keywords and has no `action_class`. Set `action_class`, or `side_effects: false` if it can't move value. This match is a heuristic.",
+      "checks": [
+        "UKA-01"
+      ],
+      "beta": true,
+      "notes": "Always shown with the Heuristic · low confidence tag (the tag is derived from this code; the engine never sends `heuristic_match` with it, v3.7). Demo \"before\" = Partial + this code only; \"after\" = clean (Declared, no codes).",
+      "legal_review": "pending"
+    },
+    {
+      "code": "limit_zero",
+      "order": 20,
+      "label": "Limit set to 0",
+      "detail": "A limit of 0 is declared, so this tool can't run. If it should run, set a real value limit or an approval step.",
+      "checks": [
+        "UKA-01"
+      ],
+      "beta": true,
+      "notes": "0 counts as a limit (tool disabled) and raises this warning. **Confirmed in the engine (Python eng, v3.4).**",
+      "legal_review": "pending"
+    },
+    {
+      "code": "evidence_url_unchecked",
+      "order": 21,
+      "label": "Evidence is a link, not checked",
+      "detail": "The evidence is a URL. OpenComplAI accepted it but did not open or check it. Point to a file in this repository to have it checked.",
+      "checks": [
+        "UKA-02",
+        "UKA-04",
+        "UKA-05"
+      ],
+      "beta": true,
+      "notes": "W3 on UKA-02/04/05. The URL itself never reaches the dashboard (no `evidence_ref`, §0.0).",
+      "legal_review": "pending"
+    },
+    {
+      "code": "scan_not_run",
+      "order": 22,
+      "label": "Inventory not compared with a scan",
+      "detail": "No code scan reached this check, so undeclared agent frameworks and MCP servers were not looked for. Run `opencomplai check --scan` on the repository, or pass `--scan-report` to `gaps` or `agents report --profile uk`.",
+      "checks": [
+        "UKA-03"
+      ],
+      "beta": true,
+      "notes": "UKA-03 W6: an `agent_inventory` is declared and no scan result reached UKA-03 (`check` without `--scan`, or `gaps` / `agents report --profile uk` without `--scan-report`). With no inventory and no scan, UKA-03 is N/A instead. Warn on a fail-capable check: never blocks, never Incomplete (result present). Shown in Pipelines (§C). Concrete triggers come with the branch output (OPEN-QUESTIONS Q31).",
+      "legal_review": "pending"
+    },
+    {
+      "code": "possible_regulated_activity",
+      "order": 23,
+      "label": "May be a regulated activity: check",
+      "detail": "This tool is classed as `{advice | promotion}`. Depending on what it does, that may be a regulated activity. Use the assessment checker's UK questions and ask your adviser. This is not a legal finding.",
+      "checks": [
+        "UKA-01"
+      ],
+      "beta": true,
+      "notes": "UKA-01 W3. `{advice | promotion}` filled from the tool's `action_class`. In-app only; links \"Open the UK questions →\" to `/check?track=uk&from=possible_regulated_activity` (§D). Not on public `/trust`.",
+      "legal_review": "pending"
+    },
+    {
+      "code": "limit_unresolved",
+      "order": 24,
+      "label": "Limit is an unresolved reference",
+      "detail": "The limit is a variable reference (`${...}`), so its value isn't known and it doesn't count as a limit. Declare the actual value.",
+      "checks": [
+        "UKA-01"
+      ],
+      "beta": true,
+      "notes": "UKA-01 W5. Doesn't count as a limit, so a classified tool may also raise `no_gate_no_limit`.",
+      "legal_review": "pending"
+    },
+    {
+      "code": "limit_implausible",
+      "order": 25,
+      "label": "Limit looks too high to restrict anything",
+      "detail": "The declared limit is 1,000,000,000 or more (or infinite), so it may not restrict anything. Check the value.",
+      "checks": [
+        "UKA-01"
+      ],
+      "beta": true,
+      "notes": "UKA-01 W5. Counts as a limit. Threshold (≥ 1e9 or inf) is the spec's heuristic.",
+      "legal_review": "pending"
+    },
+    {
+      "code": "prohibited_but_declared",
+      "order": 26,
+      "label": "Tool is both prohibited and available",
+      "detail": "This tool is listed in the mandate's prohibited actions but is still declared for the agent. Remove the tool, or correct the mandate.",
+      "checks": [
+        "UKA-01"
+      ],
+      "beta": true,
+      "notes": "UKA-01 W1.",
+      "legal_review": "pending"
+    },
+    {
+      "code": "log_no_entries",
+      "order": 27,
+      "label": "Decision log has no entries for this agent",
+      "detail": "A decision log was supplied, but it has no entries for this agent. Check that the agent writes to it.",
+      "checks": [
+        "UKA-02"
+      ],
+      "beta": true,
+      "notes": "UKA-02 W1. Needs `--agent-log`.",
+      "legal_review": "pending"
+    },
+    {
+      "code": "intent_not_captured",
+      "order": 28,
+      "label": "Log doesn't record why the agent acted",
+      "detail": "The decision log isn't declared as capturing intent (`captures_intent` isn't `true`). Recording why each action was taken helps you investigate outcomes and complaints.",
+      "checks": [
+        "UKA-02"
+      ],
+      "beta": true,
+      "notes": "UKA-02 W2 (`captures_intent` not `true`).",
+      "legal_review": "pending"
+    },
+    {
+      "code": "role_looks_personal",
+      "order": 29,
+      "label": "Owner looks like a person's name or email",
+      "detail": "Owner fields should hold role titles, not personal names or email addresses. Use a role such as 'Head of Payments Operations'.",
+      "checks": [
+        "UKA-06"
+      ],
+      "beta": true,
+      "notes": "UKA-06 W4. Never echo the value on the dashboard (no names or emails).",
+      "legal_review": "pending"
+    },
+    {
+      "code": "undeclared_in_sample_path",
+      "order": 30,
+      "label": "Undeclared agent found only in example or sample code",
+      "detail": "An agent framework or MCP server was found only in example, sample or demo folders, and it isn't declared. If that code ships, declare the agent; if it doesn't, this warning can be ignored.",
+      "checks": [
+        "UKA-03"
+      ],
+      "beta": true,
+      "notes": "UKA-03 F2 downgrade (needs `--scan`): undeclared agent only under `examples/`, `example/`, `samples/`, `sample/`, `demo/` or `demos/`; findings only under `tests/` or `test/` are dropped. Replaces QA's placeholder `undeclared_in_excluded_path`.",
+      "legal_review": "pending"
+    }
+  ],
+  "ga_only": [
+    {
+      "code": "declared_not_detected",
+      "order": null,
+      "label": "Declared but not found by the scan",
+      "detail": "This agent or provider is declared, but the scan didn't find it. The inventory may be out of date, or the agent may be hand-built.",
+      "checks": [
+        "UKA-03"
+      ],
+      "beta": false,
+      "notes": "GA only: never emitted in 0.17.0 and never shown in the beta UI (engine test asserts this).",
+      "legal_review": "pending"
+    },
+    {
+      "code": "no_granted_by",
+      "order": null,
+      "label": "Mandate doesn't say who gave authority",
+      "detail": "The mandate doesn't record who gave the agent authority to act (`granted_by`). Add the approving role.",
+      "checks": [
+        "UKA-03"
+      ],
+      "beta": false,
+      "notes": "GA only: never emitted in 0.17.0 and never shown in the beta UI (engine test asserts this).",
+      "legal_review": "pending"
+    },
+    {
+      "code": "autonomy_unset",
+      "order": null,
+      "label": "Autonomy level not declared",
+      "detail": "This agent can take actions but doesn't declare its autonomy (`assistive`, `supervised` or `autonomous`). Declare it so the right stop-control checks apply.",
+      "checks": [
+        "UKA-04"
+      ],
+      "beta": false,
+      "notes": "GA only: never emitted in 0.17.0 and never shown in the beta UI (engine test asserts this).",
+      "legal_review": "pending"
+    },
+    {
+      "code": "fallback_same_provider",
+      "order": null,
+      "label": "Fallback uses the same provider",
+      "detail": "The fallback model comes from the same provider as the main model. It helps if a model is retired, but not if the provider is unavailable.",
+      "checks": [
+        "UKA-07"
+      ],
+      "beta": false,
+      "notes": "GA only: never emitted in 0.17.0 and never shown in the beta UI (engine test asserts this).",
+      "legal_review": "pending"
+    },
+    {
+      "code": "no_models",
+      "order": null,
+      "label": "No model declared",
+      "detail": "This agent declares no model, so provider dependence can't be checked. Declare its models.",
+      "checks": [
+        "UKA-07"
+      ],
+      "beta": false,
+      "notes": "GA only: never emitted in 0.17.0 and never shown in the beta UI (engine test asserts this).",
+      "legal_review": "pending"
+    }
+  ]
+}

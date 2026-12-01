@@ -9,6 +9,48 @@
           "title": "Agents",
           "type": "integer"
         },
+        "approval_gated_tools": {
+          "anyOf": [
+            {
+              "maximum": 1000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approval Gated Tools"
+        },
+        "approvals_missing": {
+          "anyOf": [
+            {
+              "maximum": 1000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Approvals Missing"
+        },
+        "autonomous": {
+          "anyOf": [
+            {
+              "maximum": 1000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Autonomous"
+        },
         "chain_valid": {
           "anyOf": [
             {
@@ -20,6 +62,20 @@
           ],
           "default": null,
           "title": "Chain Valid"
+        },
+        "consumer_facing": {
+          "anyOf": [
+            {
+              "maximum": 1000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Consumer Facing"
         },
         "earliest_mandate_expiry": {
           "anyOf": [
@@ -77,6 +133,20 @@
           "default": null,
           "title": "Log Head Sha256"
         },
+        "money_tools": {
+          "anyOf": [
+            {
+              "maximum": 1000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Money Tools"
+        },
         "out_of_mandate": {
           "anyOf": [
             {
@@ -90,6 +160,20 @@
           ],
           "default": null,
           "title": "Out Of Mandate"
+        },
+        "uka_failing_agents": {
+          "anyOf": [
+            {
+              "maximum": 1000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Uka Failing Agents"
         },
         "undeclared": {
           "anyOf": [
@@ -105,6 +189,34 @@
           "default": null,
           "title": "Undeclared"
         },
+        "with_disclosures": {
+          "anyOf": [
+            {
+              "maximum": 1000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "With Disclosures"
+        },
+        "with_fallback": {
+          "anyOf": [
+            {
+              "maximum": 1000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "With Fallback"
+        },
         "with_guardrails": {
           "maximum": 1000000,
           "minimum": 0,
@@ -116,6 +228,20 @@
           "minimum": 0,
           "title": "With Mandate",
           "type": "integer"
+        },
+        "with_stop_control": {
+          "anyOf": [
+            {
+              "maximum": 1000000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "With Stop Control"
         }
       },
       "required": [
@@ -144,6 +270,22 @@
     "ArticleGapStatus": {
       "description": "Met/Partial/Missing/Unverified status for a single EU AI Act article.",
       "properties": {
+        "agent_findings": {
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/UkAgentFinding"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Per-agent verdicts (UK_AGENTIC drill-in); omitted when None",
+          "title": "Agent Findings"
+        },
         "article": {
           "description": "EU AI Act article reference, e.g. 'Art. 6'",
           "title": "Article",
@@ -207,16 +349,65 @@
           "title": "Evidence Ref",
           "type": "string"
         },
+        "fail_codes": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Closed enum of fail codes (UK_AGENTIC); omitted when None",
+          "title": "Fail Codes"
+        },
         "rationale": {
           "default": "",
           "title": "Rationale",
           "type": "string"
+        },
+        "run_state": {
+          "anyOf": [
+            {
+              "enum": [
+                "not_run",
+                "error"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Set on an Unverified row whose check could not run; omitted when None",
+          "title": "Run State"
         },
         "source": {
           "$ref": "#/$defs/ArticleGapSource"
         },
         "status": {
           "$ref": "#/$defs/GapStatus"
+        },
+        "warning_codes": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Closed enum of warning codes (UK_AGENTIC); omitted when None",
+          "title": "Warning Codes"
         }
       },
       "required": [
@@ -669,6 +860,55 @@
       ],
       "title": "GapStatus",
       "type": "string"
+    },
+    "GateResult": {
+      "additionalProperties": false,
+      "description": "One gated framework's outcome in a `check` run (UK_AGENTIC, 0.17.0).\n\n`failed_controls` is this framework's subset of the artifact's\n`failed_controls`; `waived_controls` are its manifest exclusions. Pipelines\nread it for one badge per gated framework; `result` is unchanged.",
+      "properties": {
+        "fail_on": {
+          "enum": [
+            "missing",
+            "partial",
+            "unverified"
+          ],
+          "title": "Fail On",
+          "type": "string"
+        },
+        "failed_controls": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Failed Controls",
+          "type": "array"
+        },
+        "framework": {
+          "title": "Framework",
+          "type": "string"
+        },
+        "gated": {
+          "default": true,
+          "title": "Gated",
+          "type": "boolean"
+        },
+        "passed": {
+          "title": "Passed",
+          "type": "boolean"
+        },
+        "waived_controls": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Waived Controls",
+          "type": "array"
+        }
+      },
+      "required": [
+        "framework",
+        "passed",
+        "fail_on"
+      ],
+      "title": "GateResult",
+      "type": "object"
     },
     "IncidentClass": {
       "enum": [
@@ -1387,6 +1627,34 @@
       ],
       "title": "ScanSummary",
       "type": "object"
+    },
+    "UkAgentFinding": {
+      "additionalProperties": false,
+      "description": "One agent's verdict inside a UK_AGENTIC row (D-36: the id is a slug-style\nlabel, never free text; tool and model names never appear).",
+      "properties": {
+        "agent_id": {
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:\\-]{0,127}$",
+          "title": "Agent Id",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/GapStatus"
+        },
+        "warning_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warning Codes",
+          "type": "array"
+        }
+      },
+      "required": [
+        "agent_id",
+        "status"
+      ],
+      "title": "UkAgentFinding",
+      "type": "object"
     }
   },
   "$id": "https://schemas.opencomplai.dev/scan_status_artifact/v1",
@@ -1495,6 +1763,22 @@
       ],
       "default": null,
       "description": "Per-article gap status when --with-gaps was used"
+    },
+    "gates": {
+      "anyOf": [
+        {
+          "items": {
+            "$ref": "#/$defs/GateResult"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "One entry per gated framework (--gate / opencomplai.yaml gate); omitted when nothing is gated",
+      "title": "Gates"
     },
     "install_id": {
       "title": "Install Id",
@@ -1661,7 +1945,7 @@
     "rationale_hash",
     "duration_ms"
   ],
-  "schema_version": "1",
+  "schema_version": "1.1",
   "title": "ScanStatusArtifact",
   "type": "object"
 }

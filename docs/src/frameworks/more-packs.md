@@ -157,7 +157,8 @@ to re-attest the record. For a manifest entry, the rationale says to renew it un
 attestation can decide while it has no current attestation: none recorded, or the one recorded has
 expired. The failing ids are in `failed_controls` and the result becomes `CONTROL_FAIL` (exit `1`). Rows that
 an evaluator or an artifact can also decide are left to that source, and NIST AI RMF and the EU AI Act are
-never failed for being Unverified.
+never failed for being Unverified. From 0.17.0 it also fails an attested row that no
+corroborating check backed; see [check](../cli/check.md).
 
 For a job that gates the build, pull the bundle in its own step and give `check` the file with
 `--attestations-file`. With `--attestations-remote`, an endpoint that is down leaves the bundle unread, the rows

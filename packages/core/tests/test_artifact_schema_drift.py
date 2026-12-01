@@ -95,7 +95,7 @@ def test_ids_and_version() -> None:
     ):
         doc = _load(path)
         assert doc["$id"] == schema_id
-        assert doc["schema_version"] == SCHEMA_VERSION == "1"
+        assert doc["schema_version"] == SCHEMA_VERSION == "1.1"
         assert doc["$schema"] == "https://json-schema.org/draft/2020-12/schema"
     assert (
         ARTIFACT_SCHEMA_ID == "https://schemas.opencomplai.dev/scan_status_artifact/v1"

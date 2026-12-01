@@ -213,3 +213,19 @@ def test_reopen_resumes_the_chain(tmp_path):
     assert len(again) == 3
     assert again.entries()[2]["seq"] == 3
     assert again.verify().ok
+
+
+def test_approval_ref_is_additive_and_verifies(tmp_path):
+    log = _log(tmp_path)
+    _rec(log)
+    _rec(log, approval_ref="APPROVAL-1042")
+    entries = log.entries()
+    assert "approval_ref" not in entries[0]
+    assert entries[1]["approval_ref"] == "APPROVAL-1042"
+    assert log.verify().ok
+
+
+@pytest.mark.parametrize("bad", ["ops@example.com", "x" * 129, ""])
+def test_approval_ref_rejects_emails_and_long_values(tmp_path, bad):
+    with pytest.raises(ValueError, match="approval_ref"):
+        _rec(_log(tmp_path), approval_ref=bad)

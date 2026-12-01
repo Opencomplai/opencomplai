@@ -32,6 +32,9 @@ _FIELDS = {
     "outcome": str,
     "outside_mandate": bool,
 }
+# Optional since 0.17.0: written only when set, so older entries keep their bytes.
+_OPTIONAL_FIELDS = {"approval_ref": str}
+_MAX_APPROVAL_REF = 128
 
 
 def _utc_now_iso() -> str:
@@ -60,7 +63,12 @@ class AgentDecisionLog:
         outcome: str,
         mandate_ref: str | None = None,
         outside_mandate: bool = False,
+        approval_ref: str | None = None,
     ) -> dict:
+        """``approval_ref`` (0.17.0) is the opaque id of the human approval for
+        this action (ticket, approval-token id or ``sha256:<hex>``); never a
+        name or email. It is the only evidence UK_AGENTIC UKA-08 accepts;
+        ``mandate_ref`` is authority to act, not an approval."""
         if not agent_id or not tool or not intent:
             raise ValueError("agent_id, tool and intent must be non-empty")
         if len(intent) > _MAX_INTENT:
@@ -69,6 +77,16 @@ class AgentDecisionLog:
             raise ValueError(f"outcome must be one of {', '.join(_OUTCOMES)}")
         if not isinstance(outside_mandate, bool):
             raise ValueError("outside_mandate must be a bool")
+        if approval_ref is not None and (
+            not isinstance(approval_ref, str)
+            or not approval_ref.strip()
+            or len(approval_ref) > _MAX_APPROVAL_REF
+            or "@" in approval_ref
+        ):
+            raise ValueError(
+                f"approval_ref must be an opaque id of 1 to {_MAX_APPROVAL_REF} "
+                "characters, not an email address"
+            )
         key = self._signing_key
         if isinstance(key, Path):
             key = resolve_key(
@@ -84,6 +102,8 @@ class AgentDecisionLog:
             "outcome": outcome,
             "outside_mandate": outside_mandate,
         }
+        if approval_ref is not None:
+            payload["approval_ref"] = approval_ref
         return _flatten(self._log.append(payload, ts=self._clock(), private_pem=key))
 
     def entries(self) -> list[dict]:
@@ -117,9 +137,11 @@ class AgentDecisionLog:
             return result
         for e in self._log.entries():
             p = e["payload"]
-            if set(p) != set(_FIELDS) or any(
+            known = {**_FIELDS, **_OPTIONAL_FIELDS}
+            if not set(_FIELDS) <= set(p) <= set(known) or any(
                 type(p[k]) not in (t if isinstance(t, tuple) else (t,))
-                for k, t in _FIELDS.items()
+                for k, t in known.items()
+                if k in p
             ):
                 return dataclasses.replace(
                     result, ok=False, error="schema", bad_seq=e["seq"]

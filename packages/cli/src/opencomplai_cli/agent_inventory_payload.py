@@ -12,4 +12,10 @@ def agent_inventory_payload(manifest: Any) -> dict[str, Any]:
     without the block sends exactly the keys it sent before.
     """
     block = getattr(manifest, "agent_inventory", None)
+    if block is not None:
+        # A vendor-entered deployer accountable role (UKA-06
+        # deployer_role_vendor_set) is dropped before the payload leaves.
+        from opencomplai_core.uk_agentic import shareable_inventory
+
+        block = shareable_inventory(manifest)
     return {"agent_inventory": block.model_dump(mode="json")} if block else {}

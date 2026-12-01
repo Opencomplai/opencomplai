@@ -103,12 +103,13 @@ either one overrides `OPENCOMPLAI_AUTH_DISABLED`.
 |---|---|---|
 | `OTEL_SERVICE_NAME` | `gateway-api` | Service name on emitted telemetry. |
 | `PROMETHEUS_METRICS_PORT` | `9464` | Separate port that serves Prometheus metrics. |
+| `OTEL_NODE_RESOURCE_DETECTORS` | `env` | Which OpenTelemetry resource detectors run. The gateway defaults to `env` only, so `target_info` on the metrics port carries no host, OS or process-argument labels (process arguments can hold secrets). An explicit value is kept. |
 
 ## Health
 
 | Endpoint | Auth | Answers |
 |---|---|---|
-| `GET /health` | none | The gateway process is alive: `{"status":"ok","service":"gateway-api","version":"0.16.0"}`. Contacts nothing. Use for liveness and the Compose healthcheck. |
+| `GET /health` | none | The gateway process is alive: `{"status":"ok","service":"gateway-api","version":"0.17.0"}`. Contacts nothing. Use for liveness and the Compose healthcheck. |
 | `GET /v1/status` | required | Probes all four downstream services and reports each. Returns 200 even when degraded; add `?strict=1` to get 503 instead. |
 
 See [Observability](../../docs/src/deployment/observability.md) for how to monitor these.

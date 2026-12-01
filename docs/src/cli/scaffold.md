@@ -46,6 +46,19 @@ Each document is written to its target path under `--output-dir`. The command pr
 prints `framework`, `created` and `skipped`. With `--list --output json` it prints the
 `documents`, each with `id`, `title` and `target`.
 
+## Documents the evidence rows cite
+
+From 0.17.0, a pack whose rows cite a risk register, instructions for use or a human
+oversight record also ships a starting document for each: `docs/risk-register.md`,
+`docs/instructions-for-use.md` and `docs/human_oversight.md`. The paths are the ones the checks look
+for. A file that still holds `_fill in_` never counts as evidence: its row reads Partial at low
+confidence, never Met.
+
+The chained event log has no template. `opencomplai approve` and `opencomplai resume` write the signed
+`oversight-log.json`; check it with `opencomplai verify oversight-log.json --kind oversight-log`
+(see [approve and resume](approve-resume.md)). For a pack whose rows cite that log, `--list` ends with
+a line that says so, and `--list --output json` carries it under `notes`.
+
 ## Next step
 
 Fill in the placeholders, then run [gaps](gaps.md) again.

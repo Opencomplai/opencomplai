@@ -19,7 +19,8 @@ from opencomplai_core.dossier import AnnexIVDossier
 from opencomplai_core.evidence_package import EvidencePackage
 from opencomplai_core.models import GapReport, ScanStatusArtifact
 
-SCHEMA_VERSION = "1"
+# Minor bump for 0.17.0 (UK_AGENTIC: additive optional fields); $ids stay /v1.
+SCHEMA_VERSION = "1.1"
 _DRAFT = "https://json-schema.org/draft/2020-12/schema"
 ARTIFACT_SCHEMA_ID = "https://schemas.opencomplai.dev/scan_status_artifact/v1"
 GAP_REPORT_SCHEMA_ID = "https://schemas.opencomplai.dev/gap_report/v1"

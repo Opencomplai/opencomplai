@@ -38,6 +38,13 @@ from opencomplai_core.models import (
     GapStatus,
     RiskResult,
 )
+from opencomplai_core.uk_agentic import (
+    UK_AGENTIC_SOURCE_REF,
+    AgentLogInput,
+    NotApplicable,
+    NotEvaluated,
+    uk_row_status,
+)
 
 if TYPE_CHECKING:
     from opencomplai_core.models import CheckerSessionRef, SystemManifest
@@ -395,6 +402,11 @@ def _source_enabled(
     )
 
 
+#: Start of the rationale of an attested row held at Unverified because none of its
+#: corroborating checks ran (the CLI counts rows by it).
+NO_CHECK_RAN = "Attested; no corroborating check ran."
+
+
 def _compose_corroboration(
     attestation_row: ArticleGapStatus | None,
     probes: list[tuple[str, ArticleGapStatus, bool]],
@@ -418,7 +430,13 @@ def _compose_corroboration(
         # No valid attestation: the probe decides.
         return worst[1] if worst is not None else attestation_row
     if worst is None:
-        return attestation_row.model_copy(update={"corroborated": False})
+        return attestation_row.model_copy(
+            update={
+                "status": GapStatus.UNVERIFIED,
+                "corroborated": False,
+                "rationale": (NO_CHECK_RAN + " " + attestation_row.rationale).strip(),
+            }
+        )
     evidenced = next((item for item in probes if item[2]), None)
     if evidenced is not None:
         ref, hit, _ = evidenced
@@ -457,6 +475,7 @@ def build_gap_report(
     checker_session: CheckerSessionRef | None = None,
     today: date | None = None,
     crosswalk: Mapping[str, ArticleGapStatus] | None = None,
+    agent_log: AgentLogInput | None = None,
 ) -> GapReport:
     """Project rule/obligation/scan/eval/artifact outputs into a per-article gap report.
 
@@ -481,6 +500,9 @@ def build_gap_report(
     mapping lacks gives no candidate. Without the mapping it gives none at all.
     An attestation source after a crosswalk row that does not itself come from
     an attestation gives no candidate: the evidence behind that row decides.
+    A `manifest` source with ref `uk_agentic` runs the UK_AGENTIC checks
+    (`uk_agentic.py`, which reads `agent_log` when given); a check with nothing
+    in scope moves its row to `not_applicable`.
     """
     article_map = requirements if requirements is not None else load_gap_article_map()
     articles: list[ArticleGapStatus] = []
@@ -488,6 +510,7 @@ def build_gap_report(
     effective_today = today if today is not None else datetime.now(UTC).date()
     supporting_hits: dict[str, ArticleGapStatus | None] = {}  # one probe run per ref
     corroboration_hits: dict[str, tuple[ArticleGapStatus, bool] | None] = {}
+    uk_cache: dict[str, Any] = {}  # the UK_AGENTIC checks run once per report
 
     for article, config in article_map.items():
         reason = _not_applicable_reason(article, config, manifest, checker_session)
@@ -509,6 +532,8 @@ def build_gap_report(
         corroborating_probes: list[tuple[str, ArticleGapStatus, bool]] = []
         attestation_row: ArticleGapStatus | None = None
         crosswalk_decides = False
+        uk_not_applicable: str | None = None
+        uk_not_evaluated = False
 
         for source in sources:
             kind = source["kind"]
@@ -593,6 +618,28 @@ def build_gap_report(
                 agent_missing = (
                     candidate is not None and candidate.status == GapStatus.MISSING
                 )
+            elif (
+                kind == "manifest"
+                and ref == UK_AGENTIC_SOURCE_REF
+                and manifest is not None
+            ):
+                uk = uk_row_status(
+                    article,
+                    manifest,
+                    corroboration_report,
+                    today=effective_today,
+                    repo_root=repo_root,
+                    agent_log=agent_log,
+                    fail_capable=config.get("fail_capable") is not False,
+                    _cache=uk_cache,
+                )
+                if isinstance(uk, NotApplicable):
+                    uk_not_applicable = uk.reason
+                    continue
+                if isinstance(uk, NotEvaluated):
+                    uk_not_evaluated = True
+                    continue
+                candidate = uk
             elif kind == "manifest" and manifest is not None:
                 candidate = manifest_gap_status(ref, manifest)
                 if candidate is not None and manifest_row is None:
@@ -606,6 +653,13 @@ def build_gap_report(
                 STATUS_SEVERITY[candidate.status] > STATUS_SEVERITY[row.status]
             ):
                 row = candidate
+
+        if uk_not_applicable is not None and row is None:
+            not_applicable[article] = uk_not_applicable
+            continue
+        if uk_not_evaluated and row is None:
+            # Not evaluated: the row is left out (never Missing, never failing).
+            continue
 
         if corroborating:
             composed = _compose_corroboration(attestation_row, corroborating_probes)

@@ -68,6 +68,15 @@ def _report(manifest: SystemManifest, repo: Path | None = None):
     return evaluate_targets(manifest, [ISO], commit_ref="HEAD", repo_root=repo)[ISO]
 
 
+REVIEWED = set(
+    json.loads(
+        (
+            Path(__file__).resolve().parents[3] / "tools/packs/review_provenance.json"
+        ).read_text("utf-8")
+    )["rows"]
+)  # rows the external reviewer cleared
+
+
 def test_every_row_is_flagged_data():
     rows = _rows()
     assert set(rows) == IDS
@@ -77,7 +86,7 @@ def test_every_row_is_flagged_data():
     for rid, row in rows.items():
         assert row["source"].strip(), rid
         assert row["confidence"] in {"low", "medium"}, rid
-        assert row["needs_founder_review"] is True, rid
+        assert row["needs_founder_review"] is (rid not in REVIEWED), rid
 
 
 def test_rows_are_attestation_led():
@@ -108,7 +117,7 @@ def test_without_evidence_everything_is_unverified():
 
 
 def test_attestation_makes_an_attestation_only_row_met():
-    rid = f"{ISO}:Clause 5.2"
+    rid = f"{ISO}:Clause 5.1"
     report = _report(_manifest(framework_inputs=_attest(rid)))
     row = {r.article: r for r in report.report.articles}[rid]
     assert row.status == GapStatus.MET

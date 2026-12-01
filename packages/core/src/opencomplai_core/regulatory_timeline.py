@@ -17,6 +17,10 @@ from functools import cache, lru_cache
 from pathlib import Path
 from typing import Literal
 
+# Pending legal review: the annex_iii_high_risk and annex_i_high_risk entries list
+# Art. 43, which is in Chapter III, Section 5; AI Act Art. 113, third paragraph,
+# point (c), as amended by Reg. (EU) 2026/1744, names Sections 1, 2 and 3 only.
+# Which date Art. 43 follows for those systems is not settled here.
 TIMELINE_PATH = Path(__file__).resolve().parent / "data" / "regulatory_timeline.json"
 
 _CONFIDENCE = frozenset({"high", "medium", "low"})

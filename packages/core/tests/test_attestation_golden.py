@@ -39,7 +39,7 @@ generator = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(generator)
 
 EXPECTED = {
-    "active": "met",
+    "active": "unverified",  # a mixed row: no check ran, so the attestation alone is not Met
     "last-good-day": "met",
     "expired-before-issue": "unverified",
     "expired-after-issue": "unverified",
@@ -49,7 +49,7 @@ EXPECTED = {
     "system-record-beats-organisation": "met",
     "draft-does-not-hide-active": "met",
     "other-systems-record": "unverified",
-    "system-record-only": "met",
+    "system-record-only": "unverified",
     "no-record": "unverified",
     "eu-art-4": "met",
     "mixed-evaluator-fails": "missing",

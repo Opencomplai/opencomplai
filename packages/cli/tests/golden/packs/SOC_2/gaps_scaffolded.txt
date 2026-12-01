@@ -29,9 +29,9 @@ SOC 2 Trust Services Criteria (not a SOC 2 report) (evaluated, not an audit, cer
 │ SOC_2:CC3.1 │ Clear objectives so risks can be assessed                │ PARTIAL    │ artifact    │ docs/objectives.md                    │ Found 'docs/objectives.md' but it still contains 10      │
 │             │                                                          │            │             │                                       │ unfilled scaffold placeholder(s) ('_fill in_') — a       │
 │             │                                                          │            │             │                                       │ scaffold is not a filled objectives record.              │
-│ SOC_2:CC3.2 │ Risk identification and analysis                         │ MISSING    │ artifact    │ risk_register                         │ No conventional documentation/code probe matched for     │
-│             │                                                          │            │             │                                       │ 'risk_register'. Add the expected file or construct,     │
-│             │                                                          │            │             │                                       │ then re-run gaps.                                        │
+│ SOC_2:CC3.2 │ Risk identification and analysis                         │ PARTIAL    │ artifact    │ docs/risk-register.md                 │ Found 'docs/risk-register.md' but it still contains 5    │
+│             │                                                          │            │             │                                       │ unfilled scaffold placeholder(s) ('_fill in_') — a       │
+│             │                                                          │            │             │                                       │ scaffold is not a filled risk register.                  │
 │ SOC_2:CC3.3 │ Fraud risk consideration                                 │ UNVERIFIED │ attestation │ none                                  │ No attestation recorded. Add one under                   │
 │             │                                                          │            │             │                                       │ framework_inputs.SOC_2.attested in the manifest.         │
 │ SOC_2:CC3.4 │ Assessing changes that affect internal control           │ UNVERIFIED │ attestation │ none                                  │ No attestation recorded. Add one under                   │

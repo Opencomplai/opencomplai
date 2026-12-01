@@ -94,7 +94,7 @@ def _manifest(*, with_27090: bool = True) -> SystemManifest:
             "framework_inputs": {
                 ISO: FrameworkInputs(
                     attested={
-                        f"{ISO}:5.5": attestation,
+                        f"{ISO}:5.1": attestation,
                         f"{ISO}:6.8": attestation,
                     },
                     excluded={
@@ -162,7 +162,7 @@ def test_entries_match_the_framework_report():
 def test_attested_rows_cite_who_and_when_and_unattested_rows_say_none():
     dossier, _ = _dossier(_manifest(), [ISO])
     by_id = {e.clause_id: e for e in dossier.cybersecurity.entries}
-    met = by_id[f"{ISO}:5.5"]
+    met = by_id[f"{ISO}:5.1"]
     assert (met.status, met.source) == (GapStatus.MET, "attestation")
     assert met.evidence_ref == "attestation:ciso@example.com@2026-11-02"
     bare = by_id[f"{ISO}:5.2"]
@@ -220,7 +220,7 @@ def test_presence_changes_the_checksum_and_a_signed_dossier_verifies(
     assert AnnexIVDossier.model_validate(payload).model_dump_json() == (
         with_part.model_dump_json()
     )
-    payload["cybersecurity"]["entries"][0]["status"] = "met"
+    payload["cybersecurity"]["entries"][0]["status"] = "missing"
     assert verify_dossier(payload, key_dir / "signing.pub").code == "CHECKSUM_MISMATCH"
 
 
@@ -236,7 +236,7 @@ def test_markdown_lists_the_part_and_pdf_renders():
     assert CYBERSECURITY_LEAD_IN in text
     assert "Rows reported: 30. Met 2, Partial 0, Missing 0, Unverified 28." in text
     assert (
-        f"- {ISO}:5.5 Supply chain management: Met "
+        f"- {ISO}:5.1 General: Met "
         "(attestation; attestation:ciso@example.com@2026-11-02)"
     ) in text
     for entry in dossier.cybersecurity.entries:

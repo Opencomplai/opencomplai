@@ -39,8 +39,8 @@ See docs/src/concepts/nist-ai-rmf.md for the methodology; no new scanner or eval
 │              │            │               │                           │ cannot make a subcategory Missing or Partial: Art. 17.                                                                       │
 │ GOVERN 3.1   │ UNVERIFIED │ —             │ —                         │ The EU AI Act evidence holds nothing for this subcategory. Add an attestation under framework_inputs.NIST_AI_RMF.attested in │
 │              │            │               │                           │ the manifest.                                                                                                                │
-│ GOVERN 3.2   │ MISSING    │ low           │ Art. 14, Art. 26          │ Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 14 ->   │
-│              │            │               │                           │ missing (source=artifact, evidence=human_oversight_construct); Art. 26 -> missing (source=artifact,                          │
+│ GOVERN 3.2   │ PARTIAL    │ low           │ Art. 14, Art. 26          │ Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 14 ->   │
+│              │            │               │                           │ partial (source=artifact, evidence=docs/human_oversight.md); Art. 26 -> missing (source=artifact,                            │
 │              │            │               │                           │ evidence=deployer_use_records). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or     │
 │              │            │               │                           │ Partial: Art. 26.                                                                                                            │
 │ GOVERN 4.1   │ UNVERIFIED │ —             │ —                         │ The EU AI Act evidence holds nothing for this subcategory. Add an attestation under framework_inputs.NIST_AI_RMF.attested in │
@@ -83,9 +83,9 @@ See docs/src/concepts/nist-ai-rmf.md for the methodology; no new scanner or eval
 │              │            │               │                           │ partial (source=artifact, evidence=dossier_example.json). Capped at Unverified, because a low-confidence link cannot make a  │
 │              │            │               │                           │ subcategory Missing or Partial: Art. 11.                                                                                     │
 │ MAP 2.2      │ PARTIAL    │ low           │ Art. 13, Art. 14          │ Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 13 ->   │
-│              │            │               │                           │ partial (source=artifact, evidence=docs/instructions-for-use.md); Art. 14 -> missing (source=artifact,                       │
-│              │            │               │                           │ evidence=human_oversight_construct). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing   │
-│              │            │               │                           │ or Partial: Art. 14.                                                                                                         │
+│              │            │               │                           │ partial (source=artifact, evidence=docs/instructions-for-use.md); Art. 14 -> partial (source=artifact,                       │
+│              │            │               │                           │ evidence=docs/human_oversight.md). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or  │
+│              │            │               │                           │ Partial: Art. 14.                                                                                                            │
 │ MAP 2.3      │ UNVERIFIED │ medium        │ Art. 10                   │ Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=medium) from existing EU AI Act evidence: Art. 10   │
 │              │            │               │                           │ -> unverified (source=evaluator, evidence=none).                                                                             │
 │ MAP 3.1      │ UNVERIFIED │ —             │ —                         │ The EU AI Act evidence holds nothing for this subcategory. Add an attestation under framework_inputs.NIST_AI_RMF.attested in │
@@ -101,8 +101,8 @@ See docs/src/concepts/nist-ai-rmf.md for the methodology; no new scanner or eval
 │              │            │               │                           │ missing (source=artifact, evidence=deployer_use_records). Capped at Unverified, because a low-confidence link cannot make a  │
 │              │            │               │                           │ subcategory Missing or Partial: Art. 26. Set aside, because an attestation decides it and is no evidence for another         │
 │              │            │               │                           │ framework: Art. 4.                                                                                                           │
-│ MAP 3.5      │ MISSING    │ medium        │ Art. 14                   │ Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=medium) from existing EU AI Act evidence: Art. 14   │
-│              │            │               │                           │ -> missing (source=artifact, evidence=human_oversight_construct).                                                            │
+│ MAP 3.5      │ PARTIAL    │ medium        │ Art. 14                   │ Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=medium) from existing EU AI Act evidence: Art. 14   │
+│              │            │               │                           │ -> partial (source=artifact, evidence=docs/human_oversight.md).                                                              │
 │ MAP 4.1      │ UNVERIFIED │ low           │ Art. 25, Art. 53          │ Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 25 ->   │
 │              │            │               │                           │ met (source=rule, evidence=EU_AIA_ART25_MODIFICATION_TRAP); Art. 53 -> unverified (source=obligation,                        │
 │              │            │               │                           │ evidence=gpai_provider).                                                                                                     │
@@ -150,9 +150,9 @@ See docs/src/concepts/nist-ai-rmf.md for the methodology; no new scanner or eval
 │              │            │               │                           │ evidence=transparency_notice_evidence). Capped at Unverified, because a low-confidence link cannot make a subcategory        │
 │              │            │               │                           │ Missing or Partial: Art. 13, Art. 50.                                                                                        │
 │ MEASURE 2.9  │ UNVERIFIED │ low           │ Art. 13, Art. 14          │ Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 13 ->   │
-│              │            │               │                           │ partial (source=artifact, evidence=docs/instructions-for-use.md); Art. 14 -> missing (source=artifact,                       │
-│              │            │               │                           │ evidence=human_oversight_construct). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing   │
-│              │            │               │                           │ or Partial: Art. 13, Art. 14.                                                                                                │
+│              │            │               │                           │ partial (source=artifact, evidence=docs/instructions-for-use.md); Art. 14 -> partial (source=artifact,                       │
+│              │            │               │                           │ evidence=docs/human_oversight.md). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or  │
+│              │            │               │                           │ Partial: Art. 13, Art. 14.                                                                                                   │
 │ MEASURE 2.10 │ UNVERIFIED │ low           │ Art. 10                   │ Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 10 ->   │
 │              │            │               │                           │ unverified (source=evaluator, evidence=none).                                                                                │
 │ MEASURE 2.11 │ UNVERIFIED │ medium        │ Art. 10                   │ Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=medium) from existing EU AI Act evidence: Art. 10   │
@@ -198,8 +198,8 @@ See docs/src/concepts/nist-ai-rmf.md for the methodology; no new scanner or eval
 │              │            │               │                           │ partial (source=artifact, evidence=docs/post-market-monitoring-plan.md); Art. 73 -> partial (source=artifact,                │
 │              │            │               │                           │ evidence=incident-log.json). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or        │
 │              │            │               │                           │ Partial: Art. 72, Art. 73. Set aside, because an attestation decides it and is no evidence for another framework: Art. 20.   │
-│ MANAGE 2.4   │ MISSING    │ medium        │ Art. 14                   │ Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=medium) from existing EU AI Act evidence: Art. 14   │
-│              │            │               │                           │ -> missing (source=artifact, evidence=human_oversight_construct). Set aside, because an attestation decides it and is no     │
+│ MANAGE 2.4   │ PARTIAL    │ medium        │ Art. 14                   │ Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=medium) from existing EU AI Act evidence: Art. 14   │
+│              │            │               │                           │ -> partial (source=artifact, evidence=docs/human_oversight.md). Set aside, because an attestation decides it and is no       │
 │              │            │               │                           │ evidence for another framework: Art. 20.                                                                                     │
 │ MANAGE 3.1   │ MET        │ low           │ Art. 25                   │ Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 25 ->   │
 │              │            │               │                           │ met (source=rule, evidence=EU_AIA_ART25_MODIFICATION_TRAP).                                                                  │

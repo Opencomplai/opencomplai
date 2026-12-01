@@ -95,8 +95,8 @@
         "status": "partial",
         "source": "artifact",
         "evidence_ref": "docs/human_oversight.md",
-        "rationale": "Found candidate artifact/signal for 'human_oversight_construct' (1 path(s), 0 code hint(s)). Heuristic only — not a full obligation assessment.",
-        "confidence": 0.55,
+        "rationale": "Found 'docs/human_oversight.md' but it still contains 5 unfilled scaffold placeholder(s) ('_fill in_') — a scaffold is not a filled document.",
+        "confidence": 0.35,
         "confidence_label": "heuristic_estimate",
         "disclaimer_ref": "DISCLAIMER_V1"
       },

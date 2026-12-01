@@ -28,9 +28,9 @@ def test_registry_equals_baseline() -> None:
             )
 
 
-def test_fifteen_packs_in_order() -> None:
+def test_sixteen_packs_in_order() -> None:
     metas = pack_registry.discover_packs()
-    assert len(metas) == 15
+    assert len(metas) == 16
     assert list(FRAMEWORKS) == [m["id"] for m in metas]
 
 

@@ -39,6 +39,8 @@ Every row takes a provider attestation. 7 of 8 requirements are checked from evi
 
 One starting document is written into the repository on request: an AI policy (`docs/policies/ai-policy.md`). It has `_fill in_` placeholders. A control template helps with the insurer-side AI controls. They are drafts, not legal advice.
 
+From 0.17.0 it also writes a risk register (`docs/risk-register.md`), instructions for use (`docs/instructions-for-use.md`) and a human oversight record (`docs/human_oversight.md`). An unfilled one does not count as evidence.
+
 ## Timeline
 
 This pack has no timeline: a supervisory opinion without application dates of its own.

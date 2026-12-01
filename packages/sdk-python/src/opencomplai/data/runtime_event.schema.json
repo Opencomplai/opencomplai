@@ -74,7 +74,8 @@
         "tool": { "$ref": "#/$defs/Label" },
         "outcome": { "enum": ["success", "failure", "blocked"] },
         "input_hash": { "$ref": "#/$defs/InputHash" },
-        "mandate_ref": { "anyOf": [{ "$ref": "#/$defs/Label" }, { "type": "null" }] }
+        "mandate_ref": { "anyOf": [{ "$ref": "#/$defs/Label" }, { "type": "null" }] },
+        "approval_ref": { "$ref": "#/$defs/Label" }
       }
     },
     "OutOfMandateEvent": {

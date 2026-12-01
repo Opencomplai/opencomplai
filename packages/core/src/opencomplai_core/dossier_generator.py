@@ -20,6 +20,7 @@ from collections.abc import Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 
+from opencomplai_core.agent_inventory import AgentInventory
 from opencomplai_core.dossier import (
     PROVIDER_SUPPLIED_PLACEHOLDER,
     AnnexIVCybersecurity,
@@ -619,7 +620,7 @@ def generate_dossier(
             ),
         ),
         record_keeping=_declared_record_keeping(manifest, ledger_root_hash),
-        agent_inventory=getattr(manifest, "agent_inventory", None),
+        agent_inventory=_shareable_inventory(manifest),
         cybersecurity=_build_cybersecurity(framework_reports),
         section6=_build_section6(manifest),
         section7=_build_section7(manifest),
@@ -709,3 +710,13 @@ def _sign_bundle_ed25519(bundle_json: str, key_path: str | None) -> str | None:
             stacklevel=3,
         )
         return None
+
+
+def _shareable_inventory(manifest: SystemManifest) -> AgentInventory | None:
+    """The declared inventory without a vendor-entered deployer accountable role
+    (UKA-06 deployer_role_vendor_set); unchanged otherwise."""
+    if getattr(manifest, "agent_inventory", None) is None:
+        return None
+    from opencomplai_core.uk_agentic import shareable_inventory
+
+    return shareable_inventory(manifest)

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from opencomplai_core import agent_sources, gap_probes, manifest_sources
 from opencomplai_core.control_catalog import ControlCatalogEntry, get_catalog
 from opencomplai_core.dossier_generator import RECORD_KEEPING_REVIEW_NOTE
@@ -189,6 +192,16 @@ BASE_CATALOG_ROWS = frozenset(
 )
 
 
+# Pack rows the external reviewer cleared (tools/packs/review_provenance.json).
+REVIEWED = set(
+    json.loads(
+        (
+            Path(__file__).resolve().parents[3] / "tools/packs/review_provenance.json"
+        ).read_text("utf-8")
+    )["rows"]
+)
+
+
 def catalog_rows_without_provenance(catalog) -> list[str]:
     return sorted(
         key
@@ -196,7 +209,7 @@ def catalog_rows_without_provenance(catalog) -> list[str]:
         if key not in BASE_CATALOG_ROWS
         and (
             not (row.source or "").strip()
-            or row.needs_founder_review is not True
+            or row.needs_founder_review is (key in REVIEWED)
             or row.confidence not in ("low", "medium")
         )
     )

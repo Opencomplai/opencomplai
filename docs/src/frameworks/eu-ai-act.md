@@ -87,9 +87,17 @@ parts of the dossier are measured, which are declared by you and which stay plac
 
 Different parts of the Act apply from different points in time, and some of those points
 have moved by amendment. The tool keeps them in one data file of dated entries, each with
-the articles it covers and a confidence note, and reads that file when it decides which
-rows are in force. This page gives no dates: take them from the tool's output and check
-them against the text of the Regulation as published in the Official Journal.
+the articles it covers and a confidence note. The file is for display only: the tool reads
+it to show when each entry applies, and whether that date has passed, next to the results,
+and to order the [backlog](../concepts/backlog.md) by deadline. It does not decide which
+rows apply or what status a row gets. This page gives no dates:
+take them from the tool's output and check them against the text of the Regulation as
+published in the Official Journal.
+
+The entries for Annex III and Annex I high-risk systems list Art. 43 (conformity
+assessment). Art. 43 sits in Chapter III, Section 5, and Art. 113, third paragraph,
+point (c), as amended by Regulation (EU) 2026/1744 names Sections 1, 2 and 3 only.
+When Art. 43 applies to those systems is pending legal review.
 
 ## Gate in CI
 

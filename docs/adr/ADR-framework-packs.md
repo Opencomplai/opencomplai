@@ -290,7 +290,7 @@ the derived NIST pack reads. Native packs are untouched. In plain words:
   attestation-only; rows 5.6 and 7.4 take their own anchors instead of the threat-intelligence
   and incident-management ones; and Annex B ids B.2 to B.7 carry "(provisional numbering)"
   in their titles, because the numbers come from an outline of the standard. The links still
-  compute no verdict on the ISO side, and every row stays flagged for founder review.
+  compute no verdict on the ISO side, and rows stay flagged for founder review until the external reviewer confirms them.
 
 ## Amendment 2026-11 (source kinds and roles)
 
@@ -311,9 +311,9 @@ pack; the limit sat in the conformance test and in this record. In plain words:
 - **Composition rule.** On a row with corroborating sources, a valid attestation decides
   and the probes only lift or hold it. With evidence found the row is Met and
   `corroborated` is true. With a probe that ran but found nothing the row is Partial and
-  `corroborated` is false, never Missing. With no probe run the attestation reads as it
-  does alone. Without a valid attestation the worst probe that ran decides. No pack adds
-  a status word.
+  `corroborated` is false, never Missing. With no probe run the row reads Unverified, because
+  the attestation has nothing to be checked against; the rationale says so. Without a
+  valid attestation the worst probe that ran decides. No pack adds a status word.
 - **Evidence class.** A requirement may carry `evidence_class`: `machine` (a source other
   than an attestation can decide it), `hybrid` (a probe corroborates an attestation) or
   `organisational` (attestation by nature). `build_gap_report` copies it from the pack
