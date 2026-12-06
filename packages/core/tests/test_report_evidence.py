@@ -47,7 +47,9 @@ def _repo(tmp_path: Path, files: dict[str, object]) -> Path:
 
 def _age(path: Path) -> None:
     """Date the file ten days before TODAY: undated reports fall back to the file date."""
-    stamp = datetime.combine(TODAY - timedelta(days=10), datetime.min.time()).timestamp()
+    stamp = datetime.combine(
+        TODAY - timedelta(days=10), datetime.min.time()
+    ).timestamp()
     os.utime(path, (stamp, stamp))
 
 
