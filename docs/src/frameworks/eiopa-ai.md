@@ -94,7 +94,7 @@ Worked example, `EIOPA_AI:3.7-3.11` (Risk management system):
           "attested": {
             "EIOPA_AI:3.7-3.11": {
               "statement": "Reviewed and approved by the system owner.",
-              "attested_by": "Jane Doe",
+              "attested_by": "Head of Compliance",
               "attested_at": "2026-12-01"
             }
           }

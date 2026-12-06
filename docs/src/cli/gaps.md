@@ -97,6 +97,12 @@ The **Source** column of each row says which subsystem produced the status: `rul
 `scan`, `evaluator`, `artifact` (a file probe) or `attestation`. The **Evidence** column names the rule id,
 probe or evaluator behind it.
 
+For `UK_FCA_AI_CONTROLS` (beta), a row that reads Met because of an attestation prints **Met (attested)** in this
+table and in the HTML and PDF report (pending legal review; see
+[UK FCA AI control library](../frameworks/uk-fca-ai-controls.md#how-rows-are-decided)). It is a display label only:
+`--output json` and the CSV report keep the status `met`, with source `attestation` and confidence label `attested`.
+Every other framework prints MET.
+
 ### Reading the table
 
 For a system whose purpose is an Annex III use case, the first run typically reads like this

@@ -144,7 +144,7 @@ Worked example, `NIS2:Art. 21(2)(a)` (Policies on risk analysis and information 
           "attested": {
             "NIS2:Art. 21(2)(a)": {
               "statement": "Reviewed and approved by the system owner.",
-              "attested_by": "Jane Doe",
+              "attested_by": "Head of Compliance",
               "attested_at": "2026-12-01"
             }
           }

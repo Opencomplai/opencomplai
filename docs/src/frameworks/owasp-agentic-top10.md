@@ -81,7 +81,7 @@ evidence exists; an attestation lifts a row to Partial or Met as described above
       "attested": {
         "OWASP_AGENTIC_TOP10:ASI05": {
           "statement": "Agent-written code runs in a container with no network and no mounted secrets.",
-          "attested_by": "Jane Doe",
+          "attested_by": "Head of Compliance",
           "attested_at": "2026-11-30"
         }
       }

@@ -121,3 +121,13 @@ def test_flag_is_off_by_default():
     res = runner.invoke(app, ["gaps", "--target", "EU_AI_ACT", "--output", "json"])
     rows = json.loads(res.stdout)["payload"]["articles"]
     assert next(r["status"] for r in rows if r["article"] == "Art. 14") == "partial"
+
+
+def test_reviewer_help_warns_against_personal_data():
+    """R-13: --reviewer is free text in the signed oversight log; the help says so. Existing
+    values are not rejected (see the alice@example.com case above): help text only."""
+    res = runner.invoke(app, ["agents", "review", "--help"], env={"COLUMNS": "200"})
+    assert res.exit_code == 0
+    text = " ".join(res.output.split())
+    assert "personal data" in text
+    assert "signed oversight log" in text

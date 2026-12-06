@@ -55,13 +55,13 @@ Assign an owner (and optionally a per-control TTL override) to a control instanc
     ```bash
     opencomplai controls assign <control-id> \
       --system-id loan-decision-model \
-      --owner qa@example.com \
+      --owner qa-lead \
       --ttl-days 45
     ```
 
 === "Windows (PowerShell)"
     ```powershell
-    opencomplai controls assign <control-id> --system-id loan-decision-model --owner qa@example.com --ttl-days 45
+    opencomplai controls assign <control-id> --system-id loan-decision-model --owner qa-lead --ttl-days 45
     ```
 
 ### Options

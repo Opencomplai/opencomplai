@@ -9,6 +9,31 @@ project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.18.1] — 2026-12-06
+
+### Added
+
+- `agents register` adds a derived `system_role` to each row: `provider`, `deployer`, `mixed` or `unknown`, worked out
+  from the operator roles declared on the systems the agent is linked to. It is the last column of the CSV export and a
+  new field after the digest in the JSON export. It is not a legal determination of your role. Digests and revisions
+  recorded with 0.18.0 are unchanged, and a change of operator role alone does not bump a revision.
+
+### Changed
+
+- `UK_FCA_AI_CONTROLS` (beta): a row that reaches Met through an attestation now reads **Met (attested)** in the `gaps`
+  and `check` framework tables, the HTML report and the PDF report. The status stays `met` in JSON, CSV, SARIF, JUnit
+  and the artifact. `UK_AGENTIC` never returns Met, and every other pack prints MET as before. Wording pending legal
+  review.
+- `UK_AGENTIC` (beta): warning-code detail text revised for `heuristic_match`, `approval_not_evidenced`,
+  `deployer_role_unset`, `mandate_expiring`, `business_owner_missing`, `technical_owner_missing`,
+  `limit_key_nonstandard` and `possible_regulated_activity`. The UKA-01 message no longer points to a UK track in the
+  assessment checker: it says UK checker questions are planned. Codes, labels, order and gate behaviour are unchanged.
+  Wording pending legal review.
+- `UK_AGENTIC` UKA-02: when an agent's tools leave `side_effects` unset, the `no_decision_log` message now says to set
+  `side_effects: false` on tools that cannot take actions, which takes the agent out of scope.
+- Docs: the `UK_FCA_AI_CONTROLS` page cites Handbook conditions row by row and lists the attestation-only rows; the CLI
+  pages describe the `UK_AGENTIC` gate in `check` and its exit codes; examples use role titles and role mailboxes.
+
 ## [0.18.0] — 2026-12-01
 
 ### Breaking
@@ -1969,6 +1994,7 @@ pip install -e packages/core -e packages/cli -e packages/sdk-python
 See [Contributing — Release Process](docs/src/contributing/release-process.md) for the
 release/publish workflow.
 
+[0.18.1]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.18.1
 [0.18.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.18.0
 [0.17.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.17.0
 [0.16.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.16.0

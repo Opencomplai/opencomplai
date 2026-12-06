@@ -51,7 +51,7 @@ system-manifest.json
 |---|---|---|---|
 | `mechanism` | string | `halt_state`, `feature_flag`, `credential_revocation`, `platform_control` (`sdk_pause` is recognised but fails in 0.17.0 and 0.18.0, because the SDK pause has not shipped) | `halt_state` is Opencomplai's halt and resume flow. Any other value is a UKA-04 finding (`mechanism_not_allowed`). Case and `-` or space are normalised to `_`. |
 | `evidence_ref` | string | repository path | Runbook, flag config or code that implements the stop. Checked as a path inside the repository. A file or directory inside the repository, no `#anchor`; a URL is accepted with the warning `evidence_url_unchecked`, an empty file with `evidence_empty`. A missing or unset reference fails with `stop_evidence_missing`. |
-| `last_tested` | string | date (ISO 8601, `YYYY-MM-DD`) | Missing, in the future, or more than 90 days before the run date: UKA-04 warning `stop_control_untested`, "Stop control not recently tested" (90 days is our heuristic; pending legal review). |
+| `last_tested` | string | date (ISO 8601, `YYYY-MM-DD`) | Missing, in the future, or more than 90 days before the run date: UKA-04 warning `stop_control_untested`, "Stop control not tested in 90 days" (90 days is our heuristic; pending legal review). |
 
 ### `disclosures`
 
@@ -59,16 +59,16 @@ system-manifest.json
 |---|---|---|
 | `ai_interaction` | boolean | The agent tells users they are dealing with AI. Must be `true` for UKA-05. |
 | `limits_of_advice` | boolean | The agent explains the limits of its information or advice. Must be `true` for UKA-05. |
-| `human_route` | boolean | The agent tells users how to reach a person. Not `true`: UKA-05 warning `human_route_missing`, "No route to a person declared" (pending legal review). |
+| `human_route` | boolean | The agent tells users how to reach a person. Not `true`: UKA-05 warning `human_route_missing`, "No route to a person" (pending legal review). |
 | `evidence_ref` | string | Copy, template or middleware file inside the repository. A URL is accepted with the warning `evidence_url_unchecked`; an empty file counts as declared with the warning `evidence_empty`, "Evidence file is empty" (pending legal review), and never satisfies the Art. 50 fallback. |
 
 ### `accountability`
 
 | Key | Type | Notes |
 |---|---|---|
-| `business_owner_role` | string | The provider's business owner, as a role. Missing: UKA-06 warning `business_owner_missing`, "No business owner role" (pending legal review). |
-| `technical_owner_role` | string | The provider's technical owner, as a role. Missing: UKA-06 warning `technical_owner_missing`, "No technical owner role" (pending legal review). |
-| `deployer_accountable_role` | string | For the deployer to fill: the senior manager accountable for this agent. Unset: UKA-06 warning `deployer_role_unset`, "For your deployer to fill" (pending legal review). Set in a vendor (provider) manifest: UKA-06 warning `deployer_role_vendor_set`, "Deployer role set by the vendor" (pending legal review); the value is not treated as the deployer's recorded accountable role. |
+| `business_owner_role` | string | The provider's business owner, as a role. Missing: UKA-06 warning `business_owner_missing`, "Business owner role missing" (pending legal review). |
+| `technical_owner_role` | string | The provider's technical owner, as a role. Missing: UKA-06 warning `technical_owner_missing`, "Technical owner role missing" (pending legal review). |
+| `deployer_accountable_role` | string | For the deployer to fill: the senior manager accountable for this agent. Unset: UKA-06 warning `deployer_role_unset`, "For your deployer to fill" (pending legal review). Set in a vendor (provider) manifest: UKA-06 warning `deployer_role_vendor_set`, "Set in the vendor's manifest: confirm with your deployer" (pending legal review); the value is not treated as the deployer's recorded accountable role. |
 
 Role strings are free text in your manifest, up to 120 characters each, and are **not** sent to the dashboard:
 the dashboard only receives counts and booleans. Use role titles, never personal names.
@@ -95,7 +95,7 @@ These exist since 0.16.0 (`agent_inventory.py`); the pack only reads them.
 | `models[].provider`, `model` | string | UKA-07 | Single-provider rule. |
 | `mandate.limits` | map of string to string, number or boolean | UKA-01 | **Money keys:** `max_value_per_action`, `max_value_per_day`, compared as plain numbers and never converted; a currency symbol or code in a string value (`"£250"`, `"100 GBP"`) is accepted and ignored; a key named `currency` (any case) inside `mandate.limits` is ignored: neither counted as a limit nor warned on; keep all of an agent's limits in one currency. **Count key:** `max_actions_per_day`; a count as the only limit gives `count_limit_only`. **Per-tool keys:** `tool:<name>` or `<name>`, case-insensitive. Other `max_*`, `limit_*`, `*_limit`, `*_max`, `*_cap` names count, with the warning `limit_key_nonstandard`. **Values** (pending legal review)**:** numbers, or strings such as `"£250"`, `"1,000"`, `"100 GBP"`, `"GBP 100"`, `"GBP 1,000.50"`, `"1e3"`. Not accepted: two currency markers, such as a code and a symbol both before the number (`"GBP £100"`) or `"USD $5"`; such a value is not a limit. `0` counts (tool blocked) with `limit_zero`; 1e9 or more with `limit_implausible`; `${VAR}` is not a limit (`limit_unresolved`). Booleans and negatives are not limits. A `null` value is rejected when the manifest loads. Per-day limits are declared only, not checked against the decision log. |
 | `mandate.prohibited_actions` | list of strings | UKA-01 | A tool listed here (by name or `tool:<name>`) but still declared gets the warning `prohibited_but_declared`. Listing it is not a control: it does not clear UKA-01. |
-| `mandate.granted_by`, `expires_at`, `review_cadence` | string | UKA-03 | Expired: Missing. Expires within 30 days: `mandate_expiring`, "Mandate expires within 30 days"; no `review_cadence`: `no_review_cadence`, "Mandate has no review schedule" (pending legal review). `granted_by` is not checked in the beta. |
+| `mandate.granted_by`, `expires_at`, `review_cadence` | string | UKA-03 | Expired: Missing. Expires within 30 days: `mandate_expiring`, "Mandate expires within 30 days"; no `review_cadence`: `no_review_cadence`, "No review cadence" (pending legal review). `granted_by` is not checked in the beta. |
 | `delegation.may_delegate_to`, `max_depth` | list, integer | UKA-03 | Inventory consistency. |
 | `logging.decision_log_ref` | string | UKA-02 | Must name a regular file inside the repository. |
 

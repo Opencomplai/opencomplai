@@ -41,13 +41,21 @@ def _repo(tmp_path: Path, files: dict[str, object]) -> Path:
             content if isinstance(content, str) else json.dumps(content),
             encoding="utf-8",
         )
+        _age(path)
     return tmp_path
+
+
+def _age(path: Path) -> None:
+    """Date the file ten days before TODAY: undated reports fall back to the file date."""
+    stamp = datetime.combine(TODAY - timedelta(days=10), datetime.min.time()).timestamp()
+    os.utime(path, (stamp, stamp))
 
 
 def _assess(kind, rule, name_or_data, tmp_path, today=TODAY, days=30):
     data = _load(name_or_data) if isinstance(name_or_data, str) else name_or_data
     path = tmp_path / "report.json"
     path.write_text(json.dumps(data), encoding="utf-8")
+    _age(path)
     return report_evidence.assess(kind, rule, days, [("report.json", path)], today)
 
 

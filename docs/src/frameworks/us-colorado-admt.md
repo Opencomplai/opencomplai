@@ -101,7 +101,7 @@ evidence exists; an attestation lifts a row to Partial or Met as described above
       "attested": {
         "US_COLORADO_ADMT:6-1-1701": {
           "statement": "The hiring screen is a covered ADMT used by us as deployer; no exemption is relied on.",
-          "attested_by": "Jane Doe",
+          "attested_by": "Head of Compliance",
           "attested_at": "2026-11-30"
         }
       }

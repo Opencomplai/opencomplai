@@ -160,7 +160,7 @@ Worked example, `ISO_IEC_42001:Clause 4.3` (Determining the scope of the AI mana
           "attested": {
             "ISO_IEC_42001:Clause 4.3": {
               "statement": "Reviewed and approved by the system owner.",
-              "attested_by": "Jane Doe",
+              "attested_by": "Head of Compliance",
               "attested_at": "2026-12-01"
             }
           }

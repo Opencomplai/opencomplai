@@ -12,14 +12,16 @@
       "mechanism_unreleased (only if Haytham picks D-25 (a), would be code 31)"
     ],
     "copy_fixes_v3_7_2": "scan_not_run detail and notes: also gaps / agents report --profile uk without --scan-report; only when agent_inventory is declared (engineer review 27 Nov).",
-    "copy_fixes_v3_8": "27 Nov: after the compliance expert's review (compliance/fail-codes-review.md): deployer_role_vendor_set notes (code and copy public; role value never shown as recorded; warning not on public /trust); no_gate_no_limit detail now says \"no value or frequency limit\" to match the fail copy and UKA-01 F1 (review summary). Labels unchanged. SPEC v3.8."
+    "copy_fixes_v3_8": "27 Nov: after the compliance expert's review (compliance/fail-codes-review.md): deployer_role_vendor_set notes (code and copy public; role value never shown as recorded; warning not on public /trust); no_gate_no_limit detail now says \"no value or frequency limit\" to match the fail copy and UKA-01 F1 (review summary). Labels unchanged. SPEC v3.8.",
+    "copy_fixes_v3_9_2": "3 Dec: compliance expert's copy-only patch (compliance/warning-codes-patch-list.md, ruling 10:48; R-08/R-10/R-07): detail copy for heuristic_match (internal text moved to notes), approval_not_evidenced, deployer_role_unset (MUST); mandate_expiring, business_owner_missing, technical_owner_missing (SHOULD); limit_key_nonstandard (COULD). Labels, codes and order unchanged. Status: released in 0.18.1 (0.18.0 shipped the v3.8 copy). Superseded in part by copy_fixes_v3_9_3.",
+    "copy_fixes_v3_9_3": "3 Dec: v3.9.3 copy pass (PE + Compliance). possible_regulated_activity detail uses the R-09 interim copy (UK checker questions planned, not yet available). heuristic_match checks narrowed to [\"UKA-01\"] (the engine emits it only from UKA-01). Labels, codes and order unchanged. Status: released in 0.18.1. Pending legal review. SPEC v3.10.2."
   },
   "beta_0_17_0": [
     {
       "code": "mandate_expiring",
       "order": 1,
       "label": "Mandate expires within 30 days",
-      "detail": "This agent's mandate expires within 30 days. Renew it or set a new expiry. An expired mandate is reported as Missing on UKA-03, which blocks the build when the UK gate is on.",
+      "detail": "This agent's mandate expires within 30 days. Renew or re-approve it, or set a new expiry. An expired mandate is reported as Missing on UKA-03, which blocks the build when the UK gate is on. The 30-day window is our heuristic.",
       "checks": [
         "UKA-03"
       ],
@@ -63,19 +65,19 @@
       "code": "heuristic_match",
       "order": 5,
       "label": "Heuristic · low confidence",
-      "detail": "This result comes from a keyword, window or allow-list rule and may be wrong. Drives the \"Heuristic · low confidence\" tag and drill-in banner (§0.3).",
+      "detail": "This result comes from a keyword rule and may be wrong. The tool's name matched a money keyword but reads as read-only, so it wasn't treated as a money tool. Set `action_class`, or `side_effects: false` if it can't move value, so the right checks apply.",
       "checks": [
-        "UKA-01",
-        "UKA-04"
+        "UKA-01"
       ],
       "beta": true,
+      "notes": "Drives the \"Heuristic · low confidence\" tag and drill-in banner (§0.3). When shown as a tag, use the label only.",
       "legal_review": "pending"
     },
     {
       "code": "business_owner_missing",
       "order": 6,
       "label": "Business owner role missing",
-      "detail": "No business owner role is declared for this agent.",
+      "detail": "No business owner role is declared for this agent. Add a role title, for example 'Head of Payments Operations', not a person's name.",
       "checks": [
         "UKA-06"
       ],
@@ -86,7 +88,7 @@
       "code": "technical_owner_missing",
       "order": 7,
       "label": "Technical owner role missing",
-      "detail": "No technical owner role is declared for this agent.",
+      "detail": "No technical owner role is declared for this agent. Add a role title, for example 'Lead ML Engineer', not a person's name.",
       "checks": [
         "UKA-06"
       ],
@@ -97,7 +99,7 @@
       "code": "deployer_role_unset",
       "order": 8,
       "label": "For your deployer to fill",
-      "detail": "For your deployer to fill: the senior manager accountable for this agent.",
+      "detail": "For your deployer to fill: the senior manager accountable for this agent. Leave it blank in a vendor manifest and ask your customer to complete it.",
       "checks": [
         "UKA-06"
       ],
@@ -142,7 +144,7 @@
       "code": "approval_not_evidenced",
       "order": 12,
       "label": "Approval not evidenced in the log",
-      "detail": "Approval-gated tool calls succeeded without an approval reference in the decision log.",
+      "detail": "Approval-gated tool calls succeeded without an approval reference in the decision log. Record an `approval_ref` for each approved action: a ticket or approval id, never a name or email. A recorded reference does not show that a person reviewed it.",
       "checks": [
         "UKA-08"
       ],
@@ -187,7 +189,7 @@
       "code": "limit_key_nonstandard",
       "order": 16,
       "label": "Limit key not standard",
-      "detail": "A limit is declared under a non-standard key. It counts as a limit; rename it to a recognised key.",
+      "detail": "A limit is declared under a non-standard key. It counts as a limit, but rename it to a recognised key so it's read reliably: `max_value_per_action`, `max_value_per_day`, `max_actions_per_day`, or the tool's own name (`tool:<name>` or `<name>`).",
       "checks": [
         "UKA-01"
       ],
@@ -271,12 +273,12 @@
       "code": "possible_regulated_activity",
       "order": 23,
       "label": "May be a regulated activity: check",
-      "detail": "This tool is classed as `{advice | promotion}`. Depending on what it does, that may be a regulated activity. Use the assessment checker's UK questions and ask your adviser. This is not a legal finding.",
+      "detail": "This tool is classed as `{advice | promotion}`. Depending on what it does, that may be a regulated activity. Ask your adviser. UK questions in the assessment checker are planned, not yet available. This is not a legal finding.",
       "checks": [
         "UKA-01"
       ],
       "beta": true,
-      "notes": "UKA-01 W3. `{advice | promotion}` filled from the tool's `action_class`. In-app only; links \"Open the UK questions →\" to `/check?track=uk&from=possible_regulated_activity` (§D). Not on public `/trust`.",
+      "notes": "UKA-01 W3. `{advice | promotion}` filled from the tool's `action_class`. In-app only; links \"Open the UK questions →\" to `/check?track=uk&from=possible_regulated_activity` (§D). Not on public `/trust`. The UK track is not in 0.18.0/0.18.1; defer the in-app link until it ships (R-09).",
       "legal_review": "pending"
     },
     {

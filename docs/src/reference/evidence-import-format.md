@@ -66,6 +66,6 @@ every problem is listed (up to 50) with its line number, the command exits `2` a
 
 ```csv
 requirement,framework,statement,attested_by,attested_at,valid_until,evidence
-Art. 4,,AI literacy training delivered to the operations team,lead@example.com,2026-02-10,2027-02-10,https://intranet.example.com/training
-Art. 20(1),NIS2,Management body approved the measures,ciso@example.com,2026-03-01,,docs/board-minutes.pdf
+Art. 4,,AI literacy training delivered to the operations team,release-lead,2026-02-10,2027-02-10,https://intranet.example.com/training
+Art. 20(1),NIS2,Management body approved the measures,ciso-office,2026-03-01,,docs/board-minutes.pdf
 ```

@@ -32,7 +32,7 @@ packs and their links to the EU AI Act, ISO/IEC 27001 and ISO/IEC 42001. This pa
 generated from the data files in `packages/core/src/opencomplai_core/data/`; do not edit
 it by hand.
 
-The tables below describe 0.18.0. Output from 0.15.0 differs: some rows,
+The tables below describe 0.18.1. Output from 0.15.0 differs: some rows,
 links and statuses here are not in 0.15.0.
 
 - **NIST AI RMF:** the EU AI Act column decides the verdict, except for an article that
@@ -79,6 +79,36 @@ def _review_cells(row: dict) -> list[str]:
         cls or "—",
         "—" if flag is None else ("not yet reviewed" if flag else "reviewed"),
     ]
+
+
+def _pack_lead_in(key: str, rows: dict) -> str:
+    """One sentence after ``Key `…`.``, from the pack's own rows (and attestable flag).
+
+    Unattested attestation-only rows read Unverified. Unattested hybrid or machine rows
+    read Missing (no evidence found) or Partial (a probe found a candidate) once a check
+    has run, and Unverified if no check ran. Packs that are not attestable (UK_AGENTIC)
+    are decided by their own checks, not by an attestation.
+    """
+    if load_pack_meta(key).get("attestable") is False:
+        return (
+            " Rows are decided by the pack's checks from the manifest and, where required, "
+            "files in the repository, not by an attestation."
+        )
+    classes = {r.get("evidence_class") for r in rows.values()}
+    att_only = "organisational" in classes
+    from_evidence = bool(classes & {"hybrid", "machine"})
+    if from_evidence and att_only:
+        return (
+            " Attestation-led: a row that takes an attestation only reads Unverified until "
+            "attested. A row that also looks for evidence reads Missing or Partial from that "
+            "evidence when no attestation is recorded (Unverified if no check ran)."
+        )
+    if from_evidence:
+        return (
+            " A row that looks for evidence reads Missing or Partial from that evidence when "
+            "no attestation is recorded (Unverified if no check ran)."
+        )
+    return " Attestation-led: every row reads Unverified until attested."
 
 
 def _section(key: str, heading: str, rows: dict, note: str = "") -> list[str]:
@@ -211,7 +241,7 @@ def render() -> str:
                 key,
                 load_pack_meta(key)["name"],
                 rows,
-                " Attestation-led: every row reads Unverified until attested.",
+                _pack_lead_in(key, rows),
             )
             out += _table(cols + REVIEW_COLS)
             for rid, row in rows.items():

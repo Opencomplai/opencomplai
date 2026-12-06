@@ -97,7 +97,7 @@ never fails a commit; `opencomplai-check` is the full gate and needs a committed
 # .pre-commit-config.yaml
 repos:
   - repo: https://github.com/Opencomplai/opencomplai
-    rev: v0.18.0
+    rev: v0.18.1
     hooks:
       - id: opencomplai-quick-scan
       # - id: opencomplai-check

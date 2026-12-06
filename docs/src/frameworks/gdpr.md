@@ -127,7 +127,7 @@ Worked example, `GDPR:Art. 9` (Processing of special categories of personal data
           "attested": {
             "GDPR:Art. 9": {
               "statement": "Reviewed and approved by the system owner.",
-              "attested_by": "Jane Doe",
+              "attested_by": "Head of Compliance",
               "attested_at": "2026-12-01"
             }
           }

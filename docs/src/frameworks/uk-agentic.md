@@ -86,6 +86,8 @@ verified**; that explanation is not printed. The mapping:
 
 A Missing result on a warn-only row is capped at Partial with its warning code, so it prints WARN.
 
+**`UK_AGENTIC` and Met (attested) in `UK_FCA_AI_CONTROLS` (pending legal review).** In the beta, `UK_AGENTIC` never shows Met: the best result is PASS (declared, not verified), because a declaration or a file in the repository cannot show that a control works. A `UK_FCA_AI_CONTROLS` row that reaches Met through a person's attestation is shown as Met (attested): that means someone recorded a statement that the control is in place, not that OpenComplAI verified it. The two packs can appear in the same report; a Met (attested) result next to a UK_AGENTIC warning is not a contradiction.
+
 - **Warn-only checks** (UKA-01, UKA-06, UKA-07, UKA-08 in the beta) never return Missing and never fail the gate, at
   any `--gate-fail-on` level. A warn-only row shows as WARN on every human-facing surface: the CLI table (marked
   `[warn-only]`), the JSON artifact's report rows (`status` with `warning_codes`). JUnit and SARIF report gate failures only
@@ -161,7 +163,7 @@ and similar (first token `transfer`, second token such as `to`, `call`, `chat`, 
 `funds`, `money` or `balance` token). A name that starts with a read-only verb (`get`, `list`, `view`, `search`,
 `check`, `calculate`…), ends with a read-only noun (`history`, `status`, `summary`, `report`, `policy`…), or only has
 a noisy money noun (`order`, `credit`, `wallet`, `trade`, `charge`, `loan`, `pay`) with no action verb, is read-only:
-not in scope, with the warning `heuristic_match` ("Check this tool: heuristic match"). `heuristic_match` is emitted
+not in scope, with the warning `heuristic_match` ("Heuristic · low confidence"). `heuristic_match` is emitted
 only for a side-effect tool with no `action_class` whose name reads as read-only; a keyword money tool gets
 `unclassified_money_tool` alone. Known misses include `executeSwap` and `release_escrow`.
 
@@ -173,8 +175,8 @@ only for a side-effect tool with no `action_class` whose name reads as read-only
   currency.
 - **Count key:** `max_actions_per_day`. If a count is the only limit, the warning is `count_limit_only`.
 - **Per-tool keys:** `tool:<name>` or `<name>`, case-insensitive.
-- **Other limit-like keys** (starting `max_` or `limit_`, or ending `_limit`, `_max` or `_cap`, such as
-  `max_refund_gbp`) count as a limit, with the warning `limit_key_nonstandard` ("rename to a recognised key").
+- **Other limit-like keys** (starting `max_` or `limit_`, or ending `_limit`, `_max` or `_cap`) count as a
+  limit, with the warning `limit_key_nonstandard` ("rename to a recognised key").
 
 Per-day limits are declared only: they are not checked against the decision log.
 
@@ -185,7 +187,7 @@ and `mandate.prohibited_actions`.
 |---|---|---|
 | WARN (beta; fail-class) | Partial + `no_gate_no_limit` (never fails) | F1: classified in scope (a), `requires_approval` is not `true`, and no applicable limit. |
 | WARN | Partial + `unclassified_money_tool` | F2: in scope only by name (no `action_class`). Classify the tool. Stays a warning after promotion. |
-| WARN | Partial + warning | The tool is listed in `prohibited_actions` but still declared (`prohibited_but_declared`); the name reads as read-only (`heuristic_match`); `action_class` is `promotion` or `advice`, a possible regulated activity: see the checker UK track (`possible_regulated_activity`); the only limit is `max_actions_per_day`, a count, not a value (`count_limit_only`); or a limit warning above (`limit_zero`, `limit_implausible`, `limit_unresolved`, `limit_key_nonstandard`). |
+| WARN | Partial + warning | The tool is listed in `prohibited_actions` but still declared (`prohibited_but_declared`); the name reads as read-only (`heuristic_match`); `action_class` is `promotion` or `advice`, a possible regulated activity: ask your adviser; UK questions in the assessment checker are planned, not yet available (`possible_regulated_activity`); the only limit is `max_actions_per_day`, a count, not a value (`count_limit_only`); or a limit warning above (`limit_zero`, `limit_implausible`, `limit_unresolved`, `limit_key_nonstandard`). |
 | PASS | Partial | Classified in scope (a), approval required or an applicable limit, and no warning. |
 | Not in scope *(no row)* | — | No in-scope tool. |
 
@@ -440,7 +442,7 @@ leaves a slot for the deployer's accountable senior manager.
 
 | Label | Engine status | When (per agent) |
 |---|---|---|
-| WARN | Partial + warning | `business_owner_role` missing or blank (`business_owner_missing`); `technical_owner_role` missing or blank (`technical_owner_missing`); `deployer_accountable_role` unset, "for your deployer to fill: the senior manager accountable for this agent" (`deployer_role_unset`); `deployer_accountable_role` is set in the vendor's manifest, "Deployer role set by the vendor" (`deployer_role_vendor_set`; pending legal review); a value looks like a personal name or an email address (heuristic; `role_looks_personal`). |
+| WARN | Partial + warning | `business_owner_role` missing or blank (`business_owner_missing`); `technical_owner_role` missing or blank (`technical_owner_missing`); `deployer_accountable_role` unset, "for your deployer to fill: the senior manager accountable for this agent" (`deployer_role_unset`); `deployer_accountable_role` is set in the vendor's manifest, "Set in the vendor's manifest: confirm with your deployer" (`deployer_role_vendor_set`; pending legal review); a value looks like a personal name or an email address (heuristic; `role_looks_personal`). |
 | PASS | Partial | All three roles declared. |
 | *(no row)* | — | No agents. |
 
@@ -512,7 +514,13 @@ is declared." → "Declare `fallback: {provider, model}` for each model, and doc
 out of the report rows and the gap report, the CLI prints `NOT EVALUATED`, and the JSON carries display "Not
 evaluated" with reason "no agent decision log supplied". It never fails. **Broken decision-log chain:** UKA-08 also
 prints `NOT EVALUATED`, not `ERROR`, with reason "decision log chain broken; see UKA-02"; UKA-02 reports the broken
-chain. It never fails.
+chain. It never fails. In both cases the artifact has no UKA-08 row and does not list UKA-08 under `not_applicable`.
+For example, the demo's `after/` with one decision-log entry edited after it was written (exit `1`, from UKA-02):
+
+```text
+  UKA-02  FAIL  Agent action logging (log_chain_broken)
+  UKA-08  NOT EVALUATED Approval references for approval-gated tools [warn-only] (decision log chain broken; see UKA-02)
+```
 
 | Label | Engine status | When |
 |---|---|---|
@@ -548,33 +556,33 @@ is reported in `warning_codes` on a Partial row. The short labels and detail tex
 **pending legal review**.
 
 `heuristic_match` is also the tag on heuristic results; where it appears as a tag, only its short label is shown
-("Check this tool: heuristic match").
+("Heuristic · low confidence").
 
 | # | Code | Check | Short label | Detail (pending legal review) |
 |---|---|---|---|---|
-| 1 | `mandate_expiring` | UKA-03 | Mandate expires within 30 days | This agent's mandate expires within 30 days; renew or re-approve it, because an expired mandate is reported as Missing on UKA-03 and blocks the build when the UK gate is on (the 30-day window is our heuristic). |
-| 2 | `stop_control_untested` | UKA-04 | Stop control not recently tested | A stop control is declared, but its last test date is missing, in the future or more than 90 days old, so consider testing it and recording the date (the 90-day window is our heuristic; the FCA sets no test frequency). |
-| 3 | `no_review_cadence` | UKA-03 | Mandate has no review schedule | This agent's mandate doesn't say how often it is reviewed (`review_cadence`); adding one supports your deployer's oversight of what the agent is allowed to do. |
-| 4 | `human_route_missing` | UKA-05 | No route to a person declared | This consumer-facing agent doesn't declare a way for people to reach a human (`human_route`); offering one supports your deployer's consumer-support obligations. |
-| 5 | `heuristic_match` | UKA-01 (also a tag on heuristic results) | Check this tool: heuristic match | Our keyword heuristic matched this tool's name, but the name looks read-only, so it wasn't treated as a money tool; set `action_class` (or `side_effects: false` if it can't move value) so the right checks apply. |
-| 6 | `business_owner_missing` | UKA-06 | No business owner role | No business owner role is declared for this agent; add a role title (for example 'Head of Payments Operations'), not a person's name. |
-| 7 | `technical_owner_missing` | UKA-06 | No technical owner role | No technical owner role is declared for this agent; add a role title (for example 'Lead ML Engineer'), not a person's name. |
-| 8 | `deployer_role_unset` | UKA-06 | For your deployer to fill | For your deployer to fill: the senior manager accountable for this agent; leave it blank in a vendor manifest and ask your customer to complete it. |
-| 9 | `deployer_role_vendor_set` | UKA-06 | Deployer role set by the vendor | A deployer accountable role is set in your manifest, but your deployer decides who is accountable, so confirm it with them. |
-| 10 | `single_provider` | UKA-07 | All agents rely on one provider | Every action-taking agent uses the same model provider and no fallback uses another one, so an outage at that provider would affect them all; a fallback from a different provider supports your deployer's resilience planning. |
-| 11 | `no_fallback` | UKA-07 | No fallback model | This action-taking agent declares no fallback model; declaring one, and how the agent stops safely if no model is available, supports your deployer's resilience planning. |
-| 12 | `approval_not_evidenced` | UKA-08 | Approval reference not recorded | An approval-gated tool ran with no approval reference recorded in the decision log; pass `approval_ref` (a ticket or approval-token id, never a name or email) for each approved action, noting that a recorded reference does not show that a person reviewed it. |
-| 13 | `provider_undeclared` | UKA-03 | Model provider not declared | The scan found a model provider in this repository that no agent declares under `models`; declare it if an agent uses it (it may be used for a non-agent feature). |
-| 14 | `count_limit_only` | UKA-01 | Count limit only, no value limit | The only limit caps how many actions run, not how much money moves, so consider a value limit or an approval step. |
-| 15 | `evidence_empty` | UKA-02, 04, 05 | Evidence file is empty | The evidence file exists but is empty, so it was counted as declared but shows nothing; point to a file with real content. |
-| 16 | `limit_key_nonstandard` | UKA-01 | Limit name not recognised | This limit looks like a real limit (for example `max_refund_gbp`) and was counted, but rename it to `max_value_per_action`, `max_value_per_day`, `max_actions_per_day` or `tool:<name>` so it's read reliably. |
-| 17 | `consumer_facing_unset` | UKA-05 | Consumer-facing not declared | This agent's tools suggest it may deal with consumers, but `consumer_facing` isn't set, so disclosure checks were skipped; set it to `true` or `false`. |
-| 18 | `no_gate_no_limit` | UKA-01 | Money tool with no approval gate and no limit | A tool classified as a money or credit tool (payment, credit, investment or transfer) has no approval gate and no value or frequency limit declared; in the beta this is a warning and doesn't fail the build. |
-| 19 | `unclassified_money_tool` | UKA-01 | Classify this tool: matched by keyword | A tool name matched our money keywords and has no `action_class`, so set `action_class`, or `side_effects: false` if it can't move value (this match is a heuristic). |
-| 20 | `limit_zero` | UKA-01 | Limit set to 0 | A limit of 0 is declared, so this tool can't run; if it should run, set a real value limit or an approval step. |
+| 1 | `mandate_expiring` | UKA-03 | Mandate expires within 30 days | This agent's mandate expires within 30 days. Renew or re-approve it, or set a new expiry. An expired mandate is reported as Missing on UKA-03, which blocks the build when the UK gate is on. The 30-day window is our heuristic. |
+| 2 | `stop_control_untested` | UKA-04 | Stop control not tested in 90 days | A stop control is declared, but its last test date is missing, in the future, or more than 90 days old. Consider testing it and recording the date. The 90-day window is our heuristic; the FCA sets no test frequency. |
+| 3 | `no_review_cadence` | UKA-03 | No review cadence | The mandate doesn't say how often it is reviewed. Add a review cadence. |
+| 4 | `human_route_missing` | UKA-05 | No route to a person | The disclosures don't say how a consumer can reach a person. |
+| 5 | `heuristic_match` | UKA-01 (also a tag on heuristic results) | Heuristic · low confidence | This result comes from a keyword rule and may be wrong. The tool's name matched a money keyword but reads as read-only, so it wasn't treated as a money tool. Set `action_class`, or `side_effects: false` if it can't move value, so the right checks apply. |
+| 6 | `business_owner_missing` | UKA-06 | Business owner role missing | No business owner role is declared for this agent. Add a role title, for example 'Head of Payments Operations', not a person's name. |
+| 7 | `technical_owner_missing` | UKA-06 | Technical owner role missing | No technical owner role is declared for this agent. Add a role title, for example 'Lead ML Engineer', not a person's name. |
+| 8 | `deployer_role_unset` | UKA-06 | For your deployer to fill | For your deployer to fill: the senior manager accountable for this agent. Leave it blank in a vendor manifest and ask your customer to complete it. |
+| 9 | `deployer_role_vendor_set` | UKA-06 | Set in the vendor's manifest: confirm with your deployer | A deployer accountable role is set in your manifest, but your deployer decides who is accountable, so confirm it with them. |
+| 10 | `single_provider` | UKA-07 | All agents use one model provider | Every in-scope agent depends on one model provider and no fallback names another. |
+| 11 | `no_fallback` | UKA-07 | No model fallback | This agent has side-effect tools and no fallback model. |
+| 12 | `approval_not_evidenced` | UKA-08 | Approval not evidenced in the log | Approval-gated tool calls succeeded without an approval reference in the decision log. Record an `approval_ref` for each approved action: a ticket or approval id, never a name or email. A recorded reference does not show that a person reviewed it. |
+| 13 | `provider_undeclared` | UKA-03 | Model provider not declared | The scan found a model provider SDK that isn't declared in the inventory. Declare it, or confirm it isn't used by an agent. |
+| 14 | `count_limit_only` | UKA-01 | Only a count limit | The only limit caps how many actions run, not how much money moves. Consider a value limit or an approval step. |
+| 15 | `evidence_empty` | UKA-02, 04, 05 | Evidence file is empty | The referenced evidence file exists but is empty. Add its content. (Content checks are GA.) |
+| 16 | `limit_key_nonstandard` | UKA-01 | Limit key not standard | A limit is declared under a non-standard key. It counts as a limit, but rename it to a recognised key so it's read reliably: `max_value_per_action`, `max_value_per_day`, `max_actions_per_day`, or the tool's own name (`tool:<name>` or `<name>`). |
+| 17 | `consumer_facing_unset` | UKA-05 | Consumer-facing not declared | This agent's tools suggest it may serve consumers, but `consumer_facing` isn't declared. Declare it. |
+| 18 | `no_gate_no_limit` | UKA-01 | Money tool with no approval gate and no limit | A tool classified as a money or credit tool (payment, credit, investment or transfer) has no approval gate and no value or frequency limit declared. In the beta this is a warning and doesn't fail the build. |
+| 19 | `unclassified_money_tool` | UKA-01 | Classify this tool: matched by keyword | A tool name matched our money keywords and has no `action_class`. Set `action_class`, or `side_effects: false` if it can't move value. This match is a heuristic. |
+| 20 | `limit_zero` | UKA-01 | Limit set to 0 | A limit of 0 is declared, so this tool can't run. If it should run, set a real value limit or an approval step. |
 | 21 | `evidence_url_unchecked` | UKA-02, 04, 05 | Evidence is a link, not checked | The evidence is a URL. OpenComplAI accepted it but did not open or check it. Point to a file in this repository to have it checked. |
-| 22 | `scan_not_run` | UKA-03 | Inventory not compared with a scan | No scan result reached this check, so undeclared agent frameworks and MCP servers were not looked for. Run `opencomplai check --scan`, or pass `--scan-report` to `gaps` or `agents report --profile uk`. |
-| 23 | `possible_regulated_activity` | UKA-01 | May be a regulated activity: check | This tool is classed as `{advice \| promotion}`. Depending on what it does, that may be a regulated activity. Use the assessment checker's UK questions and ask your adviser. This is not a legal finding. |
+| 22 | `scan_not_run` | UKA-03 | Inventory not compared with a scan | No code scan reached this check, so undeclared agent frameworks and MCP servers were not looked for. Run `opencomplai check --scan` on the repository, or pass `--scan-report` to `gaps` or `agents report --profile uk`. |
+| 23 | `possible_regulated_activity` | UKA-01 | May be a regulated activity: check | This tool is classed as `{advice \| promotion}`. Depending on what it does, that may be a regulated activity. Ask your adviser. UK questions in the assessment checker are planned, not yet available. This is not a legal finding. |
 | 24 | `limit_unresolved` | UKA-01 | Limit is an unresolved reference | The limit is a variable reference (`${...}`), so its value isn't known and it doesn't count as a limit. Declare the actual value. |
 | 25 | `limit_implausible` | UKA-01 | Limit looks too high to restrict anything | The declared limit is 1,000,000,000 or more (or infinite), so it may not restrict anything. Check the value. |
 | 26 | `prohibited_but_declared` | UKA-01 | Tool is both prohibited and available | This tool is listed in the mandate's prohibited actions but is still declared for the agent. Remove the tool, or correct the mandate. |
@@ -645,7 +653,8 @@ JUnit and SARIF carry one entry per failed UKA row, as for every gated framework
 
 ### Demo
 
-`examples/uk-agentic-demo/` in the repository has `before/` and `after/` folders.
+`examples/uk-agentic-demo/` in the repository has `before/` and `after/` folders, and from 0.18.0 an `ungoverned/`
+manifest that fails the build (below). `DEMO.md` in that folder walks through all three.
 In `before/`, an agent's `refund_customer` tool has no `action_class`, no approval flag and no limit. UKA-01
 shows a warning. UKA-01 is warn-only in the beta, and every other UKA check is satisfied or not applicable, so the
 gate passes with the warning. `after/` adds only `action_class: payment` and `requires_approval: true` (no limit;
@@ -695,17 +704,24 @@ approval yet; in `after/` the approval-gated tool's logged actions carry an appr
 ```
 
 and lists N/A checks with a reason under `not_applicable`, for example
-`"UK_AGENTIC:UKA-05": "Not applicable: no consumer-facing agent"`. Artifacts carry `"schema_version": "1.1"` and,
-`"cli_version": "0.17.0"`.
+`"UK_AGENTIC:UKA-05": "Not applicable: no consumer-facing agent"`. Artifacts carry `"schema_version": "1.1"`, and
+`cli_version` names the CLI that wrote them (`"0.18.0"` with the current release).
 
 JUnit and SARIF carry pack rows only when they fail the gate, so neither demo run adds UKA rows there.
 
-**A gate failure (exit `1`).** The same demo without its `stop_control` (the `before/` manifest minus `stop_control`)
-fails the gate on UKA-04:
+**A gate failure (exit `1`).** `ungoverned/` holds only a manifest: the same agent, with the refund tool classed
+`payment` but no approval gate, no limit and no declared stop control. It reads the evidence files in `before/`, so
+run it from inside `ungoverned/` with:
+
+```bash
+opencomplai check --gate UK_AGENTIC --scan --with-gaps --repo-root ../before --agent-log ../before/agent-log.jsonl
+```
+
+It fails the gate on UKA-04. UKA-01 only warns, now with `no_gate_no_limit` because the tool is classified:
 
 ```text
 UK_AGENTIC (beta) gate: failed (fail_on missing)
-  UKA-01  WARN  Approval gate or value limit for money and credit actions [warn-only] (unclassified_money_tool)
+  UKA-01  WARN  Approval gate or value limit for money and credit actions [warn-only] (no_gate_no_limit)
   UKA-02  PASS  Agent action logging
   UKA-03  PASS  Agent inventory and mandates
   UKA-04  FAIL  Stop control (no_stop_control)
@@ -715,8 +731,8 @@ UK_AGENTIC (beta) gate: failed (fail_on missing)
   UKA-08  N/A   Approval references for approval-gated tools [warn-only]
 ```
 
-The summary reads `result:       CONTROL_FAIL` and `failed_controls: UK_AGENTIC:UKA-04`. JUnit
-(`--report-junit junit.xml`):
+The summary reads `result:       CONTROL_FAIL` and `failed_controls: UK_AGENTIC:UKA-04`. With `--with-gaps`,
+JUnit (`--report-junit junit.xml`) has a test case for the failing UK row:
 
 ```xml
 <testsuite name="opencomplai" tests="2"><properties><property name="opencomplai.signed" value="false" /></properties><testcase name="compliance-scan" classname="opencomplai"><failure message="control_fail: UK_AGENTIC: 1 requirement(s)">see compliance-artifact.json</failure></testcase><testcase name="UK_AGENTIC:UKA-04" classname="opencomplai.UK_AGENTIC"><failure message="missing: Stop control">Stop controls: 1 autonomous or side-effect agent(s); 1 without an allowed, evidenced stop control. Declared, not verified (UK_AGENTIC beta). (evidence: manifest:uk_agentic)</failure></testcase></testsuite>
@@ -745,6 +761,10 @@ SARIF (`--sarif-output results.sarif`), the UK result:
  ]
 }
 ```
+
+Without `--with-gaps`, the gate still fails with the same exit code, but JUnit carries only the overall
+`compliance-scan` failure, and the SARIF result for `UK_AGENTIC:UKA-04` has the generic message
+"Control UK_AGENTIC:UKA-04 failed the compliance check."
 
 ## Show your customers: `agents report --profile uk`
 

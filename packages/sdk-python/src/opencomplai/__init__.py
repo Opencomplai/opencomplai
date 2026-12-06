@@ -60,7 +60,7 @@ from opencomplai.agent_log import AgentDecisionLog
 from opencomplai.guardrail import Guardrail, GuardrailBlockedError
 from opencomplai.runtime import RuntimeReporter
 
-__version__ = "0.18.0"
+__version__ = "0.18.1"
 __all__ = [
     "FRAMEWORKS",
     "AgentDecisionLog",

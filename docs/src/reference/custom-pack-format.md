@@ -126,7 +126,7 @@ in the manifest, keyed by the full requirement id:
       "attested": {
         "CUSTOM_ACME_AI:AC-1": {
           "statement": "Reviewed on 12 October 2026; minutes in the governance wiki.",
-          "attested_by": "Jane Doe",
+          "attested_by": "Head of Compliance",
           "attested_at": "2026-10-12"
         }
       }

@@ -20,6 +20,7 @@ import csv
 import hashlib
 import io
 import json
+from collections.abc import Iterable
 from typing import Any
 
 from opencomplai_core.agent_inventory import AgentSpec
@@ -52,7 +53,53 @@ CSV_COLUMNS = (
     "kill_switch_evidence",
     "kill_switch_last_tested",
     "not_declared",
+    "system_role",
 )
+
+SYSTEM_ROLE_VALUES = ("provider", "deployer", "mixed", "unknown")
+
+
+def system_role_from_roles(roles: Iterable[str] | None) -> str:
+    """Classify operator roles the same way R-07 decides provider-only.
+
+    ``system_role`` is derived from the operator roles you declared. It is not
+    a legal determination of your role.
+
+    ``unknown`` and empty values are ignored. No recognised role (including no
+    linked system) is ``unknown``. ``provider`` without ``deployer`` or
+    ``both`` is ``provider``; ``deployer`` without ``provider`` or ``both`` is
+    ``deployer``; otherwise (``both``, or both provider and deployer) is
+    ``mixed``.
+    """
+    recognised = {
+        str(r).casefold()
+        for r in (roles or [])
+        if r
+        and str(r).strip()
+        and str(r).casefold() in {"provider", "deployer", "both"}
+    }
+    if not recognised:
+        return "unknown"
+    if "both" in recognised or ("provider" in recognised and "deployer" in recognised):
+        return "mixed"
+    if "provider" in recognised:
+        return "provider"
+    return "deployer"
+
+
+def _manifest_roles(manifest: SystemManifest) -> list[str]:
+    roles = list(manifest.operator_roles or [])
+    if manifest.operator_role:
+        roles.append(str(manifest.operator_role))
+    return roles
+
+
+def _published(entry: dict[str, Any], *, system_role: str) -> dict[str, Any]:
+    """Additive 0.18.1 view: ``system_role`` is derived from the manifest and is
+    never fed to ``_digest``."""
+    out = dict(entry)
+    out["system_role"] = system_role
+    return out
 
 
 def _entry(agent: AgentSpec) -> dict[str, Any]:
@@ -156,6 +203,7 @@ def build_register(
     before = _previous_by_id(previous)
     inv = shareable_inventory(manifest)
     agents: list[dict[str, Any]] = []
+    role = system_role_from_roles(_manifest_roles(manifest))
     for spec in inv.agents if inv else []:
         entry = _entry(spec)
         digest = _digest(entry)
@@ -167,7 +215,13 @@ def build_register(
             revision = old_rev
         else:
             revision = old_rev + 1
-        agents.append({**entry, "revision": revision, "digest": digest})
+        agents.append(
+            {
+                **_published(entry, system_role=role),
+                "revision": revision,
+                "digest": digest,
+            }
+        )
     current = {a["id"] for a in agents}
     return {
         "schema": REGISTER_SCHEMA,
@@ -207,6 +261,7 @@ def _row(a: dict[str, Any]) -> dict[str, Any]:
         "kill_switch_evidence": ks.get("evidence_ref"),
         "kill_switch_last_tested": ks.get("last_tested"),
         "not_declared": "; ".join(a["not_declared"]),
+        "system_role": a.get("system_role") or "unknown",
     }
 
 

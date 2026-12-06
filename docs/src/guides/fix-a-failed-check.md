@@ -201,14 +201,14 @@ remaining rows can decide the result:
 
 === "macOS / Linux"
     ```bash
-    opencomplai accept --manifest system-manifest.json --accepted-by "Jane Doe" \
+    opencomplai accept --manifest system-manifest.json --accepted-by "Head of Compliance" \
       --statement "We reviewed the classification and accept that this is an Annex III employment system."
     git add .opencomplai/acceptances
     ```
 
 === "Windows (PowerShell)"
     ```powershell
-    opencomplai accept --manifest system-manifest.json --accepted-by "Jane Doe" --statement "We reviewed the classification and accept that this is an Annex III employment system."
+    opencomplai accept --manifest system-manifest.json --accepted-by "Head of Compliance" --statement "We reviewed the classification and accept that this is an Annex III employment system."
     git add .opencomplai/acceptances
     ```
 

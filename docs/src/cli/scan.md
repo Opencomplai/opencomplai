@@ -113,7 +113,7 @@ and line, and any prohibited-practice signals. It also records `ai_backend` and 
     ```bash
     pip install opencomplai-ai
     opencomplai scan --manifest system-manifest.json --repo-root . --propose
-    opencomplai accept --accepted-by "you@example.com" --proposal classification-proposal.json
+    opencomplai accept --accepted-by "compliance-team@example.com" --proposal classification-proposal.json
     # opt into an LLM backend instead of the default (needs the [deep] extra):
     opencomplai scan --manifest system-manifest.json --repo-root . --propose --ai-model qwen2.5-coder-1.5b
     ```
@@ -122,7 +122,7 @@ and line, and any prohibited-practice signals. It also records `ai_backend` and 
     ```powershell
     pip install opencomplai-ai
     opencomplai scan --manifest system-manifest.json --repo-root . --propose
-    opencomplai accept --accepted-by "you@example.com" --proposal classification-proposal.json
+    opencomplai accept --accepted-by "compliance-team@example.com" --proposal classification-proposal.json
     # opt into an LLM backend instead of the default (needs the [deep] extra):
     opencomplai scan --manifest system-manifest.json --repo-root . --propose --ai-model qwen2.5-coder-1.5b
     ```

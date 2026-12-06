@@ -17,21 +17,20 @@ and the FCA has not endorsed them.
 
 | Domain | Controls | Handbook references |
 | --- | --- | --- |
-| Disclosure | DIS-01 | PRIN 2A.5.3R, PRIN 2A.2.1R, PRIN 2A.6.2R |
-| Consent | CON-01 | PRIN 2A.5.3R, PRIN 2A.2.1R; Payment Services Regulations 2017 reg. 67 for payment tools |
-| Payments | PAY-01 | PRIN 2A.2.8R, PRIN 2A.6.2R, SYSC 4.1.1R; Payment Services Regulations 2017 reg. 67 and reg. 100 for payment tools |
-| Promotions | PRM-01, PRM-02 | COBS 4.2.1R, COBS 4.10.1G; PRIN 2A.5.3R, COBS 4.2.1R |
-| Oversight | OVR-01, OVR-02, OVR-03 | PRIN 2.1.1R (Principle 3), SYSC 4.1.1R, PRIN 2A.2.8R; SYSC 15A.2.9R, SYSC 15A.5.3R, SYSC 4.1.6R; PRIN 2A.2.1R, PRIN 2A.6.2R |
-| Change management | CHG-01 | SYSC 4.1.1R, SYSC 7.1, PRIN 2.1.1R (Principle 3) |
-| Incidents | INC-01, INC-02, INC-03 | PRIN 2A.2.5R, SYSC 4.1.6R, SYSC 4.1.7R; DISP 1.3.1R, DISP 1.3.3R (INC-02, INC-03) |
-| Resilience | RES-01, RES-02 | SYSC 15A.2.9R, SYSC 15A.4.1R, SYSC 15A.5.3R; SYSC 8.1.8R(11) and (12) |
-| Third-party | TPR-01 | SYSC 8.1.1R, SYSC 8.1.8R(5) |
-| Data | DAT-01 | SYSC 4.1.1R, SYSC 7.1, PRIN 2.1.1R (Principle 3) |
-| Audit evidence | AUD-01, AUD-02 | SYSC 9.1, SYSC 9.1.2-AR; SYSC 4.1.1R, PRIN 2A.8, COCON 2.2 |
-| Governance and accountability | GOV-01, GOV-02 | COCON 2.2, SYSC 25, SYSC 26, PRIN 2A.8; PRIN 2A.8, PRIN 2A.2.5R |
+| Disclosure | DIS-01 | PRIN 2A.5.3R, PRIN 2A.2.1R and PRIN 2A.6.2R (where the Consumer Duty applies) |
+| Consent | CON-01 | PRIN 2A.5.3R, PRIN 2A.2.1R (where the Consumer Duty applies); Payment Services Regulations 2017 reg. 67 for payment or transfer tools (payment service providers only) |
+| Payments | PAY-01 | PRIN 2A.2.8R, PRIN 2A.6.2R (where the Consumer Duty applies), SYSC 4.1.1R; Payment Services Regulations 2017 reg. 67 and reg. 100 for payment or transfer tools (payment service providers only) |
+| Promotions | PRM-01, PRM-02 | COBS 4.2.1R (for the communications and financial promotions listed in COBS 4.2.1R(2)) and COBS 4.10 (systems and controls; competence and expertise); PRIN 2A.5.3R (where the Consumer Duty applies) and COBS 4.2.1R (same COBS 4.2.1R(2) scope) |
+| Oversight | OVR-01, OVR-02, OVR-03 | PRIN 2.1.1R (Principle 3), SYSC 4.1.1R and PRIN 2A.2.8R (where the Consumer Duty applies); SYSC 15A.2.9R and SYSC 15A.5.3R (only where SYSC 15A applies and the system supports an important business service), SYSC 4.1.6R (rule for common platform firms; guidance for other firms); PRIN 2A.2.1R and PRIN 2A.6.2R (where the Consumer Duty applies) |
+| Change management | CHG-01 | SYSC 4.1.1R, SYSC 7.1 (rule for common platform firms; guidance for other firms) and PRIN 2.1.1R (Principle 3) |
+| Incidents | INC-01, INC-02, INC-03 | PRIN 2A.2.5R (where the Consumer Duty applies), SYSC 4.1.6R and SYSC 4.1.7R (rule for common platform firms; guidance for other firms); DISP 1.3.1R and DISP 1.3.3R (INC-02, INC-03) |
+| Resilience | RES-01, RES-02 | SYSC 15A.2.9R, SYSC 15A.4.1R and SYSC 15A.5.3R (only where SYSC 15A applies and the system supports an important business service); SYSC 8.1.8R(11) and (12) (rule for common platform firms; guidance for other firms) |
+| Third-party | TPR-01 | SYSC 8.1.1R and SYSC 8.1.8R(5) (8.1.8R(5) is a rule for common platform firms; guidance for other firms) |
+| Data | DAT-01 | SYSC 4.1.1R, SYSC 7.1 (rule for common platform firms; guidance for other firms) and PRIN 2.1.1R (Principle 3) |
+| Audit evidence | AUD-01, AUD-02 | SYSC 9.1 and SYSC 9.1.2-AR (MiFID business only); SYSC 4.1.1R, PRIN 2A.8 (where the Consumer Duty applies), COCON 2.2 (senior managers only) |
+| Governance and accountability | GOV-01, GOV-02 | COCON 2.2, SYSC 25 and SYSC 26 (firms under the Senior Managers and Certification Regime only) and PRIN 2A.8 (where the Consumer Duty applies); PRIN 2A.8 and PRIN 2A.2.5R (where the Consumer Duty applies) |
 
-The twelfth domain, governance and accountability (GOV-01), is there because the other controls need a named senior
-owner; it covers the same ground as `UK_AGENTIC` UKA-06.
+The twelfth domain, governance and accountability (GOV-01), is there because the other controls need an accountable senior owner, recorded by role; it covers the same ground as `UK_AGENTIC` UKA-06.
 
 ## Consumer Duty agent assurance (beta)
 
@@ -55,12 +54,7 @@ and whether each reference fits its control is for a reviewer to confirm. The wo
 project's own. Starter documents to fill in and attach as evidence are in
 [Consumer Duty agent assurance templates](uk-fca-consumer-duty-templates.md).
 
-COBS 4.2.1R and COBS 4.10.1G were read on handbook.fca.org.uk on 30 November 2026. The other references are the ones
-the [UK agentic](uk-agentic.md) pack cites, checked there on 27 November 2026. Rules differ by firm type and
-permission: COBS 4 covers financial promotions of designated investment business and similar, and promotion rules for
-other products, such as consumer credit, are not modelled. Some rules apply only where the Consumer Duty applies, to
-firms under the Senior Managers and Certification Regime, or to a service that is an important business service. Check
-the conditions in the Handbook before relying on a row.
+COBS 4.2.1R and COBS 4.10 were read on handbook.fca.org.uk on 3 December 2026 (COBS 4.2.1R at https://handbook.fca.org.uk/handbook/cobs4/cobs4s2?view=chapter; COBS 4.10 at https://handbook.fca.org.uk/handbook/cobs4/cobs4s10). COBS 4.10 is cited at section level; a specific provision number within it has not been confirmed. COBS 4.2.1R applies only to the communications and financial promotions listed in COBS 4.2.1R(2). The other references are the ones the [UK agentic](uk-agentic.md) pack cites, checked there on 27 November 2026. Rules differ by firm type and permission: COBS 4 covers financial promotions of designated investment business and similar, and promotion rules for other products, such as consumer credit, are not modelled. Some rules apply only where the Consumer Duty applies, to firms under the Senior Managers and Certification Regime, or to a service that is an important business service, and some SYSC 4, 7 and 8 provisions are rules for common platform firms and guidance for other firms. Check the conditions in the Handbook before relying on a row.
 
 Not modelled: the FCA's own statements and good-practice papers, the PRA's rules, and data protection law, which the
 ICO supervises and the [GDPR](gdpr.md) pack covers.
@@ -92,7 +86,7 @@ opencomplai scope UK_FCA_AI_CONTROLS --answer customer_facing=no --answer moves_
 
 | Question | Answer no and these rows go |
 | --- | --- |
-| `customer_facing` | DIS-01, CON-01, INC-02 |
+| `customer_facing` | DIS-01, CON-01, PRM-02, OVR-03, INC-02, INC-03, GOV-02 |
 | `moves_money` | PAY-01 |
 | `financial_promotions` | PRM-01 |
 | `outsourced_ai` | TPR-01 |
@@ -108,7 +102,7 @@ report lists the rows taken out with their reasons.
 ## How rows are decided
 
 Every row takes an attestation: a statement from a person that the control is in place. 11 rows also look for evidence
-the engine already gathers, so a statement without evidence reads Partial rather than Met:
+the engine already gathers, so a statement without evidence reads Partial rather than Met (attested):
 
 - **Disclosure** reads an AI disclosure file.
 - **Oversight and stop control** read a human oversight document.
@@ -119,9 +113,15 @@ the engine already gathers, so a statement without evidence reads Partial rather
 - **Data** reads a data provenance sheet and a record of processing.
 - **Audit evidence** reads the activity log.
 
-Most of these probes check what a document says. The 5 other rows have no evidence the tool can read and take an
-attestation only: customer agreement, payment approval gates and limits, promotion sign-off, complaints, and the
-accountable senior owner. They read Unverified until you attest.
+Most of these probes check what a document says. The 9 other rows (CON-01, PAY-01, PRM-01, PRM-02, OVR-03, INC-02,
+INC-03, GOV-01 and GOV-02) have no evidence the tool can read and take an attestation only. They read Unverified until you attest, and Met (attested) once you do.
+
+**Met (attested) and `UK_AGENTIC` (pending legal review).** In the beta, `UK_AGENTIC` never shows Met: the best result is PASS (declared, not verified), because a declaration or a file in the repository cannot show that a control works. A `UK_FCA_AI_CONTROLS` row that reaches Met through a person's attestation is shown as Met (attested): that means someone recorded a statement that the control is in place, not that OpenComplAI verified it. The two packs can appear in the same report; a Met (attested) result next to a UK_AGENTIC warning is not a contradiction.
+
+Only the nine attestation-only rows (CON-01, PAY-01, PRM-01, PRM-02, OVR-03, INC-02, INC-03, GOV-01, GOV-02) reach Met (attested) on an attestation alone. Of the eleven evidence-backed rows, six (CHG-01, INC-01, RES-01, RES-02, TPR-01, DAT-01) reach Met (attested) when an attestation is accompanied by corroborating evidence whose content markers hold. The other five (DIS-01, OVR-01, OVR-02, AUD-01, AUD-02) stay Partial on the current probes, even with a matching file, because those probes have no content markers.
+
+Met (attested) is a display label: the `gaps` table and the HTML and PDF report print it, and `--output json` and the
+CSV report keep the status `met` with source `attestation`.
 
 ## The control-by-control evidence report
 
@@ -137,6 +137,8 @@ opencomplai report --gap-report gaps.json --output report.html
 the same rows. `report` adds a section for the pack with each control's status, evidence class and evidence pointers;
 `--output report.csv` writes one line per requirement for a spreadsheet.
 ## Requirements
+
+How long an attestation stays current (90, 180 or 365 days, by row) is this project's heuristic, not a period set by the FCA Handbook.
 
 <!-- rows:start -->
 | Requirement | Title | Evidence class | Sources | TTL days | Review |
@@ -170,7 +172,7 @@ opencomplai check --target UK_FCA_AI_CONTROLS --gate UK_FCA_AI_CONTROLS --gate-f
 ```
 
 The gate exits 1 when a row reads Missing. A repository with no evidence fails the 11 evidence-backed rows until the
-evidence exists; an attestation lifts a row to Partial or Met as described above. A gate example is in
+evidence exists; an attestation lifts a row to Partial or Met (attested) as described above. A gate example is in
 `examples/framework-gates/UK_FCA_AI_CONTROLS/opencomplai.yaml`.
 
 ## Attesting
@@ -183,7 +185,7 @@ evidence exists; an attestation lifts a row to Partial or Met as described above
       "attested": {
         "UK_FCA_AI_CONTROLS:PRM-01": {
           "statement": "An AI-drafted promotion is reviewed and signed off by the compliance team before it is published.",
-          "attested_by": "Jane Doe",
+          "attested_by": "Head of Compliance",
           "attested_at": "2026-11-30"
         }
       }

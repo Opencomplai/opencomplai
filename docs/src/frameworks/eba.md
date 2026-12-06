@@ -120,7 +120,7 @@ Worked example, `EBA:GL/2019/02 Section 11` (Documentation requirements):
           "attested": {
             "EBA:GL/2019/02 Section 11": {
               "statement": "Reviewed and approved by the system owner.",
-              "attested_by": "Jane Doe",
+              "attested_by": "Head of Compliance",
               "attested_at": "2026-12-01"
             }
           }

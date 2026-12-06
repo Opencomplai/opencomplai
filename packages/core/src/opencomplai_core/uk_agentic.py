@@ -641,7 +641,8 @@ def _uka01(inv: AgentInventory | None) -> CheckResult:
                 res.agent(agent.id).warn("possible_regulated_activity")
                 res.messages.append(
                     f"{agent.id}/{tool.name}: action_class {cls} may be a "
-                    "regulated activity; see the checker UK track."
+                    "regulated activity; ask your adviser. UK questions in the "
+                    "assessment checker are planned, not yet available."
                 )
             if cls is None and _side_effect(tool):
                 keyword = classify_tool_name(tool.name)
@@ -713,7 +714,14 @@ def _uka02(
         ref = agent.logging.decision_log_ref if agent.logging else None
         if _blank(ref):
             f.fail("no_decision_log")
-            res.messages.append(f"{agent.id}: no decision log reference declared.")
+            msg = f"{agent.id}: no decision log reference declared."
+            if any(t.side_effects is None for t in agent.tools):
+                # Spec T17c / QA P03a: unset side_effects counts as yes; name the escape.
+                msg += (
+                    " If its tools cannot take actions, set `side_effects: false` on"
+                    " them to take the agent out of scope."
+                )
+            res.messages.append(msg)
         elif _is_url(ref):
             f.warn("evidence_url_unchecked")
         elif repo_root is not None:

@@ -115,3 +115,32 @@ def test_every_nist_subcategory_has_a_mapping_decision():
     for sid, entry in NIST.items():
         assert entry.mapping_note.strip(), sid
         assert len({a for a, _ in entry.eu_ai_act}) == len(entry.eu_ai_act), sid
+
+
+def test_attestation_led_lead_in_matches_how_unattested_rows_read() -> None:
+    """The mappings page is generated; the lead-in after each Key must not claim that
+    every row reads Unverified until attested when the pack has hybrid or machine rows
+    (those read Missing or Partial once a check has run). UK_AGENTIC is not attestable."""
+    text = _render()
+    false = "every row reads Unverified until attested"
+    for key, pack in FRAMEWORKS.items():
+        if not pack.requirements:
+            continue
+        rows = load_requirements_map(pack.requirements)
+        block = text.split(f"Key `{key}`.", 1)[1].split("Key `", 1)[0]
+        first = block.splitlines()[0]
+        from_evidence = any(
+            r.get("evidence_class") in ("hybrid", "machine") for r in rows.values()
+        )
+        if key == "UK_AGENTIC":
+            assert "not by an attestation" in first, first
+            assert false not in first
+            continue
+        if from_evidence:
+            assert false not in first, (key, first)
+            # Packs in the generated "else" section (not ISO 42001 / 27090, which have
+            # no lead-in today) must spell out Missing or Partial.
+            if first:
+                assert "Missing or Partial" in first, (key, first)
+        elif first:
+            assert false in first, (key, first)

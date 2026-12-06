@@ -29,6 +29,7 @@ def test_json_export_then_previous_keeps_revision(tmp_path: Path) -> None:
     reg = json.loads(first.stdout)
     assert reg["agents"][0]["id"] == "support-agent"
     assert reg["agents"][0]["revision"] == 1
+    assert reg["agents"][0]["system_role"] == "unknown"
     prev = tmp_path / "register.json"
     prev.write_text(first.stdout, encoding="utf-8")
     again = _run("--previous", str(prev))
@@ -42,6 +43,8 @@ def test_csv_export_to_file(tmp_path: Path) -> None:
     rows = list(csv.DictReader(io.StringIO(out.read_text(encoding="utf-8"))))
     assert rows[0]["id"] == "support-agent"
     assert rows[0]["kill_switch_mechanism"] == "halt_state"
+    assert rows[0]["system_role"] == "unknown"
+    assert list(rows[0])[-1] == "system_role"
 
 
 def test_previous_that_is_not_a_register_exits_2(tmp_path: Path) -> None:

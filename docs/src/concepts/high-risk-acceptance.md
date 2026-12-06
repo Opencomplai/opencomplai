@@ -35,7 +35,7 @@ runner.
 To write one, run this from the repository root, then commit the file it prints:
 
 ```bash
-opencomplai accept --manifest system-manifest.json --accepted-by "Jane Doe" --statement "Reviewed the Annex III classification on 1 December."
+opencomplai accept --manifest system-manifest.json --accepted-by "Head of Compliance" --statement "Reviewed the Annex III classification on 1 December."
 git add .opencomplai/acceptances && git commit -m "Record high-risk classification acceptance"
 ```
 

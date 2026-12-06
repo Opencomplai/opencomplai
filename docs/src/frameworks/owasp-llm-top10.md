@@ -81,7 +81,7 @@ the evidence exists; an attestation lifts a row to Partial or Met as described a
       "attested": {
         "OWASP_LLM_TOP10:LLM07": {
           "statement": "System prompts hold no credentials; access rules are enforced in the API layer.",
-          "attested_by": "Jane Doe",
+          "attested_by": "Head of Compliance",
           "attested_at": "2026-11-30"
         }
       }

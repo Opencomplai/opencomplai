@@ -133,7 +133,7 @@ def test_checker_version_allowlisted_any_checkout_path(tmp_path):
 
 
 def test_docs_update_plan_stripped_by_denylist():
-    for p in ("DOCS-UPDATE-PLAN.md", "scripts/gitleaks.toml", ".gitleaksignore"):
+    for p in ("DOCS-UPDATE-PLAN.md", "docs/uk-agentic-ui-plan.md", "scripts/gitleaks.toml", ".gitleaksignore"):
         r = subprocess.run(
             [BASH, "-c", f'source "{CONFIG.as_posix()}"; oss_is_private "{p}"'],
             capture_output=True,

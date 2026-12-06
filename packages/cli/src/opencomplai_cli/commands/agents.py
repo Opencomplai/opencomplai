@@ -236,7 +236,9 @@ def register_cmd(
     ),
 ) -> None:
     """Export the agentic autonomy register (JSON or CSV), one versioned entry
-    per declared agent. Declared, not verified; evidence only."""
+    per declared agent. Declared, not verified; evidence only. Each entry has a
+    `system_role` derived from the operator roles you declared. It is not a
+    legal determination of your role."""
     from opencomplai_core.agent_register import build_register, register_csv
 
     manifest, _ = _load(manifest_file, None)
@@ -334,7 +336,13 @@ def review_cmd(
         ..., "--seq", help="Sequence number of the agent-log entry"
     ),
     reviewer: str = typer.Option(
-        ..., "--reviewer", help="Who reviewed it; must not be an agent of the inventory"
+        ...,
+        "--reviewer",
+        help=(
+            "Who reviewed it, as a role or reviewer id; must not be an agent of the "
+            "inventory. Stored as free text in the signed oversight log, so do not "
+            "put personal data (names, emails) in it."
+        ),
     ),
     decision: str = typer.Option(..., "--decision", help="approved or rejected"),
     reviewed_at: str | None = typer.Option(

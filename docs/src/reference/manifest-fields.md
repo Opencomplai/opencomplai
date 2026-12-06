@@ -47,6 +47,10 @@ and nothing more.
 | `checker_session` | object | unset | A reference to the applicability checker run. See [below](#checker_session). |
 | `organisation_size` | `micro`, `small`, `medium` or `large` | unset | The size class. Only `micro` is used today: the quality-management document scales down for it. |
 
+The autonomy register that [`agents register`](../cli/agents.md#agents-register) exports also derives a
+`system_role` from `operator_role` and `operator_roles`. See that page for the values and which dashboard
+routes include the field.
+
 ## Annex IV technical documentation inputs
 
 These feed `opencomplai docs generate`. For a high-risk system the dossier is refused (exit `2`) while the

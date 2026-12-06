@@ -6,7 +6,7 @@ packs and their links to the EU AI Act, ISO/IEC 27001 and ISO/IEC 42001. This pa
 generated from the data files in `packages/core/src/opencomplai_core/data/`; do not edit
 it by hand.
 
-The tables below describe 0.18.0. Output from 0.15.0 differs: some rows,
+The tables below describe 0.18.1. Output from 0.15.0 differs: some rows,
 links and statuses here are not in 0.15.0.
 
 - **NIST AI RMF:** the EU AI Act column decides the verdict, except for an article that
@@ -264,7 +264,7 @@ ISO/IEC 27001 Annex A and SOC 2 columns give control ids only, for teams that al
 
 ## ISO/IEC 27001:2022 information security management
 
-Key `ISO_IEC_27001`. Attestation-led: every row reads Unverified until attested.
+Key `ISO_IEC_27001`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 43 of 118 rows checked from evidence
 
@@ -391,7 +391,7 @@ Key `ISO_IEC_27001`. Attestation-led: every row reads Unverified until attested.
 
 ## SOC 2 Trust Services Criteria (not a SOC 2 report)
 
-Key `SOC_2`. Attestation-led: every row reads Unverified until attested.
+Key `SOC_2`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 32 of 61 rows checked from evidence
 
@@ -461,7 +461,7 @@ Key `SOC_2`. Attestation-led: every row reads Unverified until attested.
 
 ## NIS2 Directive (EU) 2022/2555 cybersecurity measures
 
-Key `NIS2`. Attestation-led: every row reads Unverified until attested.
+Key `NIS2`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 16 of 21 rows checked from evidence
 
@@ -491,7 +491,7 @@ Key `NIS2`. Attestation-led: every row reads Unverified until attested.
 
 ## DORA Regulation (EU) 2022/2554 digital operational resilience
 
-Key `DORA`. Attestation-led: every row reads Unverified until attested.
+Key `DORA`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 24 of 37 rows checked from evidence
 
@@ -537,7 +537,7 @@ Key `DORA`. Attestation-led: every row reads Unverified until attested.
 
 ## EBA Guidelines on ICT, outsourcing and loan origination
 
-Key `EBA`. Attestation-led: every row reads Unverified until attested.
+Key `EBA`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 7 of 25 rows checked from evidence
 
@@ -571,7 +571,7 @@ Key `EBA`. Attestation-led: every row reads Unverified until attested.
 
 ## EIOPA Opinion on AI governance and risk management
 
-Key `EIOPA_AI`. Attestation-led: every row reads Unverified until attested.
+Key `EIOPA_AI`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 7 of 8 rows checked from evidence
 
@@ -588,7 +588,7 @@ Key `EIOPA_AI`. Attestation-led: every row reads Unverified until attested.
 
 ## GDPR Regulation (EU) 2016/679, duties relevant to AI systems
 
-Key `GDPR`. Attestation-led: every row reads Unverified until attested.
+Key `GDPR`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 18 of 21 rows checked from evidence
 
@@ -618,7 +618,7 @@ Key `GDPR`. Attestation-led: every row reads Unverified until attested.
 
 ## Cyber Resilience Act Regulation (EU) 2024/2847
 
-Key `CRA`. Attestation-led: every row reads Unverified until attested.
+Key `CRA`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 50 of 63 rows checked from evidence
 
@@ -690,7 +690,7 @@ Key `CRA`. Attestation-led: every row reads Unverified until attested.
 
 ## ETSI EN 304 223 baseline cyber security for AI
 
-Key `ETSI_EN_304_223`. Attestation-led: every row reads Unverified until attested.
+Key `ETSI_EN_304_223`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 49 of 72 rows checked from evidence
 
@@ -771,7 +771,7 @@ Key `ETSI_EN_304_223`. Attestation-led: every row reads Unverified until atteste
 
 ## ISO/IEC 42005:2025 AI system impact assessment
 
-Key `ISO_IEC_42005`. Attestation-led: every row reads Unverified until attested.
+Key `ISO_IEC_42005`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 17 of 20 rows checked from evidence
 
@@ -800,7 +800,7 @@ Key `ISO_IEC_42005`. Attestation-led: every row reads Unverified until attested.
 
 ## ISO/IEC 23894:2023 AI risk management guidance
 
-Key `ISO_IEC_23894`. Attestation-led: every row reads Unverified until attested.
+Key `ISO_IEC_23894`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 15 of 23 rows checked from evidence
 
@@ -832,7 +832,7 @@ Key `ISO_IEC_23894`. Attestation-led: every row reads Unverified until attested.
 
 ## UK agentic AI controls (FCA-aligned)
 
-Key `UK_AGENTIC`. Attestation-led: every row reads Unverified until attested.
+Key `UK_AGENTIC`. Rows are decided by the pack's checks from the manifest and, where required, files in the repository, not by an attestation.
 
 8 of 8 rows checked from evidence
 
@@ -849,7 +849,7 @@ Key `UK_AGENTIC`. Attestation-led: every row reads Unverified until attested.
 
 ## OWASP Top 10 for LLM Applications (2025)
 
-Key `OWASP_LLM_TOP10`. Attestation-led: every row reads Unverified until attested.
+Key `OWASP_LLM_TOP10`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 7 of 10 rows checked from evidence
 
@@ -868,7 +868,7 @@ Key `OWASP_LLM_TOP10`. Attestation-led: every row reads Unverified until atteste
 
 ## OWASP Top 10 for Agentic Applications (2026)
 
-Key `OWASP_AGENTIC_TOP10`. Attestation-led: every row reads Unverified until attested.
+Key `OWASP_AGENTIC_TOP10`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 6 of 10 rows checked from evidence
 
@@ -887,7 +887,7 @@ Key `OWASP_AGENTIC_TOP10`. Attestation-led: every row reads Unverified until att
 
 ## Colorado ADMT Act (SB 26-189, C.R.S. 6-1-1701 to 6-1-1709)
 
-Key `US_COLORADO_ADMT`. Attestation-led: every row reads Unverified until attested.
+Key `US_COLORADO_ADMT`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 5 of 10 rows checked from evidence
 
@@ -906,7 +906,7 @@ Key `US_COLORADO_ADMT`. Attestation-led: every row reads Unverified until attest
 
 ## NYC Local Law 144 of 2021, automated employment decision tools
 
-Key `US_NYC_LL144`. Attestation-led: every row reads Unverified until attested.
+Key `US_NYC_LL144`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 4 of 8 rows checked from evidence
 
@@ -923,7 +923,7 @@ Key `US_NYC_LL144`. Attestation-led: every row reads Unverified until attested.
 
 ## California CCPA regulations on ADMT and risk assessments (CPPA)
 
-Key `US_CCPA_ADMT`. Attestation-led: every row reads Unverified until attested.
+Key `US_CCPA_ADMT`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 6 of 9 rows checked from evidence
 
@@ -941,7 +941,7 @@ Key `US_CCPA_ADMT`. Attestation-led: every row reads Unverified until attested.
 
 ## ISO/IEC 27701:2025 privacy information management, controls relevant to AI systems
 
-Key `ISO_27701`. Attestation-led: every row reads Unverified until attested.
+Key `ISO_27701`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 28 of 44 rows checked from evidence
 
@@ -994,7 +994,7 @@ Key `ISO_27701`. Attestation-led: every row reads Unverified until attested.
 
 ## California CCPA as amended by the CPRA, business duties relevant to AI systems
 
-Key `US_CCPA`. Attestation-led: every row reads Unverified until attested.
+Key `US_CCPA`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 11 of 22 rows checked from evidence
 
@@ -1025,7 +1025,7 @@ Key `US_CCPA`. Attestation-led: every row reads Unverified until attested.
 
 ## UK FCA AI control library, twelve control domains
 
-Key `UK_FCA_AI_CONTROLS`. Attestation-led: every row reads Unverified until attested.
+Key `UK_FCA_AI_CONTROLS`. Attestation-led: a row that takes an attestation only reads Unverified until attested. A row that also looks for evidence reads Missing or Partial from that evidence when no attestation is recorded (Unverified if no check ran).
 
 11 of 20 rows checked from evidence
 

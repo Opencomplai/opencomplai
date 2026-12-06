@@ -1,0 +1,258 @@
+{
+  "_note": "Recorded 3 Dec 2026 with opencomplai==0.18.0 from PyPI: `opencomplai agents register -m <manifest>` (JSON). Used to prove the 0.19 export keeps every digest and revision.",
+  "with": {
+    "export_0_18_0": {
+      "agents": [
+        {
+          "accountable_senior_manager_role": "Chief Operating Officer",
+          "autonomy": "supervised",
+          "data_scope": [],
+          "digest": "756be14c429c2fa4",
+          "human_checkpoints": {
+            "approval_gated_tools": [
+              "refund_customer"
+            ],
+            "declared": [],
+            "route_to_person": null
+          },
+          "id": "support-agent",
+          "kill_switch": {
+            "evidence_ref": "docs/runbooks/stop-agent.md",
+            "last_tested": "2026-11-20",
+            "mechanism": "halt_state"
+          },
+          "limits": {},
+          "name": "Support agent",
+          "not_declared": [
+            "purpose",
+            "data_scope",
+            "limits"
+          ],
+          "owner": {
+            "business_role": "Head of Customer Operations",
+            "technical_role": "Platform Engineering Lead"
+          },
+          "purpose": null,
+          "revision": 1,
+          "tools": [
+            {
+              "action_class": null,
+              "kind": "function",
+              "name": "lookup_order",
+              "requires_approval": null,
+              "scope": "Read an order by id",
+              "side_effects": false
+            },
+            {
+              "action_class": "payment",
+              "kind": "function",
+              "name": "refund_customer",
+              "requires_approval": true,
+              "scope": "Refund a customer order to the original payment method",
+              "side_effects": true
+            }
+          ]
+        }
+      ],
+      "notice": "Declared by the provider, not verified. Roles are titles, not names. Evidence only; not a compliance verdict.",
+      "removed": [],
+      "schema": "opencomplai.agent-register/1",
+      "system_id": "uk-agentic-demo"
+    },
+    "manifest": {
+      "agent_inventory": {
+        "agents": [
+          {
+            "accountability": {
+              "business_owner_role": "Head of Customer Operations",
+              "deployer_accountable_role": "Chief Operating Officer",
+              "technical_owner_role": "Platform Engineering Lead"
+            },
+            "autonomy": "supervised",
+            "consumer_facing": false,
+            "guardrails": [
+              {
+                "evidence_ref": "docs/refund-policy.md",
+                "kind": "refund_policy"
+              }
+            ],
+            "id": "support-agent",
+            "logging": {
+              "captures_intent": true,
+              "decision_log_ref": "agent-log.jsonl"
+            },
+            "mandate": {
+              "expires_at": "2027-11-30",
+              "granted_at": "2026-11-01",
+              "granted_by": "Head of Customer Operations",
+              "permitted_actions": [
+                "tool:lookup_order",
+                "tool:refund_customer"
+              ],
+              "prohibited_actions": [],
+              "review_cadence": "quarterly"
+            },
+            "models": [
+              {
+                "fallback": {
+                  "model": "claude-sonnet-4",
+                  "provider": "anthropic"
+                },
+                "model": "gpt-4.1",
+                "provider": "openai"
+              }
+            ],
+            "name": "Support agent",
+            "stop_control": {
+              "evidence_ref": "docs/runbooks/stop-agent.md",
+              "last_tested": "2026-11-20",
+              "mechanism": "halt_state"
+            },
+            "tools": [
+              {
+                "kind": "function",
+                "name": "lookup_order",
+                "scope": "Read an order by id",
+                "side_effects": false
+              },
+              {
+                "action_class": "payment",
+                "kind": "function",
+                "name": "refund_customer",
+                "requires_approval": true,
+                "scope": "Refund a customer order to the original payment method",
+                "side_effects": true
+              }
+            ]
+          }
+        ]
+      },
+      "commit_ref": "HEAD",
+      "compliance_target": "EU_AI_ACT",
+      "intended_purpose": "customer support assistant that answers order questions and issues refunds for staff",
+      "system_id": "uk-agentic-demo"
+    }
+  },
+  "without": {
+    "export_0_18_0": {
+      "agents": [
+        {
+          "accountable_senior_manager_role": "Chief Operating Officer",
+          "autonomy": "supervised",
+          "data_scope": [],
+          "digest": "98db436d0dcf95ea",
+          "human_checkpoints": {
+            "approval_gated_tools": [],
+            "declared": [],
+            "route_to_person": null
+          },
+          "id": "support-agent",
+          "kill_switch": null,
+          "limits": {},
+          "name": "Support agent",
+          "not_declared": [
+            "purpose",
+            "data_scope",
+            "limits",
+            "human_checkpoints",
+            "kill_switch"
+          ],
+          "owner": {
+            "business_role": "Head of Customer Operations",
+            "technical_role": "Platform Engineering Lead"
+          },
+          "purpose": null,
+          "revision": 1,
+          "tools": [
+            {
+              "action_class": null,
+              "kind": "function",
+              "name": "lookup_order",
+              "requires_approval": null,
+              "scope": "Read an order by id",
+              "side_effects": false
+            },
+            {
+              "action_class": null,
+              "kind": "function",
+              "name": "refund_customer",
+              "requires_approval": null,
+              "scope": "Refund a customer order to the original payment method",
+              "side_effects": true
+            }
+          ]
+        }
+      ],
+      "notice": "Declared by the provider, not verified. Roles are titles, not names. Evidence only; not a compliance verdict.",
+      "removed": [],
+      "schema": "opencomplai.agent-register/1",
+      "system_id": "uk-agentic-demo"
+    },
+    "manifest": {
+      "agent_inventory": {
+        "agents": [
+          {
+            "accountability": {
+              "business_owner_role": "Head of Customer Operations",
+              "deployer_accountable_role": "Chief Operating Officer",
+              "technical_owner_role": "Platform Engineering Lead"
+            },
+            "autonomy": "supervised",
+            "consumer_facing": false,
+            "guardrails": [
+              {
+                "evidence_ref": "docs/refund-policy.md",
+                "kind": "refund_policy"
+              }
+            ],
+            "id": "support-agent",
+            "logging": {
+              "captures_intent": true,
+              "decision_log_ref": "agent-log.jsonl"
+            },
+            "mandate": {
+              "expires_at": "2027-11-30",
+              "granted_at": "2026-11-01",
+              "granted_by": "Head of Customer Operations",
+              "permitted_actions": [
+                "tool:lookup_order",
+                "tool:refund_customer"
+              ],
+              "prohibited_actions": [],
+              "review_cadence": "quarterly"
+            },
+            "models": [
+              {
+                "fallback": {
+                  "model": "claude-sonnet-4",
+                  "provider": "anthropic"
+                },
+                "model": "gpt-4.1",
+                "provider": "openai"
+              }
+            ],
+            "name": "Support agent",
+            "tools": [
+              {
+                "kind": "function",
+                "name": "lookup_order",
+                "scope": "Read an order by id",
+                "side_effects": false
+              },
+              {
+                "kind": "function",
+                "name": "refund_customer",
+                "scope": "Refund a customer order to the original payment method",
+                "side_effects": true
+              }
+            ]
+          }
+        ]
+      },
+      "commit_ref": "HEAD",
+      "compliance_target": "EU_AI_ACT",
+      "intended_purpose": "customer support assistant that answers order questions and issues refunds for staff",
+      "system_id": "uk-agentic-demo"
+    }
+  }
+}

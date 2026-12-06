@@ -44,6 +44,7 @@ from opencomplai_core.regulatory_timeline import (
     timeline_for_articles,
     timeline_for_requirements,
 )
+from opencomplai_core.status_display import status_label
 
 _TEMPLATE_PATH = (
     Path(__file__).resolve().parent / "templates" / "report" / "report.html"
@@ -150,7 +151,7 @@ def render_framework_section(
         title = _esc(requirement_title(row.article) or "—")
         if isinstance(row_data, dict) and row_data.get("needs_founder_review") is True:
             title += "<br><em>mapping not yet reviewed</em>"
-        status = _esc(row.status.value.upper())
+        status = _esc(status_label(framework_report.framework, row))
         if row.status.value == "met" and row.corroborated:
             status += " <em>corroborated</em>"
         cells.append(
@@ -612,7 +613,7 @@ def render_report(
             write_line(f"{framework_report.label}:")
             for row in sort_rows(framework_report.report.articles, sort):
                 write_line(
-                    f"{row.article}: {row.status.value.upper()} "
+                    f"{row.article}: {status_label(framework_report.framework, row)} "
                     f"({row.source.value}: {row.evidence_ref})"
                 )
         return bytes(pdf.output())

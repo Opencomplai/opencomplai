@@ -104,7 +104,7 @@ Health check for the gateway API process. The only endpoint that needs no creden
 {
   "status": "ok",
   "service": "gateway-api",
-  "version": "0.18.0"
+  "version": "0.18.1"
 }
 ```
 
@@ -259,7 +259,7 @@ Submit a human-in-the-loop override with a mandatory rationale (REQ-HITL-001). T
 ```json
 {
   "case_id": "case-2026-0142",
-  "actor_id": "j.doe@example.com",
+  "actor_id": "reviewer-01",
   "rationale": "Applicant income verified manually against payslips.",
   "decision": "approved"
 }
@@ -299,7 +299,7 @@ Complete a dual-control override that was started with `requires_dual_approval`.
 
 ```json
 {
-  "actor_id": "m.roe@example.com",
+  "actor_id": "approver-01",
   "rationale": "Reviewed the payslips and agree with the first approver.",
   "rationale_hash": "sha256:3e2f1a...",
   "decision": "approved"
@@ -432,7 +432,7 @@ Assign a review item to a reviewer.
 
 ```json
 {
-  "reviewer_id": "j.doe@example.com"
+  "reviewer_id": "reviewer-01"
 }
 ```
 
@@ -454,7 +454,7 @@ Record the decision on a review item. This submits a HITL override with the revi
 
 ```json
 {
-  "actor_id": "j.doe@example.com",
+  "actor_id": "reviewer-01",
   "decision": "rejected",
   "rationale": "Evaluator failure confirmed on manual re-run."
 }

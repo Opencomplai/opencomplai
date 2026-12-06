@@ -203,7 +203,7 @@ is itself decided by an attestation, so no scan or check can speak to it either.
       "attested": {
         "NIST_AI_RMF:MANAGE 2.1": {
           "statement": "Resourcing and non-AI alternatives are reviewed each quarter.",
-          "attested_by": "Jane Doe",
+          "attested_by": "Head of Compliance",
           "attested_at": "2026-11-02"
         }
       }

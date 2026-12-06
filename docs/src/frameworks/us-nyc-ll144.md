@@ -96,7 +96,7 @@ evidence exists; an attestation lifts a row to Partial or Met as described above
       "attested": {
         "US_NYC_LL144:5-301(a)": {
           "statement": "An independent auditor completed the bias audit of the resume screener on 1 October 2026.",
-          "attested_by": "Jane Doe",
+          "attested_by": "Head of Compliance",
           "attested_at": "2026-11-30"
         }
       }

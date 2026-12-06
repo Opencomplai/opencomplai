@@ -549,7 +549,17 @@ each gated framework's entry in `framework_reports` has `gated: true`.
 
 A bad gate exits `2` before anything is written: the EU AI Act listed (its
 controls already gate), an unknown framework, a framework that is not among
-the targets, or a `fail_on` other than `missing`, `partial` or `unverified`.
+the targets (except `UK_AGENTIC`, see below), or a `fail_on` other than `missing`, `partial` or `unverified`.
+
+`UK_AGENTIC` (beta) gates differently. `--gate UK_AGENTIC` (or `gate.frameworks: [UK_AGENTIC]`)
+adds `UK_AGENTIC` as a target by itself, so it needs no `compliance_targets` entry; every other
+gated framework must still be a target. Only the fail-capable checks UKA-02 to UKA-05 can fail the
+gate: when Missing (`FAIL`), when the check errored, and, with `fail_on: partial` or `unverified`,
+when shown as `WARN` (Partial with a warning code). A UK row shown as `PASS` (Partial with no
+warning code: declared, not verified) never fails, and the warn-only checks UKA-01 and UKA-06 to
+UKA-08 never fail at any level. UK waivers are not available in the beta: an `excluded` entry for a
+UK check is rejected when the manifest loads (exit `2`). See
+[UK agentic (beta)](../frameworks/uk-agentic.md#gate-the-build-gate-uk_agentic).
 
 ## High-risk acceptance
 

@@ -187,6 +187,25 @@ Each entry has a `digest` (a short hash of its content) and a `revision`. The ex
 same manifest produces the same bytes. A spreadsheet cell that would start with `=`, `+`, `-` or `@` is quoted in
 the CSV.
 
+Each entry also has a `system_role`: `provider`, `deployer`, `mixed`, or `unknown`. The CLI derives it from the
+manifest's `operator_role` and `operator_roles`. Empty and `unknown` values are ignored. If no recognised role
+remains, the value is `unknown`. `provider` without `deployer` or `both` is `provider`; `deployer` without
+`provider` or `both` is `deployer`; otherwise (`both`, or provider and deployer together) it is `mixed`.
+`system_role` is derived from the operator roles you declared. It is not a legal determination of your role.
+`system_role` is not part of the `digest`, so a change of operator role alone does not change `revision`, and
+re-exporting an unchanged 0.18.0 register keeps every digest and revision. The CSV puts `system_role` in the last
+column.
+
+In the CLI, a manifest whose operator roles are Provider and Both is treated as a vendor manifest, so the deployer accountable role is not exported. The dashboard treats it as Provider and Deployer and shows the value. They will be aligned. (pending legal review)
+
+On the dashboard, the same field is computed at read time on tenant-authenticated agents-register records
+(admin-api create, patch, list, get and linked-list) and on the senior-manager summary (`controls.system_role`),
+from the operator roles of the systems linked to the agent. It is not stored, and it is not included in the
+organisation data export (`GET /v1/export`). The CLI register export and the senior-manager summary hide a
+vendor-entered accountable senior manager role when `system_role` is `provider`. The stored value remains on the
+tenant's agents-register records (the raw admin-api create, patch, list, get and linked-list payloads), including
+when `system_role` is `provider`.
+
 The optional agent fields `purpose` (up to 500 characters), `data_scope` and `human_checkpoints` (lists of short
 descriptions) record what the register needs beyond the existing inventory. A manifest without them stays valid.
 
@@ -356,18 +375,18 @@ when, which action and the decision. The record goes into the signed oversight l
 
 === "macOS / Linux"
     ```bash
-    opencomplai agents review --seq 12 --reviewer alice@example.com --decision approved
+    opencomplai agents review --seq 12 --reviewer payments-ops-lead --decision approved
     ```
 
 === "Windows (PowerShell)"
     ```powershell
-    opencomplai agents review --seq 12 --reviewer alice@example.com --decision approved
+    opencomplai agents review --seq 12 --reviewer payments-ops-lead --decision approved
     ```
 
 | Option | Default | Meaning |
 | --- | --- | --- |
 | `--seq` | required | Sequence number of the entry in the agent decision log |
-| `--reviewer` | required | Who reviewed it. An agent cannot review itself: the acting agent and every agent of the inventory are refused |
+| `--reviewer` | required | Who reviewed it, as a role or reviewer id. An agent cannot review itself: the acting agent and every agent of the inventory are refused. The value is stored as free text in the signed oversight log and cannot be removed later, so do not put personal data (names, emails) in it |
 | `--decision` | required | `approved` or `rejected` |
 | `--reviewed-at` | now | ISO 8601 time of the review |
 | `--agent-log` | `agent-log.jsonl` | Agent decision log |

@@ -18,6 +18,11 @@ when `opencomplai.yaml` `gate.frameworks` or `check --gate` lists it, and then o
 turning `PASS` into `CONTROL_FAIL` (exit `1`) when one of its rows is Missing (or, with
 `fail_on: partial`, Partial). A gated framework never produces exit `3` or `4` and never
 halts the system. `gaps`, `report` and `recommend` never gate, whatever the targets.
+`UK_AGENTIC` (beta) differs: `--gate UK_AGENTIC` adds it as a target by itself, and only its
+fail-capable checks UKA-02 to UKA-05 can turn the result into `CONTROL_FAIL`. A UK row shown as
+`PASS` (declared, not verified) never fails, the warn-only checks never fail, and an `excluded`
+entry for a UK check exits `2` (no UK waivers in the beta). See
+[UK agentic (beta)](../frameworks/uk-agentic.md#gate-the-build-gate-uk_agentic).
 See [Frameworks](../frameworks/index.md).
 
 ## High-risk acceptance

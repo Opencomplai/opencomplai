@@ -152,7 +152,7 @@ Worked example, Art. 4 (AI literacy). Record the attestation in the manifest:
       "attested": {
         "Art. 4": {
           "statement": "All staff completed AI literacy training in Q4 2026.",
-          "attested_by": "Jane Doe",
+          "attested_by": "Head of Compliance",
           "attested_at": "2026-12-01"
         }
       }

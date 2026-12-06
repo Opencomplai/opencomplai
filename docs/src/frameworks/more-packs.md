@@ -49,7 +49,7 @@ Target it like any other framework and record attestations under `framework_inpu
       "attested": {
         "GDPR:Art. 35": {
           "statement": "DPIA for the support assistant approved; see records/dpia-2026.pdf.",
-          "attested_by": "Jane Doe",
+          "attested_by": "Head of Compliance",
           "attested_at": "2026-11-03"
         }
       }
@@ -103,7 +103,7 @@ section there is no network call.
     "ISO_IEC_27001": {
       "ISO_IEC_27001:A.6.3": {
         "statement": "AI security training runs every year for all staff.",
-        "attested_by": "Jane Doe",
+        "attested_by": "Head of Compliance",
         "attested_at": "2026-06-01",
         "valid_until": "2027-06-01",
         "evidence": [{ "kind": "link", "ref": "https://wiki.example/training" }],
@@ -113,7 +113,7 @@ section there is no network call.
     "EU_AI_ACT": {
       "Art. 4": {
         "statement": "AI literacy training is part of onboarding.",
-        "attested_by": "Jane Doe",
+        "attested_by": "Head of Compliance",
         "attested_at": "2026-06-01",
         "record_id": "rec_2"
       }

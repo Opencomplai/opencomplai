@@ -98,7 +98,7 @@ evidence exists; an attestation lifts a row to Partial or Met as described above
       "attested": {
         "US_CCPA_ADMT:7200": {
           "statement": "The loan pre-screen is ADMT used for a significant decision; no human reviews its output.",
-          "attested_by": "Jane Doe",
+          "attested_by": "Head of Compliance",
           "attested_at": "2026-11-30"
         }
       }

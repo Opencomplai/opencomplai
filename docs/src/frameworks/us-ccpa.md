@@ -119,7 +119,7 @@ evidence exists; an attestation lifts a row to Partial or Met as described above
       "attested": {
         "US_CCPA:1798.100(a)(3)": {
           "statement": "Each category of personal information has a retention period in the retention schedule, reviewed yearly.",
-          "attested_by": "Jane Doe",
+          "attested_by": "Head of Compliance",
           "attested_at": "2026-11-30"
         }
       }

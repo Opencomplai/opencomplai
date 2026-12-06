@@ -114,7 +114,7 @@ Worked example, `ISO_IEC_42005:Clause 5.2` (Documenting the process):
           "attested": {
             "ISO_IEC_42005:Clause 5.2": {
               "statement": "Reviewed and approved by the system owner.",
-              "attested_by": "Jane Doe",
+              "attested_by": "Head of Compliance",
               "attested_at": "2026-12-01"
             }
           }

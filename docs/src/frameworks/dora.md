@@ -130,7 +130,7 @@ Worked example, `DORA:Art. 6(1)-(3)` (ICT risk management framework: framework a
           "attested": {
             "DORA:Art. 6(1)-(3)": {
               "statement": "Reviewed and approved by the system owner.",
-              "attested_by": "Jane Doe",
+              "attested_by": "Head of Compliance",
               "attested_at": "2026-12-01"
             }
           }

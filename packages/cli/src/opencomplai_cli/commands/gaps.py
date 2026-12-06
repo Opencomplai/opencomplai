@@ -52,6 +52,7 @@ from opencomplai_core.project_config import (
     load_project_config,
 )
 from opencomplai_core.regulatory_timeline import timeline_lines
+from opencomplai_core.status_display import MET_ATTESTED_LABEL, is_met_attested
 from rich.markup import escape
 from rich.table import Table
 
@@ -819,10 +820,15 @@ def _print_framework_gaps(
     table.add_column("Rationale")
     for row in sort_rows(framework_report.report.articles, sort):
         # Attested rows carry the provider's own words: print them, not markup.
+        status = (
+            f"[green]{MET_ATTESTED_LABEL}[/green]"
+            if is_met_attested(framework_report.framework, row)
+            else _GAP_STATUS_STYLE[row.status]
+        )
         table.add_row(
             escape(row.article),
             escape(requirement_title(row.article) or "—"),
-            _GAP_STATUS_STYLE[row.status],
+            status,
             row.source.value,
             escape(row.evidence_ref),
             escape(row.rationale),

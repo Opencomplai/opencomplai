@@ -6,7 +6,8 @@
   "unknown_code": "Render \"Needs review ({code})\"; the row status is still Missing (status comes from `status`, not from the code).",
   "where_shown": "Row-level `fail_codes` on a Missing fail-capable row (UKA-02..05): drawer, drill-in, Pipelines failed-control list. Agent findings carry only status + warning_codes, so per-agent cells show no fail-code copy.",
   "copy_rules": "Neutral and factual: never \"FCA requires\", \"compliant\" or \"FCA-ready\", and no slang for stop controls (R-14).",
-  "warn_only_note": "no_gate_no_limit and unclassified_money_tool are in both enums. In the beta they only arrive as warning codes (UKA-01 warn-only, H9). Per spec, unclassified_money_tool stays a warning even after promotion."
+  "warn_only_note": "no_gate_no_limit and unclassified_money_tool are in both enums. In the beta they only arrive as warning codes (UKA-01 warn-only, H9). Per spec, unclassified_money_tool stays a warning even after promotion.",
+  "copy_fixes_v3_9_3": "3 Dec: v3.9.3 copy pass. no_decision_log detail now names `side_effects: false` when a tool leaves the field unset, aligned with the engine message on feat/uk-agentic-0.18.1 (f8a40d12, T17c). Labels, codes and order unchanged. Status: released in 0.18.1. Pending legal review. SPEC v3.10.2."
  },
  "beta_0_17_0": [
   {
@@ -37,12 +38,12 @@
    "code": "no_decision_log",
    "order": 3,
    "label": "No decision log declared",
-   "detail": "This agent can take actions, but no decision log is declared (`logging.decision_log_ref`). Point it to the log file, or its schema, in this repository.",
+   "detail": "This agent can take actions, but no decision log is declared (`logging.decision_log_ref`). Point it to the log file, or its schema, in this repository. If its tools cannot take actions, set `side_effects: false` on them to take the agent out of scope (leaving the field unset still counts as able to take actions).",
    "checks": [
     "UKA-02"
    ],
    "beta": true,
-   "notes": "UKA-02 F1 (`logging` absent, or `decision_log_ref` absent or blank). Read-only agents (`side_effects: false` on every tool) are out of scope.",
+   "notes": "UKA-02 F1 (`logging` absent, or `decision_log_ref` absent or blank). Read-only agents (`side_effects: false` on every tool) are out of scope. Leaving `side_effects` unset still counts the tool as able to take actions.",
    "legal_review": "pending"
   },
   {

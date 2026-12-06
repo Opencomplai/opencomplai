@@ -185,6 +185,7 @@ All paths below are under `/v1`. Every route is a `GET` and is scoped to the cal
 | `/systems/{system_id}/oversight` | Human-oversight counts reported by the CLI. |
 | `/systems/{system_id}/qms-summary` | Quality-management clause statuses reported by the CLI. |
 | `/systems/{system_id}/agents` | Agent counts and coverage reported by the CLI. |
+| `/agents/{agent_id}/senior-manager-summary` | A tenant-authenticated view of one agents-register record and the latest test results of the systems it is linked to. Includes a computed `controls.system_role` (`provider`, `deployer`, `mixed`, or `unknown`). Share tokens cannot read it. |
 | `/controls/portfolio` | Controls across every system, optionally in priority order. |
 | `/portfolio` | Per-system rates over a window of recent scans. |
 | `/open-items/summary` | A count of open items. |
@@ -193,10 +194,13 @@ All paths below are under `/v1`. Every route is a `GET` and is scoped to the cal
 | `/pipeline-health` | Whether each system's pipeline is reporting. |
 | `/incidents` | The incident register projected from scan summaries. |
 | `/audit` | The tenant-facing audit log, paginated and filterable, with the newest chain head. |
-| `/export` | A zip of the organisation's data. Organisation admins only; each export is audited. |
+| `/export` | A zip of the organisation's data. Organisation admins only; each export is audited. The zip writes stored `ai_agents` rows; it does not include the computed agents-register `system_role`. |
 
 The three CLI-reported routes (`oversight`, `qms-summary`, `agents`) return what the CLI said and
 mark it as not verified by the dashboard.
+
+Maintainer note: do not add `system_role` to a public, share-token, Trust-centre, tenant-export
+(`GET /v1/export`) or pushed surface without a new Compliance review.
 
 ## admin-api: lifecycle and operations
 
@@ -211,6 +215,7 @@ admin-api is where tenant, membership and operational state is written. Its rout
 | RBAC | Roles `admin`, `policy_manager`, `release_approver`, `reviewer`, `viewer`, scoped by org, project or system, with time-boxed break-glass elevation. |
 | Systems | Self-declared system metadata, risk assessments, control assignment, due dates, waivers, evidence-noted satisfaction, and links to upstream systems or suppliers. |
 | Register | Download the AI register as CSV and bulk-import it, with a dry-run preview. An import is all-or-nothing. |
+| Agents | Tenant-authenticated agents-register records (`/v1/tenants/{tenant_id}/agents`). Create, patch, list, get and linked-list responses include a computed `system_role` (`provider`, `deployer`, `mixed`, or `unknown`), derived from the operator roles of the systems linked to the agent. The field is not stored, and a write that sends the key is rejected. Those responses still include the stored `senior_manager_role`, including when `system_role` is `provider`. |
 | Report sign-off | An organisation admin signs a system report with a typed statement, bound to a scan and to a hash of the rendered report. |
 | Share links | Revocable links to one system's report, and the register of deployer packs issued. Only the SHA-256 of a link token is stored. |
 | Billing | A provider seam: a local simulator by default, with a Stripe driver that stays dormant unless `STRIPE_SECRET_KEY` is set, and a webhook whose signature is verified fail-closed. |

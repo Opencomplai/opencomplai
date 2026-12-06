@@ -222,7 +222,7 @@ Worked example, `CRA:Art. 13(6)` (Component flaws reported upstream and fixed):
           "attested": {
             "CRA:Art. 13(6)": {
               "statement": "Reviewed and approved by the system owner.",
-              "attested_by": "Jane Doe",
+              "attested_by": "Head of Compliance",
               "attested_at": "2026-12-01"
             }
           }

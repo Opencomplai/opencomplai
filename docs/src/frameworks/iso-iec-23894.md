@@ -115,7 +115,7 @@ Worked example, `ISO_IEC_23894:Clause 6.2` (Communication and consultation):
           "attested": {
             "ISO_IEC_23894:Clause 6.2": {
               "statement": "Reviewed and approved by the system owner.",
-              "attested_by": "Jane Doe",
+              "attested_by": "Head of Compliance",
               "attested_at": "2026-12-01"
             }
           }

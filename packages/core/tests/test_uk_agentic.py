@@ -520,6 +520,13 @@ def _framework_report(*locations: str):
         (["examples/bot/agent.py:1", "src/agent.py:3"], "fail"),  # T23b-ny
         (["src/agent.py:3"], "fail"),  # T18
         (["tests/test_agent.py:1"], "na"),  # tests/ excluded silently
+        # R-03 (adopt the engine): the other six of the eight folder names.
+        (["example/bot/agent.py:1"], "warn"),
+        (["samples/bot/agent.py:1"], "warn"),
+        (["sample/bot/agent.py:1"], "warn"),
+        (["demo/bot/agent.py:1"], "warn"),
+        (["demos/bot/agent.py:1"], "warn"),
+        (["test/test_agent.py:1"], "na"),
     ],
 )
 def test_uka03_undeclared_in_sample_path(locations, expect):
@@ -1134,7 +1141,7 @@ def test_currency_key_is_metadata_not_a_limit(key):
     ("value", "verdict"),
     [
         ("GBP £100", "invalid"),  # T54d: two currency markers
-        ("£100 GBP", "invalid"),
+        ("£100 GBP", "invalid"),  # T54e (Compliance R-02): prefix symbol + suffix code
         ("GBP 100 GBP", "invalid"),
         ("£250", "ok"),
         ("100 GBP", "ok"),
@@ -1357,3 +1364,36 @@ def test_one_errored_check_does_not_sink_the_others(monkeypatch):
     assert res[ROW_IDS[3]].run_state == "error"
     assert "synthetic check crash" in res[ROW_IDS[3]].messages[0]
     assert all(res[r].run_state is None for r in ROW_IDS if r != ROW_IDS[3])
+
+
+def test_possible_regulated_activity_message_says_the_checker_uk_questions_are_planned():
+    """R-09 interim copy (open-questions.md, 3 Dec): the checker has no UK track yet, so the
+    engine message must not send users to it."""
+    agent = _with_tool(
+        {
+            "name": "suggest_product",
+            "kind": "function",
+            "side_effects": True,
+            "action_class": "advice",
+        }
+    )
+    res = _uka(_manifest(agent), 1)
+    msgs = [m for m in res.messages if "regulated activity" in m]
+    assert msgs, res.messages
+    assert all("planned, not yet available" in m for m in msgs)
+    assert not any("UK track" in m for m in msgs)
+
+
+def test_uk_user_visible_copy_has_no_internal_section_refs():
+    """R-10: internal spec refs (e.g. the drill-in banner section) stay in `notes`, never in a
+    shipped `label` or `detail`."""
+    root = Path(__file__).resolve().parents[3] / "tools" / "packs" / "uk_agentic"
+    for name in ("warning-codes.json", "fail-codes.json"):
+        doc = json.loads((root / name).read_text(encoding="utf-8"))
+        for key, codes in doc.items():
+            if key == "_meta":
+                continue
+            for c in codes:
+                for field in ("label", "detail"):
+                    assert "§" not in c.get(field, ""), (name, c["code"], field)
+                    assert "SPEC" not in c.get(field, ""), (name, c["code"], field)

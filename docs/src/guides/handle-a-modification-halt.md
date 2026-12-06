@@ -54,13 +54,13 @@ A named person mints a signed approval token. Save it as JSON so you can keep it
 
 === "macOS / Linux"
     ```bash
-    opencomplai approve --system-id support-bot --approver lead@example.com -o json > approval.json
+    opencomplai approve --system-id support-bot --approver release-lead -o json > approval.json
     jq -r .token approval.json > token.txt
     ```
 
 === "Windows (PowerShell)"
     ```powershell
-    opencomplai approve --system-id support-bot --approver lead@example.com -o json |
+    opencomplai approve --system-id support-bot --approver release-lead -o json |
       Out-String | ConvertFrom-Json | ForEach-Object { $_.token } | Set-Content -NoNewline token.txt
     ```
 
@@ -81,7 +81,7 @@ signed oversight log. If your manifest declares `human_oversight` roles, add `--
     ```
 
 ```text
-System support-bot resumed to RUNNING (approved by lead@example.com).
+System support-bot resumed to RUNNING (approved by release-lead).
 ```
 
 An invalid, edited or older token exits `2` and the system stays halted. Then
@@ -96,9 +96,9 @@ approval together with a classification acceptance for the same change:
 
 === "macOS / Linux"
     ```bash
-    opencomplai accept --manifest system-manifest.json --accepted-by "Jane Doe" \
+    opencomplai accept --manifest system-manifest.json --accepted-by "Head of Compliance" \
       --statement "We reviewed the classification."
-    opencomplai accept --manifest system-manifest.json --accepted-by "Jane Doe" \
+    opencomplai accept --manifest system-manifest.json --accepted-by "Head of Compliance" \
       --statement "Retrained on 2026 data; conformity assessment redone." \
       --trap-approval --change-context model_retrain
     git add .opencomplai/acceptances
@@ -106,8 +106,8 @@ approval together with a classification acceptance for the same change:
 
 === "Windows (PowerShell)"
     ```powershell
-    opencomplai accept --manifest system-manifest.json --accepted-by "Jane Doe" --statement "We reviewed the classification."
-    opencomplai accept --manifest system-manifest.json --accepted-by "Jane Doe" --statement "Retrained on 2026 data; conformity assessment redone." --trap-approval --change-context model_retrain
+    opencomplai accept --manifest system-manifest.json --accepted-by "Head of Compliance" --statement "We reviewed the classification."
+    opencomplai accept --manifest system-manifest.json --accepted-by "Head of Compliance" --statement "Retrained on 2026 data; conformity assessment redone." --trap-approval --change-context model_retrain
     git add .opencomplai/acceptances
     ```
 

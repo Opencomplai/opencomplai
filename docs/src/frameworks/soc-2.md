@@ -147,7 +147,7 @@ Worked example, `SOC_2:CC2.1` (Quality information to support internal control):
           "attested": {
             "SOC_2:CC2.1": {
               "statement": "Reviewed and approved by the system owner.",
-              "attested_by": "Jane Doe",
+              "attested_by": "Head of Compliance",
               "attested_at": "2026-12-01"
             }
           }

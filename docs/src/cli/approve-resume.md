@@ -22,18 +22,18 @@ Mint a signed approval token for a halted system.
 
 === "macOS / Linux"
     ```bash
-    opencomplai approve --system-id loan-decision-model --approver alice@example.com
+    opencomplai approve --system-id loan-decision-model --approver approver-ops-01
     ```
 
 === "Windows (PowerShell)"
     ```powershell
-    opencomplai approve --system-id loan-decision-model --approver alice@example.com
+    opencomplai approve --system-id loan-decision-model --approver approver-ops-01
     ```
 
 | Option | Default | Description |
 |---|---|---|
 | `--system-id` | *(required)* | System identifier. |
-| `--approver` | *(required)* | Approver identity, for example an email, bound into the token. |
+| `--approver` | *(required)* | Approver identity, for example a role title or internal id, bound into the token. |
 | `--key` | `~/.opencomplai/signing.key` | Private signing key. Without `--key`, `SIGNING_KEY_PRIVATE` (base64 PEM) is also accepted. |
 | `--role` | *(none)* | The approver's oversight role. Required when the manifest declares `human_oversight` roles, and must be one of them. |
 | `--manifest` | `system-manifest.json` | Manifest whose `human_oversight` roles are checked. A missing file is fine. |
@@ -59,7 +59,7 @@ Verify a token and return a halted system to `RUNNING`.
 
 === "macOS / Linux"
     ```bash
-    opencomplai approve --system-id loan-decision-model --approver alice@example.com -o json > approval.json
+    opencomplai approve --system-id loan-decision-model --approver approver-ops-01 -o json > approval.json
     opencomplai resume --system-id loan-decision-model --approval-token "$(jq -r .token approval.json)"
 
     # or keep the bare token in a file and pass it as @file

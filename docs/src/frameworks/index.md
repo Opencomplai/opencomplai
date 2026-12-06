@@ -183,7 +183,7 @@ the reason as the waiver rationale. Where a framework's rows depend on the syste
 "attested": {
   "<FW>:<id>": {
     "statement": "The governance policy was approved by the board on 2026-09-01.",
-    "attested_by": "Jane Doe",
+    "attested_by": "Head of Compliance",
     "attested_at": "2026-09-01"
   }
 }

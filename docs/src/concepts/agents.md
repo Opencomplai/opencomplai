@@ -15,6 +15,7 @@ The inventory is the provider's own declaration. Each agent has an `id` and a `n
 | Mandate | What the agent may and may not do (`permitted_actions`, `prohibited_actions`, `limits`), who granted it (`granted_by`, `granted_at`), and an optional expiry (`expires_at`) and review cadence (`review_cadence`). |
 | Delegation | Which agents it may hand work to (`may_delegate_to`), and how deep (`max_depth`). |
 | Autonomy register (0.18.0) | Optional `purpose` (what the agent is for), `data_scope` (the data it may touch) and `human_checkpoints` (where a person steps in). No check reads them; [`agents register`](../cli/agents.md#agents-register) exports them. |
+| Derived system role (0.18.1) | A derived `system_role` (`provider`, `deployer`, `mixed`, or `unknown`) on the [`agents register`](../cli/agents.md#agents-register) export and on tenant-authenticated dashboard register records. See that page. It is derived from the operator roles you declared. It is not a legal determination of your role. |
 | Prompt identity (0.18.0) | Optionally the SHA-256 of the agent's system prompt (`prompt_sha256`) and where it lives (`prompt_ref`). The prompt text is never stored. |
 | Guardrails | A list of guardrail kinds, each with an optional evidence reference. |
 | Logging | Where the agent's decision log lives and whether it captures intent. The reference is checked as a file inside the repository; an optional `#anchor` is matched literally in the file or by heading slug. An anchor that is not found keeps the row `partial` with a note. |
