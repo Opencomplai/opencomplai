@@ -102,7 +102,7 @@ distributions, so a tag-push release never needs it done by hand.
 
 ## Homebrew tap and signing secret
 
-Both operations below are founder-only. Run them by hand on the founder's machine after a release is on PyPI.
+Both operations below are maintainer-only. Run them by hand on a maintainer's machine after a release is on PyPI.
 Nothing in the release tag workflow creates a repository or a secret.
 
 **Homebrew tap** (the tap `Opencomplai/homebrew-tap` has existed since 8 Nov 2026 and holds the published formula; run the steps in this order; replace `<version>` with the released version)

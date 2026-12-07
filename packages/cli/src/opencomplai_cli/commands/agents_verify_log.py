@@ -73,7 +73,9 @@ def _load(
     man = None
     if manifest.is_file():
         try:
-            man = SystemManifest.model_validate_json(manifest.read_bytes())
+            man = SystemManifest.model_validate_json(
+                manifest.read_text(encoding="utf-8-sig")
+            )
         except (OSError, ValueError):
             raise _ExitError(
                 f"{manifest} is not a valid system manifest", "manifest unreadable"

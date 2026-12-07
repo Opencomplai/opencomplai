@@ -325,12 +325,11 @@ def date_text(entry: TimelineEntry) -> str:
 
 
 def provenance(entry: TimelineEntry) -> str:
-    review = "; pending founder review" if entry.needs_founder_review else ""
-    return f"{entry.source}; confidence {entry.confidence}{review}"
+    return f"{entry.source}; confidence {entry.confidence}"
 
 
 def format_entry(entry: TimelineEntry, today: date | None = None) -> str:
-    """`<date> - <title> [<source>; confidence <c>; pending founder review]`,
+    """`<date> - <title> [<source>; confidence <c>]`,
     plus ` (in force|upcoming)` when `today` is given and the date is known."""
     text = f"{date_text(entry)} - {entry.title} [{provenance(entry)}]"
     if entry.duration:

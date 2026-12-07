@@ -67,12 +67,12 @@ standards catalogue and states whether the manifest's `harmonised_standards` dec
 it (`yes`, `no`, or `not checked` without a manifest; `EN 18286`, `EN-18286` and
 `EN18286:2026` count as the same). The catalogue records EN 18286 as **published**, not
 harmonised: it has not been cited in the Official Journal, so it carries no legal
-presumption of conformity. The row is flagged for founder review.
+presumption of conformity. The row is flagged for review.
 
 When the manifest's `organisation_size` is `micro`, a **Profile notes** entry says that
 Art. 63 lets microenterprises satisfy some QMS elements in a simplified manner, that
 this document still keeps all 13 clauses, and that the scope should be confirmed with
-counsel. It is low confidence and flagged for founder review. It is never written for
+counsel. It is low confidence and flagged for review. It is never written for
 other sizes or when the size is not set.
 
 ## Next step

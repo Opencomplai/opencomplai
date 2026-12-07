@@ -156,7 +156,7 @@ def render_training_summary_markdown(pack: GpaiTrainingPack) -> str:
     lines = [
         "# Summary of training content (draft template)",
         "",
-        "> Draft: every section below needs founder review. Nothing here has been "
+        "> Draft: every section below needs legal review. Nothing here has been "
         "checked against the primary texts.",
         "",
     ]
@@ -164,7 +164,7 @@ def render_training_summary_markdown(pack: GpaiTrainingPack) -> str:
         lines += [
             f"## {s.title}",
             "",
-            f"Draft, needs founder review. Reference: {s.article_ref}.",
+            f"Draft, needs legal review. Reference: {s.article_ref}.",
             "",
             s.prompt,
             "",

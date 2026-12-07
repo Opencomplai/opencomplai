@@ -111,6 +111,18 @@ def test_gate_includes_config_derived_gemini_callsite(tmp_path: Path):
     assert any("oracle/route.ts" in loc for loc in gated.usage_matches)
 
 
+def test_direct_rest_call_to_other_llm_hosts_is_llm_inference(tmp_path: Path):
+    (tmp_path / "chat.ts").write_text(
+        "await fetch('https://api.x.ai/v1/chat/completions');\n"
+        "await fetch('https://api.mistral.ai/v1/chat/completions');\n",
+        encoding="utf-8",
+    )
+    features = extract_features(build_repo_inventory(tmp_path), ScanConfig())
+    _, matches = derive_config_ai_callsites(features)
+    assert set(matches) == {"chat.ts:1", "chat.ts:2"}
+    assert {m.usage_type for m in matches.values()} == {AiUsageType.LLM_INFERENCE}
+
+
 def test_match_config_llm_usage_returns_none_for_unrelated_key():
     cfg = ConfigRef(
         key="database_url",

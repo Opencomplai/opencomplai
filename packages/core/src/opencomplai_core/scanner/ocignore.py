@@ -7,7 +7,7 @@ import logging
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from opencomplai_core.scanner.inventory import InventoryLimits
+from opencomplai_core.scanner.inventory import InventoryLimits, _is_ignored
 
 logger = logging.getLogger(__name__)
 
@@ -41,7 +41,6 @@ __pycache__/
 dist/
 build/
 site/
-docs/site/
 .env
 *.pem
 *.key
@@ -52,9 +51,6 @@ htmlcov/
 .idea/
 compliance-artifact.json
 system-manifest.json
-docs/src/assets/js/checker-widget.js
-docs/checker-widget/node_modules/
-packages/cli/src/opencomplai_cli/data/checker-local.html
 """
 
 _LIMIT_KEYS = frozenset(
@@ -251,16 +247,42 @@ def load_ocignore(repo_root: Path, ocignore_path: Path | None = None) -> Ocignor
     return cfg
 
 
-def _import_gitignore_lines(repo_root: Path) -> list[str]:
+def _import_gitignore_lines(repo_root: Path) -> tuple[list[str], list[str]]:
+    """Return (patterns, dropped) from `.gitignore`, kept to what v1 can express.
+
+    A dropped line can only make the scan see more than git ignores, never
+    less: a compliance scan must not hide code the author meant to keep.
+    """
     gitignore = repo_root / ".gitignore"
     if not gitignore.is_file():
-        return []
+        return [], []
     lines: list[str] = []
+    dropped: list[str] = []
     for raw in gitignore.read_text(encoding="utf-8", errors="replace").splitlines():
         line = raw.strip()
-        if line and not line.startswith("#"):
-            lines.append(line)
-    return lines
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("!"):
+            # The re-included path would stay hidden by the earlier pattern,
+            # so drop every pattern that matches it as well.
+            kept = line[1:].strip("/")
+            hides = [p for p in lines if _is_ignored(kept, [p])]
+            lines = [p for p in lines if p not in hides]
+            dropped += [*hides, line]
+            continue
+        if line.startswith("/"):
+            # v1 `name/` is a prefix match from the repo root, which is what
+            # an anchored literal means; an anchored glob has no v1 form.
+            rest = line.strip("/")
+            if not rest or any(c in rest for c in "*?["):
+                dropped.append(line)
+                continue
+            line = rest + "/"
+        if "**" in line:
+            dropped.append(line)
+            continue
+        lines.append(line)
+    return lines, dropped
 
 
 def _dedupe_patterns(existing: list[str], extra: list[str]) -> list[str]:
@@ -290,14 +312,22 @@ def ensure_ocignore(
 
     parsed = parse_ocignore(DEFAULT_OCIGNORE_TEMPLATE)
     patterns = list(parsed.patterns)
+    dropped: list[str] = []
     if import_gitignore:
-        patterns = _dedupe_patterns(patterns, _import_gitignore_lines(repo_root))
+        imported, dropped = _import_gitignore_lines(repo_root)
+        patterns = _dedupe_patterns(patterns, imported)
 
     header_end = DEFAULT_OCIGNORE_TEMPLATE.index("# --- Exclusions")
     header = DEFAULT_OCIGNORE_TEMPLATE[:header_end]
     content = (
         header + "# --- Exclusions (edit freely) ---\n" + "\n".join(patterns) + "\n"
     )
+    if dropped:
+        content += (
+            "\n# .gitignore lines not imported (ocignore v1 cannot express them;"
+            " these paths are scanned):\n"
+            + "".join(f"#   {line}\n" for line in dropped)
+        )
 
     try:
         path.write_text(content, encoding="utf-8")

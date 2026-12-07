@@ -21,7 +21,7 @@ from opencomplai_core.models import SystemManifest
 
 IFU_DISCLAIMER = (
     "Informational draft only, not legal advice. Every point and legal reference "
-    "below is flagged for founder review and has not been checked against the "
+    "below is flagged for legal review and has not been checked against the "
     "primary text of Art. 13(3)."
 )
 

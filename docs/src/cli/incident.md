@@ -8,7 +8,7 @@ clocks are computed when you ask, from the awareness time and the class.
 
 !!! warning "Deadlines are provisional"
     The day counts per class are low-confidence data, flagged `needs_founder_review`,
-    pending review by the founder and a lawyer. Treat them as a working aid, not as
+    pending legal review. Treat them as a working aid, not as
     legal advice, and confirm the applicable period yourself.
 
 The register is a local current-state file. Each change is also appended to a signed

@@ -48,7 +48,7 @@ def load_manifest(path: Path, strict: bool = False):
 
     from opencomplai_cli.commands.portfolio import reject_multi_system
 
-    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    raw = json.loads(Path(path).read_text(encoding="utf-8-sig"))
     if (msg := reject_multi_system(raw)) is not None:
         raise ValueError(msg)
     manifest = SystemManifest.model_validate(raw)

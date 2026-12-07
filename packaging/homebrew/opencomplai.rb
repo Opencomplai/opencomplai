@@ -5,7 +5,7 @@ class Opencomplai < Formula
 
   desc "Command-line EU AI Act compliance checks for AI systems"
   homepage "https://opencomplai.com"
-  url "https://files.pythonhosted.org/packages/source/o/opencomplai/opencomplai-0.18.1.tar.gz"
+  url "https://files.pythonhosted.org/packages/source/o/opencomplai/opencomplai-0.19.0.tar.gz"
   # PLACEHOLDER: replace with the sdist sha256 at release (see packaging/homebrew/README.md)
   sha256 "0000000000000000000000000000000000000000000000000000000000000000"
   license "AGPL-3.0-only"

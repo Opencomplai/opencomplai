@@ -20,7 +20,7 @@ class OutputFormat(StrEnum):
 
 
 def _meta(e: dict) -> str:
-    review = "; needs founder review" if e.get("needs_founder_review") else ""
+    review = "; needs review" if e.get("needs_founder_review") else ""
     return f"source: {e['source']}; confidence: {e['confidence']}{review}"
 
 

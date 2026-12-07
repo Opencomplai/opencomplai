@@ -80,7 +80,9 @@ def attest_cmd(
 ) -> None:
     """Sign a statement that this key holder vouches for an agent's mandate hash."""
     try:
-        man = SystemManifest.model_validate_json(manifest.read_bytes())
+        man = SystemManifest.model_validate_json(
+            manifest.read_text(encoding="utf-8-sig")
+        )
     except OSError as exc:
         _fail(f"cannot read {manifest}: {exc.strerror or exc}")
     except ValueError:

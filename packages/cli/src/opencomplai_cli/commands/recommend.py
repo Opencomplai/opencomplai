@@ -106,7 +106,7 @@ def recommend_cmd(
             sys.exit(2)
         try:
             manifest = SystemManifest.model_validate(
-                json.loads(manifest_file.read_text(encoding="utf-8"))
+                json.loads(manifest_file.read_text(encoding="utf-8-sig"))
             )
         except Exception as e:
             _m.err_console.print(f"[red]Validation error:[/red] {e}")

@@ -55,7 +55,7 @@ def test_gaps_prints_timeline_block(tmp_path, monkeypatch):
     assert "2027-12-02" in out
     assert "2028-08-02" in out
     for source in SOURCES:
-        assert f"[{source}; confidence high; pending founder review]" in out
+        assert f"[{source}; confidence high]" in out
     assert "date unconfirmed" in out
     assert "(upcoming)" not in out  # dates only, no clock
     assert "(in force)" not in out
@@ -84,7 +84,7 @@ def test_check_human_output_shows_timeline(monkeypatch):
     assert "(upcoming)" in out
     assert "(in force)" in out
     for source in SOURCES:
-        assert f"[{source}; confidence high; pending founder review]" in out
+        assert f"[{source}; confidence high]" in out
 
     buf.truncate(0)
     buf.seek(0)

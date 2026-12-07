@@ -226,7 +226,7 @@ def eval_cmd(
         _m.err_console.print(f"[red]Error:[/red] manifest not found: {manifest_file}")
         sys.exit(2)
     manifest = SystemManifest.model_validate(
-        json.loads(manifest_file.read_text(encoding="utf-8"))
+        json.loads(manifest_file.read_text(encoding="utf-8-sig"))
     )
     seeded = sample_set_file is None
     if seeded:

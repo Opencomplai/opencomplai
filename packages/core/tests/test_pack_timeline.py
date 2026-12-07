@@ -121,8 +121,7 @@ def test_parse_accepts_null_date_and_duration() -> None:
 def test_format_unchanged_without_duration() -> None:
     (entry,) = parse_pack_timeline(_doc(_entry()), "TST", ROWS)
     assert format_entry(entry) == (
-        "2030-01-01 - First duty [Test source; confidence medium; "
-        "pending founder review]"
+        "2030-01-01 - First duty [Test source; confidence medium]"
     )
 
 

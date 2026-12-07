@@ -78,4 +78,4 @@ a process runs, not that it works.
 The register's free text never leaves it. The scan artifact can carry an `incidents` summary of leaf
 values only (incident id, class, open or closed, dates, party kinds and counts); see [Published schemas](published-schemas.md). The
 templates for an authority report and a downstream notice (`incident template`) are drafts: low
-confidence, flagged for founder review, and not legally reviewed.
+confidence, flagged for review, and not legally reviewed.

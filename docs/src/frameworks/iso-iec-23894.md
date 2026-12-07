@@ -144,7 +144,7 @@ takes an attestation. The share checked from evidence is 15 of 23, above the tar
 
 ## Review status
 
-Every row carries `mapping not yet reviewed`, at low confidence, and is flagged for founder
+Every row carries `mapping not yet reviewed`, at low confidence, and is flagged for
 review. No flag is cleared.
 
 ## Disclaimer

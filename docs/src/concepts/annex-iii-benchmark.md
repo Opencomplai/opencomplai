@@ -111,7 +111,7 @@ No program triggered an Article 5 prohibited-practice finding on the intent path
 
 The token dictionary (`ai_signals.json`) moved from version 1.2.0 to 1.3.0.
 Source for every row is the benchmark fixture named in the table. Every row needs
-founder review, because a token decides which Annex III area a code signal is
+review, because a token decides which Annex III area a code signal is
 proposed for.
 
 | Token | Change | Reason | Source (fixture) | Confidence | needs_founder_review |
@@ -137,7 +137,7 @@ The token dictionary (`ai_signals.json`) moved from version 1.3.0 to 1.4.0. The
 precedent is the 1.3.0 move of `faiss` and `pgvector`, plus a re-check in which
 a plain retrieval chatbot that imports a vector-store SDK read MAJOR against a
 customer support declaration. Each moved token stays AI present and maps to no
-area. Every row needs founder review, because a token decides which Annex III
+area. Every row needs review, because a token decides which Annex III
 area a code signal is proposed for. The benchmark result tables are unchanged.
 
 | Token | Change | Reason | Source (fixture) | Confidence | needs_founder_review |
@@ -394,7 +394,7 @@ the benchmark has no program that shows how often that happens. It is a lead
 for a person to confirm. The declared purpose stays authoritative and an
 unconfirmed proposal never changes a verdict. The token is the first one whose
 default-path detection maps to an area without the intent classifier, which is
-why it needs founder review and carries confidence low.
+why it needs review and carries confidence low.
 
 ## Signal changes in 1.5.0
 
@@ -403,7 +403,7 @@ new `area_signals` group lists tokens that map to an Annex III area on the
 default scan path; each token listed there is also first in `scoring`, so it
 wins over the generic tokens. The `education` and `employment` lists are empty.
 The intent-path tables and the held-out tables are unchanged. Every row needs
-founder review, because a token decides which Annex III area a code signal is
+review, because a token decides which Annex III area a code signal is
 proposed for.
 
 | Token | Change | Reason | Source (fixture) | Confidence | needs_founder_review |
@@ -533,7 +533,7 @@ The token dictionary (`ai_signals.json`) moved from version 1.5.0 to 1.6.0.
 Five generic embedding tokens left `vector_embedding`, which maps to essential
 services (area 5), and joined `ml_frameworks`, which counts as AI usage and maps
 to no area. The intent-path tables, the held-out tables and the default-path
-tables are unchanged. Every row needs founder review.
+tables are unchanged. Every row needs review.
 
 | Token | Change | Reason | Source (fixture) | Confidence | needs_founder_review |
 |---|---|---|---|---|---|
@@ -768,7 +768,7 @@ four points open; this page takes the conservative reading of each, and each is
 `needs_founder_review: true`. The floor keeps the value recorded when the policy
 was set (22 of 30). After the essential-services change below the live training
 intent path reads 23 of 23, so the floor is now below the live figure; it is not
-re-derived from it until the founder decides to:
+re-derived from it until a maintainer decides to:
 
 - The figure of an area is pooled over the three sets, because each set alone
   has few programs per area.

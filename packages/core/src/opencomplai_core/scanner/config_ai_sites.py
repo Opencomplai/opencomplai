@@ -32,6 +32,16 @@ _LLM_CONFIG_RULES: tuple[tuple[re.Pattern[str], str, AiUsageType], ...] = (
         "anthropic_api",
         AiUsageType.LLM_INFERENCE,
     ),
+    # Other chat-model APIs the config extractor knows (a direct REST call).
+    (
+        re.compile(
+            r"api\.(?:x\.ai|mistral\.ai|groq\.com|cohere\.(?:ai|com)|together\.(?:ai|xyz)"
+            r"|fireworks\.ai|perplexity\.ai|ai21\.com)|\.openai\.azure\.com",
+            re.I,
+        ),
+        "llm_api",
+        AiUsageType.LLM_INFERENCE,
+    ),
 )
 
 

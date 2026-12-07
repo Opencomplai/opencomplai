@@ -3,7 +3,7 @@
 Operates on a local current-state JSON register (default ``incident-register.json``).
 Every change is also appended to a signed, hash-chained incident log file (structured
 fields only, never the free text). ``declare`` and ``close`` write that entry first, then
-drive the system state machine. Deadlines are provisional data pending founder and lawyer
+drive the system state machine. Deadlines are provisional data pending legal
 review.
 
 ``console`` / ``err_console`` come from ``opencomplai_cli.main`` lazily inside each
@@ -49,7 +49,7 @@ from opencomplai_cli.commands.verify import (
 app = typer.Typer(
     help=(
         "Incident records (Art. 73): declare, classify, notify, close, status, export. "
-        "Deadlines are provisional, pending founder/lawyer review."
+        "Deadlines are provisional, pending legal review."
     )
 )
 

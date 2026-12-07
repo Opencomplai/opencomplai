@@ -71,7 +71,7 @@ def test_training_summary_has_every_section_banner_and_no_placeholder(tmp_path):
     for section in raw["training_summary_sections"]:
         assert section["title"] in content
     assert render_training_summary_markdown(get_gpai_training_pack()) in content
-    assert "Draft: every section below needs founder review" in content
+    assert "Draft: every section below needs legal review" in content
     assert "{{" not in content
 
 
@@ -79,7 +79,7 @@ def test_copyright_policy_has_review_banner(tmp_path):
     paths = _written(tmp_path, "Art. 53", GapStatus.MISSING)
     path = next(p for p in paths if p.name == "art53-gpai_copyright_policy.md")
     content = path.read_text(encoding="utf-8")
-    assert "Draft for founder and lawyer review" in content
+    assert "Draft for legal review" in content
     assert "not legal advice" in content
     assert ArticleGapSource.RULE.value in content
     assert "{{" not in content

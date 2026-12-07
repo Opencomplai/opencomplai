@@ -308,7 +308,7 @@ Review the grounds, then write and commit a fresh record with
 `opencomplai accept --exemption`. The record is the provider's own declaration of the
 grounds it relied on; this control does not assess whether the exemption is valid.
 Without the flag the same state only appears as the `record` source of the Art. 49 row
-in `--with-gaps` output. The wording is product design and needs founder review.
+in `--with-gaps` output. The wording is product design and needs review.
 
 ---
 

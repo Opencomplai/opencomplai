@@ -155,7 +155,7 @@ def docs_generate_cmd(
             sys.exit(2)
         try:
             loaded_manifest = SystemManifest.model_validate_json(
-                manifest_file.read_text(encoding="utf-8")
+                manifest_file.read_text(encoding="utf-8-sig")
             )
         except Exception as exc:
             _m.err_console.print(f"[red]Invalid manifest:[/red] {exc}")

@@ -223,7 +223,7 @@ def _render_timeline_section(gap_report: GapReport | None) -> str:
         '<table class="timeline-table"><thead><tr><th>Date</th><th>Obligation</th>'
         "<th>Applies to</th><th>Source</th><th>Confidence</th></tr></thead>"
         f"<tbody>{rows}</tbody></table>\n"
-        '<p class="meta">These dates are pending founder review and are not legal advice.</p>'
+        '<p class="meta">These dates are not legal advice.</p>'
     )
 
 

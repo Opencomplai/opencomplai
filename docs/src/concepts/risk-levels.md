@@ -33,7 +33,7 @@ High-risk systems must meet the requirements in Chapter III, Section 2 (risk man
 
 ### Limited
 
-Systems subject to transparency obligations under Art. 50 — e.g., chatbots that must disclose they are AI, providers of generative systems that must mark synthetic output machine-readably (Art. 50(2), applying from 2 August 2026, with until 2 December 2026 for generative systems already on the market before that date under Art. 111(4)) and deployers that must disclose deepfakes (Art. 50(4)); paragraph and actor are flagged for founder review.
+Systems subject to transparency obligations under Art. 50 — e.g., chatbots that must disclose they are AI, providers of generative systems that must mark synthetic output machine-readably (Art. 50(2), applying from 2 August 2026, with until 2 December 2026 for generative systems already on the market before that date under Art. 111(4)) and deployers that must disclose deepfakes (Art. 50(4)); paragraph and actor are flagged for review.
 
 ### Minimal
 

@@ -244,6 +244,31 @@ def test_unknown_manifest_key_warns_and_strict_exits_2(tmp_path, monkeypatch):
         assert "intended_purpse" in result.stderr
 
 
+def test_manifest_with_utf8_bom_is_accepted(tmp_path, monkeypatch):
+    # PowerShell 5.1 `Set-Content -Encoding utf8` and Notepad write a BOM
+    _isolate(tmp_path, monkeypatch)
+    manifest = _init(tmp_path)
+    manifest.write_bytes(_utf8_bom(manifest.read_text(encoding="utf-8")))
+    for args in (["validate-manifest", str(manifest)], ["gaps", "-m", str(manifest)]):
+        result = runner.invoke(app, args)
+        assert result.exit_code == 0, (args, result.output)
+        assert "BOM" not in result.output
+
+
+def test_check_names_the_scan_error_behind_corroboration_gap(tmp_path, monkeypatch):
+    _isolate(tmp_path, monkeypatch)
+    manifest = _init(tmp_path)
+    repo = _repo(tmp_path)
+    (repo / ".ocignore").write_text("[limits]\nmax_bytes_per_file = 10\n")
+    result = runner.invoke(
+        app,
+        ["check", "-m", str(manifest), "--scan", "--repo-root", str(repo)],
+    )
+    assert result.exit_code == 1, result.output
+    assert "CODE_CORROBORATION_GAP" in result.stdout
+    assert "max_bytes_per_file:src/face.py" in result.stderr
+
+
 # --- check validates before it emits ----------------------------------------
 
 

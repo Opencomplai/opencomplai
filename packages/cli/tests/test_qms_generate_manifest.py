@@ -81,7 +81,7 @@ def test_micro_manifest_note_in_cli_output(tmp_path: Path) -> None:
     result, out = _run(tmp_path, "-m", str(manifest))
     assert result.exit_code == 0, result.output
     assert "microenterprises" in result.output
-    assert "needs founder review" in out.read_text(encoding="utf-8")
+    assert "needs review" in out.read_text(encoding="utf-8")
     small = _manifest(tmp_path, organisation_size="small")
     result, _ = _run(tmp_path, "-m", str(small))
     assert "microenterprises" not in result.output

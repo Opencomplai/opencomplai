@@ -88,7 +88,7 @@ def create_app(project_root: Path):
         manifest_path = project_root / "system-manifest.json"
         if manifest_path.is_file():
             manifest = SystemManifest.model_validate(
-                json.loads(manifest_path.read_text(encoding="utf-8"))
+                json.loads(manifest_path.read_text(encoding="utf-8-sig"))
             )
             system_id = manifest.system_id
             purpose = manifest.intended_purpose

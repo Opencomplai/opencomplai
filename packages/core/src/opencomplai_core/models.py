@@ -1906,7 +1906,7 @@ class RmfSubcategoryStatus(BaseModel):
         description="EU AI Act articles this verdict was derived from (citation trail)",
     )
     rationale: str = ""
-    needs_founder_review: bool = True
+    needs_founder_review: bool = Field(True, title="Needs Review")
     disclaimer_ref: str = "DISCLAIMER_V1"
 
 

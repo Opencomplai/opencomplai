@@ -81,6 +81,10 @@ The scanner reads a repo-root [`.ocignore`](https://github.com/opencomplai/openc
 file for **exclusion patterns** and **inventory limits**. It does **not** read
 `.gitignore` at scan time — on first `opencomplai scan`, the CLI can create a
 default `.ocignore` and optionally merge non-comment lines from `.gitignore` once.
+An anchored literal such as `/node_modules` is imported as `node_modules/`. Lines
+v1 cannot express (negations, `**`, anchored globs, and any pattern a negation
+re-includes from) are not imported, so those paths are scanned; the new file lists
+them in a comment at the end.
 
 ### Pattern subset (v1)
 
@@ -105,7 +109,7 @@ Examples:
 | Key | `0` / `false` | Non-zero |
 |-----|---------------|----------|
 | `max_files` | No file-count cap | Stop walk |
-| `max_bytes_per_file` | No per-file cap | Skip oversized files |
+| `max_bytes_per_file` | No per-file cap | Skip oversized files; an oversized text or model file fails the scan, other binaries (images, video) are only skipped |
 | `max_total_bytes` | No cumulative cap | Stop walk |
 | `skip_binary` | Include binaries | Skip non-model binaries |
 | `max_symlink_depth` | Unlimited resolution | Block deeper symlinks |

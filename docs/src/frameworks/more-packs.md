@@ -7,7 +7,7 @@ also look for a file in the repository: with neither the file nor an attestation
 Missing, with one of the two Partial, and with both Met. Each pack page has a worked example.
 
 None of this is an audit, a certification, a SOC 2 report or a legal assessment. Every row is the
-project's own short description at low confidence, flagged for founder review. For copyrighted standards
+project's own short description at low confidence, flagged for review. For copyrighted standards
 (ISO, AICPA, ETSI) the rows carry ids and headings only, never the standard's text.
 
 ## The packs

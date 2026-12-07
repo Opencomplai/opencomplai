@@ -30,7 +30,7 @@ vault and so needs `OPENCOMPLAI_VAULT_URL`; nothing else does.
 | [`agents record-changes`](#agents-record-changes) | Record what changed in the declared inventory |
 | [`agents state`](#agents-state) | Rebuild the declared agent state on a date |
 
-!!! warning "Draft content awaiting founder review"
+!!! warning "Draft content awaiting review"
     The responsibility map printed by `agents report` is draft reference
     content. Every row is low confidence and flagged `needs_founder_review`;
     the wording is unverified and a lawyer is to confirm it. It is not a legal

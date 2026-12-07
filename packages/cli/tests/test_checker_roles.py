@@ -78,6 +78,20 @@ def test_unknown_entity_type_exits_2(answers_path: Path) -> None:
     assert "Traceback" not in result.output
 
 
+@pytest.mark.parametrize("bad", ["wizard", 7])
+def test_unknown_entity_type_in_answers_file_exits_2(
+    answers_path: Path, bad: object
+) -> None:
+    data = json.loads(answers_path.read_text(encoding="utf-8"))
+    answers = data.get("answers", data)
+    answers["e1_entity_type"] = bad
+    answers_path.write_text(json.dumps(data), encoding="utf-8")
+    result = runner.invoke(app, ["checker", "--answers", str(answers_path)])
+    assert result.exit_code == 2, result.output
+    assert "e1_entity_type" in result.output or "provider" in result.output
+    assert "Traceback" not in result.output
+
+
 def test_write_manifest_appends_and_preserves_other_fields(
     answers_path: Path, tmp_path: Path
 ) -> None:
@@ -98,6 +112,23 @@ def test_write_manifest_appends_and_preserves_other_fields(
     assert after["operator_roles"] == ["provider", "deployer"]
     assert "deployer_high_risk" in after["checker_session"]["obligation_ids"]
     assert "provider_high_risk" in after["checker_session"]["obligation_ids"]
+
+
+@pytest.mark.parametrize(
+    ("old_role", "expected"), [("importer", "provider"), ("deployer", "deployer")]
+)
+def test_existing_manifest_keeps_purpose_and_a_listed_primary_role(
+    answers_path: Path, tmp_path: Path, old_role: str, expected: str
+) -> None:
+    manifest = tmp_path / "m.json"
+    hand = {"system_id": "s", "intended_purpose": "Ours", "operator_role": old_role}
+    manifest.write_text(json.dumps(hand), encoding="utf-8")
+    roles = ["--entity-type", "deployer", "--entity-type", "provider"]
+    result = _run(answers_path, manifest, *roles)  # no input: a prompt would fail
+    assert result.exit_code == 0, result.output
+    after = json.loads(manifest.read_text(encoding="utf-8"))
+    assert after["intended_purpose"] == "Ours"
+    assert after["operator_role"] == expected
 
 
 def test_append_is_idempotent_for_same_role(answers_path: Path, tmp_path: Path) -> None:

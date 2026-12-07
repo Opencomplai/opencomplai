@@ -126,7 +126,7 @@ def generate_cmd(
             sys.exit(2)
         try:
             manifest = SystemManifest.model_validate(
-                json.loads(manifest_file.read_text(encoding="utf-8"))
+                json.loads(manifest_file.read_text(encoding="utf-8-sig"))
             )
         except Exception as e:
             _main.err_console.print(f"[red]Validation error:[/red] {e}")
@@ -243,6 +243,4 @@ def generate_cmd(
         f"\n[bold]{summary}[/bold] (of 13 clauses) -- wrote {output_file}\n"
     )
     for note in doc.profile_notes:
-        _main.console.print(
-            f"[yellow]Note (needs founder review):[/yellow] {note.text}\n"
-        )
+        _main.console.print(f"[yellow]Note (needs review):[/yellow] {note.text}\n")

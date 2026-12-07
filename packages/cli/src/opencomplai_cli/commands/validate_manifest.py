@@ -44,7 +44,7 @@ def validate_manifest_cmd(
         )
         sys.exit(2)
     try:
-        data = json.loads(manifest_file.read_text(encoding="utf-8"))
+        data = json.loads(manifest_file.read_text(encoding="utf-8-sig"))
         manifest = SystemManifest.model_validate(data)
     except Exception as e:
         _m.err_console.print(f"[red]Validation error:[/red] {e}")

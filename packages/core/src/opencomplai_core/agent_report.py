@@ -19,8 +19,8 @@ from opencomplai_core.models import CorroborationReport, SystemManifest
 
 NOT_A_VERDICT = "evidence only; not a compliance verdict"
 DRAFT_NOTE = (
-    "The reference responsibility rows are draft content awaiting founder "
-    "review (unverified wording, lawyer to confirm)."
+    "The reference responsibility rows are draft content pending legal "
+    "review (unverified wording)."
 )
 _AGENT_ID = re.compile(r"agent '([^']+)'")
 
@@ -156,7 +156,7 @@ def render_agent_report_markdown(report: dict[str, Any]) -> str:
     for r in rmap["reference_rows"]:
         lines.append(
             f"- {r['id']} ({r['party']}; {r['regime_ref']}): {r['summary']} "
-            f"needs_founder_review: {str(r['needs_founder_review']).lower()}; "
+            f"{'Needs review; ' if r['needs_founder_review'] else ''}"
             f"confidence: {r['confidence']}; source: {r['source']}"
         )
     return "\n".join(lines) + "\n"

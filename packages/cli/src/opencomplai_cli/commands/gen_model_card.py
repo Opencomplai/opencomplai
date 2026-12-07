@@ -34,7 +34,7 @@ def model_card_cmd(
         fail(f"manifest file not found: {manifest_file}")
     try:
         manifest = SystemManifest.model_validate(
-            json.loads(manifest_file.read_text(encoding="utf-8"))
+            json.loads(manifest_file.read_text(encoding="utf-8-sig"))
         )
     except Exception as exc:
         fail(f"invalid manifest: {exc}")

@@ -40,8 +40,11 @@ are listed in the [Kinds](#kinds) table. The default is `artifact` (the
 | `agent-attestation` | Agent mandate attestation (`agent-attestation-<agent_id>.json`), written by `agents attest`. |
 | `deployer-pack` | Deployer pack (`deployer_pack_<hash>.json`), written by `deployer-pack build`. |
 | `evidence-package` | Neutral evidence package, written by `export --sign`. |
+| `resilience-results` | Agentic resilience results (`resilience-results.json` by default), written by `python -m opencomplai.resilience run`. |
 
 An `evidence-package` check covers the whole package except its `package_signature`; the embedded artifact is verified separately with `--kind artifact`. A package exported without `--sign` is reported as `unsigned`. See [export](export.md#signed-package).
+
+A `resilience-results` check recomputes the content hash first, so a changed file is `invalid` even when it is unsigned; a file written without a signing key is `unsigned`. The agent log its verdicts point at is a separate file: check it with `--kind agent-log`, passing the results' `agent_log.head` and `agent_log.entries` as `--expect head=` and `--expect count=`.
 
 ## Expect keys
 

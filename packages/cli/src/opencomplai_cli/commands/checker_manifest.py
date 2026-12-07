@@ -31,6 +31,10 @@ _SEVERITY = (
 )
 
 
+#: Primary operator_role when the checker records several roles.
+_PRIMARY_ORDER = ("provider", "product_manufacturer", "deployer")
+
+
 def _rank(verdict: Any) -> int:
     return _SEVERITY.index(verdict) if verdict in _SEVERITY else len(_SEVERITY)
 
@@ -83,7 +87,7 @@ def write_or_append_manifest(
         payload["checker_session"] = ref
     else:
         try:
-            payload = json.loads(path.read_text(encoding="utf-8"))
+            payload = json.loads(path.read_text(encoding="utf-8-sig"))
         except (OSError, ValueError) as exc:
             raise _fail(f"Cannot read manifest {path}: {exc}") from exc
         if not isinstance(payload, dict):
@@ -94,6 +98,12 @@ def write_or_append_manifest(
                 or ([payload["operator_role"]] if payload.get("operator_role") else []),
                 roles,
             )
+            # Several roles: the primary must be one of them, provider-like first.
+            current = payload.get("operator_role")
+            if len(roles) > 1 and current and current not in roles:
+                payload["operator_role"] = next(
+                    (r for r in _PRIMARY_ORDER if r in roles), roles[0]
+                )
         payload.setdefault("operator_role", bridged["operator_role"])
         payload["high_risk_presumption"] = bool(
             payload.get("high_risk_presumption")

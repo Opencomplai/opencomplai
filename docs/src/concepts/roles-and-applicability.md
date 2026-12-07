@@ -57,7 +57,7 @@ With no checker session, or a session with no recorded obligation ids (a legacy 
 The output is byte-identical to a run that never heard of applicability. That is deliberate: applicability
 is evidence you recorded, not something the tool infers.
 
-!!! note "Needs founder review"
+!!! note "Needs review"
     Each `applies_when_any` entry carries an `applicability_note` with `confidence: low` and
     `needs_founder_review: true`. The article-to-obligation reading is an operator-role mapping, not a legal
     determination.

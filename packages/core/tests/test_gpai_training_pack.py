@@ -116,12 +116,12 @@ def test_rendered_summary_lists_every_section_and_flags_it():
     pack = get_gpai_training_pack()
     out = render_training_summary_markdown(pack)
     assert out == render_training_summary_markdown(pack)
-    assert "every section below needs founder review" in out
+    assert "every section below needs legal review" in out
     assert not re.search(r"20\d\d", out)
     for s in pack.sections:
         assert f"## {s.title}" in out
     assert out.count("Provider entry:") == len(pack.sections)
-    assert out.count("Draft, needs founder review.") == len(pack.sections)
+    assert out.count("Draft, needs legal review.") == len(pack.sections)
 
 
 def test_cop_map_has_three_chapters_with_article_refs():

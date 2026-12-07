@@ -609,6 +609,16 @@ def check_cmd(
         scan_failed = _m._scan_should_fail(
             gate_report, scan_fail_on, baseline_categories
         )
+        incomplete = [*gate_report.scan_errors, *gate_report.detector_errors]
+        if incomplete:
+            shown = "; ".join(incomplete[:10])
+            more = f" (+{len(incomplete) - 10} more)" if len(incomplete) > 10 else ""
+            _m.err_console.print(
+                "[red]Scan incomplete, which fails CODE_CORROBORATION_GAP:[/red] "
+                f"{escape(shown)}{more}. See scan_errors and detector_errors in "
+                "scan-report.json; raise a limit or exclude the path in .ocignore.",
+                soft_wrap=True,
+            )
 
     if api_available:
         artifact, risk_high = _m._run_service_check(

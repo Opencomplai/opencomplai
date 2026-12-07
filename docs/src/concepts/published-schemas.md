@@ -82,7 +82,7 @@ definitions and fails if a later widening adds one. Nothing is added to the egre
 
 ### Compatibility promise
 
-!!! warning "Needs founder review"
+!!! warning "Needs review"
     This section describes what has been done so far. It is not yet a reviewed public commitment.
 
 Observed practice, from the changelog's rows so far:

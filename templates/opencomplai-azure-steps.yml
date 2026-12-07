@@ -27,7 +27,7 @@ parameters:
     default: "3.11"
   - name: version
     type: string
-    default: "0.18.1" # exact release, pinned with ==; empty installs the latest
+    default: "0.19.0" # exact release, pinned with ==; empty installs the latest
   - name: manifest
     type: string
     default: system-manifest.json

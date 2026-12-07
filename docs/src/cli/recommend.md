@@ -72,7 +72,7 @@ output — if your gap report has none, `recommend` prints
 `No Missing/Partial gap-report rows — nothing to recommend.` and exits cleanly.
 
 An Art. 53 row also writes `art53-gpai_copyright_policy.md` and
-`art53-gpai_training_summary.md`, both drafts flagged for founder and lawyer review.
+`art53-gpai_training_summary.md`, both drafts flagged for legal review.
 
 When the manifest targets a natively evaluated framework besides the EU AI Act, its
 rows follow the EU AI Act's; a row with no template of its own gets

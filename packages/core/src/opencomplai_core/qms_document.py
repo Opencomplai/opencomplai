@@ -311,7 +311,7 @@ def render_qms_document_markdown(doc: QmsDocument) -> str:
             if std.status != "harmonised"
             else ""
         )
-        review = "; needs founder review" if std.needs_founder_review else ""
+        review = "; needs review" if std.needs_founder_review else ""
         lines += [
             f"- **{std.id}**: {std.title}. Catalogue status: `{std.status}`{note}.",
             f"  Declared in manifest: {declared}{review}. Source: {std.source_url}",
@@ -319,7 +319,7 @@ def render_qms_document_markdown(doc: QmsDocument) -> str:
     if doc.profile_notes:
         lines += ["", "## Profile notes", ""]
         for note in doc.profile_notes:
-            flag = "needs founder review" if note.needs_founder_review else "reviewed"
+            flag = "needs review" if note.needs_founder_review else "reviewed"
             lines.append(
                 f"- {note.text} (source: {note.source}; "
                 f"confidence: {note.confidence}; {flag})"

@@ -40,4 +40,4 @@ def test_changelog_human_and_markdown_show_source_and_review_flag():
             assert e["source"].split()[0] in out
             assert e["confidence"] in out
         if flagged:
-            assert "needs founder review" in out
+            assert "needs review" in out

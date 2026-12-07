@@ -57,7 +57,7 @@ Standing line: 24 frameworks by status, evaluated, mapping pending external revi
 <!-- status-table:end -->
 
 The status words and counts above come from the framework data, not from this page. The last
-column counts rows flagged for founder review. `evaluated` means the rows are decided from your
+column counts rows flagged for review. `evaluated` means the rows are decided from your
 repository and manifest, and the mapping has not yet been confirmed by an external reviewer; it does
 not mean certified: nothing here is an audit, a certification or a legal assessment. `beta` marks a
 pack whose checks and wording are drafts, pending legal review. `UK_AGENTIC` has no attestable rows

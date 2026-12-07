@@ -108,4 +108,4 @@ the 73.3% floor per area; it is never averaged into the rows above.
 - Because the entry has no risk tier or rationale, a lead cannot be quoted as a
   classification; turning one into a classification goes through a person.
 - The band thresholds and the floor are heuristics until measured on the lead
-  set. They are flagged for the founder rather than presented as settled.
+  set. They are flagged for review rather than presented as settled.

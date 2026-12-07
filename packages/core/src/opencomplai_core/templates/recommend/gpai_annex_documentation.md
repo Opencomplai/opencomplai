@@ -1,6 +1,6 @@
 # GPAI Provider Documentation: {{article}}
 
-> Draft for founder and lawyer review: a topic checklist summarised from Annex XI and Annex XII of Regulation (EU) 2024/1689, not legal advice and not a statement that you comply; check each topic against the current text.
+> Draft for legal review: a topic checklist summarised from Annex XI and Annex XII of Regulation (EU) 2024/1689, not legal advice and not a statement that you comply; check each topic against the current text.
 
 **Gap source:** {{source}} (`{{evidence_ref}}`)
 **Why this was generated:** {{rationale}}

@@ -26,7 +26,7 @@ Run the EU AI Act applicability checker (checker version `checker-2026-10-26`).
 | `--export-pdf` | Write PDF report (requires `opencomplai-core[reports]`) |
 | `--export-all` | Base path for `.json`, `.md`, and `.pdf` exports |
 | `--write-manifest` | Write a manifest pre-filled from checker results |
-| `--intended-purpose` | With `--write-manifest`: what the system does, written to `intended_purpose` (prompted when omitted) |
+| `--intended-purpose` | With `--write-manifest`: what the system does, written to `intended_purpose`. Prompted when omitted and the manifest does not exist yet; an existing manifest keeps its own value |
 | `--web` | Open the interactive checker in your browser (hosted docs page) |
 | `--local` | With `--web`: serve the bundled checker from a temporary HTTP server on `127.0.0.1` and open it instead of the hosted page; no internet required. Ignored without `--web`. Exits `1` when the bundled page is missing |
 
@@ -84,7 +84,7 @@ ignored without a warning, so a typo changes nothing; check the spelling against
 | Key | Value | Asked when | What it decides | Default if absent |
 |---|---|---|---|---|
 | `gate_is_ai_system` | `true` / `false` | Always | Is the system an AI system under Art. 3(1)? `false` ends the run: out of scope. | `true` |
-| `e1_entity_type` | `provider`, `deployer`, `distributor`, `importer`, `product_manufacturer`, `authorised_rep` | Always, unless `--entity-type` is given | Your role. `authorised_rep` ends the run with the authorised representative's obligation. Any other value stops the run with a Python traceback (exit `1`) in 0.17.0 and 0.18.0, so in scripts prefer `--entity-type`, which exits `2` on an unknown role. | `provider` |
+| `e1_entity_type` | `provider`, `deployer`, `distributor`, `importer`, `product_manufacturer`, `authorised_rep` | Always, unless `--entity-type` is given | Your role. `authorised_rep` ends the run with the authorised representative's obligation. Any other value exits `2` with a one-line error, as an unknown `--entity-type` does (0.17.0 to 0.18.1 stopped with a Python traceback, exit `1`). With `--entity-type`, the file's value is not used. | `provider` |
 | `e2_modifications` | `true` / `false` | Every role except `product_manufacturer` | Do you or a downstream operator substantially modify the system (Art. 25)? A provider gets the handover notice; any other role becomes the provider. | `false` |
 | `e3_product_integration` | `integrated` / `none` | `product_manufacturer` only | Does your product place an AI system on the market under your name? `none` ends the run: out of scope. | `none` |
 | `hr1_annex_i` | `true` / `false` | Always | The system is an AI safety component of a product under Annex I harmonisation law. | `false` |
@@ -157,7 +157,10 @@ When the manifest already exists, `--write-manifest` appends: `system_id`,
 `intended_purpose` (unless `--intended-purpose` is given), other fields and key
 order stay as they were, `operator_roles` and `checker_session.obligation_ids`
 grow, and `checker_session.verdict` keeps the more severe of the old and new
-tier. A manifest that is not valid JSON, or not an object, exits 2 and is left
+tier. When the run records several roles and the existing `operator_role` is not
+one of them, `operator_role` becomes the first of `provider`,
+`product_manufacturer` and `deployer` among them (else the first role listed). A
+manifest that is not valid JSON, or not an object, exits 2 and is left
 untouched. Without `--entity-type`, no `operator_roles` is written.
 
 `checker_session.derogation_grounds` lists the Art. 6(3) answers the run relied

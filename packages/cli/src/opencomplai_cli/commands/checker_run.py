@@ -130,7 +130,10 @@ def checker_cmd(
     intended_purpose: str | None = typer.Option(
         None,
         "--intended-purpose",
-        help="With --write-manifest: what the system does (prompted when omitted)",
+        help=(
+            "With --write-manifest: what the system does. Prompted when omitted "
+            "and the manifest does not exist yet; an existing manifest keeps its own value"
+        ),
     ),
     web: bool = typer.Option(
         False, "--web", help="Open the browser-based checker on the docs site"
@@ -156,6 +159,13 @@ def checker_cmd(
     roles = parse_roles(entity_type)
     if answers_file is not None:
         loaded = load_answers_file(answers_file)
+        entity = loaded.answers.get("e1_entity_type")
+        if not roles and entity is not None and parse_roles([str(entity)]) != [entity]:
+            # exit 2 on an unknown role, as --entity-type (a non-string or
+            # padded value would still crash the engine)
+            raise typer.BadParameter(
+                f"Unknown e1_entity_type {entity!r} in {answers_file}"
+            )
 
         def session_for_role(role: str | None) -> CheckerSession | None:
             return CheckerSession(answers=dict(loaded.answers))

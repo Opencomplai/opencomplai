@@ -125,7 +125,7 @@ def import_cmd(
         if csv_file.stat().st_size > MAX_BYTES:
             fail(f"{csv_file} is larger than {MAX_BYTES} bytes")
         text = csv_file.read_text(encoding="utf-8-sig")
-        raw = json.loads(manifest.read_text(encoding="utf-8"))
+        raw = json.loads(manifest.read_text(encoding="utf-8-sig"))
     except (OSError, ValueError) as exc:
         fail(f"cannot read input: {exc}")
     inputs = raw.get("framework_inputs") or {}

@@ -42,9 +42,7 @@ def test_markdown_marks_every_row_for_review():
     md = render_agent_report_markdown(build_agent_report(_manifest(_AGENT)))
     rows = [ln for ln in md.splitlines() if ln.startswith("- ") and "confidence:" in ln]
     assert len(rows) == len(get_responsibilities())
-    assert all(
-        "needs_founder_review: true" in ln and "confidence: low" in ln for ln in rows
-    )
+    assert all("Needs review;" in ln and "confidence: low" in ln for ln in rows)
 
 
 def test_report_without_scan_report_has_no_detected_findings():

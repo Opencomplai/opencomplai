@@ -72,7 +72,7 @@ Attestations are created and checked offline and are never uploaded by the CLI.
 `opencomplai agents verify-log` does the log check with more detail: it recomputes from the declared
 mandate which entries were outside it, and never trusts the log's own `outside_mandate` flag. Mandate
 expiry is judged against each entry's own timestamp, never against the clock. `mandate.limits` is not
-evaluated. Those mandate rules are design choices of the tool, flagged low confidence and for founder
+evaluated. Those mandate rules are design choices of the tool, flagged low confidence and for
 review, not rules taken from a standard.
 
 A hash chain cannot show that the newest entries were removed. The output ends with `head=<sha256>

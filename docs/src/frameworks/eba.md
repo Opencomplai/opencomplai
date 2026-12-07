@@ -151,7 +151,7 @@ governance; this is shown as it is.
 ## Review status
 
 Every row and both timeline entries carry `mapping not yet reviewed`, at low confidence, and
-are flagged for founder review. No flag is cleared.
+are flagged for review. No flag is cleared.
 
 ## Disclaimer
 

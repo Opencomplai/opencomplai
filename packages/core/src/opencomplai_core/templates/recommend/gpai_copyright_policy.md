@@ -1,6 +1,6 @@
 # GPAI Copyright Policy Outline: {{article}}
 
-> Draft for founder and lawyer review: a plain-language topic outline for the copyright policy of a general-purpose AI model provider (Art. 53(1)(c) of Regulation (EU) 2024/1689), not legal advice and not a statement that you comply; check each topic against the current text.
+> Draft for legal review: a plain-language topic outline for the copyright policy of a general-purpose AI model provider (Art. 53(1)(c) of Regulation (EU) 2024/1689), not legal advice and not a statement that you comply; check each topic against the current text.
 
 **Gap source:** {{source}} (`{{evidence_ref}}`)
 **Why this was generated:** {{rationale}}

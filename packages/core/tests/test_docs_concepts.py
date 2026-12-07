@@ -72,7 +72,7 @@ def test_versioning_policy_sections_present() -> None:
     ):
         assert re.search(rf"^{re.escape(heading)}\s*$", index, re.MULTILINE), heading
     assert "https://schemas.opencomplai.dev/" in index
-    assert "needs founder review" in index.lower()
+    assert "needs review" in index.lower()
 
 
 def test_concept_pages_reference_only_real_commands() -> None:

@@ -327,7 +327,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install OpenComplAI CLI
-        run: pip install "opencomplai==0.18.1"
+        run: pip install "opencomplai==0.19.0"
 
       - name: Check and attach the artifact
         env:

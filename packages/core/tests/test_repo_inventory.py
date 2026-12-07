@@ -71,6 +71,16 @@ def test_huge_file_skipped(tmp_path: Path):
     assert any("max_bytes_per_file" in x for x in inv.limits_hit)
 
 
+def test_huge_media_skipped_without_failing_but_model_fails_closed(tmp_path: Path):
+    (tmp_path / "product.mp4").write_bytes(b"\x00\x00\x00\x18ftypmp42" * 1000)
+    (tmp_path / "model.onnx").write_bytes(b"\x00onnx" * 1000)
+    inv = build_repo_inventory(
+        tmp_path, limits=InventoryLimits(max_bytes_per_file=1000)
+    )
+    assert inv.skip_reasons == {"oversized_binary": 1, "oversized": 1}
+    assert inv.limits_hit == ["max_bytes_per_file:model.onnx"]
+
+
 def test_skip_binary_when_enabled(tmp_path: Path):
     binary = tmp_path / "data.bin"
     binary.write_bytes(b"\x00\x01\x02")

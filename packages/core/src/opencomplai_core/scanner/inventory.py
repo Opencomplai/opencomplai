@@ -265,6 +265,13 @@ def build_repo_inventory(
                 limits.max_bytes_per_file > 0
                 and stat.st_size > limits.max_bytes_per_file
             ):
+                # A large media/binary blob holds no code to read; skipping it
+                # is not a scan gap. Source text and model files fail closed.
+                if resolved.suffix.lower() not in MODEL_EXTENSIONS and (
+                    _is_binary_sample(resolved, stat.st_size)
+                ):
+                    _record_skip(inventory, rel, "oversized_binary")
+                    continue
                 _record_skip(inventory, rel, "oversized")
                 inventory.limits_hit.append(f"max_bytes_per_file:{rel}")
                 continue

@@ -207,7 +207,7 @@ def test_export_is_deterministic():
 
 def test_export_lists_review_flag():
     rec = _reg().incidents[0]
-    assert "needs_founder_review" in inc.render_markdown(rec, [])
+    assert "Deadlines are provisional: Needs review" in inc.render_markdown(rec, [])
     assert (
         json.loads(inc.render_json(rec, []))["deadline"]["needs_founder_review"] is True
     )

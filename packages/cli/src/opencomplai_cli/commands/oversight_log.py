@@ -57,7 +57,7 @@ def declared_roles(manifest_path: Path) -> list[str]:
         return []
     try:
         manifest = SystemManifest.model_validate_json(
-            manifest_path.read_text(encoding="utf-8")
+            manifest_path.read_text(encoding="utf-8-sig")
         )
     except (OSError, ValueError) as exc:
         raise ValueError(f"cannot read manifest {manifest_path}: {exc}") from None

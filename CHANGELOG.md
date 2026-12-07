@@ -9,6 +9,45 @@ project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.19.0] — 2026-12-07
+
+### Added
+
+- `verify --kind resilience-results` checks the results file written by the agentic resilience harness
+  (`python -m opencomplai.resilience run`): the content hash, then the signature. Exit codes are the usual ones: `0`
+  verified, `1` unsigned or invalid (a changed file is invalid even when unsigned), `2` bad input.
+
+### Changed
+
+- The scanner reads a direct REST call to the xAI, Mistral, Groq, Cohere, Together, Fireworks, Perplexity, AI21 and
+  Azure OpenAI APIs as LLM inference, as it already did for Gemini, OpenAI and Anthropic. `XAI_API_KEY` and
+  `api.x.ai` are new config signals.
+
+### Fixed
+
+- Manifest files saved with a UTF-8 byte order mark (Windows PowerShell 5.1 `Set-Content -Encoding utf8`, Notepad)
+  are accepted by every command that reads a manifest, instead of failing with "Unexpected UTF-8 BOM".
+- The `.ocignore` that `scan` and `check --scan` create imports only the `.gitignore` lines the v1 pattern
+  subset can express. An anchored literal such as `/node_modules` becomes `node_modules/`; negations, `**` lines,
+  anchored globs and any pattern a negation re-includes from are left out, so those paths are scanned, and are listed
+  in a comment at the end of the file. The bootstrap no longer writes lines the parser then rejects with a warning.
+- The default `.ocignore` template no longer lists paths specific to the Opencomplai repository.
+- A binary file over `max_bytes_per_file` (an image, a video) is skipped as `oversized_binary` instead of failing
+  the scan with `CODE_CORROBORATION_GAP`. Source text and model files over the limit still fail the scan.
+- When a scan error fails `check` with `CODE_CORROBORATION_GAP`, `check` now prints the scan and detector errors
+  behind it on stderr.
+- Regulatory-timeline lines in `check`, `gaps`, `checker` and the HTML report no longer end in an internal
+  review note. Source and confidence are unchanged.
+- Review notes in `gaps`, `qms`, `rules`, `incident`, the agent report, the GPAI training pack, the instructions
+  for use and the GPAI recommend templates now say `needs review` or `legal review` instead of naming an internal
+  role. The `needs_founder_review` JSON field keeps its name; only its schema title changes, to `Needs Review`.
+- `checker --write-manifest` on an existing manifest: when the run records several roles and the manifest's
+  `operator_role` is not one of them, `operator_role` becomes the provider-like role (`provider`, then
+  `product_manufacturer`, then `deployer`) instead of staying stale. `--intended-purpose` help now says that an
+  existing manifest keeps its own value and is not prompted for it.
+- `checker --answers`: an unknown `e1_entity_type` in the answers file exits 2 with a one-line error, as an unknown
+  `--entity-type` does, instead of a Python traceback (exit 1).
+
 ## [0.18.1] — 2026-12-06
 
 ### Added
@@ -1994,6 +2033,7 @@ pip install -e packages/core -e packages/cli -e packages/sdk-python
 See [Contributing — Release Process](docs/src/contributing/release-process.md) for the
 release/publish workflow.
 
+[0.19.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.19.0
 [0.18.1]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.18.1
 [0.18.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.18.0
 [0.17.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.17.0

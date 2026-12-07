@@ -444,7 +444,7 @@ def test_report_html_has_regulatory_timeline_section():
     assert "2027-12-02" in html_doc
     assert "2028-08-02" in html_doc
     assert "date unconfirmed" in html_doc
-    assert "pending founder review" in html_doc
+    assert "founder" not in html_doc
     assert not re.search(
         r"\b(days|ago|upcoming|in force)\b",
         html_doc.split("<h2>Regulatory timeline</h2>")[1].split(

@@ -104,7 +104,7 @@ Health check for the gateway API process. The only endpoint that needs no creden
 {
   "status": "ok",
   "service": "gateway-api",
-  "version": "0.18.1"
+  "version": "0.19.0"
 }
 ```
 

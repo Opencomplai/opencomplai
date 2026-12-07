@@ -66,7 +66,7 @@ def report_cmd(
     try:
         manifest_bytes = manifest_file.read_bytes()
         manifest = SystemManifest.model_validate(
-            json.loads(manifest_bytes.decode("utf-8"))
+            json.loads(manifest_bytes.decode("utf-8-sig"))
         )
     except Exception as e:
         _m.err_console.print(f"[red]Validation error:[/red] {e}")

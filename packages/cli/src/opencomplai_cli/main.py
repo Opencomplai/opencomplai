@@ -68,6 +68,7 @@ from opencomplai_cli.commands import (  # noqa: E402
     agents_verify_log,  # noqa: F401
     oversight_log,  # noqa: F401
     verify_dossier,  # noqa: F401
+    verify_resilience,  # noqa: F401
 )
 from opencomplai_cli.commands._types import (  # noqa: E402, F401
     FailOnLevel,

@@ -192,7 +192,7 @@ def test_report_lists_responsibilities_with_review_flag():
     assert {r["id"] for r in rows} == expected
     assert all(r["needs_founder_review"] is True and r["confidence"] for r in rows)
     md = _run("report", "-m", MANIFEST).output
-    flagged = [ln for ln in md.splitlines() if "needs_founder_review: true" in ln]
+    flagged = [ln for ln in md.splitlines() if "Needs review;" in ln]
     assert len(flagged) == len(expected)
     assert not _MET.search(md)
 

@@ -179,7 +179,7 @@ def test_rendered_blocks_have_no_relative_days():
     blob = "\n".join(lines)
     assert "date unconfirmed" in blob
     assert not re.search(r"\b(days?|ago|in \d+)\b", blob)
-    assert "pending founder review" in blob
+    assert "founder" not in blob
 
 
 def test_timeline_file_loads_through_the_package_path():

@@ -9,7 +9,7 @@
 
 Optional but recommended:
 
-- **[uv](https://github.com/astral-sh/uv)** — faster Python package manager used by the monorepo toolchain. It also runs the CLI without installing it: `uvx --from opencomplai==0.18.1 opencomplai --version`.
+- **[uv](https://github.com/astral-sh/uv)** — faster Python package manager used by the monorepo toolchain. It also runs the CLI without installing it: `uvx --from opencomplai==0.19.0 opencomplai --version`.
 - **[Git](https://git-scm.com/)** — `opencomplai check` records the current commit in the artifact. Outside a Git repository `commit_ref` reads `unresolved`; the check still runs. Pass `--commit-ref` to set it yourself.
 
 ## For the full Docker deployment

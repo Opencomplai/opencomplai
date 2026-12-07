@@ -426,7 +426,7 @@ def render_markdown(record: IncidentRecord, contacts: list[IncidentContact]) -> 
     out += [
         f"- Source: {dl['source']}",
         f"- Confidence: {dl['confidence']}",
-        "- Deadlines are provisional: needs_founder_review",
+        "- Deadlines are provisional: Needs review",
         "",
     ]
     if record.nis2:
@@ -436,7 +436,7 @@ def render_markdown(record: IncidentRecord, contacts: list[IncidentContact]) -> 
             + (f", sent {row['sent_at']}" if row["sent_at"] else "")
             for row in _nis2_export(record)
         ]
-        out += [f"- Source: {_NIS2_SRC}", "- Provisional: needs_founder_review", ""]
+        out += [f"- Source: {_NIS2_SRC}", "- Provisional: Needs review", ""]
     out += ["## Notifications", ""]
     if record.notifications:
         out += ["| Party | Kind | Sent at | Ref |", "| --- | --- | --- | --- |"]

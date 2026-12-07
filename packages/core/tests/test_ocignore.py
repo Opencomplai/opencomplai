@@ -123,6 +123,27 @@ def test_ensure_ocignore_imports_gitignore(tmp_path: Path):
     assert "custom_dir/" in cfg.patterns
 
 
+def test_ensure_ocignore_imports_only_what_v1_expresses(tmp_path: Path):
+    # Next.js default .gitignore: anchored, negated and ** lines
+    (tmp_path / ".gitignore").write_text(
+        "/node_modules\n/.next/\n/*.log\n.yarn/*\n!.yarn/patches\nlogs/**\n*.pem\n",
+        encoding="utf-8",
+    )
+    ensure_ocignore(tmp_path, import_gitignore=True)
+    cfg = load_ocignore(tmp_path)
+    assert cfg.warnings == []
+    assert {"node_modules/", ".next/", "*.pem"} <= set(cfg.patterns)
+    # dropped, never widened: .yarn/* would hide the re-included .yarn/patches
+    for gone in ("/*.log", ".yarn/*", "!.yarn/patches", "logs/**"):
+        assert gone not in cfg.patterns
+        assert f"#   {gone}\n" in cfg.source_path.read_text(encoding="utf-8")
+
+
+def test_default_template_has_no_repo_specific_paths():
+    assert "checker" not in DEFAULT_OCIGNORE_TEMPLATE
+    assert "packages/" not in DEFAULT_OCIGNORE_TEMPLATE
+
+
 def test_ensure_ocignore_idempotent(tmp_path: Path):
     ensure_ocignore(tmp_path, import_gitignore=False)
     created, _ = ensure_ocignore(tmp_path, import_gitignore=False)

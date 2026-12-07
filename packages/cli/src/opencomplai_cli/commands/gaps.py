@@ -231,7 +231,7 @@ def gaps_cmd(
         help=(
             "Add mapped-only DORA and/or EBA citations per EU AI Act article; "
             "repeat for several. A citation, not a verdict: low confidence, "
-            "needs founder review"
+            "needs review"
         ),
     ),
     strict: bool = typer.Option(
@@ -750,7 +750,7 @@ def _print_eu_gaps(
     )
     if regimes:
         _m.console.print(
-            "[dim]Mapped only: a citation, not a verdict; needs founder review.[/dim]\n"
+            "[dim]Mapped only: a citation, not a verdict; needs review.[/dim]\n"
         )
     _print_timeline(report)
 
