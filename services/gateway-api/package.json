@@ -18,15 +18,15 @@
     "@fastify/swagger": "^9.9.5",
     "@fastify/swagger-ui": "^6.1.5",
     "fastify": "^5.12.8",
-    "jose": "^6.2.18",
+    "jose": "^6.2.19",
     "zod": "^4.6.7"
   },
   "optionalDependencies": {
     "@opentelemetry/api": "^1.10.0",
-    "@opentelemetry/auto-instrumentations-node": "^0.83.1",
-    "@opentelemetry/exporter-prometheus": "^0.301.2",
-    "@opentelemetry/resources": "^3.1.1",
-    "@opentelemetry/sdk-node": "^0.301.2",
+    "@opentelemetry/auto-instrumentations-node": "^0.84.1",
+    "@opentelemetry/exporter-prometheus": "^0.302.0",
+    "@opentelemetry/resources": "^3.1.2",
+    "@opentelemetry/sdk-node": "^0.302.0",
     "@opentelemetry/semantic-conventions": "^1.45.0"
   },
   "devDependencies": {
@@ -36,8 +36,8 @@
     "@typescript-eslint/parser": "^8.74.0",
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.15.0",
-    "globals": "^17.14.0",
-    "prettier": "^3.10.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
     "tsx": "^4.23.15",
     "typescript": "^5.3.3",
     "vite": "^7.3.8",
