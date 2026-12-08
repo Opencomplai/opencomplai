@@ -100,7 +100,7 @@ DATABASE_URL=postgresql://<user>:<password>@localhost:5432/<db> alembic upgrade 
     docker compose -f infra/compose/docker-compose.yml ps
 
     curl http://localhost:8080/health
-    # {"status":"ok","service":"gateway-api","version":"0.19.0"}
+    # {"status":"ok","service":"gateway-api","version":"0.20.0"}
 
     curl "http://localhost:8080/v1/status?strict=1" -H "x-api-key: $OPENCOMPLAI_API_KEY"
     # {"status":"ok","service":"gateway-api", ... "services":{"risk-engine":{"status":"ok", ...
@@ -111,7 +111,7 @@ DATABASE_URL=postgresql://<user>:<password>@localhost:5432/<db> alembic upgrade 
     docker compose -f infra/compose/docker-compose.yml ps
 
     Invoke-WebRequest -Uri "http://localhost:8080/health" -UseBasicParsing
-    # {"status":"ok","service":"gateway-api","version":"0.19.0"}
+    # {"status":"ok","service":"gateway-api","version":"0.20.0"}
 
     Invoke-RestMethod -Uri "http://localhost:8080/v1/status?strict=1" -Headers @{ "x-api-key" = $env:OPENCOMPLAI_API_KEY }
     # status: ok, with one entry per internal service

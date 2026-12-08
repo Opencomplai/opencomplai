@@ -275,6 +275,10 @@
         "ref": "NIST_AI_RMF:GOVERN 3.2"
       },
       {
+        "kind": "attestation",
+        "ref": "NIST_AI_RMF:GOVERN 3.2"
+      },
+      {
         "kind": "artifact",
         "ref": "human_oversight_construct"
       }
@@ -317,6 +321,10 @@
     "sources": [
       {
         "kind": "crosswalk",
+        "ref": "NIST_AI_RMF:GOVERN 4.2"
+      },
+      {
+        "kind": "attestation",
         "ref": "NIST_AI_RMF:GOVERN 4.2"
       },
       {
@@ -644,6 +652,10 @@
         "ref": "NIST_AI_RMF:MAP 2.2"
       },
       {
+        "kind": "attestation",
+        "ref": "NIST_AI_RMF:MAP 2.2"
+      },
+      {
         "kind": "artifact",
         "ref": "model_card",
         "role": "supporting"
@@ -786,6 +798,10 @@
     "sources": [
       {
         "kind": "crosswalk",
+        "ref": "NIST_AI_RMF:MAP 3.5"
+      },
+      {
+        "kind": "attestation",
         "ref": "NIST_AI_RMF:MAP 3.5"
       },
       {
@@ -1060,6 +1076,10 @@
       {
         "kind": "crosswalk",
         "ref": "NIST_AI_RMF:MEASURE 2.4"
+      },
+      {
+        "kind": "attestation",
+        "ref": "NIST_AI_RMF:MEASURE 2.4"
       }
     ],
     "eu_ai_act": ["Art. 12", "Art. 26", "Art. 72"],
@@ -1152,6 +1172,10 @@
         "ref": "NIST_AI_RMF:MEASURE 2.8"
       },
       {
+        "kind": "attestation",
+        "ref": "NIST_AI_RMF:MEASURE 2.8"
+      },
+      {
         "kind": "artifact",
         "ref": "model_card",
         "role": "supporting"
@@ -1172,6 +1196,10 @@
     "sources": [
       {
         "kind": "crosswalk",
+        "ref": "NIST_AI_RMF:MEASURE 2.9"
+      },
+      {
+        "kind": "attestation",
         "ref": "NIST_AI_RMF:MEASURE 2.9"
       },
       {
@@ -1300,6 +1328,10 @@
     "sources": [
       {
         "kind": "crosswalk",
+        "ref": "NIST_AI_RMF:MEASURE 3.1"
+      },
+      {
+        "kind": "attestation",
         "ref": "NIST_AI_RMF:MEASURE 3.1"
       },
       {
@@ -1520,6 +1552,10 @@
         "ref": "NIST_AI_RMF:MANAGE 1.4"
       },
       {
+        "kind": "attestation",
+        "ref": "NIST_AI_RMF:MANAGE 1.4"
+      },
+      {
         "kind": "artifact",
         "ref": "risk_register",
         "role": "supporting"
@@ -1617,6 +1653,10 @@
     "sources": [
       {
         "kind": "crosswalk",
+        "ref": "NIST_AI_RMF:MANAGE 2.4"
+      },
+      {
+        "kind": "attestation",
         "ref": "NIST_AI_RMF:MANAGE 2.4"
       },
       {

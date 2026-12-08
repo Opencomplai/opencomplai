@@ -96,3 +96,6 @@ Principle Summary
 
 Gap report is informational only — it does not gate CI. See `opencomplai check` for the compliance-artifact.json CI contract.
 
+Note: 19 EU AI Act articles apply only to some roles or risk tiers and are all listed until a checker session is recorded; run `opencomplai checker --write-manifest system-manifest.json` to filter
+them.
+

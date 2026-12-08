@@ -2,7 +2,7 @@
 # Install the opencomplai CLI as an isolated tool, with uv or pipx.
 #
 #   sh install.sh                 # install the version this script was released with
-#   OPENCOMPLAI_VERSION=0.19.0 sh install.sh
+#   OPENCOMPLAI_VERSION=0.20.0 sh install.sh
 #   OPENCOMPLAI_VERSION=latest sh install.sh
 #
 # Uses `uv tool install` when uv is on PATH, otherwise `pipx install`. It does

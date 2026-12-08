@@ -205,6 +205,7 @@ def test_oss_is_private_held_back_workflows_stay_private():
         ".github/workflows/ci.yml",
         "oss-public/.github/workflows/ci.yml",
         ".github/workflows/dashboard-saas-ci.yml",
+        ".github/workflows/dogfood-dashboard.yml",
     ):
         assert _private(p) == 0, p
 

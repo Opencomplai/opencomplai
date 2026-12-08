@@ -150,6 +150,26 @@ def resolve_targets(
     return list(dict.fromkeys(targets))
 
 
+def eu_in_scope(manifest: SystemManifest, targets: Sequence[str]) -> bool:
+    """False only when the EU AI Act is out of this run and the manifest says so.
+
+    That is: no target is the EU AI Act or derived from it (NIST AI RMF), and the
+    manifest leaves `compliance_target` out and names no such framework in
+    `compliance_targets`. A manifest that writes `compliance_target`, as `init`
+    does, keeps the EU AI Act output whatever its other targets.
+    """
+
+    def uses_eu(keys: Sequence[str]) -> bool:
+        return any(
+            k == EU_AI_ACT or (k in FRAMEWORKS and FRAMEWORKS[k].derive is not None)
+            for k in keys
+        )
+
+    if uses_eu(targets) or "compliance_target" in manifest.model_fields_set:
+        return True
+    return not manifest.compliance_targets or uses_eu(manifest.compliance_targets)
+
+
 @cache
 def load_requirements_map(path: Path) -> dict[str, Any]:
     with path.open(encoding="utf-8") as handle:

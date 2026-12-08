@@ -418,8 +418,11 @@ def _sync_controls_to_vault(
     *,
     quiet: bool,
     extra: Iterable[FrameworkReport] = (),
+    include_eu: bool = True,
 ) -> list[ControlInstance] | None:
     """Upsert control instances derived from `report` + the manifest fingerprint.
+
+    `include_eu=False` (no target uses the EU AI Act) skips the EU controls.
 
     `extra` are other frameworks' reports: each natively evaluated one adds
     its controls after the EU AI Act's, its exclusions as waived controls.
@@ -447,8 +450,10 @@ def _sync_controls_to_vault(
         ]
         existing = [ControlInstance.model_validate(item) for item in existing_items]
         catalog = get_catalog()
-        derived = derive_controls(
-            report, manifest, catalog, existing, tenant_id=tenant_id
+        derived = (
+            derive_controls(report, manifest, catalog, existing, tenant_id=tenant_id)
+            if include_eu
+            else []
         )
         for framework_report in extra:
             if framework_report.derived_from is None:

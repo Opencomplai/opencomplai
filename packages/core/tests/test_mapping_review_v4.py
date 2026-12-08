@@ -367,7 +367,13 @@ def test_manage_2_4_still_fails_on_its_medium_link() -> None:
     assert row.rationale.endswith(SET_ASIDE)
 
 
-def test_manage_2_4_takes_no_attestation_of_its_own(tmp_path: Path) -> None:
+@pytest.mark.parametrize("obligation", ["deployer_high_risk", "deployer_general"])
+def test_manage_2_4_attestation_is_never_used_while_art_14_applies(
+    tmp_path: Path, obligation: str
+) -> None:
+    # Art. 14 applies only with a high-risk obligation (F5), so the attestation is
+    # accepted in both runs. While Art. 14 applies it is not used; without it the
+    # row's own primary artifact (human_oversight_construct) still decides it.
     manifest = SystemManifest(
         system_id="sys",
         intended_purpose="credit scoring",
@@ -375,20 +381,23 @@ def test_manage_2_4_takes_no_attestation_of_its_own(tmp_path: Path) -> None:
             checker_version="checker-2026-10-26",
             session_id="s-1",
             completed_at="2026-11-01T00:00:00Z",
-            obligation_ids=["deployer_general"],
+            obligation_ids=[obligation],
         ),
         framework_inputs={
             NIST: FrameworkInputs(attested={f"{NIST}:MANAGE 2.4": _ATTESTATION})
         },
     )
-    with pytest.raises(ValueError, match="takes an attestation"):
-        evaluate_targets(
-            manifest,
-            ["EU_AI_ACT", NIST],
-            commit_ref="abc",
-            repo_root=tmp_path,
-            today=TODAY,
-        )
+    reports = evaluate_targets(
+        manifest,
+        ["EU_AI_ACT", NIST],
+        commit_ref="abc",
+        repo_root=tmp_path,
+        today=TODAY,
+    )
+    row = next(
+        r for r in reports[NIST].report.articles if r.article == f"{NIST}:MANAGE 2.4"
+    )
+    assert row.source is not ArticleGapSource.ATTESTATION
 
 
 def test_cleared_row_counts_per_pack_are_pinned():

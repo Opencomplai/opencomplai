@@ -68,6 +68,30 @@ def test_deployer_session_moves_provider_only_articles_to_not_applicable():
         assert article in _articles(report)
 
 
+HIGH_RISK_ONLY = ["Art. 12", "Art. 13", "Art. 14"]
+
+
+def test_limited_risk_deployer_session_moves_arts_12_to_14():
+    report = _report(_session("deployer_general", "transparency_interaction"))
+    for article in HIGH_RISK_ONLY:
+        assert article not in _articles(report)
+        assert "deployer_high_risk" in report.not_applicable[article]
+
+
+@pytest.mark.parametrize("obligation", ["provider_high_risk", "deployer_high_risk"])
+def test_high_risk_session_keeps_arts_12_to_14(obligation):
+    report = _report(_session(obligation))
+    assert set(HIGH_RISK_ONLY) <= _articles(report)
+
+
+def test_no_session_hint_counts_role_gated_articles():
+    from opencomplai_core.gap_report import no_session_hint, role_gated_articles
+
+    gated = role_gated_articles()
+    assert set(HIGH_RISK_ONLY) <= set(gated)
+    assert no_session_hint().startswith(f"{len(gated)} EU AI Act articles")
+
+
 def test_provider_high_risk_session_keeps_provider_articles():
     report = _report(_session("provider_high_risk", "ai_literacy"))
     assert set(PROVIDER_ONLY) <= _articles(report)

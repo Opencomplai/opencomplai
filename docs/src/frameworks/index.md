@@ -132,7 +132,7 @@ Each entry of `frameworks` and `framework_reports` is a framework report:
 {
   "framework": "NIST_AI_RMF",
   "label": "NIST AI RMF 1.0 (evaluated, own evidence plus EU AI Act evidence, not a certification)",
-  "data_version": "bce4dee789c7",
+  "data_version": "ebfaa75b3001",
   "derived_from": "EU_AI_ACT",
   "disclaimer_ref": "DISCLAIMER_V2",
   "gated": false,

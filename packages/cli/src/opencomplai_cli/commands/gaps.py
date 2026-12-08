@@ -21,13 +21,14 @@ from opencomplai_core.frameworks import (
     CUSTOM_FRAMEWORK_PREFIX,
     EU_AI_ACT,
     FRAMEWORKS,
+    eu_in_scope,
     evaluate_targets,
     gate_added_targets,
     requirement_title,
     resolve_targets,
     validate_gate,
 )
-from opencomplai_core.gap_report import NO_CHECK_RAN
+from opencomplai_core.gap_report import NO_CHECK_RAN, no_session_hint
 from opencomplai_core.models import (
     DISCLAIMER_V1,
     DISCLAIMER_V2,
@@ -380,6 +381,7 @@ def gaps_cmd(
         manifest,
         quiet=(output == OutputFormat.json),
         extra=[reports[fw] for fw in targets if fw != EU_AI_ACT],
+        include_eu=eu_in_scope(manifest, targets),
     )
 
     nist_report = (
@@ -433,6 +435,8 @@ def gaps_cmd(
             _print_eu_gaps(
                 report, principle_summary, manifest.system_id, sort, regimes or None
             )
+            if manifest.checker_session is None:
+                _m.console.print(f"[yellow]Note:[/yellow] {no_session_hint()}\n")
         else:
             _print_framework_gaps(reports[fw], _gate_note(config, fw), sort)
             _print_suggestions(fw, manifest, today)

@@ -25,7 +25,13 @@ from opencomplai_core.deployer_pack import with_pack_summary
 from opencomplai_core.engine import assess
 from opencomplai_core.eval_engine import run_evals
 from opencomplai_core.exemption_gap import apply_exemption_gate
-from opencomplai_core.frameworks import EU_AI_ACT, gate_failures, gate_results
+from opencomplai_core.frameworks import (
+    EU_AI_ACT,
+    eu_in_scope,
+    gate_failures,
+    gate_results,
+)
+from opencomplai_core.gap_report import no_session_hint
 from opencomplai_core.models import (
     AssessmentInput,
     CorroborationReport,
@@ -491,12 +497,21 @@ def check_cmd(
         today=today,
     )
 
-    if manifest.checker_session is None:
+    if not eu_in_scope(manifest, targets):
         _m.err_console.print(
-            "[yellow]WARN:[/yellow] No checker session in manifest. Run "
-            "[bold]opencomplai checker[/bold] or [bold]opencomplai init --interactive[/bold] "
-            "for EU AI Act applicability guidance."
+            "[yellow]Note:[/yellow] EU AI Act not assessed: the manifest sets no "
+            "compliance_target and its compliance_targets name no EU AI Act based "
+            "framework. Add EU_AI_ACT to compliance_targets if this is an AI system."
         )
+    if manifest.checker_session is None:
+        if eu_in_scope(manifest, targets):
+            _m.err_console.print(
+                "[yellow]WARN:[/yellow] No checker session in manifest. Run "
+                "[bold]opencomplai checker[/bold] or [bold]opencomplai init --interactive[/bold] "
+                "for EU AI Act applicability guidance."
+            )
+        if with_gaps and EU_AI_ACT in targets:
+            _m.err_console.print(f"[yellow]WARN:[/yellow] {no_session_hint()}")
     elif output == OutputFormat.human:
         cs = manifest.checker_session
         roles = effective_roles(manifest)
@@ -762,13 +777,17 @@ def check_cmd(
 
         if with_gaps:
             gap_report = framework_reports[EU_AI_ACT].report
+            uses_eu = eu_in_scope(manifest, targets)
             derived_controls = _m._sync_controls_to_vault(
                 gap_report,
                 manifest,
                 quiet=(output == OutputFormat.json),
                 extra=[framework_reports[fw] for fw in targets if fw != EU_AI_ACT],
+                include_eu=uses_eu,
             )
-            na_count = len(getattr(gap_report, "not_applicable", None) or {})
+            na_count = (
+                len(getattr(gap_report, "not_applicable", None) or {}) if uses_eu else 0
+            )
             if output == OutputFormat.human and na_count:
                 _m.console.print(
                     f"[dim]Not applicable to this session: {na_count} article(s)[/dim]"
@@ -787,7 +806,7 @@ def check_cmd(
             legacy = targets == [EU_AI_ACT]
             artifact = artifact.model_copy(
                 update={
-                    "gap_report": gap_report,
+                    "gap_report": gap_report if uses_eu else None,
                     "controls": controls_block,
                     "nist_rmf_report": nist_rmf_report,
                     "framework_reports": None

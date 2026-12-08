@@ -361,6 +361,20 @@ def _attestation_status(
     )
 
 
+def role_gated_articles() -> list[str]:
+    """Articles that a recorded checker session can move to not applicable."""
+    return [a for a, c in load_gap_article_map().items() if c.get("applies_when_any")]
+
+
+def no_session_hint() -> str:
+    """One line for human output when the manifest records no checker session."""
+    return (
+        f"{len(role_gated_articles())} EU AI Act articles apply only to some roles or "
+        "risk tiers and are all listed until a checker session is recorded; run "
+        "`opencomplai checker --write-manifest system-manifest.json` to filter them."
+    )
+
+
 def _not_applicable_reason(
     article: str,
     config: dict[str, Any],

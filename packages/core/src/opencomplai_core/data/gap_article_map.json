@@ -48,13 +48,17 @@
       { "kind": "artifact", "ref": "event_log_evidence" },
       { "kind": "manifest", "ref": "record_keeping_declaration" },
       { "kind": "manifest", "ref": "agent_declarations" }
-    ]
+    ],
+    "applies_when_any": ["provider_high_risk", "deployer_high_risk"],
+    "applicability_note": {"source": "obligation catalogue in compliance_checker/data/obligations.json: provider_high_risk (record-keeping, instructions for use, human oversight) and deployer_high_risk (logs, oversight)", "confidence": "low", "needs_founder_review": true, "text": "Operator-role reading of which checker obligations this article belongs to, not a legal determination."}
   },
   "Art. 13": {
     "sources": [
       { "kind": "artifact", "ref": "deployer_instructions" },
       { "kind": "manifest", "ref": "instructions_for_use_fields" }
-    ]
+    ],
+    "applies_when_any": ["provider_high_risk", "deployer_high_risk"],
+    "applicability_note": {"source": "obligation catalogue in compliance_checker/data/obligations.json: provider_high_risk (record-keeping, instructions for use, human oversight) and deployer_high_risk (logs, oversight)", "confidence": "low", "needs_founder_review": true, "text": "Operator-role reading of which checker obligations this article belongs to, not a legal determination."}
   },
   "Art. 14": {
     "sources": [
@@ -63,7 +67,9 @@
       { "kind": "scan", "ref": "mcp_server" },
       { "kind": "manifest", "ref": "human_oversight_declaration" },
       { "kind": "manifest", "ref": "agent_declarations" }
-    ]
+    ],
+    "applies_when_any": ["provider_high_risk", "deployer_high_risk"],
+    "applicability_note": {"source": "obligation catalogue in compliance_checker/data/obligations.json: provider_high_risk (record-keeping, instructions for use, human oversight) and deployer_high_risk (logs, oversight)", "confidence": "low", "needs_founder_review": true, "text": "Operator-role reading of which checker obligations this article belongs to, not a legal determination."}
   },
   "Art. 15": {
     "sources": [

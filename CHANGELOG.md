@@ -9,6 +9,27 @@ project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.20.0] — 2026-12-08
+
+### Changed
+
+- EU AI Act Arts. 12, 13 and 14 apply only with the checker obligation `provider_high_risk` or
+  `deployer_high_risk`, like Arts. 9 to 11. A recorded checker session without either moves them to the gap
+  report's `not_applicable` list with the reason, so a limited-risk system no longer shows them as missing.
+  Without a checker session nothing moves.
+- As a result, ten NIST AI RMF subcategories mapped only to articles that may be not applicable (GOVERN 3.2,
+  GOVERN 4.2, MAP 2.2, MAP 3.5, MEASURE 2.4, 2.8, 2.9 and 3.1, MANAGE 1.4 and 2.4) take an attestation under
+  `framework_inputs.NIST_AI_RMF.attested`. It counts only in a run where none of their EU AI Act articles apply.
+  The EU AI Act and NIST AI RMF data versions change.
+- `check --with-gaps` and `gaps` say, when no checker session is recorded, how many EU AI Act articles apply
+  only to some roles or risk tiers, and how to filter them with `opencomplai checker`.
+- A manifest that leaves `compliance_target` out, and whose `compliance_targets` name neither `EU_AI_ACT` nor a
+  framework derived from it (such as `NIST_AI_RMF`), gets no EU AI Act output from `check --with-gaps`: no
+  `gap_report`, no EU controls, no regulatory timeline and no checker-session warning. Its other frameworks are
+  assessed as before. A manifest that writes `compliance_target`, as `init` does, and a run with `--target`
+  naming the EU AI Act or NIST AI RMF, keep the EU AI Act output. `check` prints "EU AI Act not assessed" on
+  every such run; add `EU_AI_ACT` to `compliance_targets` if the system is an AI system.
+
 ## [0.19.0] — 2026-12-07
 
 ### Added
@@ -2034,6 +2055,7 @@ See [Contributing — Release Process](docs/src/contributing/release-process.md)
 release/publish workflow.
 
 [0.19.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.19.0
+[0.20.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.20.0
 [0.18.1]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.18.1
 [0.18.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.18.0
 [0.17.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.17.0

@@ -32,7 +32,7 @@ packs and their links to the EU AI Act, ISO/IEC 27001 and ISO/IEC 42001. This pa
 generated from the data files in `packages/core/src/opencomplai_core/data/`; do not edit
 it by hand.
 
-The tables below describe 0.19.0. Output from 0.15.0 differs: some rows,
+The tables below describe 0.20.0. Output from 0.15.0 differs: some rows,
 links and statuses here are not in 0.15.0.
 
 - **NIST AI RMF:** the EU AI Act column decides the verdict, except for an article that

@@ -3,7 +3,7 @@
     {
       "catalogue": true,
       "copyright": "eu_law",
-      "data_version": "d61d26a4ca25",
+      "data_version": "cb9411ac97ac",
       "has_timeline": true,
       "hybrid": 0,
       "key": "EU_AI_ACT",
@@ -24,7 +24,7 @@
     {
       "catalogue": true,
       "copyright": "public_domain",
-      "data_version": "bce4dee789c7",
+      "data_version": "ebfaa75b3001",
       "has_timeline": false,
       "hybrid": 2,
       "key": "NIST_AI_RMF",

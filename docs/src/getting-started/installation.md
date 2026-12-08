@@ -90,7 +90,7 @@ brew install opencomplai
 
 or in one step: `brew install Opencomplai/tap/opencomplai`.
 
-The tap exists and its formula installs release 0.19.0, but the maintainers have not
+The tap exists and its formula installs release 0.20.0, but the maintainers have not
 announced it yet, so treat Homebrew as planned. The formula was built and tested on
 Linux; it has not been tested on macOS. The formula template lives at
 `packaging/homebrew/opencomplai.rb` in the repository, with the tap steps in
@@ -104,14 +104,14 @@ environment, pinned to a release:
 
 === "macOS / Linux"
     ```bash
-    uvx --from opencomplai==0.19.0 opencomplai --version
-    uvx --from opencomplai==0.19.0 opencomplai check --manifest system-manifest.json --scan --with-gaps
+    uvx --from opencomplai==0.20.0 opencomplai --version
+    uvx --from opencomplai==0.20.0 opencomplai check --manifest system-manifest.json --scan --with-gaps
     ```
 
 === "Windows (PowerShell)"
     ```powershell
-    uvx --from opencomplai==0.19.0 opencomplai --version
-    uvx --from opencomplai==0.19.0 opencomplai check --manifest system-manifest.json --scan --with-gaps
+    uvx --from opencomplai==0.20.0 opencomplai --version
+    uvx --from opencomplai==0.20.0 opencomplai check --manifest system-manifest.json --scan --with-gaps
     ```
 
 This is how the [GitHub Action](../guides/github-action.md) installs the CLI.

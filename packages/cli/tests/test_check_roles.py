@@ -85,6 +85,33 @@ def test_no_session_output_unchanged(run):
     assert "Not applicable to this session" not in out
 
 
+def test_no_session_with_gaps_prints_role_gated_hint(run):
+    _set(operator_role="deployer")
+    out = run("check", "--with-gaps")
+    assert "EU AI Act articles apply only to some roles or risk tiers" in out
+
+
+def test_targets_without_eu_build_no_eu_output(run):
+    m = json.loads(Path("system-manifest.json").read_text())
+    m.pop("compliance_target", None)
+    m["compliance_targets"] = ["SOC_2", "GDPR"]
+    Path("system-manifest.json").write_text(json.dumps(m, indent=2))
+    out = run("check", "--with-gaps")
+    artifact = json.loads(Path("compliance-artifact.json").read_text())
+    assert artifact.get("gap_report") is None
+    assert set(artifact["framework_reports"]) == {"SOC_2", "GDPR"}
+    assert "Regulatory timeline" not in out
+    assert "No checker session" not in out
+    assert "EU AI Act not assessed" in out
+
+
+def test_nist_target_keeps_eu_rows(run):
+    _set(compliance_targets=["NIST_AI_RMF"])
+    run("check", "--with-gaps")
+    artifact = json.loads(Path("compliance-artifact.json").read_text())
+    assert artifact["gap_report"]["articles"]
+
+
 def test_check_with_gaps_controls_block_has_no_na_article(run, monkeypatch):
     monkeypatch.setenv("OPENCOMPLAI_VAULT_URL", "http://fake-vault.invalid")
     vault = _FakeVault()
