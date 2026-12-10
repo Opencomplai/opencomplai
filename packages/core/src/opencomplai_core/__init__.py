@@ -18,7 +18,7 @@ from opencomplai_core.models import (
     SystemManifest,
 )
 
-__version__ = "0.20.0"
+__version__ = "0.21.0"
 __all__ = [
     "FRAMEWORKS",
     "AssessmentInput",

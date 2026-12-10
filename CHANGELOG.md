@@ -9,6 +9,21 @@ project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.21.0] — 2026-12-10
+
+### Changed
+
+- `check --with-gaps` now writes the artifact's `controls` block when no evidence vault is configured
+  (`OPENCOMPLAI_VAULT_URL` unset), so open-source users without a vault get one too. It is worked out the same
+  way as with a vault, with no owners. Control ids are worked out exactly as with a vault, so adding a vault
+  later keeps them. Renaming the system id changes every id (see Controls in the docs).
+- Without `--incident-register`, `check` looks for `incident-register.json` next to the manifest first, then in
+  `--repo-root`, then in the current folder. The `incident` commands look next to `--manifest` first, then in
+  the current folder, and `incident declare` starts a new register next to the manifest when none exists; the
+  signed incident log stays beside the register. The `incident` commands other than `declare`, `status` and
+  `export` gain `--manifest` for this. A register path given with `--incident-register` or `--file` that does
+  not exist now prints a warning; `check` still exits as before.
+
 ## [0.20.0] — 2026-12-08
 
 ### Changed
@@ -2056,6 +2071,7 @@ release/publish workflow.
 
 [0.19.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.19.0
 [0.20.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.20.0
+[0.21.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.21.0
 [0.18.1]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.18.1
 [0.18.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.18.0
 [0.17.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.17.0

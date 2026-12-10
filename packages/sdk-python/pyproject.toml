@@ -1,6 +1,6 @@
 [project]
 name = "opencomplai"
-version = "0.20.0"
+version = "0.21.0"
 description = "Opencomplai Python SDK for AI compliance: the EU AI Act, and NIST AI RMF evaluated from the same evidence, mapping pending external review"
 readme = "README.md"
 license = { text = "AGPL-3.0-only" }
@@ -31,8 +31,8 @@ classifiers = [
     "Typing :: Typed",
 ]
 dependencies = [
-    "opencomplai-core>=0.20.0",
-    "opencomplai-cli>=0.20.0",
+    "opencomplai-core>=0.21.0",
+    "opencomplai-cli>=0.21.0",
 ]
 
 [project.urls]
@@ -52,13 +52,13 @@ dev = [
     "ruff>=0.1.0",
 ]
 reports = [
-    "opencomplai-core[reports]>=0.20.0",
+    "opencomplai-core[reports]>=0.21.0",
 ]
 inspect-bridge = [
-    "opencomplai-core[inspect-bridge]>=0.20.0",
+    "opencomplai-core[inspect-bridge]>=0.21.0",
 ]
 serve = [
-    "opencomplai-cli[serve]>=0.20.0",
+    "opencomplai-cli[serve]>=0.21.0",
 ]
 
 [build-system]

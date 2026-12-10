@@ -2,7 +2,7 @@
 
 Record Art. 73 serious incidents locally and watch their notification deadlines.
 
-**What:** a plain JSON register (default `incident-register.json`) with a record per
+**What:** a plain JSON register (default `incident-register.json` next to the manifest) with a record per
 incident: declaration, awareness time, class, notifications sent and closure. Deadline
 clocks are computed when you ask, from the awareness time and the class.
 
@@ -15,7 +15,12 @@ The register is a local current-state file. Each change is also appended to a si
 incident log (see below). The free-text `--description` and `--note` stay in the local
 register and are never copied into the log.
 
-Every subcommand takes `--file` / `-f` (default `incident-register.json`). Timestamps
+Every subcommand takes `--file` / `-f` and `--manifest`. Without `--file` the register
+is `incident-register.json` next to `--manifest` (default `system-manifest.json`), else
+in the current folder; `declare` starts a new one next to the manifest when neither
+exists. This is the lookup `check --incident-register` uses, which also tries `--repo-root`
+between the two (the incident commands have no `--repo-root`). A `--file` that does not exist prints a warning. The signed log is written
+beside the register. Timestamps
 are ISO 8601, stored in UTC (a timestamp without a zone is read as UTC). Misuse (unknown
 id, awareness after declaration, closing twice, a bad timestamp) exits `2` and leaves the
 register unchanged.
@@ -162,7 +167,8 @@ Optional; omitted from the manifest when empty.
 ## Incident log and verification
 
 Every `declare`, `classify`, `notify` and `close` appends one entry to `incident-log.json`,
-in the same directory as `--file` unless you pass `--log`. Entries are hash-chained and
+in the same directory as the register (`--file`, or the one found next to `--manifest`) unless
+you pass `--log`. Entries are hash-chained and
 signed with the key from `--key` (default `~/.opencomplai/signing.key`, or
 `SIGNING_KEY_PRIVATE`). With no key the entry is written unsigned and a warning is printed.
 Entries hold structured fields only (ids, class, timestamps, party kind, name and reference).

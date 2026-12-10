@@ -1703,7 +1703,7 @@
         }
       ],
       "default": null,
-      "description": "Control register summary (D9) \u2014 present only when a vault is configured and the control sync succeeded; None in OSS/vault-less mode or when the sync failed"
+      "description": "Control register summary (D9) \u2014 present when --with-gaps was used, with or without a vault; None without --with-gaps or when a configured vault sync failed"
     },
     "duration_ms": {
       "title": "Duration Ms",

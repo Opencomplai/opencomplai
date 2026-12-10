@@ -790,7 +790,7 @@ def test_a_run_with_a_bundle_differs_only_in_the_field_and_the_row_it_attests(
     cli, no_network
 ) -> None:
     """The whole artifact, not just the gap rows: the bundle adds its block and
-    changes the Art. 4 row, and nothing else moves."""
+    changes the Art. 4 row and its control, and nothing else moves."""
     assert cli("check", "--with-gaps").exit_code == 0
     before = _without_run_noise(_artifact())
     path = _write(Path("bundle.json"), make_bundle(ART4))
@@ -806,6 +806,13 @@ def test_a_run_with_a_bundle_differs_only_in_the_field_and_the_row_it_attests(
             row
             for row in artifact["gap_report"]["articles"]
             if row["article"] != "Art. 4"
+        ]
+        controls = artifact.pop("controls")
+        # due_at is run time plus the evidence window, so it is run noise too.
+        artifact["control_items"] = [
+            {k: v for k, v in row.items() if k != "due_at"}
+            for row in controls["items"]
+            if row["article_ref"] != "Art. 4"
         ]
     assert before == after
 

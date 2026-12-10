@@ -367,6 +367,53 @@ def test_option_paths_override_defaults(tmp_path, monkeypatch):
     assert s["incidents"]["open"] == 1
 
 
+def _one_open_incident(path: Path) -> None:
+    reg = incident.IncidentRegister()
+    incident.declare(
+        reg,
+        system_id=SYS,
+        declared_at="2026-04-02T08:00:00Z",
+        aware_at="2026-04-02T08:00:00Z",
+        description=DESC,
+    )
+    incident.save_register(path, reg)
+
+
+def test_register_next_to_manifest_is_found_from_another_folder(tmp_path, monkeypatch):
+    """The dogfood shape: run from the repository root, manifest and register in
+    a subfolder that is also --repo-root."""
+    _setup(tmp_path, monkeypatch, agents=False)
+    (tmp_path / "repo").mkdir()
+    _one_open_incident(tmp_path / "incident-register.json")
+    job = tmp_path / "job"
+    job.mkdir()
+    monkeypatch.chdir(job)
+    assert _check(tmp_path).exit_code == 0
+    s = json.loads((job / "compliance-artifact.json").read_text(encoding="utf-8"))
+    assert s["summaries"]["incidents"]["open"] == 1
+
+
+def test_register_in_repo_root_is_found_when_none_beside_manifest(
+    tmp_path, monkeypatch
+):
+    _setup(tmp_path, monkeypatch, agents=False)
+    (tmp_path / "repo").mkdir()
+    _one_open_incident(tmp_path / "repo" / "incident-register.json")
+    assert _check(tmp_path).exit_code == 0
+    s = json.loads(_artifact_text(tmp_path))["summaries"]
+    assert s["incidents"]["open"] == 1
+
+
+def test_missing_given_register_warns_and_exit_code_is_unchanged(tmp_path, monkeypatch):
+    _setup(tmp_path, monkeypatch, agents=False)
+    (tmp_path / "repo").mkdir()
+    before = _check(tmp_path)
+    after = _check(tmp_path, "--incident-register", "nowhere/register.json")
+    assert after.exit_code == before.exit_code == 0
+    assert "not found; no incident summary" in after.output
+    assert "summaries" not in json.loads(_artifact_text(tmp_path))
+
+
 def test_corrupt_oversight_log_warns_and_check_still_exits_as_before(
     tmp_path, monkeypatch
 ):

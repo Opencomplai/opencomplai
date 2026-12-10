@@ -36,7 +36,7 @@ include:
 | --- | --- | --- |
 | `stage` | `test` | Pipeline stage that runs the job |
 | `image` | `python:3.11` | Container image |
-| `version` | `0.20.0` | Exact opencomplai release to install; empty installs the latest |
+| `version` | `0.21.0` | Exact opencomplai release to install; empty installs the latest |
 | `manifest` | `system-manifest.json` | Path to the system manifest |
 | `targets` | empty | Frameworks to assess, space separated (`--target`); a gated framework must be listed here too |
 | `gates` | empty | Frameworks whose failing rows fail the job, space separated (`--gate`) |
@@ -131,7 +131,7 @@ steps:
     inputs:
       versionSpec: "3.11"
 
-  - script: pip install --quiet "opencomplai==0.20.0"
+  - script: pip install --quiet "opencomplai==0.21.0"
     displayName: Install OpenComplAI CLI
 
   - script: |
@@ -192,7 +192,7 @@ steps:
 | Parameter | Default | Meaning |
 | --- | --- | --- |
 | `pythonVersion` | `3.11` | Python version for `UsePythonVersion@0` |
-| `version` | `0.20.0` | Exact opencomplai release to install; empty installs the latest |
+| `version` | `0.21.0` | Exact opencomplai release to install; empty installs the latest |
 | `manifest` | `system-manifest.json` | Path to the system manifest |
 | `targets` | empty | Frameworks to assess, space separated (`--target`) |
 | `gates` | empty | Frameworks whose failing rows fail the job (`--gate`) |

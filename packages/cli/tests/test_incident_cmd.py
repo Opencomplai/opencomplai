@@ -227,3 +227,97 @@ def test_nis2_timeline_via_cli(tmp_path: Path):
     assert {r["stage"]: r["state"] for r in st["nis2"]}["early_warning"] == "met"
     assert _run(reg, "nis2", "--id", "INC-0001", "--off").exit_code == 0
     assert "nis2" not in _status(reg)
+
+
+# Register lookup: next to --manifest first, then the current folder.
+
+
+def _manifest_in(folder: Path) -> Path:
+    folder.mkdir(parents=True, exist_ok=True)
+    manifest = folder / "system-manifest.json"
+    manifest.write_text(json.dumps({"system_id": "sys-1"}), encoding="utf-8")
+    return manifest
+
+
+def _declare_with_manifest(manifest: Path):
+    return runner.invoke(
+        app,
+        ["incident", "declare", "--description", "leak", "--manifest", str(manifest)],
+    )
+
+
+def test_declare_without_file_writes_register_and_log_next_to_manifest(
+    tmp_path: Path,
+):
+    manifest = _manifest_in(tmp_path / "sub")
+    res = _declare_with_manifest(manifest)
+    assert res.exit_code == 0, res.output
+    assert (tmp_path / "sub" / "incident-register.json").is_file()
+    assert (tmp_path / "sub" / "incident-log.json").is_file()
+    assert not (tmp_path / "incident-register.json").exists()
+    assert "not found" not in " ".join(res.output.split())
+    # later commands given the same --manifest find it
+    res = runner.invoke(
+        app,
+        ["incident", "status", "--output", "json", "--manifest", str(manifest)],
+    )
+    assert res.exit_code == 0, res.output
+    assert json.loads(res.stdout)["incidents"][0]["id"] == "INC-0001"
+    res = runner.invoke(
+        app,
+        ["incident", "close", "--id", "INC-0001", "--note", "fixed",
+         "--manifest", str(manifest)],
+    )  # fmt: skip
+    assert res.exit_code == 0, res.output
+
+
+def test_register_in_current_folder_is_used_when_none_beside_manifest(
+    tmp_path: Path,
+):
+    assert _declare(tmp_path / "incident-register.json").exit_code == 0
+    manifest = _manifest_in(tmp_path / "sub")
+    res = runner.invoke(
+        app,
+        ["incident", "status", "--output", "json", "--manifest", str(manifest)],
+    )
+    assert res.exit_code == 0, res.output
+    assert json.loads(res.stdout)["incidents"][0]["id"] == "INC-0001"
+    assert not (tmp_path / "sub" / "incident-register.json").exists()
+
+
+def test_declare_with_missing_given_file_warns_and_creates_it(tmp_path: Path):
+    reg = tmp_path / "new.json"
+    res = _declare(reg)
+    assert res.exit_code == 0, res.output
+    assert "not found" in " ".join(res.output.split())
+    assert reg.is_file()
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["classify", "--id", "INC-0001", "--class", "death"],
+        ["notify", "--id", "INC-0001", "--party", "MA", "--kind", "authority"],
+        ["nis2", "--id", "INC-0001"],
+        ["status", "--output", "json"],
+        ["export", "--id", "INC-0001"],
+        ["template", "--kind", "authority", "--id", "INC-0001"],
+        ["close", "--id", "INC-0001", "--note", "fixed"],
+    ],
+)
+def test_every_subcommand_finds_the_register_next_to_the_manifest(
+    tmp_path: Path, args: list[str]
+):
+    manifest = _manifest_in(tmp_path / "sub")
+    assert _declare_with_manifest(manifest).exit_code == 0
+    res = runner.invoke(app, ["incident", *args, "--manifest", str(manifest)])
+    assert res.exit_code == 0, res.output
+    assert not (tmp_path / "incident-register.json").exists()
+    assert "not found" not in " ".join(res.output.split())
+
+
+def test_missing_given_file_warns_on_a_read(tmp_path: Path):
+    res = _run(tmp_path / "gone.json", "status", "--output", "json")
+    err = " ".join(res.stderr.split())
+    assert "incident register" in err
+    assert "not found" in err

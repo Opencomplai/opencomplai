@@ -18,7 +18,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -360,13 +360,19 @@ def _vault_configured() -> bool:
     return bool(_service_base("OPENCOMPLAI_VAULT_URL"))
 
 
+def _tenant_id() -> str:
+    """Tenant part of the vault header and of every control id. Changing it
+    changes every control id, so set it once and leave it."""
+    return os.environ.get("OPENCOMPLAI_TENANT_ID", "oss-default")
+
+
 def _internal_service_headers(service_name: str) -> dict[str, str]:
     """Signed service-token header (SEC-SERVICE-AUTH) plus X-Tenant-Id, shared
     by every internal service the CLI calls directly (evidence-vault,
     risk-engine, ...)."""
     headers = {
         "Content-Type": "application/json",
-        "X-Tenant-Id": os.environ.get("OPENCOMPLAI_TENANT_ID", "oss-default"),
+        "X-Tenant-Id": _tenant_id(),
     }
     secret = load_shared_secret()
     if secret is not None:
@@ -412,6 +418,46 @@ def _risk_engine_request(method: str, path: str, body: dict | None = None) -> di
         return json.loads(response.read())
 
 
+def _derive_controls(
+    report: GapReport,
+    manifest: SystemManifest,
+    *,
+    extra: Iterable[FrameworkReport] = (),
+    include_eu: bool = True,
+    existing: Sequence[ControlInstance] = (),
+) -> list[ControlInstance]:
+    """Control instances for this run, with no network call.
+
+    `include_eu=False` (no target uses the EU AI Act) skips the EU controls.
+
+    `extra` are other frameworks' reports: each natively evaluated one adds
+    its controls after the EU AI Act's, its exclusions as waived controls.
+    Derived reports (NIST AI RMF) add none, since their rows re-project the
+    EU AI Act's and would duplicate its controls.
+
+    `existing` is the vault's current register (empty without a vault). Ids
+    do not depend on it, so a run with and without a vault gives the same ids.
+    """
+    tenant_id = _tenant_id()
+    catalog = get_catalog()
+    derived = (
+        derive_controls(report, manifest, catalog, existing, tenant_id=tenant_id)
+        if include_eu
+        else []
+    )
+    for framework_report in extra:
+        if framework_report.derived_from is None:
+            derived += derive_controls(
+                framework_report.report,
+                manifest,
+                catalog,
+                existing,
+                tenant_id=tenant_id,
+                excluded=framework_report.excluded,
+            )
+    return derived
+
+
 def _sync_controls_to_vault(
     report: GapReport,
     manifest: SystemManifest,
@@ -422,49 +468,31 @@ def _sync_controls_to_vault(
 ) -> list[ControlInstance] | None:
     """Upsert control instances derived from `report` + the manifest fingerprint.
 
-    `include_eu=False` (no target uses the EU AI Act) skips the EU controls.
-
-    `extra` are other frameworks' reports: each natively evaluated one adds
-    its controls after the EU AI Act's, its exclusions as waived controls.
-    Derived reports (NIST AI RMF) add none, since their rows re-project the
-    EU AI Act's and would duplicate its controls.
+    See `_derive_controls` for what is derived.
 
     Fully skipped (no output at all) when no vault is configured — D11
-    vault-less OSS mode. When a vault is configured, any failure here is a
-    warning only: `gaps`/`check` stay informational for this side effect and
-    their own exit code / primary output is unaffected.
+    vault-less OSS mode; `check` then calls `_derive_controls` itself. When a
+    vault is configured, any failure here is a warning only: `gaps`/`check`
+    stay informational for this side effect and their own exit code / primary
+    output is unaffected.
 
     Returns the derived control list on success so a caller (the `check`
     local path) can build the artifact's optional `controls` block (D9) from
     the same run without a second vault round trip. Returns `None` when
-    vault-less or when the sync failed — in both cases the caller must omit
-    the `controls` block rather than write a stale or fabricated one.
+    vault-less or when the sync failed. After a failed sync the caller must
+    omit the `controls` block rather than write one missing the vault state.
     """
     if not _vault_configured():
         return None
 
     try:
-        tenant_id = os.environ.get("OPENCOMPLAI_TENANT_ID", "oss-default")
         existing_items = _vault_request("GET", f"/v1/controls/{manifest.system_id}")[
             "items"
         ]
         existing = [ControlInstance.model_validate(item) for item in existing_items]
-        catalog = get_catalog()
-        derived = (
-            derive_controls(report, manifest, catalog, existing, tenant_id=tenant_id)
-            if include_eu
-            else []
+        derived = _derive_controls(
+            report, manifest, extra=extra, include_eu=include_eu, existing=existing
         )
-        for framework_report in extra:
-            if framework_report.derived_from is None:
-                derived += derive_controls(
-                    framework_report.report,
-                    manifest,
-                    catalog,
-                    existing,
-                    tenant_id=tenant_id,
-                    excluded=framework_report.excluded,
-                )
         _vault_request(
             "PUT",
             "/v1/controls",

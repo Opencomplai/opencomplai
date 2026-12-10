@@ -3,7 +3,8 @@
 Exercises `gaps` end to end via CliRunner:
 
 * vault-less OSS mode (D11): OPENCOMPLAI_VAULT_URL unset -> no vault traffic
-  at all, no "Control register" output.
+  at all, no "Control register" output; `check --with-gaps` still writes the
+  controls block.
 * vault-configured mode: `_vault_request` is monkeypatched to a fake
   in-memory vault honouring the same GET/PUT semantics as the real
   evidence-vault CTRL-STORE endpoints, and running `gaps` twice is an
@@ -315,13 +316,7 @@ def test_check_with_gaps_and_vault_configured_attaches_controls_block(
     assert {row["control_id"] for row in block["items"]} == set(derived_items.keys())
 
 
-def test_check_with_gaps_and_no_vault_omits_controls_block(tmp_path, monkeypatch):
-    monkeypatch.chdir(tmp_path)
-    monkeypatch.delenv("OPENCOMPLAI_VAULT_URL", raising=False)
-
-    manifest_file = _write_manifest(
-        tmp_path, "sys-check-novault", "customer support chatbot"
-    )
+def _check_with_gaps(tmp_path: Path, manifest_file: Path) -> dict:
     result = runner.invoke(
         app,
         [
@@ -334,9 +329,77 @@ def test_check_with_gaps_and_no_vault_omits_controls_block(tmp_path, monkeypatch
         ],
     )
     assert result.exit_code == 0, result.output
+    return json.loads((tmp_path / "compliance-artifact.json").read_text())
 
-    artifact = json.loads((tmp_path / "compliance-artifact.json").read_text())
+
+def test_check_with_gaps_and_no_vault_attaches_controls_block(tmp_path, monkeypatch):
+    """Without a vault the controls are still worked out and written, with no
+    vault traffic, no owners and the same id formula as the vault path."""
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("OPENCOMPLAI_VAULT_URL", raising=False)
+    monkeypatch.delenv("OPENCOMPLAI_TENANT_ID", raising=False)
+
+    def _raise_if_called(*args, **kwargs):
+        raise AssertionError("_vault_request must not be called in vault-less mode")
+
+    monkeypatch.setattr(main_module, "_vault_request", _raise_if_called)
+
+    manifest_file = _write_manifest(
+        tmp_path, "sys-check-novault", "customer support chatbot"
+    )
+    artifact = _check_with_gaps(tmp_path, manifest_file)
+
+    block = artifact["controls"]
+    assert block is not None
+    assert block["items"]
+    assert sum(block["summary"].values()) == len(block["items"])
+    for row in block["items"]:
+        assert row["control_id"] == make_control_id(
+            "oss-default", "sys-check-novault", row["article_ref"]
+        )
+        assert row["owner"] is None
+
+
+def test_vault_less_derive_failure_is_a_warning_and_drops_the_block(
+    tmp_path, monkeypatch
+):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("OPENCOMPLAI_VAULT_URL", raising=False)
+
+    def _boom(*args, **kwargs):
+        raise ValueError("bad pack row")
+
+    monkeypatch.setattr(main_module, "derive_controls", _boom)
+    manifest_file = _write_manifest(
+        tmp_path, "sys-check-boom", "customer support chatbot"
+    )
+    artifact = _check_with_gaps(tmp_path, manifest_file)
     assert artifact["controls"] is None
+
+
+def test_vault_less_control_ids_are_stable_and_match_the_vault_path(
+    tmp_path, monkeypatch
+):
+    """Two vault-less runs give the same ids, and adding a vault later keeps
+    them, so rows and dashboard edits keyed by id carry over."""
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("OPENCOMPLAI_VAULT_URL", raising=False)
+    monkeypatch.delenv("OPENCOMPLAI_TENANT_ID", raising=False)
+    manifest_file = _write_manifest(
+        tmp_path, "sys-check-stable", "customer support chatbot"
+    )
+
+    def _ids(artifact: dict) -> list[str]:
+        return [row["control_id"] for row in artifact["controls"]["items"]]
+
+    first = _ids(_check_with_gaps(tmp_path, manifest_file))
+    second = _ids(_check_with_gaps(tmp_path, manifest_file))
+    assert first
+    assert first == second
+
+    monkeypatch.setenv("OPENCOMPLAI_VAULT_URL", "http://fake-vault.invalid")
+    monkeypatch.setattr(main_module, "_vault_request", _FakeVault())
+    assert _ids(_check_with_gaps(tmp_path, manifest_file)) == first
 
 
 def test_check_without_with_gaps_never_calls_sync_and_omits_controls_block(

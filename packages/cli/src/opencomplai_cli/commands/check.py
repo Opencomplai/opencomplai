@@ -63,6 +63,7 @@ from opencomplai_cli.commands.gaps import (
 from opencomplai_cli.exit_codes import HARD_FAIL_EXIT_CODES
 from opencomplai_cli.inputs import load_manifest, read_json_file
 from opencomplai_cli.oversight_payload import oversight_payload
+from opencomplai_cli.summaries_emit import resolve_register
 
 
 def _get_install_id() -> str:
@@ -315,7 +316,10 @@ def check_cmd(
     incident_register: Path | None = typer.Option(
         None,
         "--incident-register",
-        help="Incident register to summarise (default: incident-register.json)",
+        help=(
+            "Incident register to summarise (default: incident-register.json next "
+            "to the manifest, else in --repo-root, else in the current folder)"
+        ),
     ),
     oversight_evidence: bool = typer.Option(
         False,
@@ -778,13 +782,30 @@ def check_cmd(
         if with_gaps:
             gap_report = framework_reports[EU_AI_ACT].report
             uses_eu = eu_in_scope(manifest, targets)
-            derived_controls = _m._sync_controls_to_vault(
-                gap_report,
-                manifest,
-                quiet=(output == OutputFormat.json),
-                extra=[framework_reports[fw] for fw in targets if fw != EU_AI_ACT],
-                include_eu=uses_eu,
-            )
+            other_reports = [framework_reports[fw] for fw in targets if fw != EU_AI_ACT]
+            if _m._vault_configured():
+                derived_controls = _m._sync_controls_to_vault(
+                    gap_report,
+                    manifest,
+                    quiet=(output == OutputFormat.json),
+                    extra=other_reports,
+                    include_eu=uses_eu,
+                )
+            else:
+                # Without a vault the controls are still worked out and sent in
+                # the artifact. Like the vault sync, a failure is a warning only
+                # and leaves the block out.
+                try:
+                    derived_controls = _m._derive_controls(
+                        gap_report, manifest, extra=other_reports, include_eu=uses_eu
+                    )
+                except Exception as exc:
+                    derived_controls = None
+                    if output != OutputFormat.json:
+                        _m.err_console.print(
+                            "[yellow]Warning:[/yellow] controls not worked out: "
+                            f"{escape(str(exc))}"
+                        )
             na_count = (
                 len(getattr(gap_report, "not_applicable", None) or {}) if uses_eu else 0
             )
@@ -837,6 +858,13 @@ def check_cmd(
         )
     # Before signing, so the signature covers the packs and other summaries.
     artifact = with_pack_summary(artifact, repo_root / "deployer-pack")
+    incident_register = resolve_register(
+        incident_register,
+        [manifest_file.parent, repo_root, Path(".")],
+        lambda m: _m.err_console.print(
+            f"[yellow]WARN:[/yellow] {escape(m)}; no incident summary"
+        ),
+    )
     artifact = _m.with_summaries(
         artifact,
         manifest=manifest,

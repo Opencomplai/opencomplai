@@ -884,9 +884,9 @@ class ScanStatusArtifact(BaseModel):
     controls: ControlsSummary | None = Field(
         None,
         description=(
-            "Control register summary (D9) — present only when a vault is "
-            "configured and the control sync succeeded; None in OSS/vault-less "
-            "mode or when the sync failed"
+            "Control register summary (D9) — present when --with-gaps was "
+            "used, with or without a vault; None without --with-gaps or when "
+            "a configured vault sync failed"
         ),
     )
     framework_reports: dict[str, FrameworkReport] | None = Field(

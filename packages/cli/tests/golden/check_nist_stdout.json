@@ -1272,7 +1272,185 @@
       }
     ]
   },
-  "controls": null,
+  "controls": {
+    "summary": {
+      "satisfied": 2,
+      "evidence_missing": 22,
+      "evidence_stale": 0,
+      "pending_review": 0,
+      "waived": 0
+    },
+    "items": [
+      {
+        "control_id": "b71561106da8cd728af4d1d7b964db59",
+        "article_ref": "Art. 4",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "4e43e71de32005a60101f9d33669e4c5",
+        "article_ref": "Art. 5",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "218c7343a9d2bd947e07e058da815d6c",
+        "article_ref": "Art. 6",
+        "state": "satisfied",
+        "owner": null,
+        "due_at": "<TIMESTAMP>"
+      },
+      {
+        "control_id": "ace263076a27045a234965a1ab4596fe",
+        "article_ref": "Art. 9",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "208e9a001e1967556b72a951fd883aa4",
+        "article_ref": "Art. 10",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "a4df9d4ade61185a80ad929aa7281441",
+        "article_ref": "Art. 11",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "f9e61ee30a6e2d92dcb6def8c34fb46c",
+        "article_ref": "Art. 12",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "286641755f3f12215fb097b849baad2b",
+        "article_ref": "Art. 13",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "1b58b86b181b9e523a3f0ed245c6f404",
+        "article_ref": "Art. 14",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "95958d07057320788f32ee8995012e52",
+        "article_ref": "Art. 15",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "5d0b5a242d00479c622ca109b69179ed",
+        "article_ref": "Art. 16",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "463fca3d030576e0fd307b8d03c9db5e",
+        "article_ref": "Art. 17",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "6e52e74205d5aaf6ff08205eb76df7a8",
+        "article_ref": "Art. 20",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "3ec9adb0e5d25dde5b42ac8486b6dc1e",
+        "article_ref": "Art. 24",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "307232a2deae7673fad40866305be221",
+        "article_ref": "Art. 25",
+        "state": "satisfied",
+        "owner": null,
+        "due_at": "<TIMESTAMP>"
+      },
+      {
+        "control_id": "df0ccd256e344d937dc95a90e60ece0b",
+        "article_ref": "Art. 26",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "19b3b89f9bb704342c818668b621c5f0",
+        "article_ref": "Art. 27",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "66a94d08a5ec275190614e90bfe2db11",
+        "article_ref": "Art. 43",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "18741911d83cdbd7c0e239737cf6fbaf",
+        "article_ref": "Art. 49",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "ec8f39e3f29013d5fa0418f8b883b939",
+        "article_ref": "Art. 50",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "175533a87cded33c806ec600bec86324",
+        "article_ref": "Art. 53",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "a6dfdac12d9eb105cffccdaf9bdc4c2a",
+        "article_ref": "Art. 55",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "66c4a710ae20f5b2e8a595ad68aad6b6",
+        "article_ref": "Art. 72",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      },
+      {
+        "control_id": "2b9e3aa4d9e910301d20e7da38f87daa",
+        "article_ref": "Art. 73",
+        "state": "evidence_missing",
+        "owner": null,
+        "due_at": null
+      }
+    ]
+  },
   "framework_reports": {
     "NIST_AI_RMF": {
       "framework": "NIST_AI_RMF",

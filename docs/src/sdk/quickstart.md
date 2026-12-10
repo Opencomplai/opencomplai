@@ -17,7 +17,7 @@ Run assessments programmatically using the Opencomplai Python SDK.
     ```
 
 You need Python 3.11 or newer. The second command prints the installed version
-(`0.20.0` for this release). The `opencomplai` package pulls in `opencomplai-core` (the
+(`0.21.0` for this release). The `opencomplai` package pulls in `opencomplai-core` (the
 rule engine) and `opencomplai-cli` (the `opencomplai` command), so one install gives you
 both the Python API and the command line.
 

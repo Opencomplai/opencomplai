@@ -62,7 +62,7 @@ The install is the part worth caching. Let `setup-python` cache pip:
   with:
     python-version: "3.11"
     cache: pip
-- run: pip install "opencomplai==0.20.0"
+- run: pip install "opencomplai==0.21.0"
 ```
 
 Pin the release so a run is reproducible. Do not cache `~/.opencomplai`: it holds your signing key.

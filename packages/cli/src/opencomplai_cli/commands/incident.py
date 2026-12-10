@@ -45,6 +45,7 @@ from opencomplai_cli.commands.verify import (
     log_error,
     register_kind,
 )
+from opencomplai_cli.summaries_emit import _DEFAULT_REGISTER, resolve_register
 
 app = typer.Typer(
     help=(
@@ -70,7 +71,13 @@ class TemplateKind(StrEnum):
 
 
 _FILE = typer.Option(
-    Path("incident-register.json"), "--file", "-f", help="Incident register file"
+    None,
+    "--file",
+    "-f",
+    help=(
+        "Incident register file (default: incident-register.json next to "
+        "--manifest, else in the current folder)"
+    ),
 )
 _LOG = typer.Option(
     None,
@@ -84,8 +91,24 @@ _COMMIT_REF = typer.Option("HEAD", "--commit-ref", help="Recorded with a state c
 _MANIFEST = typer.Option(
     Path("system-manifest.json"),
     "--manifest",
-    help="System manifest (system id, contacts)",
+    help="System manifest (system id, contacts); the register is looked for beside it",
 )
+_NO_REGISTER = "no incidents to read"
+
+
+def _register(file: Path | None, manifest: Path, missing: str) -> Path:
+    """The register path: --file, else the first existing one next to the manifest
+    or in the current folder, else a new one next to the manifest."""
+    from opencomplai_cli import main as _main
+
+    found = resolve_register(
+        file,
+        [manifest.parent, Path(".")],
+        lambda m: _main.err_console.print(
+            f"[yellow]Warning:[/yellow] {escape(m)}; {missing}"
+        ),
+    )
+    return found or manifest.parent / _DEFAULT_REGISTER
 
 
 def _now() -> datetime:
@@ -214,7 +237,7 @@ def declare_cmd(
     nis2: bool = typer.Option(
         False, "--nis2", help="Also track the NIS2 Art. 23 timelines (record only)"
     ),
-    file: Path = _FILE,
+    file: Path | None = _FILE,
     manifest: Path = _MANIFEST,
     log: Path | None = _LOG,
     key: Path | None = _KEY,
@@ -223,6 +246,7 @@ def declare_cmd(
     """Declare an incident, log it, move the system to incident mode, print its id."""
     from opencomplai_cli import main as _main
 
+    file = _register(file, manifest, "starting a new register there")
     with _guard():
         if system_id is None:
             data = _read_manifest(manifest)
@@ -259,11 +283,13 @@ def declare_cmd(
 def classify_cmd(
     id: str = typer.Option(..., "--id"),
     incident_class: IncidentClass = typer.Option(..., "--class"),
-    file: Path = _FILE,
+    file: Path | None = _FILE,
+    manifest: Path = _MANIFEST,
     log: Path | None = _LOG,
     key: Path | None = _KEY,
 ) -> None:
     """Set an incident's class (starts its deadline clock)."""
+    file = _register(file, manifest, _NO_REGISTER)
     with _guard():
         register = inc.load_register(file)
         rec = inc.classify(register, id, incident_class)
@@ -288,11 +314,13 @@ def notify_cmd(
         "--nis2-stage",
         help="Mark as a NIS2 Art. 23 submission; it stays out of the Art. 73 clock",
     ),
-    file: Path = _FILE,
+    file: Path | None = _FILE,
+    manifest: Path = _MANIFEST,
     log: Path | None = _LOG,
     key: Path | None = _KEY,
 ) -> None:
     """Record a notification sent to a party."""
+    file = _register(file, manifest, _NO_REGISTER)
     with _guard():
         register = inc.load_register(file)
         note = inc.Notification(
@@ -320,9 +348,11 @@ def notify_cmd(
 def nis2_cmd(
     id: str = typer.Option(..., "--id"),
     off: bool = typer.Option(False, "--off", help="Stop tracking NIS2 timelines"),
-    file: Path = _FILE,
+    file: Path | None = _FILE,
+    manifest: Path = _MANIFEST,
 ) -> None:
     """Track (or stop tracking) the NIS2 Art. 23 timelines for an incident. Sends nothing."""
+    file = _register(file, manifest, _NO_REGISTER)
     with _guard():
         register = inc.load_register(file)
         inc.set_nis2(register, id, not off)
@@ -336,12 +366,14 @@ def close_cmd(
     closed_at: str | None = typer.Option(
         None, "--closed-at", help="ISO 8601; default now"
     ),
-    file: Path = _FILE,
+    file: Path | None = _FILE,
+    manifest: Path = _MANIFEST,
     log: Path | None = _LOG,
     key: Path | None = _KEY,
     commit_ref: str = _COMMIT_REF,
 ) -> None:
     """Close an incident, log it and return the system to running."""
+    file = _register(file, manifest, _NO_REGISTER)
     with _guard():
         register = inc.load_register(file)
         when = inc.fmt_ts(inc.parse_ts(closed_at) if closed_at else _now())
@@ -361,12 +393,13 @@ def status_cmd(
     id: str | None = typer.Option(None, "--id"),
     system_id: str | None = typer.Option(None, "--system-id"),
     output: OutputFormat = typer.Option(OutputFormat.human, "--output"),
-    file: Path = _FILE,
+    file: Path | None = _FILE,
     manifest: Path = _MANIFEST,
 ) -> None:
     """Show deadline clocks and pending contacts, computed at read time."""
     from opencomplai_cli import main as _main
 
+    file = _register(file, manifest, _NO_REGISTER)
     with _guard():
         register = inc.load_register(file)
         records = [inc.get_incident(register, id)] if id else list(register.incidents)
@@ -428,10 +461,11 @@ def export_cmd(
     output: Path | None = typer.Option(
         None, "--output", help="Write here instead of stdout"
     ),
-    file: Path = _FILE,
+    file: Path | None = _FILE,
     manifest: Path = _MANIFEST,
 ) -> None:
     """Export one incident, deterministic and free of today's date."""
+    file = _register(file, manifest, _NO_REGISTER)
     with _guard():
         rec = inc.get_incident(inc.load_register(file), id)
     contacts = _contacts(manifest)
@@ -455,9 +489,11 @@ def template_cmd(
     output: Path | None = typer.Option(
         None, "--output", help="Write here instead of stdout"
     ),
-    file: Path = _FILE,
+    file: Path | None = _FILE,
+    manifest: Path = _MANIFEST,
 ) -> None:
     """Render a DRAFT authority report or downstream notice (not legally reviewed)."""
+    file = _register(file, manifest, _NO_REGISTER)
     with _guard():
         rec = inc.get_incident(inc.load_register(file), id)
         incident = rec.model_dump(mode="json")

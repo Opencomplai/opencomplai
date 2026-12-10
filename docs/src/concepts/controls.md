@@ -8,8 +8,9 @@ queue" the round's honesty positioning refers to — it is **not** a new
 database table bolted on for the occasion, it's a view over the existing
 review-item machinery plus one new persisted model.
 
-Requires an evidence vault (`OPENCOMPLAI_VAULT_URL`). Without one, `gaps` and
-`check` behave exactly as they did before this feature existed — see
+The persistent register (`opencomplai controls`, vault sync) needs an
+evidence vault (`OPENCOMPLAI_VAULT_URL`). Without one, `check --with-gaps`
+still writes the artifact's `controls` block, with no owners; see
 [Vault-less mode](#vault-less-and-engine-less-mode) below.
 
 ## The model
@@ -153,11 +154,21 @@ table — it's the same review queue, filtered.
 ## The artifact `controls` block
 
 `ScanStatusArtifact.controls` is an **optional** block (`ControlsSummary`)
-that appears only when `check --with-gaps` ran with a vault configured. It
+that appears whenever `check --with-gaps` ran, with or without a vault. It
 carries a zero-filled per-state count and one compact row per control
-(`control_id`, `article_ref`, `state`, `owner`, `due_at`). When no vault is
-configured, the field is simply absent — existing consumers of the artifact
-schema that don't expect it are unaffected.
+(`control_id`, `article_ref`, `state`, `owner`, `due_at`). Without a vault the
+controls are worked out the same way, with no owners. It is left out, with a
+warning, when a configured vault sync fails or the controls cannot be worked
+out.
+
+A `control_id` hashes `OPENCOMPLAI_TENANT_ID` (default `oss-default`), the
+system id and the requirement, so it stays the same from run to run and when a
+vault is added later. Changing `OPENCOMPLAI_TENANT_ID` or the system id gives
+every control a new id.
+
+Run one system's scans either with a vault or without one, not both. A run
+without a vault cannot see the vault's waivers or attached evidence, so the
+reported state of a control follows whichever run came last.
 
 ## Halt / resume interaction
 
@@ -170,9 +181,8 @@ for the full halt/resume contract.
 
 ## Vault-less and engine-less mode
 
-- **No `OPENCOMPLAI_VAULT_URL`**: `gaps` and `check` run exactly as they did
-  before this feature existed — no control derivation, no sync attempt, no
-  extra output. Every `opencomplai controls` subcommand refuses immediately
+- **No `OPENCOMPLAI_VAULT_URL`**: no sync attempt and no extra output.
+  `check --with-gaps` still writes the artifact's `controls` block. Every `opencomplai controls` subcommand refuses immediately
   with exit `2` and a message explaining the register has no vault-less
   local fallback.
 - **Vault configured, no `OPENCOMPLAI_RISK_ENGINE_URL`**: derivation and

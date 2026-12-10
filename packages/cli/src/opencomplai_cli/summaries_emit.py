@@ -55,6 +55,25 @@ _PARTY_ORDER = (
 )
 
 
+def resolve_register(
+    given: Path | None, dirs: list[Path], warn: Callable[[str], None]
+) -> Path | None:
+    """The incident register to use, shared by `check` and `incident`.
+
+    A given path wins, with a warning when it does not exist. Otherwise the first
+    `incident-register.json` that exists in `dirs`, in order; None when none does.
+    """
+    if given is not None:
+        if not given.is_file():
+            warn(f"incident register {given} not found")
+        return given
+    for folder in dirs:
+        candidate = folder / _DEFAULT_REGISTER
+        if candidate.is_file():
+            return candidate
+    return None
+
+
 def _day(ts: str) -> str:
     return parse_ts(ts).date().isoformat()
 

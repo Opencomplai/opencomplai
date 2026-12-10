@@ -90,7 +90,7 @@ Every field the artifact can carry:
 | `nist_rmf_report` | With `--with-gaps` and `NIST_AI_RMF` among the targets: one row per subcategory. Otherwise `null`. See [NIST AI RMF](nist-ai-rmf.md). |
 | `framework_reports` | With `--with-gaps` and targets other than exactly the EU AI Act or exactly NIST AI RMF: one report per framework. Left out otherwise. |
 | `gates` | One entry per framework gated with `--gate`, with its own `failed_controls` and `waived_controls`. Left out when nothing is gated. |
-| `controls` | A control-register summary, only when an evidence vault is configured. See [Controls lifecycle](controls.md). |
+| `controls` | A control-register summary, written when `check --with-gaps` runs (with or without an evidence vault; left out when a configured vault sync fails). See [Controls lifecycle](controls.md). |
 | `rule_set_version`, `cli_version`, `schema_version` | Which rules, which CLI and which schema produced the file. See [Rule-set versioning](rule-set-versioning.md). |
 | `manifest_sha256` | SHA-256 of the manifest, CRLF folded to LF. |
 | `timestamp`, `policy_bundle_version` | When the run happened (UTC) and `cli-<version>`. |

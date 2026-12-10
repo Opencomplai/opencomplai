@@ -40,7 +40,7 @@ Python 3.11+ and pip.
 !!! tip "Try it without installing"
     With [uv](https://github.com/astral-sh/uv) you can run any command in this
     guide without installing anything:
-    `uvx --from opencomplai==0.20.0 opencomplai check ...`. The rest of the page
+    `uvx --from opencomplai==0.21.0 opencomplai check ...`. The rest of the page
     writes `opencomplai` for brevity.
 
 !!! note "Install from source"
