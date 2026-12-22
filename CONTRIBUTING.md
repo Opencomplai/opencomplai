@@ -35,6 +35,7 @@ If you get stuck at any step, say so in the issue. That is useful information fo
 - `framework-pack` marks work on compliance framework packs; start with [adding framework packs](docs/src/contributing/adding-framework-packs.md).
 - For anything larger than an issue describes, open an issue or an Ideas discussion first and wait for a reply, so no effort is wasted.
 - [ROADMAP.md](ROADMAP.md) shows what is planned next and links the issues behind it.
+- [Project ideas](docs/src/community/ideas.md) lists larger pieces of work, from a few weeks to a few months, with the place to start.
 - Claiming: comment on the issue. If there is no activity for 7 days it is released again. See [GOVERNANCE.md](GOVERNANCE.md).
 
 ## 5. Development setup

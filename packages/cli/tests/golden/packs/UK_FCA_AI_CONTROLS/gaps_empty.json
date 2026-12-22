@@ -327,7 +327,7 @@
       "UK_FCA_AI_CONTROLS": {
         "framework": "UK_FCA_AI_CONTROLS",
         "label": "UK FCA AI control library, twelve control domains (beta, not an audit, certification or legal assessment)",
-        "data_version": "f7c7bba6079b",
+        "data_version": "460cbbb473e0",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,

@@ -12,7 +12,7 @@ uv run python tools/packs/validate_pack.py --probes <file.json>
 
 It exits 0 with a summary line, or 1 with every problem listed. `validate(key, strict=False)` and `validate_probe_file(path)` return the problem lists.
 
-**Base mode** passes on today's data. Per row: id `<KEY>:<id>`; known fields only; `title` of 1 to 80 characters unless the pack is `public_domain`; `note`, when present, one non-empty line; `default_ttl_days` in 30, 90, 180, 365 or 730; exactly one `attestation` source whose `ref` is the row id (a NIST AI RMF row may have none); other source kinds `artifact`, `evaluator`, `scan`, `manifest`, `record` (`crosswalk` in NIST AI RMF only), never `rule` or `obligation`; `role` absent, `supporting` or `corroborating` (the last only on `artifact`, `evaluator`, `scan`); artifact refs known to `gap_probes.probe_exists`; evaluator refs in `EVALUATOR_REGISTRY`; `scope_out` keys declared for the pack; links into the EU AI Act, ISO 27001 Annex A and ISO 42001 rows resolve. Review flags are never cleared: `needs_founder_review` stays true and a `confidence` above `low` needs a `review_ref`.
+**Base mode** passes on today's data. Per row: id `<KEY>:<id>`; known fields only; `title` of 1 to 80 characters unless the pack is `public_domain`; `note`, when present, one non-empty line; `default_ttl_days` in 30, 90, 180, 365 or 730; exactly one `attestation` source whose `ref` is the row id (a NIST AI RMF row may have none); other source kinds `artifact`, `evaluator`, `scan`, `manifest`, `record` (`crosswalk` in NIST AI RMF only), never `rule` or `obligation`; `role` absent, `supporting` or `corroborating` (the last only on `artifact`, `evaluator`, `scan`, `manifest`); artifact refs known to `gap_probes.probe_exists`; evaluator refs in `EVALUATOR_REGISTRY`; `scope_out` keys declared for the pack; links into the EU AI Act, ISO 27001 Annex A and ISO 42001 rows resolve. Review flags are never cleared: `needs_founder_review` stays true and a `confidence` above `low` needs a `review_ref`.
 
 **Strict mode** is what a pack card has to satisfy. It adds: every row has `note` and `evidence_class`; in a `restricted` pack the note starts with `Evidence that` or the row has `own_wording: true`; a `machine` or `hybrid` row has a source that is neither the attestation nor `supporting`; an `organisational` row has a one-line `why_attestation` of at most 160 characters; a pack of more than 10 rows uses two or more TTL values; `applicability.json`, when present, loads. Today's packs do not yet pass strict mode.
 
@@ -27,6 +27,14 @@ For restricted packs (`copyright: restricted`): do not open, search for, or past
 `test_validate_pack.py` exercises each validator rule on in-memory rows, and strict mode on a temporary pack. `test_pack_tools.py` runs the `dump` round trip on twelve packs. Run both with `uv run pytest tools/packs -q`.
 
 `eu_freeze.sha256` and `nist_freeze.sha256` pin the EU AI Act data, the recommend template map and the CLI golden files, and the NIST data and goldens. Verify with `sha256sum -c tools/packs/eu_freeze.sha256 tools/packs/nist_freeze.sha256`.
+
+## Does an old input start to fail?
+
+`compare_exit_codes.py` runs the CLI of a base version and of this checkout over the same old-style inputs and lists every run that passed on the base and fails here. Run it after a change to a check, an evaluator or a pack source. It exits 0 when there is none. `--quick` takes minutes, the full matrix much longer. `--random N` runs N random old-style cases instead, and `--seed S` picks them; the same seed gives the same cases. `TO JUDGE` lists every command, evaluator and row that failed on the base at any gate level and does not fail here, and every row that became Met, with the rationale of both versions, for a person to check.
+
+```sh
+uv run python tools/packs/compare_exit_codes.py --base origin/main [--quick | --random 2500 --seed 7] [--jobs 4]
+```
 
 ## Parity check and pack docs
 

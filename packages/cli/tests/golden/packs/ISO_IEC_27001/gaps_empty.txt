@@ -181,7 +181,7 @@ ISO/IEC 27001:2022 information security management (evaluated, not an audit, cer
 │ ISO_IEC_27001:A.5.34       │ Personal data privacy protection                   │ MISSING    │ artifact    │ record_of_processing               │ No conventional documentation/code probe matched   │
 │                            │                                                    │            │             │                                    │ for 'record_of_processing'. Add the expected file  │
 │                            │                                                    │            │             │                                    │ or construct, then re-run gaps.                    │
-│ ISO_IEC_27001:A.5.35       │ Outside review of the security programme           │ MISSING    │ artifact    │ internal_audit_report              │ No conventional documentation/code probe matched   │
+│ ISO_IEC_27001:A.5.35       │ Independent review of the security programme       │ MISSING    │ artifact    │ internal_audit_report              │ No conventional documentation/code probe matched   │
 │                            │                                                    │            │             │                                    │ for 'internal_audit_report'. Add the expected file │
 │                            │                                                    │            │             │                                    │ or construct, then re-run gaps.                    │
 │ ISO_IEC_27001:A.5.36       │ Checking adherence to security rules               │ UNVERIFIED │ attestation │ none                               │ No attestation recorded. Add one under             │

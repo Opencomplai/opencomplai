@@ -15,7 +15,7 @@ from opencomplai_core.backlog import SortOrder, build_backlog, sort_rows
 from opencomplai_core.control_catalog import get_catalog
 from opencomplai_core.custom_pack import load_custom_pack, register_custom_pack
 from opencomplai_core.engine import assess
-from opencomplai_core.eval_engine import run_evals
+from opencomplai_core.eval_engine import run_evals, validate_eval_sample_set
 from opencomplai_core.framework_suggestions import suggestions
 from opencomplai_core.frameworks import (
     CUSTOM_FRAMEWORK_PREFIX,
@@ -95,6 +95,7 @@ def _load_sample_set(
         sys.exit(2)
     try:
         sample = EvalSampleSet.model_validate(raw)
+        validate_eval_sample_set(sample)
     except Exception as e:
         _m.err_console.print(f"[red]Sample set validation error:[/red] {e}")
         sys.exit(2)
@@ -104,7 +105,49 @@ def _load_sample_set(
             f"must match manifest system_id '{manifest.system_id}'"
         )
         sys.exit(2)
-    return sample
+    for ignored in sample.ignored_inputs:
+        _m.err_console.print(
+            f"[yellow]Warning:[/yellow] sample set: ignored {escape(ignored)}",
+            soft_wrap=True,
+        )
+    return _with_declared_floor(sample, manifest)
+
+
+def _with_declared_floor(
+    sample: EvalSampleSet, manifest: SystemManifest
+) -> EvalSampleSet:
+    """Fill `threshold_overrides.validity_declared` from the manifest's
+    `performance_metrics` accuracy, when the set has labels to measure it on.
+
+    Accuracy below it is a warning and never fails the run; only a `validity_min` in
+    the sample set can, and then that floor is the one used. A value outside 0 to 1
+    (a percentage, say) is not a floor the evaluator can read and is left alone."""
+    floor = next(
+        (
+            value
+            for name, value in manifest.performance_metrics.items()
+            if name.strip().casefold() == "accuracy"
+        ),
+        None,
+    )
+    if (
+        floor is None
+        or not 0.0 < floor <= 1.0
+        or not {"validity_min", "validity_declared"}.isdisjoint(
+            sample.threshold_overrides
+        )
+        or not sample.labels
+        or sample.task_type != "binary_classification"
+    ):
+        return sample
+    return sample.model_copy(
+        update={
+            "threshold_overrides": {
+                **sample.threshold_overrides,
+                "validity_declared": floor,
+            }
+        }
+    )
 
 
 def _read_gap_report(path: Path) -> tuple[GapReport, dict[str, FrameworkReport]]:

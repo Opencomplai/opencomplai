@@ -327,7 +327,7 @@
       "US_COLORADO_ADMT": {
         "framework": "US_COLORADO_ADMT",
         "label": "Colorado ADMT Act (SB 26-189, C.R.S. 6-1-1701 to 6-1-1709) (beta, not an audit, certification or legal assessment)",
-        "data_version": "ec8c89d8a289",
+        "data_version": "5854b81b3c79",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,

@@ -174,7 +174,7 @@
   },
   "CRA:Art. 13(12)": {
     "title": "Documentation, assessment, declaration and CE mark",
-    "note": "Before the product is sold, the technical documentation exists, a conformity assessment is done, the EU declaration of conformity is drawn up and the CE marking is applied; for a high-risk AI system the AI Act Art. 43 procedure applies (CRA Art. 12(2)).",
+    "note": "Before the product is sold, the technical documentation exists, a conformity assessment is done, the EU declaration of conformity is drawn up and the CE marking is applied; for a high-risk AI system the AI Act Art. 43 procedure applies (CRA Art. 12(2)), but for some important and critical products the cybersecurity part still follows the CRA procedure (CRA Art. 12(3)).",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -351,7 +351,7 @@
         "ref": "CRA:Art. 13(21)"
       }
     ],
-    "eu_ai_act": [],
+    "eu_ai_act": ["Art. 20"],
     "source": "Regulation (EU) 2024/2847 (Cyber Resilience Act), OJ L, 20.11.2024, ELI http://data.europa.eu/eli/reg/2024/2847/oj; article, paragraph and annex numbering as published, short titles are the project's own; EU AI Act and ISO 27001 links are the project's own judgement; the note is the project's own wording",
     "confidence": "low",
     "needs_founder_review": true,
@@ -368,7 +368,7 @@
         "ref": "CRA:Art. 13(22)"
       }
     ],
-    "eu_ai_act": [],
+    "eu_ai_act": ["Art. 16"],
     "iso_27001": ["A.5.5"],
     "source": "Regulation (EU) 2024/2847 (Cyber Resilience Act), OJ L, 20.11.2024, ELI http://data.europa.eu/eli/reg/2024/2847/oj; article, paragraph and annex numbering as published, short titles are the project's own; EU AI Act and ISO 27001 links are the project's own judgement; the note is the project's own wording",
     "confidence": "low",
@@ -461,7 +461,7 @@
   },
   "CRA:Art. 28": {
     "title": "EU declaration of conformity",
-    "note": "An EU declaration of conformity in the Annex V structure is drawn up, kept current and available in the required languages; for a high-risk AI system it must also show the AI Act Art. 15 cybersecurity level was achieved (CRA Art. 12(1)(c)).",
+    "note": "An EU declaration of conformity in the Annex V structure is drawn up, kept current and available in the required languages; to rely on the CRA Art. 12 presumption for a high-risk AI system, Annex I Parts I and II must be met and the declaration must also show the AI Act Art. 15 level of cybersecurity (CRA Art. 12(1)).",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -660,7 +660,7 @@
   },
   "CRA:Annex I Part I (2)(g)": {
     "title": "Data minimisation",
-    "note": "The product handles only the data it needs for its stated purpose.",
+    "note": "The product handles only the data it needs for its stated purpose. Also feeds the CRA Art. 12 presumption that a high-risk AI system meets AI Act Art. 15 cybersecurity.",
     "default_ttl_days": 90,
     "sources": [
       {
@@ -673,7 +673,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": [],
+    "eu_ai_act": ["Art. 15"],
     "iso_27001": ["A.5.34", "A.8.11"],
     "source": "Regulation (EU) 2024/2847 (Cyber Resilience Act), OJ L, 20.11.2024, ELI http://data.europa.eu/eli/reg/2024/2847/oj; article, paragraph and annex numbering as published, short titles are the project's own; EU AI Act and ISO 27001 links are the project's own judgement; the note is the project's own wording",
     "confidence": "low",
@@ -704,7 +704,7 @@
   },
   "CRA:Annex I Part I (2)(i)": {
     "title": "Limited impact on other devices and networks",
-    "note": "The product limits any harm it can do to the availability of other devices, services or networks.",
+    "note": "The product limits any harm it can do to the availability of other devices, services or networks. Also feeds the CRA Art. 12 presumption that a high-risk AI system meets AI Act Art. 15 cybersecurity.",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -712,7 +712,7 @@
         "ref": "CRA:Annex I Part I (2)(i)"
       }
     ],
-    "eu_ai_act": [],
+    "eu_ai_act": ["Art. 15"],
     "iso_27001": ["A.8.20"],
     "source": "Regulation (EU) 2024/2847 (Cyber Resilience Act), OJ L, 20.11.2024, ELI http://data.europa.eu/eli/reg/2024/2847/oj; article, paragraph and annex numbering as published, short titles are the project's own; EU AI Act and ISO 27001 links are the project's own judgement; the note is the project's own wording",
     "confidence": "low",
@@ -788,7 +788,7 @@
   },
   "CRA:Annex I Part I (2)(m)": {
     "title": "Secure permanent data removal",
-    "note": "Users can permanently erase all their data and settings, and any data that can move to other systems moves securely.",
+    "note": "Users can permanently erase all their data and settings, and any data that can move to other systems moves securely. Also feeds the CRA Art. 12 presumption that a high-risk AI system meets AI Act Art. 15 cybersecurity.",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -796,7 +796,7 @@
         "ref": "CRA:Annex I Part I (2)(m)"
       }
     ],
-    "eu_ai_act": [],
+    "eu_ai_act": ["Art. 15"],
     "iso_27001": ["A.7.14", "A.8.10"],
     "source": "Regulation (EU) 2024/2847 (Cyber Resilience Act), OJ L, 20.11.2024, ELI http://data.europa.eu/eli/reg/2024/2847/oj; article, paragraph and annex numbering as published, short titles are the project's own; EU AI Act and ISO 27001 links are the project's own judgement; the note is the project's own wording",
     "confidence": "low",
@@ -894,7 +894,7 @@
   },
   "CRA:Annex I Part II (4)": {
     "title": "Public disclosure of fixed vulnerabilities",
-    "note": "After a fix ships, what was fixed, who is affected, how severe it is and how to remediate are published; publication may wait only in justified cases.",
+    "note": "After a fix ships, what was fixed, who is affected, how severe it is and how to remediate are published; publication may wait only in justified cases. Also feeds the CRA Art. 12 presumption that a high-risk AI system meets AI Act Art. 15 cybersecurity.",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -907,7 +907,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": [],
+    "eu_ai_act": ["Art. 15"],
     "iso_27001": ["A.8.8"],
     "source": "Regulation (EU) 2024/2847 (Cyber Resilience Act), OJ L, 20.11.2024, ELI http://data.europa.eu/eli/reg/2024/2847/oj; article, paragraph and annex numbering as published, short titles are the project's own; EU AI Act and ISO 27001 links are the project's own judgement; the note is the project's own wording",
     "confidence": "low",
@@ -916,7 +916,7 @@
   },
   "CRA:Annex I Part II (5)": {
     "title": "Coordinated vulnerability disclosure policy",
-    "note": "A coordinated vulnerability disclosure policy is in place and enforced.",
+    "note": "A coordinated vulnerability disclosure policy is in place and enforced. Also feeds the CRA Art. 12 presumption that a high-risk AI system meets AI Act Art. 15 cybersecurity.",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -929,7 +929,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": [],
+    "eu_ai_act": ["Art. 15"],
     "iso_27001": ["A.6.8", "A.8.8"],
     "source": "Regulation (EU) 2024/2847 (Cyber Resilience Act), OJ L, 20.11.2024, ELI http://data.europa.eu/eli/reg/2024/2847/oj; article, paragraph and annex numbering as published, short titles are the project's own; EU AI Act and ISO 27001 links are the project's own judgement; the note is the project's own wording",
     "confidence": "low",
@@ -938,7 +938,7 @@
   },
   "CRA:Annex I Part II (6)": {
     "title": "Vulnerability information sharing and contact",
-    "note": "Information on potential flaws, including in third-party components, is shared, and a contact address for reports is provided.",
+    "note": "Information on potential flaws, including in third-party components, is shared, and a contact address for reports is provided. Also feeds the CRA Art. 12 presumption that a high-risk AI system meets AI Act Art. 15 cybersecurity.",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -951,7 +951,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": [],
+    "eu_ai_act": ["Art. 15"],
     "iso_27001": ["A.5.6", "A.6.8"],
     "source": "Regulation (EU) 2024/2847 (Cyber Resilience Act), OJ L, 20.11.2024, ELI http://data.europa.eu/eli/reg/2024/2847/oj; article, paragraph and annex numbering as published, short titles are the project's own; EU AI Act and ISO 27001 links are the project's own judgement; the note is the project's own wording",
     "confidence": "low",

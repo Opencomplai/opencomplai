@@ -81,7 +81,7 @@ app = FastAPI(
         "Implements REQ-RISK-001 (Annex III), REQ-RISK-002 (profiling), "
         "REQ-RISK-003 (modification trap)."
     ),
-    version="0.21.0",
+    version="0.22.0",
 )
 
 logger = logging.getLogger(__name__)
@@ -802,6 +802,8 @@ async def run_evals_endpoint(request: EvalRunRequest) -> dict:
 
     body = report.model_dump()
     body["eval_run_id"] = run_key
+    if sample_set.ignored_inputs:
+        body["ignored_inputs"] = sample_set.ignored_inputs
     _store_completed_eval(run_key, body)
     return body
 

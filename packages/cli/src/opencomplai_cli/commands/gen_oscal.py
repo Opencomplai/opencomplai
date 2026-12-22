@@ -22,8 +22,9 @@ def oscal(
 ) -> None:
     """Write one OSCAL 1.1.2 assessment-results JSON document.
 
-    One result per framework, one finding per requirement row. The output is
-    not validated against the NIST OSCAL schema by this command.
+    One result per framework, one finding per requirement row. The format is
+    tested against the official NIST JSON schema; this command does not
+    validate the file it writes.
     """
     try:
         raw = read_json_file(artifact)

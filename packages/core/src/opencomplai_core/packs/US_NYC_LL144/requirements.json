@@ -27,7 +27,7 @@
         "ref": "US_NYC_LL144:5-301(a)"
       }
     ],
-    "eu_ai_act": ["Art. 10", "Art. 15"],
+    "eu_ai_act": ["Art. 10"],
     "source": "NYC Local Law 144 of 2021 (Admin. Code 20-870 et seq.) and DCWP rule 6 RCNY 5-301(a), notice of adoption at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/ (read on 30 Nov 2026; title and note are the project's own wording, not rule text)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -45,7 +45,7 @@
         "ref": "US_NYC_LL144:5-300 auditor"
       }
     ],
-    "eu_ai_act": ["Art. 17"],
+    "eu_ai_act": [],
     "source": "NYC Local Law 144 of 2021 (Admin. Code 20-870 et seq.) and DCWP rule 6 RCNY 5-300 (independent auditor), notice of adoption at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/ (read on 30 Nov 2026; title and note are the project's own wording, not rule text)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -55,7 +55,7 @@
   },
   "US_NYC_LL144:5-301(b)": {
     "title": "Selection or scoring rates and impact ratios",
-    "note": "Evidence that the audit gives, for sex, race and ethnicity and their combinations, the selection or scoring rate and the impact ratio, counts people of unknown category, and explains any category under two percent that is left out.",
+    "note": "Evidence that the audit gives, for sex, race and ethnicity and their combinations, the selection or scoring rate and the impact ratio, counts people of unknown category, and explains any category under two percent that is left out of the impact ratio while still giving its rate.",
     "default_ttl_days": 180,
     "sources": [
       {
@@ -73,7 +73,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 10", "Art. 15"],
+    "eu_ai_act": ["Art. 10"],
     "source": "NYC Local Law 144 of 2021 (Admin. Code 20-870 et seq.) and DCWP rule 6 RCNY 5-301(b) to (d), notice of adoption at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/ (read on 30 Nov 2026; title and note are the project's own wording, not rule text)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -82,7 +82,7 @@
   },
   "US_NYC_LL144:5-302": {
     "title": "Source of the audit data",
-    "note": "Evidence that the audit uses the tool's historical data, the employer's own where it has used the tool, or test data with an explanation of why historical data was not used and how the test data was made.",
+    "note": "Evidence that the audit uses the tool's historical data, relying on other employers' data only if the employer gave the auditor its own data or has never used the tool, or, only where historical data is not enough for a statistically significant audit, test data with an explanation of why historical data was not used and how the test data was made.",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -112,7 +112,7 @@
         "ref": "US_NYC_LL144:5-303"
       }
     ],
-    "eu_ai_act": ["Art. 13", "Art. 50"],
+    "eu_ai_act": [],
     "source": "NYC Local Law 144 of 2021 (Admin. Code 20-870 et seq.) and DCWP rule 6 RCNY 5-303, notice of adoption at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/ (read on 30 Nov 2026; title and note are the project's own wording, not rule text)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -157,7 +157,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 10", "Art. 12"],
+    "eu_ai_act": ["Art. 10"],
     "source": "NYC Local Law 144 of 2021 (Admin. Code 20-870 et seq.) and DCWP rule 6 RCNY 5-304(d), notice of adoption at https://rules.cityofnewyork.us/rule/automated-employment-decision-tools-updated/ (read on 30 Nov 2026; title and note are the project's own wording, not rule text)",
     "confidence": "low",
     "needs_founder_review": true,

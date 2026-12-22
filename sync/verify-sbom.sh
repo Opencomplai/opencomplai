@@ -19,6 +19,14 @@
 set -euo pipefail
 
 REF="${1:?Usage: $0 <service>:<version> | <image-reference>}"
+
+for tool in cosign jq; do
+  if ! command -v "$tool" >/dev/null 2>&1; then
+    echo "ERROR: $tool is not installed or not on PATH. This script needs cosign (>= 2.0) and jq." >&2
+    exit 2
+  fi
+done
+
 RELEASE_REPO="${OPENCOMPLAI_RELEASE_REPO:-Opencomplai/opencomplai-enterprise}"
 
 case "$REF" in

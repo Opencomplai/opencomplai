@@ -203,7 +203,7 @@ ISO/IEC 27001:2022 information security management (evaluated, not an audit, cer
 │ ISO_IEC_27001:A.5.34       │ Personal data privacy protection                  │ PARTIAL    │ artifact    │ docs/ropa.md                          │ Found 'docs/ropa.md' but it still contains 6     │
 │                            │                                                   │            │             │                                       │ unfilled scaffold placeholder(s) ('_fill in_') — │
 │                            │                                                   │            │             │                                       │ a scaffold is not a filled record of processing. │
-│ ISO_IEC_27001:A.5.35       │ Outside review of the security programme          │ PARTIAL    │ artifact    │ docs/internal-audit.md                │ Found 'docs/internal-audit.md' but it still      │
+│ ISO_IEC_27001:A.5.35       │ Independent review of the security programme      │ PARTIAL    │ artifact    │ docs/internal-audit.md                │ Found 'docs/internal-audit.md' but it still      │
 │                            │                                                   │            │             │                                       │ contains 8 unfilled scaffold placeholder(s)      │
 │                            │                                                   │            │             │                                       │ ('_fill in_') — a scaffold is not a filled       │
 │                            │                                                   │            │             │                                       │ internal audit report.                           │

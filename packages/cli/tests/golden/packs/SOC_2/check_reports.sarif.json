@@ -282,7 +282,7 @@
               }
             }
           ],
-          "version": "0.21.0"
+          "version": "0.22.0"
         }
       },
       "results": [
@@ -309,7 +309,7 @@
           "ruleId": "SOC_2:CC2.1",
           "level": "error",
           "message": {
-            "text": "Quality information to support internal control: No conventional documentation/code probe matched for 'soc_2.system_description#commitments'. Add the expected file or construct, then re-run gaps."
+            "text": "Quality information to support internal control: No conventional documentation/code probe matched for 'soc_2.system_description#components'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {

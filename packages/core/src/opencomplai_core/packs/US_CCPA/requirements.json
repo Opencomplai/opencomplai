@@ -14,7 +14,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 13", "Art. 50"],
+    "eu_ai_act": [],
     "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.100(a) (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7012 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
     "confidence": "low",
     "needs_founder_review": true,
@@ -36,7 +36,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 13"],
+    "eu_ai_act": [],
     "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.130 (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7011 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
     "confidence": "low",
     "needs_founder_review": true,
@@ -85,7 +85,7 @@
         "ref": "US_CCPA:1798.100(a)(3)"
       }
     ],
-    "eu_ai_act": ["Art. 10"],
+    "eu_ai_act": [],
     "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.100(a)(3) (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article= (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
     "confidence": "low",
     "needs_founder_review": true,
@@ -121,7 +121,7 @@
         "ref": "US_CCPA:1798.120, 7013, 7026"
       }
     ],
-    "eu_ai_act": ["Art. 50"],
+    "eu_ai_act": [],
     "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.120, 1798.135 (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7013 and 7026 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
     "confidence": "low",
     "needs_founder_review": true,
@@ -131,7 +131,7 @@
   },
   "US_CCPA:7025": {
     "title": "Opt-out preference signals honoured",
-    "note": "Evidence that an opt-out preference signal sent by a browser or device is treated as a valid request to opt out of sale or sharing.",
+    "note": "Evidence that an opt-out preference signal sent by a browser or device is treated as a valid request to opt out of sale or sharing, and that the website shows whether the signal was honoured.",
     "default_ttl_days": 180,
     "sources": [
       {
@@ -180,7 +180,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 10"],
+    "eu_ai_act": [],
     "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.105 (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7022 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
     "confidence": "low",
     "needs_founder_review": true,
@@ -202,7 +202,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 10"],
+    "eu_ai_act": [],
     "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.106 (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7023 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
     "confidence": "low",
     "needs_founder_review": true,
@@ -224,7 +224,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 13"],
+    "eu_ai_act": [],
     "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.110, 1798.115 (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7024 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
     "confidence": "low",
     "needs_founder_review": true,
@@ -246,7 +246,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 12"],
+    "eu_ai_act": [],
     "source": "California Consumer Privacy Act as amended by the CPRA, Cal. Civ. Code 1798.130 (text effective 1 Jan 2026, AB 137 and AB 566 update), https://cppa.ca.gov/pdf/20260101_ccpa_statute.pdf, codified at https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.5.&part=4.&chapter=&article=; CPPA regulations, 11 CCR 7020 and 7021 (consolidated text effective 1 Jan 2026), https://cppa.ca.gov/regulations/pdf/ccpa_statute_eff_20260101.pdf (read on 30 Nov 2026; title and note are the project's own wording, not law text); EU AI Act links are the project's own judgement",
     "confidence": "low",
     "needs_founder_review": true,
@@ -255,7 +255,7 @@
   },
   "US_CCPA:7060-7063": {
     "title": "Verification and authorised agents",
-    "note": "Evidence that the identity of a requester is verified to a level that fits the request, and that requests from an authorised agent are accepted on proof of authority.",
+    "note": "Evidence that the identity of a requester is verified to a level that fits the request to delete, correct, know or access, that no identity check is asked for an opt-out or a request to limit, and that requests from an authorised agent are accepted on proof of authority.",
     "default_ttl_days": 180,
     "sources": [
       {

@@ -143,13 +143,13 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "eu_ai_act": ["Art. 17"],
     "nist_ai_rmf": ["GOVERN 2.1"],
     "iso_27090": [],
     "evidence_class": "hybrid",
     "scope_out": [],
-    "note": "Evidence that a person has confirmed roles, responsibilities and authorities for the AI management system are assigned, and that an accountability document exists."
+    "note": "Evidence that a person has confirmed roles, responsibilities and authorities for the AI management system are assigned, and that an accountability document exists. EU link: Art. 17(1)(m), accountability framework."
   },
   "ISO_IEC_42001:Clause 6.1.1": {
     "title": "General",
@@ -240,11 +240,11 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "eu_ai_act": ["Art. 9", "Art. 27"],
     "nist_ai_rmf": ["GOVERN 4.2", "MAP 1.1", "MANAGE 1.2", "MANAGE 1.3"],
     "iso_27090": [],
-    "note": "Evidence that an AI impact assessment records the impacts on individuals and groups.",
+    "note": "Evidence that an AI impact assessment records the impacts on individuals and groups. Art. 27 binds only some deployers of high-risk systems (public bodies, private providers of public services, credit scoring, life and health insurance); Art. 9(2) carries the provider side.",
     "evidence_class": "hybrid",
     "scope_out": []
   },
@@ -303,14 +303,14 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
-    "eu_ai_act": [],
+    "needs_founder_review": true,
+    "eu_ai_act": ["Art. 17"],
     "nist_ai_rmf": ["GOVERN 2.1", "MANAGE 2.1", "MANAGE 2.2"],
     "iso_27090": [],
     "evidence_class": "organisational",
     "why_attestation": "Only a person can vouch that the resources the AI management system needs are determined and provided.",
     "scope_out": [],
-    "note": "Evidence that a person has confirmed: resources."
+    "note": "Evidence that a person has confirmed: resources. EU link: Art. 17(1)(l), resource management."
   },
   "ISO_IEC_42001:Clause 7.2": {
     "title": "Competence",
@@ -372,13 +372,13 @@
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
     "needs_founder_review": true,
-    "eu_ai_act": ["Art. 13", "Art. 50"],
+    "eu_ai_act": ["Art. 13", "Art. 17", "Art. 50"],
     "nist_ai_rmf": ["GOVERN 2.1", "GOVERN 4.2", "MAP 1.3"],
     "iso_27090": [],
     "evidence_class": "organisational",
     "why_attestation": "Only a person can vouch that internal and external communication on AI is planned and actually happens.",
     "scope_out": [],
-    "note": "Evidence that a person has confirmed: communication."
+    "note": "Evidence that a person has confirmed: communication. EU link: Art. 17(1)(j), communication with authorities, notified bodies, operators and customers. Art. 13 and Art. 50 are narrower duties to inform deployers and the public."
   },
   "ISO_IEC_42001:Clause 7.5": {
     "title": "Documented information",
@@ -391,14 +391,14 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
-    "eu_ai_act": ["Art. 11"],
+    "needs_founder_review": true,
+    "eu_ai_act": ["Art. 11", "Art. 17"],
     "nist_ai_rmf": ["MAP 1.3"],
     "iso_27090": [],
     "evidence_class": "organisational",
     "why_attestation": "Only a person can vouch that documented information is controlled, current and available where it is needed.",
     "scope_out": [],
-    "note": "Evidence that a person has confirmed: documented information."
+    "note": "Evidence that a person has confirmed: documented information. EU links: Art. 17(1)(k), record-keeping. Art. 18 requires providers to keep the documents for 10 years."
   },
   "ISO_IEC_42001:Clause 8.1": {
     "title": "Operational planning and control",
@@ -484,11 +484,11 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "eu_ai_act": ["Art. 9", "Art. 27"],
     "nist_ai_rmf": ["GOVERN 1.5", "MAP 3.2", "MEASURE 3.1"],
     "iso_27090": [],
-    "note": "Evidence that AI impact assessment mitigations are recorded.",
+    "note": "Evidence that AI impact assessment mitigations are recorded. Art. 27 binds only some deployers of high-risk systems (public bodies, private providers of public services, credit scoring, life and health insurance); Art. 9(2) carries the provider side.",
     "evidence_class": "hybrid",
     "scope_out": []
   },
@@ -647,14 +647,14 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "eu_ai_act": ["Art. 17"],
     "nist_ai_rmf": ["MEASURE 2.7", "MEASURE 2.10"],
     "iso_27090": [],
     "evidence_class": "organisational",
     "why_attestation": "Only a person can vouch that the AI policy has been aligned with the organisation's other policies.",
     "scope_out": [],
-    "note": "Evidence that a person has confirmed: alignment with other organizational policies."
+    "note": "Evidence that a person has confirmed: alignment with other organizational policies. EU link: Art. 17(3) and (4). Providers with sector quality rules may build the AI Act duties into them, and financial institutions meet most of the quality management duty through their own governance rules, except points (g), (h) and (i)."
   },
   "ISO_IEC_42001:A.2.4": {
     "title": "Periodic AI policy review",
@@ -692,13 +692,13 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "eu_ai_act": ["Art. 17", "Art. 26"],
-    "nist_ai_rmf": ["GOVERN 2.1", "MEASURE 2.7"],
+    "nist_ai_rmf": ["GOVERN 2.1", "GOVERN 3.2", "MEASURE 2.7"],
     "iso_27090": ["ISO_IEC_27090:5.2"],
     "evidence_class": "hybrid",
     "scope_out": [],
-    "note": "Evidence that a person has confirmed AI roles and responsibilities are defined and allocated, and that an accountability document exists."
+    "note": "Evidence that a person has confirmed AI roles and responsibilities are defined and allocated, and that an accountability document exists. EU links: Art. 17(1)(m) for providers; Art. 26 binds deployers of high-risk systems only."
   },
   "ISO_IEC_42001:A.3.3": {
     "title": "Raising concerns about AI",
@@ -718,7 +718,7 @@
     "evidence_class": "organisational",
     "why_attestation": "Only a person can vouch that staff can raise concerns about AI systems and that they are acted on.",
     "scope_out": [],
-    "note": "Evidence that a person has confirmed: reporting of concerns."
+    "note": "Evidence that a person has confirmed: reporting of concerns. Reports of AI Act breaches are protected under the EU whistleblower directive (Art. 87)."
   },
   "ISO_IEC_42001:A.4.2": {
     "title": "Documenting resources",
@@ -803,14 +803,14 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "eu_ai_act": ["Art. 11"],
     "nist_ai_rmf": ["GOVERN 1.6", "MAP 2.1", "MEASURE 2.12"],
     "iso_27090": ["ISO_IEC_27090:B.2"],
     "evidence_class": "organisational",
     "why_attestation": "Only a person can vouch that computing resources for AI systems are identified and sufficient.",
     "scope_out": [],
-    "note": "Evidence that a person has confirmed: system and computing resources."
+    "note": "Evidence that a person has confirmed: system and computing resources. EU link: technical documentation, Annex IV point 2(c) (computational resources) and point 1(e) (hardware)."
   },
   "ISO_IEC_42001:A.4.6": {
     "title": "People and skills",
@@ -852,11 +852,11 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "eu_ai_act": ["Art. 9", "Art. 27"],
     "nist_ai_rmf": ["GOVERN 4.1", "MAP 1.1", "MAP 1.4", "MAP 3.1", "MAP 3.2", "MAP 3.3", "MAP 5.1", "MEASURE 1.2", "MEASURE 1.3", "MEASURE 2.7", "MEASURE 2.10"],
     "iso_27090": [],
-    "note": "Evidence that an impact assessment records the purpose of the AI system.",
+    "note": "Evidence that an impact assessment records the purpose of the AI system. Art. 27 binds only some deployers of high-risk systems (public bodies, private providers of public services, credit scoring, life and health insurance); Art. 9(2) carries the provider side.",
     "evidence_class": "hybrid",
     "scope_out": []
   },
@@ -876,11 +876,11 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "eu_ai_act": ["Art. 9", "Art. 27"],
     "nist_ai_rmf": ["GOVERN 3.2", "GOVERN 5.1", "MAP 1.1", "MAP 3.1", "MAP 3.2", "MAP 3.3", "MANAGE 1.4"],
     "iso_27090": [],
-    "note": "Evidence that impact assessments are documented and reviewed.",
+    "note": "Evidence that impact assessments are documented and reviewed. Art. 27 binds only some deployers of high-risk systems (public bodies, private providers of public services, credit scoring, life and health insurance); Art. 9(2) carries the provider side.",
     "evidence_class": "hybrid",
     "scope_out": []
   },
@@ -900,11 +900,11 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "eu_ai_act": ["Art. 9", "Art. 27"],
     "nist_ai_rmf": ["GOVERN 3.1", "GOVERN 4.1", "GOVERN 4.2", "GOVERN 5.1", "GOVERN 5.2", "MAP 1.1", "MAP 1.6", "MAP 3.1", "MAP 3.2", "MAP 3.3", "MEASURE 1.2", "MEASURE 1.3", "MEASURE 2.8", "MEASURE 2.11", "MEASURE 4.1", "MANAGE 1.4"],
     "iso_27090": [],
-    "note": "Evidence that the affected individuals and groups are identified in the impact assessment.",
+    "note": "Evidence that the affected individuals and groups are identified in the impact assessment. Art. 27 binds only some deployers of high-risk systems (public bodies, private providers of public services, credit scoring, life and health insurance); Art. 9(2) carries the provider side.",
     "evidence_class": "hybrid",
     "scope_out": []
   },
@@ -924,11 +924,11 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "eu_ai_act": ["Art. 9", "Art. 27"],
     "nist_ai_rmf": ["GOVERN 4.2", "GOVERN 5.2", "MAP 1.1", "MAP 1.6", "MAP 3.1", "MAP 3.2", "MAP 3.3", "MEASURE 1.2", "MEASURE 1.3", "MEASURE 2.8", "MEASURE 2.11", "MEASURE 2.12", "MEASURE 4.1"],
     "iso_27090": [],
-    "note": "Evidence that societal impacts are assessed in the impact assessment.",
+    "note": "Evidence that societal impacts are assessed in the impact assessment. Art. 27 binds only some deployers of high-risk systems (public bodies, private providers of public services, credit scoring, life and health insurance); Art. 9(2) carries the provider side.",
     "evidence_class": "hybrid",
     "scope_out": []
   },
@@ -1057,11 +1057,11 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
-    "eu_ai_act": ["Art. 9", "Art. 15"],
+    "needs_founder_review": true,
+    "eu_ai_act": ["Art. 9", "Art. 15", "Art. 17"],
     "nist_ai_rmf": ["GOVERN 4.3", "MAP 2.3", "MEASURE 1.2", "MEASURE 2.1", "MEASURE 2.2", "MEASURE 2.5", "MEASURE 2.6", "MEASURE 2.13", "MEASURE 4.1", "MANAGE 1.1", "MANAGE 2.2", "MANAGE 4.2"],
-    "iso_27090": ["ISO_IEC_27090:5.4", "ISO_IEC_27090:5.7", "ISO_IEC_27090:6.3"],
-    "note": "Evidence that verification and validation results exist, including an adversarial robustness test report.",
+    "iso_27090": ["ISO_IEC_27090:5.4", "ISO_IEC_27090:5.7", "ISO_IEC_27090:6.3", "ISO_IEC_27090:B.4"],
+    "note": "Evidence that verification and validation results exist, including an adversarial robustness test report. EU links: testing under Art. 9(6) to (8), and test and validation procedures under Art. 17(1)(d).",
     "evidence_class": "hybrid",
     "scope_out": [
       ["ai_provider"]
@@ -1079,7 +1079,7 @@
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
     "needs_founder_review": true,
-    "eu_ai_act": ["Art. 43"],
+    "eu_ai_act": ["Art. 16", "Art. 43", "Art. 49"],
     "nist_ai_rmf": ["MEASURE 2.5", "MEASURE 2.9"],
     "iso_27090": [],
     "evidence_class": "organisational",
@@ -1087,7 +1087,7 @@
     "scope_out": [
       ["ai_provider"]
     ],
-    "note": "Evidence that a person has confirmed: aI system deployment."
+    "note": "Evidence that a person has confirmed: AI system deployment. EU links: provider steps before market, which are conformity assessment (Art. 43), declaration of conformity (Art. 47), CE marking (Art. 48) and registration (Art. 49), all listed in Art. 16."
   },
   "ISO_IEC_42001:A.6.2.6": {
     "title": "Running and monitoring the system",
@@ -1105,11 +1105,11 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "eu_ai_act": ["Art. 26", "Art. 72"],
     "nist_ai_rmf": ["GOVERN 1.7", "GOVERN 4.3", "GOVERN 5.2", "MAP 5.2", "MEASURE 2.3", "MEASURE 2.4", "MEASURE 2.6", "MEASURE 2.13", "MEASURE 3.2", "MEASURE 4.3", "MANAGE 2.2", "MANAGE 3.2", "MANAGE 4.1", "MANAGE 4.2", "MANAGE 4.3"],
     "iso_27090": ["ISO_IEC_27090:5.1", "ISO_IEC_27090:5.5", "ISO_IEC_27090:6.2", "ISO_IEC_27090:6.3", "ISO_IEC_27090:6.4", "ISO_IEC_27090:6.5", "ISO_IEC_27090:6.6", "ISO_IEC_27090:6.7", "ISO_IEC_27090:6.8", "ISO_IEC_27090:6.9", "ISO_IEC_27090:6.10", "ISO_IEC_27090:7.3", "ISO_IEC_27090:7.4", "ISO_IEC_27090:7.5"],
-    "note": "Evidence that a monitoring plan covers how the system is operated and watched in service.",
+    "note": "Evidence that a monitoring plan covers how the system is operated and watched in service. EU links: Art. 26(5) binds deployers of high-risk systems; Art. 72 binds providers.",
     "evidence_class": "hybrid"
   },
   "ISO_IEC_42001:A.6.2.7": {
@@ -1151,11 +1151,11 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "eu_ai_act": ["Art. 12"],
     "nist_ai_rmf": ["MEASURE 2.4", "MEASURE 2.6", "MEASURE 3.2"],
     "iso_27090": ["ISO_IEC_27090:7.5"],
-    "note": "Evidence that event logs of the system are recorded and retained, shown by sample log extracts.",
+    "note": "Evidence that event logs of the system are recorded and retained, shown by sample log extracts. EU link: Art. 12, the system must be able to log. Logs are kept for at least six months by the provider (Art. 19) and by the deployer (Art. 26(6)), each for the logs it controls.",
     "evidence_class": "hybrid"
   },
   "ISO_IEC_42001:A.7.2": {
@@ -1383,11 +1383,11 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "eu_ai_act": ["Art. 26"],
     "nist_ai_rmf": ["GOVERN 4.1", "MAP 4.1", "MANAGE 1.1"],
     "iso_27090": [],
-    "note": "Evidence that human oversight is built into how the system is used.",
+    "note": "Evidence that human oversight is built into how the system is used. Art. 26 binds deployers of high-risk systems only.",
     "evidence_class": "hybrid"
   },
   "ISO_IEC_42001:A.9.3": {
@@ -1406,12 +1406,12 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "eu_ai_act": ["Art. 26"],
     "nist_ai_rmf": ["GOVERN 1.2", "GOVERN 3.2", "GOVERN 4.1", "MAP 2.2", "MEASURE 2.7", "MEASURE 2.8", "MANAGE 1.1"],
     "iso_27090": [],
     "evidence_class": "hybrid",
-    "note": "Evidence that a person has confirmed objectives for the responsible use of the AI system are set, and that an objectives record exists."
+    "note": "Evidence that a person has confirmed objectives for the responsible use of the AI system are set, and that an objectives record exists. Art. 26 binds deployers of high-risk systems only."
   },
   "ISO_IEC_42001:A.9.4": {
     "title": "Intended-use boundaries",
@@ -1471,11 +1471,11 @@
     ],
     "source": "ISO/IEC 42001:2023 (clause or Annex A control id; titles taken from the project's draft catalogue, not from the licensed standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "eu_ai_act": ["Art. 25"],
     "nist_ai_rmf": ["GOVERN 1.2", "GOVERN 4.1", "GOVERN 6.1", "GOVERN 6.2", "MAP 4.2", "MANAGE 3.1"],
-    "iso_27090": ["ISO_IEC_27090:5.5", "ISO_IEC_27090:6.7", "ISO_IEC_27090:B.3", "ISO_IEC_27090:B.7"],
-    "note": "Evidence that a vendor register lists suppliers of AI components and services.",
+    "iso_27090": ["ISO_IEC_27090:5.5", "ISO_IEC_27090:6.7", "ISO_IEC_27090:B.3", "ISO_IEC_27090:B.4", "ISO_IEC_27090:B.7"],
+    "note": "Evidence that a vendor register lists suppliers of AI components and services. EU link: Art. 25(4), a written agreement between the provider of a high-risk system and its suppliers.",
     "evidence_class": "hybrid",
     "scope_out": [
       ["uses_third_party_models"]

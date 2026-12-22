@@ -212,3 +212,44 @@ class TestNistRmfReportRoundTrips:
         report = build_nist_rmf_report(_make_report([]))
         restored = NistRmfReport.model_validate_json(report.model_dump_json())
         assert len(restored.subcategories) == 72
+
+
+class TestClassificationRulePass:
+    """A passed Art. 6 or Art. 25 rule says what the system is, not that a NIST
+    outcome is reached, so on its own it must never make a row Met."""
+
+    RULE_PASSES = (_row("Art. 6", GapStatus.MET), _row("Art. 25", GapStatus.MET))
+
+    def test_rule_passes_alone_make_no_subcategory_met(self):
+        report = build_nist_rmf_report(_make_report(list(self.RULE_PASSES)))
+        assert [r.subcategory for r in report.subcategories if r.status == "met"] == []
+
+    def test_row_takes_an_attestation_instead(self):
+        attested = {"NIST_AI_RMF:GOVERN 6.2": _ATTESTATION}
+        gaps = _make_report(list(self.RULE_PASSES))
+        assert set(attested) <= attestable_subcategories()
+        row = _sub(build_nist_rmf_report(gaps, attested), "GOVERN 6.2")
+        assert row.status == GapStatus.MET
+        assert row.confidence_label == ConfidenceLabel.ATTESTED
+        rows = nist_rmf_as_gap_report(gaps, attested).articles
+        source = {r.article: r.source for r in rows}
+        assert source["NIST_AI_RMF:GOVERN 6.2"] == ArticleGapSource.ATTESTATION
+
+    def test_other_evidence_still_decides_and_the_pass_is_named(self):
+        report = build_nist_rmf_report(
+            _make_report([_row("Art. 9", GapStatus.MET), *self.RULE_PASSES])
+        )
+        row = _sub(report, "MAP 4.2")
+        assert row.status == GapStatus.MET
+        assert row.source_eu_ai_act_articles == ["Art. 9"]
+        assert "Left out" in row.rationale
+        assert "Art. 25" in row.rationale
+
+    def test_a_failed_rule_still_counts_against_the_row(self):
+        report = build_nist_rmf_report(
+            _make_report([_row("Art. 25", GapStatus.MISSING)]),
+            {"NIST_AI_RMF:GOVERN 6.2": _ATTESTATION},
+        )
+        row = _sub(report, "GOVERN 6.2")
+        assert row.status == GapStatus.UNVERIFIED
+        assert row.source_eu_ai_act_articles == ["Art. 25"]

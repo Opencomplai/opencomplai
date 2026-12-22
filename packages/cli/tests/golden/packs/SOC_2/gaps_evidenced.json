@@ -327,7 +327,7 @@
       "SOC_2": {
         "framework": "SOC_2",
         "label": "SOC 2 Trust Services Criteria (not a SOC 2 report) (evaluated, not an audit, certification or legal assessment)",
-        "data_version": "3002036e9fe4",
+        "data_version": "6e1cd026f738",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,
@@ -430,7 +430,7 @@
               "status": "partial",
               "source": "artifact",
               "evidence_ref": "docs/assurance/system-description.md",
-              "rationale": "Found 'docs/assurance/system-description.md' with clause 'commitments' holding content markers (Service commitments and system requirements). Heuristic only — not a full obligation assessment.",
+              "rationale": "Found 'docs/assurance/system-description.md' with clause 'components' holding content markers (System components). Heuristic only — not a full obligation assessment.",
               "confidence": 0.6,
               "confidence_label": "heuristic_estimate",
               "disclaimer_ref": "DISCLAIMER_V2",

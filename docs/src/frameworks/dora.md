@@ -8,7 +8,7 @@ A native pack. Each row carries the article and paragraph as published, a short 
 
 ## Does it apply to you
 
-The pack asks five questions in the manifest under `framework_inputs.DORA`: whether you are a financial entity of a type listed in Art. 2(1), whether you supply ICT services to financial entities, whether Art. 2(3) leaves you out, whether the simplified framework of Art. 16 applies, and whether the authority has identified you for threat-led testing. A financial entity reads applies. An ICT provider to financial entities reads voluntary, because customers pass Art. 28 to 30 contract terms on to it. Any other answer reads not applicable. With the simplified framework, Art. 16 is in scope and the full-framework rows it replaces are excluded. Confirm with your adviser.
+The pack asks six questions in the manifest under `framework_inputs.DORA`: whether you are a financial entity of a type listed in Art. 2(1), whether you supply ICT services to financial entities, whether Art. 2(3) leaves you out, whether the simplified framework of Art. 16 applies, whether Arts 5 to 15 apply in full, and whether the authority has identified you for threat-led testing. A financial entity reads applies. An ICT provider to financial entities reads voluntary, because customers pass Art. 28 to 30 contract terms on to it. Any other answer reads not applicable. With the simplified framework, answer `simplified_regime` yes and `full_framework_applies` no: Art. 16 is in scope, and the rows of Arts 5 to 14 and Art. 28(2) are excluded, except a row you attested. With no answer they stay in scope. Confirm with your adviser.
 
 ## How rows are decided
 

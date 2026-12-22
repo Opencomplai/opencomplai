@@ -327,7 +327,7 @@
       "EIOPA_AI": {
         "framework": "EIOPA_AI",
         "label": "EIOPA Opinion on AI governance and risk management (evaluated, not an audit, certification or legal assessment)",
-        "data_version": "7bf29a1039ea",
+        "data_version": "0dc7f244616e",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,

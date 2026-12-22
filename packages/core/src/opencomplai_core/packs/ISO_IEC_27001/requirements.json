@@ -1,7 +1,7 @@
 {
   "ISO_IEC_27001:Clause 4.1": {
     "title": "Understanding the organization and its context",
-    "note": "Evidence that a written analysis of the inside and outside factors shaping the security programme exists and is refreshed when circumstances change.",
+    "note": "Evidence that a written analysis of the inside and outside factors shaping the security programme exists, records whether climate change is one of them, and is refreshed when circumstances change.",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -273,7 +273,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 4"],
+    "eu_ai_act": [],
     "source": "ISO/IEC 27001:2022 incl. Amd 1:2024 (clause number and heading checked against the iTeh preview contents lists of the standard; 6.3 heading from the preview body); the note is the project's own wording",
     "confidence": "low",
     "needs_founder_review": true,
@@ -1181,7 +1181,7 @@
     "own_wording": true
   },
   "ISO_IEC_27001:A.5.35": {
-    "title": "Outside review of the security programme",
+    "title": "Independent review of the security programme",
     "note": "Evidence that independent reviews, internal or external, are reported on a schedule and after major change, with actions followed up.",
     "default_ttl_days": 365,
     "sources": [
@@ -1299,7 +1299,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 4"],
+    "eu_ai_act": [],
     "source": "ISO/IEC 27001:2022 Annex A (control number and name checked against the contents list of ISO/IEC 27002:2022, which Annex A reuses, cross-checked with a public outline of the standard); the note is the project's own wording",
     "confidence": "low",
     "needs_founder_review": true,
@@ -1995,7 +1995,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 12", "Art. 72"],
+    "eu_ai_act": ["Art. 12", "Art. 15", "Art. 72"],
     "source": "ISO/IEC 27001:2022 Annex A (control number and name checked against the contents list of ISO/IEC 27002:2022, which Annex A reuses, cross-checked with a public outline of the standard); the note is the project's own wording",
     "confidence": "low",
     "needs_founder_review": true,

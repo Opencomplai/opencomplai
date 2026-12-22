@@ -327,7 +327,7 @@
       "ISO_27701": {
         "framework": "ISO_27701",
         "label": "ISO/IEC 27701:2025 privacy information management, controls relevant to AI systems (beta, not an audit, certification or legal assessment)",
-        "data_version": "bc5ca9809209",
+        "data_version": "be7cc747c336",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,

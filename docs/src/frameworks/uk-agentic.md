@@ -362,7 +362,8 @@ repository.
   (Case study M); use cases "limited, strengthened or stopped" (§3.5).
 - *Rule anchor:* Principle 3 (PRIN 2.1.1R). Where SYSC 15A applies and the agent supports an important business
   service: SYSC 15A.2.9R (remaining within impact tolerance) and SYSC 15A.5.3R (scenario testing), with the AI
-  Update §3.14. SYSC 4.1.6R and 4.1.7R (business continuity; rules for common platform firms).
+  Update §3.14. SYSC 4.1.6R and SYSC 4.1.1-AR(3) (business continuity; rules for common platform firms;
+  SYSC 4.1.6R is guidance for other firms).
 
 **Finding (pending legal review).** "Agent `{agent}` can act `{autonomously | with side effects}`, but no stop or
 pause control is declared. The FCA says it expects regulated firms to understand 'the controls necessary to manage
@@ -495,7 +496,7 @@ The same provider through two hosts (recorded in `via`) counts as one provider.
 
 - *Good practice (FCA §4.2):* "Reducing single-vendor dependence"; "build in visibility of model changes, fallback
   plans and exit options"; Case study T.
-- *Rule anchor:* SYSC 8.1.1R; SYSC 8.1.8R(11) and (12) (rules for common platform firms; guidance for others);
+- *Rule anchor:* SYSC 8.1.1R, SYSC 8.1.8R(11) and (12) (rules for common platform firms; guidance for others);
   where SYSC 15A applies, SYSC 15A.4.1R and the SYSC 15A.5 scenario "unavailability of third party services"; the
   AI Update §3.15.
 - *FCA agentic AI page:* "operational resilience of their platforms and their commercial partners".

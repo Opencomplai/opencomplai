@@ -91,7 +91,7 @@ The table is generated from `requirements.json` by `tools/packs/pack_doc.py`. A 
 | ISO_IEC_27001:A.5.32 | Intellectual property | organisational | attestation: ISO_IEC_27001:A.5.32 | 365 | mapping not yet reviewed |
 | ISO_IEC_27001:A.5.33 | Safeguarding records | organisational | attestation: ISO_IEC_27001:A.5.33 | 365 | mapping not yet reviewed |
 | ISO_IEC_27001:A.5.34 | Personal data privacy protection | hybrid | attestation: ISO_IEC_27001:A.5.34; artifact: record_of_processing (corroborating) | 365 | mapping not yet reviewed |
-| ISO_IEC_27001:A.5.35 | Outside review of the security programme | hybrid | attestation: ISO_IEC_27001:A.5.35; artifact: internal_audit_report (corroborating) | 365 | mapping not yet reviewed |
+| ISO_IEC_27001:A.5.35 | Independent review of the security programme | hybrid | attestation: ISO_IEC_27001:A.5.35; artifact: internal_audit_report (corroborating) | 365 | mapping not yet reviewed |
 | ISO_IEC_27001:A.5.36 | Checking adherence to security rules | organisational | attestation: ISO_IEC_27001:A.5.36 | 365 | mapping not yet reviewed |
 | ISO_IEC_27001:A.5.37 | Written operating procedures | hybrid | attestation: ISO_IEC_27001:A.5.37; artifact: iso_iec_27001.operating_procedures (corroborating) | 365 | mapping not yet reviewed |
 | ISO_IEC_27001:A.6.1 | Background checks on staff | organisational | attestation: ISO_IEC_27001:A.6.1 | 365 | mapping not yet reviewed |

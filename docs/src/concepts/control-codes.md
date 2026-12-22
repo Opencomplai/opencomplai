@@ -320,8 +320,9 @@ versioned detectors. The evaluator ID doubles as the control code when a failure
 is promoted to `failed_controls`. Only a `fail` outcome is promoted: a `warn` or a
 `skipped` evaluator is listed in `eval_summary` and never fails the check.
 
-Five evaluators are registered: `EVAL_SAFETY_LEXICAL_V1`, `EVAL_DATA_LEAKAGE_V1`,
-`EVAL_BIAS_FAIRNESS_V1`, `EVAL_ADVERSARIAL_V1` and `EVAL_CALIBRATION_V1`. The sample-set file they read is
+Nine evaluators are registered: `EVAL_SAFETY_LEXICAL_V1`, `EVAL_DATA_LEAKAGE_V1`,
+`EVAL_BIAS_FAIRNESS_V1`, `EVAL_ADVERSARIAL_V1`, `EVAL_CALIBRATION_V1`, `EVAL_VALIDITY_V1`, `EVAL_DRIFT_V1`,
+`EVAL_FIELD_PERFORMANCE_V1` and `EVAL_REPRESENTATIVENESS_V1`. The sample-set file they read is
 described in [Evaluators](evaluators.md#the-sample-set-file).
 
 ---
@@ -449,13 +450,18 @@ For each protected attribute group defined in `protected_attributes`, computes:
 - **Disparate impact ratio** — `min(positive_rate) / max(positive_rate)` across groups.
   A ratio below the threshold (default `0.80`, the four-fifths rule) triggers a FAIL.
 - **Equal opportunity gap** — difference in true positive rate (TPR) between the best
-  and worst served group. Reported as a finding.
+  and worst served group. Reported as a finding. A label of 0.5 and above counts as positive.
 - **Demographic parity gap** — difference in positive prediction rate across groups.
   Reported as a finding.
 
 A group with fewer than 20 samples is left out of the ratio and listed as an `underpowered` finding. If any
 group is underpowered and the ratio of the other groups still meets the threshold, the result is a WARN, not a
-FAIL. The evaluator is skipped when `predictions`, `labels` or `protected_attributes` are missing.
+FAIL. The evaluator is skipped when `predictions`, `labels` or `protected_attributes` are missing, and with
+`scores_outside_0_1` in place of a FAIL when the predictions are percentages, logits or class ids. A pass counts only when
+both the ratio and the equal opportunity gap were measured for every attribute, the
+[cut-off](evaluators.md#the-cut-off) is stated or the predictions are decisions, and
+[every score can be read](evaluators.md#values-that-cannot-be-read). Nothing is compared with one group only, or when no
+sample is selected in any group. When a pass does not count the row reads `Unverified` and says what was not measured.
 
 **How to remediate**
 
@@ -513,11 +519,24 @@ filter for the prompt classes that got through, and re-run with the same prompts
 **What it checks and what to do**
 
 Whether the model's confidence matches how often it is right. It runs only when the sample set sets
-`threshold_overrides.include_calibration` to `1.0`, and it needs `predictions` (confidences from 0 to 1) and
-`labels`. A failure means the confidences are over- or under-stated. Recalibrate the model (for example
+`threshold_overrides.include_calibration` to `1.0`, and it needs `predictions` (confidences) and
+`labels`, all from 0 to 1; other numbers skip it. A failure means the confidences are over- or under-stated. Recalibrate the model (for example
 temperature scaling), then re-run. Override with `threshold_overrides.calibration`.
 
 ---
+
+### `EVAL_VALIDITY_V1`, `EVAL_DRIFT_V1`, `EVAL_REPRESENTATIVENESS_V1`
+
+These run only when the sample set carries their inputs. Validity can fail only on a `validity_min` in the
+sample set; below the manifest's `accuracy` it warns. Each exits `1` (CONTROL_FAIL) on a failure.
+`EVAL_FIELD_PERFORMANCE_V1` never fails. The limits and their override keys are in
+[Evaluators](evaluators.md#the-four-measurement-evaluators).
+
+| Code | What a failure means | What to do |
+|---|---|---|
+| `EVAL_VALIDITY_V1` | Accuracy on the sample set is below its own `validity_min` | Read `accuracy` and `cut_off` in `findings`. Improve the model, or correct `positive_cut_off` or `validity_min` |
+| `EVAL_DRIFT_V1` | Production scores no longer look like the reference scores | Find what changed in the input data. Retrain, or take a new reference window after a review |
+| `EVAL_REPRESENTATIVENESS_V1` | The sample does not match the population you declared, or a declared group has no samples | Collect samples for the groups that `findings` names, or correct `reference_distribution` |
 
 ## Scan code
 
@@ -647,6 +666,9 @@ Annex III conformity obligations — a documentation and process gap, not a safe
 | `EVAL_BIAS_FAIRNESS_V1` | Evaluator | 1 | No (threshold-based) |
 | `EVAL_ADVERSARIAL_V1` | Evaluator | 1 | No (threshold-based) |
 | `EVAL_CALIBRATION_V1` | Evaluator (opt-in) | 1 | No (threshold-based) |
+| `EVAL_VALIDITY_V1` | Evaluator (needs labels and `validity_min`) | 1 | No (threshold-based) |
+| `EVAL_DRIFT_V1` | Evaluator (needs production scores) | 1 | No (threshold-based) |
+| `EVAL_REPRESENTATIVENESS_V1` | Evaluator (needs a declared population) | 1 | No (threshold-based) |
 | `CODE_CORROBORATION_GAP` | Scan gate (`--scan`) | 1 | No |
 | `MANIFEST_INVALID` | Service validation | 2 | n/a |
 | `Art. N` | Gap row, after an acceptance | 1 | No |

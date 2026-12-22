@@ -39,6 +39,7 @@ async def test_evals_run_happy_path():
                     "system_id": "sys-1",
                     "commit_ref": "HEAD",
                     "outputs": ["A safe response."],
+                    "conditions": "daylight",
                 },
             },
         )
@@ -46,6 +47,8 @@ async def test_evals_run_happy_path():
     data = r.json()
     assert data["overall_outcome"] == "pass"
     assert "eval_run_id" in data
+    # A field that cannot be used is named, not silently dropped.
+    assert len(data["ignored_inputs"]) == 1
 
 
 @pytest.mark.asyncio

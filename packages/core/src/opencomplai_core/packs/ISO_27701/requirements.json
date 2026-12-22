@@ -91,7 +91,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 9", "Art. 27"],
+    "eu_ai_act": ["Art. 9", "Art. 26", "Art. 27"],
     "iso_27001": ["A.5.34"],
     "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.2.6; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
     "confidence": "low",
@@ -155,7 +155,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 12"],
+    "eu_ai_act": [],
     "iso_27001": ["A.5.34"],
     "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.2.9; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
     "confidence": "low",
@@ -178,7 +178,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 13"],
+    "eu_ai_act": [],
     "iso_27001": ["A.5.34"],
     "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.2; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
     "confidence": "low",
@@ -201,7 +201,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 13", "Art. 50"],
+    "eu_ai_act": ["Art. 26", "Art. 50"],
     "iso_27001": ["A.5.34"],
     "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.3; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
     "confidence": "low",
@@ -224,7 +224,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 13", "Art. 50"],
+    "eu_ai_act": ["Art. 26", "Art. 50"],
     "iso_27001": ["A.5.34"],
     "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.4; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
     "confidence": "low",
@@ -265,7 +265,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 14"],
+    "eu_ai_act": [],
     "iso_27001": ["A.5.34"],
     "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.6; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
     "confidence": "low",
@@ -288,7 +288,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 10"],
+    "eu_ai_act": [],
     "iso_27001": ["A.5.34"],
     "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.7; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
     "confidence": "low",
@@ -329,7 +329,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 13"],
+    "eu_ai_act": [],
     "iso_27001": ["A.5.34"],
     "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.9; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
     "confidence": "low",
@@ -352,7 +352,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 12"],
+    "eu_ai_act": [],
     "iso_27001": ["A.5.34"],
     "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.10; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
     "confidence": "low",
@@ -380,7 +380,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 14"],
+    "eu_ai_act": ["Art. 14", "Art. 26"],
     "iso_27001": ["A.5.34"],
     "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.3.11; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
     "confidence": "low",
@@ -496,7 +496,8 @@
     "needs_founder_review": true,
     "own_wording": true,
     "evidence_class": "organisational",
-    "why_attestation": "Deletion happens in running systems; no repository file shows it took place."
+    "why_attestation": "Deletion happens in running systems; no repository file shows it took place.",
+    "iso_27001": ["A.5.34", "A.8.10", "A.8.11"]
   },
   "ISO_27701:A.1.4.8": {
     "title": "Retention periods set",
@@ -514,7 +515,8 @@
     "needs_founder_review": true,
     "own_wording": true,
     "evidence_class": "organisational",
-    "why_attestation": "A retention schedule is a business decision no file in the repository settles."
+    "why_attestation": "A retention schedule is a business decision no file in the repository settles.",
+    "iso_27001": ["A.5.33", "A.5.34"]
   },
   "ISO_27701:A.1.4.10": {
     "title": "Personal data protected in transit",
@@ -554,7 +556,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 25"],
+    "eu_ai_act": [],
     "iso_27001": ["A.5.34"],
     "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.5.2; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
     "confidence": "low",
@@ -577,7 +579,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 12"],
+    "eu_ai_act": [],
     "iso_27001": ["A.5.34"],
     "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.1.5.4; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
     "confidence": "low",
@@ -672,7 +674,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 12"],
+    "eu_ai_act": [],
     "iso_27001": ["A.5.34"],
     "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.2.2.7; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
     "confidence": "low",
@@ -695,7 +697,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 13"],
+    "eu_ai_act": [],
     "iso_27001": ["A.5.34"],
     "source": "ISO/IEC 27701:2025 (Edition 2, published October 2025; replaces the withdrawn 2019 edition), Annex A control A.2.3.2; edition, status and withdrawal of the 2019 edition read on the ISO catalogue page https://www.iso.org/standard/27701 on 30 Nov 2026; control identifier checked against two public listings of the Annex A tables, the standard's own text was not opened; EU AI Act and ISO 27001 links are the project's own judgement (no official crosswalk used); title and note are the project's own wording",
     "confidence": "low",
@@ -719,7 +721,8 @@
     "needs_founder_review": true,
     "own_wording": true,
     "evidence_class": "organisational",
-    "why_attestation": "Disposal is carried out in live systems; no repository file proves it happened."
+    "why_attestation": "Disposal is carried out in live systems; no repository file proves it happened.",
+    "iso_27001": ["A.5.34", "A.8.10"]
   },
   "ISO_27701:A.2.5.7": {
     "title": "Subcontractors disclosed to the customer",
@@ -760,7 +763,8 @@
     "needs_founder_review": true,
     "own_wording": true,
     "evidence_class": "organisational",
-    "why_attestation": "Authorisations are given in contracts and messages, not in a repository."
+    "why_attestation": "Authorisations are given in contracts and messages, not in a repository.",
+    "iso_27001": ["A.5.19", "A.5.20"]
   },
   "ISO_27701:A.3.9": {
     "title": "Access to personal data controlled",
@@ -944,6 +948,7 @@
     "needs_founder_review": true,
     "own_wording": true,
     "evidence_class": "organisational",
-    "why_attestation": "What goes into test sets is a data-handling practice no repository file shows."
+    "why_attestation": "What goes into test sets is a data-handling practice no repository file shows.",
+    "iso_27001": ["A.8.33"]
   }
 }

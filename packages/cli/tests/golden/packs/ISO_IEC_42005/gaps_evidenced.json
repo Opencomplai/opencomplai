@@ -327,7 +327,7 @@
       "ISO_IEC_42005": {
         "framework": "ISO_IEC_42005",
         "label": "ISO/IEC 42005:2025 AI system impact assessment (evaluated, not an audit, certification or legal assessment)",
-        "data_version": "8d680520734d",
+        "data_version": "fb7f93db3211",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,

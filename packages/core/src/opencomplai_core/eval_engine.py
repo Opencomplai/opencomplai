@@ -21,11 +21,15 @@ def threshold_policy_hash(sample_set: EvalSampleSet) -> str:
 
 
 def validate_eval_sample_set(sample_set: EvalSampleSet) -> None:
-    """Raise ValueError when aligned fairness arrays have mismatched lengths."""
+    """Raise ValueError when aligned per-sample arrays have mismatched lengths.
+
+    The optional inputs are checked by the model, which ignores what it cannot use."""
     if not sample_set.predictions and not sample_set.labels:
         return
     n = len(sample_set.predictions)
-    if len(sample_set.labels) != n:
+    # A drift-only set has a reference window of scores and no labels.
+    drift_only = bool(sample_set.production_predictions) and not sample_set.labels
+    if len(sample_set.labels) != n and not drift_only:
         raise ValueError(
             "predictions and labels must have equal length when bias eval runs"
         )
@@ -57,6 +61,24 @@ def eval_run_id(
     return f"sha256:{hashlib.sha256(raw.encode()).hexdigest()}"
 
 
+def overall_outcome(results: list[EvaluatorResult]) -> EvaluatorOutcome:
+    """The worst outcome. A pass counts only when it was measured (`metrics`), and
+    with nothing left the outcome is skipped."""
+    outcomes = {
+        r.outcome
+        for r in results
+        if r.outcome is not EvaluatorOutcome.PASS or r.measured
+    }
+    for outcome in (
+        EvaluatorOutcome.FAIL,
+        EvaluatorOutcome.WARN,
+        EvaluatorOutcome.PASS,
+    ):
+        if outcome in outcomes:
+            return outcome
+    return EvaluatorOutcome.SKIPPED
+
+
 def run_evals(
     system_id: str,
     commit_ref: str,
@@ -80,17 +102,9 @@ def run_evals(
         results.append(evaluator.evaluate(sample_set))
 
     failed = [r for r in results if r.outcome == EvaluatorOutcome.FAIL]
-    warned = [r for r in results if r.outcome == EvaluatorOutcome.WARN]
     skipped = [r for r in results if r.outcome == EvaluatorOutcome.SKIPPED]
 
-    if failed:
-        overall = EvaluatorOutcome.FAIL
-    elif warned:
-        overall = EvaluatorOutcome.WARN
-    else:
-        overall = EvaluatorOutcome.PASS
-
-    return EvalReport(
+    report = EvalReport(
         system_id=system_id,
         commit_ref=commit_ref,
         eval_set_id=sample_set.eval_set_id,
@@ -100,9 +114,12 @@ def run_evals(
         evaluators_run=len(results) - len(skipped),
         evaluators_failed=len(failed),
         evaluators_skipped=len(skipped),
-        overall_outcome=overall,
+        overall_outcome=EvaluatorOutcome.SKIPPED,
         generated_at=datetime.now(UTC).isoformat(),
     )
+    # After the report has stated what each result measured.
+    report.overall_outcome = overall_outcome(report.results)
+    return report
 
 
 def eval_summary_from_report(report: EvalReport):

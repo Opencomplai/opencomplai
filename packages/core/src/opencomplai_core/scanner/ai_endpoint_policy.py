@@ -59,6 +59,44 @@ _PUBLIC_HOSTS = {
     "api.deepgram.com": "deepgram",
     "api.assemblyai.com": "assemblyai",
 }
+# Other scan labels -> provider name: credential variables (as the config extractor
+# lower-cases them), one more host, and package names the SDK table spells otherwise.
+# Only `label_provider` reads it; nothing is flagged from it. Cloud variables are left
+# out for the same reason as cloud hosts.
+_LABEL_PROVIDERS = {
+    "openai_api_key": "openai",
+    "anthropic_api_key": "anthropic",
+    "gemini_api_key": "google",
+    "google_api_key": "google",
+    "hf_token": "huggingface",
+    "huggingface_api_key": "huggingface",
+    "huggingface_api_token": "huggingface",
+    "huggingfacehub_api_key": "huggingface",
+    "huggingfacehub_api_token": "huggingface",
+    "co_api_key": "cohere",
+    "cohere_api_key": "cohere",
+    "mistral_api_key": "mistral",
+    "groq_api_key": "groq",
+    "together_api_key": "together",
+    "replicate_api_token": "replicate",
+    "fireworks_api_key": "fireworks",
+    "perplexity_api_key": "perplexity",
+    "ai21_api_key": "ai21",
+    "stability_key": "stability",
+    "stability_api_key": "stability",
+    "eleven_api_key": "elevenlabs",
+    "elevenlabs_api_key": "elevenlabs",
+    "eleven_labs_api_key": "elevenlabs",
+    "deepgram_api_key": "deepgram",
+    "assemblyai_api_key": "assemblyai",
+    "xai_api_key": "xai",
+    "api.x.ai": "xai",
+    "google-genai": "google",
+    "google-generativeai": "google",
+    "huggingface_hub": "huggingface",
+    "fireworks-ai": "fireworks",
+    "stability-sdk": "stability",
+}
 # Docs-like files are not shipping code even where the folder says otherwise.
 _DOC_SUFFIXES = {".md", ".rst", ".txt"}
 
@@ -69,6 +107,16 @@ def _sdk_provider(module: str) -> str | None:
         if m == key or m.startswith((key + ".", key + "/")):
             return provider
     return None
+
+
+def label_provider(label: str) -> str | None:
+    """The provider behind a scan label: an SDK, a host or a credential variable.
+
+    None when the tables do not know it: a local runtime, a cloud host that may be
+    a private deployment, a model name.
+    """
+    key = label.casefold()
+    return _PUBLIC_HOSTS.get(key) or _LABEL_PROVIDERS.get(key) or _sdk_provider(key)
 
 
 def find_unapproved_ai_endpoints(

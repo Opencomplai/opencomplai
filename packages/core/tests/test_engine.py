@@ -4,7 +4,7 @@ from opencomplai_core.engine import assess
 from opencomplai_core.models import AssessmentInput, ModelMetadata, RiskLevel
 
 
-def _make_input(use_case: str) -> AssessmentInput:
+def _make_input(use_case: str, answers: dict | None = None) -> AssessmentInput:
     """Helper to build a minimal AssessmentInput."""
     return AssessmentInput(
         model=ModelMetadata(
@@ -13,7 +13,8 @@ def _make_input(use_case: str) -> AssessmentInput:
             modality="text",
             use_case=use_case,
             deployment_context="production",
-        )
+        ),
+        answers=answers or {},
     )
 
 

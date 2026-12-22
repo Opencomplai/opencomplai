@@ -146,6 +146,8 @@ def test_source_roles():
     art = {"kind": "artifact", "ref": "ai_threat_model"}
     assert problems(row(sources=[dict(SOURCE), {**art, "role": "supporting"}])) == []
     assert problems(row(sources=[dict(SOURCE), {**art, "role": "corroborating"}])) == []
+    check = {"kind": "manifest", "ref": "pin_coverage", "role": "corroborating"}
+    assert problems(row(sources=[dict(SOURCE), check])) == []
     fires("role must be", row(sources=[dict(SOURCE), {**art, "role": "primary"}]))
     fires(
         "corroborating role only",

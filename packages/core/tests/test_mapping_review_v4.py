@@ -48,7 +48,7 @@ NIST_LINKS = {
     "MEASURE 1.3": (),
     "MEASURE 2.12": (),
     "MANAGE 2.3": (("Art. 20", L), ("Art. 72", L), ("Art. 73", L)),
-    "MANAGE 2.4": (("Art. 14", M), ("Art. 20", L)),
+    "MANAGE 2.4": (("Art. 14", M), ("Art. 20", L), ("Art. 26", L)),
     "MANAGE 3.2": (),
 }
 ISO42_LINKS = {
@@ -113,10 +113,10 @@ def test_distributor_duties_are_gone_from_govern_6_1() -> None:
 
 def test_threat_modelling_and_deterioration_have_their_own_anchors() -> None:
     rows = _iso27()
-    assert rows[f"{ISO27}:5.6"]["iso_27001"] == ["A.8.25", "A.8.27"]
+    assert rows[f"{ISO27}:5.6"]["iso_27001"] == ["A.5.8", "A.8.25", "A.8.27"]
     assert rows[f"{ISO27}:5.6"]["soc2"] == ["CC3.2"]
-    assert rows[f"{ISO27}:7.4"]["iso_27001"] == ["A.8.16", "A.8.29"]
-    assert rows[f"{ISO27}:7.4"]["soc2"] == ["CC7.1"]
+    assert rows[f"{ISO27}:7.4"]["iso_27001"] == ["A.8.8", "A.8.16", "A.8.29"]
+    assert rows[f"{ISO27}:7.4"]["soc2"] == ["CC4.1", "CC7.1", "CC7.2"]
     # 7.5 keeps the incident and monitoring anchors.
     assert "A.5.26" in rows[f"{ISO27}:7.5"]["iso_27001"]
     assert "CC7.3" in rows[f"{ISO27}:7.5"]["soc2"]
@@ -406,4 +406,5 @@ def test_cleared_row_counts_per_pack_are_pinned():
         pack: sum(1 for rid in REVIEWED if rid.startswith(pack + ":"))
         for pack in ("NIST_AI_RMF", "ISO_IEC_42001", "ISO_IEC_27090")
     }
-    assert counts == {"NIST_AI_RMF": 63, "ISO_IEC_42001": 62, "ISO_IEC_27090": 27}
+    # Rows changed after the review are flagged again until the reviewer confirms them.
+    assert counts == {"NIST_AI_RMF": 38, "ISO_IEC_42001": 44, "ISO_IEC_27090": 16}

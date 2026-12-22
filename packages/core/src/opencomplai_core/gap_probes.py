@@ -576,7 +576,7 @@ def _clause_document_path(ref: str, repo_root: Path) -> str | None:
     return sorted(paths)[0] if paths else None
 
 
-def _read_document(repo_root: Path, rel: str) -> str:
+def read_document(repo_root: Path, rel: str) -> str:
     try:
         candidate = repo_root / rel
         if candidate.stat().st_size > 1_048_576:
@@ -584,6 +584,22 @@ def _read_document(repo_root: Path, rel: str) -> str:
         return candidate.read_text(encoding="utf-8", errors="replace")
     except OSError:
         return ""
+
+
+def evidenced_files(ref: str, repo_root: Path) -> list[str]:
+    """Every file the probe's patterns match whose content satisfies its markers.
+
+    `run_artifact_probe` stops at five paths and keeps files without markers; a
+    check that compares names needs all of the evidence and nothing else."""
+    spec = _CONTENT_MARKERS[ref]
+    rxs = [_glob_to_regex(p) for p in _PROBE_PATTERNS[ref]]
+    return [
+        rel
+        for rel in _walk_files(repo_root)
+        if _VENDORED_DIR not in rel.split("/")
+        and any(rx.fullmatch(rel) for rx in rxs)
+        and _spec_met(spec, repo_root / rel)[0]
+    ]
 
 
 def _unverified_row(ref: str) -> ArticleGapStatus:
@@ -667,7 +683,7 @@ def _clause_row_for(
     rel = _clause_document_path(ref, repo_root)
     if rel is None:
         return _missing_row(full), "missing"
-    sections = _clause_sections(_read_document(repo_root, rel))
+    sections = _clause_sections(read_document(repo_root, rel))
     state, placeholders = _clause_state(_CLAUSE_DOCUMENTS[ref], clause, sections)
     return _clause_row(ref, clause, state, rel, placeholders), state
 
@@ -691,7 +707,7 @@ def _bare_clause_row(ref: str, repo_root: Path | None) -> ArticleGapStatus:
     if rel is None:
         return _missing_row(ref)
     doc = _CLAUSE_DOCUMENTS[ref]
-    sections = _clause_sections(_read_document(repo_root, rel))
+    sections = _clause_sections(read_document(repo_root, rel))
     states = [_clause_state(doc, c, sections)[0] for c in doc.clauses]
     present = states.count("present")
     return ArticleGapStatus(
@@ -749,7 +765,7 @@ def run_artifact_probe(
             return ProbeResult(found_paths=[])
         if clause is None:
             return ProbeResult(found_paths=[rel])
-        sections = _clause_sections(_read_document(repo_root, rel))
+        sections = _clause_sections(read_document(repo_root, rel))
         state, placeholders = _clause_state(_CLAUSE_DOCUMENTS[base], clause, sections)
         return ProbeResult(
             found_paths=[rel],

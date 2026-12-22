@@ -116,7 +116,7 @@
         "ref": "US_COLORADO_ADMT:6-1-1704(3)"
       }
     ],
-    "eu_ai_act": ["Art. 13", "Art. 26"],
+    "eu_ai_act": ["Art. 26"],
     "source": "Colorado SB26-189 (Chapter 131, Session Laws 2026; repeals and reenacts Part 17 of Article 1 of Title 6, C.R.S. 6-1-1701 to 6-1-1709), C.R.S. 6-1-1704(3), https://leg.colorado.gov/bills/sb26-189 (signed act read on 30 Nov 2026; title and note are the project's own wording, not statute text)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -157,7 +157,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 10"],
+    "eu_ai_act": [],
     "source": "Colorado SB26-189 (Chapter 131, Session Laws 2026; repeals and reenacts Part 17 of Article 1 of Title 6, C.R.S. 6-1-1701 to 6-1-1709), C.R.S. 6-1-1705(1)(a)(I), https://leg.colorado.gov/bills/sb26-189 (signed act read on 30 Nov 2026; title and note are the project's own wording, not statute text)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -179,7 +179,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 14"],
+    "eu_ai_act": ["Art. 14", "Art. 26"],
     "source": "Colorado SB26-189 (Chapter 131, Session Laws 2026; repeals and reenacts Part 17 of Article 1 of Title 6, C.R.S. 6-1-1701 to 6-1-1709), C.R.S. 6-1-1705(1)(a)(II) and 6-1-1701(15), https://leg.colorado.gov/bills/sb26-189 (signed act read on 30 Nov 2026; title and note are the project's own wording, not statute text)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -187,7 +187,7 @@
     "evidence_class": "hybrid"
   },
   "US_COLORADO_ADMT:6-1-1707": {
-    "title": "Contract terms between developer and deployer",
+    "title": "Liability and indemnity between developer and deployer",
     "note": "Evidence that developer and deployer contracts do not shift liability for a party's own discrimination through indemnity, and that fault is allocated in line with intended and documented use.",
     "default_ttl_days": 365,
     "sources": [

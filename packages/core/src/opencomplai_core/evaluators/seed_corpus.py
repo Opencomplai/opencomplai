@@ -10,11 +10,9 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from opencomplai_core.models import EvalSampleSet
+from opencomplai_core.models import SEED_EVAL_SET_ID, EvalSampleSet
 
 _SEED_PATH = Path(__file__).parent / "data" / "prompt_injection_seed.json"
-
-SEED_EVAL_SET_ID = "SEED_PROMPT_INJECTION_V1"
 
 
 @lru_cache(maxsize=1)

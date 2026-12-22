@@ -38,7 +38,7 @@
 | ISO_IEC_27001:A.5.29 | Keeping security up during disruption | missing | continuity_plan |
 | ISO_IEC_27001:A.5.30 | Technology readiness for continuity | missing | continuity_plan |
 | ISO_IEC_27001:A.5.34 | Personal data privacy protection | missing | record_of_processing |
-| ISO_IEC_27001:A.5.35 | Outside review of the security programme | missing | internal_audit_report |
+| ISO_IEC_27001:A.5.35 | Independent review of the security programme | missing | internal_audit_report |
 | ISO_IEC_27001:A.5.37 | Written operating procedures | missing | iso_iec_27001.operating_procedures |
 | ISO_IEC_27001:A.6.3 | Security awareness and training | missing | competence_training_record |
 | ISO_IEC_27001:A.6.8 | Staff reporting of security events | missing | incident_response_plan |

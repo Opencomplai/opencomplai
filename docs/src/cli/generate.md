@@ -106,25 +106,35 @@ Write one OSCAL 1.1.2 assessment-results JSON document from a compliance artifac
 
 | Option | Default | Description |
 |---|---|---|
-| `ARTIFACT` (argument) | required | Path to a `compliance-artifact.json`. An artifact without a gap report exits `2`. |
+| `ARTIFACT` (argument) | required | Path to a `compliance-artifact.json`. An artifact without a gap report or framework reports, or without a timestamp that has a UTC offset, exits `2`. |
 | `--out` | stdout | Write the document to this file (UTF-8, LF line endings) instead of stdout. |
 
-The output is not validated against the NIST OSCAL schema. Validate it with an OSCAL tool before you hand it to one.
+### What is checked
+
+Our tests validate exports against the official NIST JSON schema for OSCAL 1.1.2 (`oscal_assessment-results_schema.json` from the NIST release). They cover an EU AI Act run, a run of one framework without the EU AI Act, a run of every built-in framework pack, and a result with no rows. The full runs are tested with a signed and an unsigned artifact.
+
+These things are not checked:
+
+- The command does not validate the file it writes. Custom packs are not part of the tests.
+- The NIST rules that sit outside the JSON schema (the Metaschema constraints that `oscal-cli` applies).
+- Import into a GRC tool. Test the import in your own tool before you rely on it.
+
+The export is a new, unsigned document. It does not carry the signature of the artifact, so keep the artifact next to it.
 
 ### Status mapping
 
-The document has one result per framework (the EU AI Act first, then each key in `framework_reports`) and one finding per requirement row. Identifiers are derived from the system id, the commit reference and the path, and the document holds no clock reading of its own, so the same artifact gives the same bytes.
+The document has one result per framework (the EU AI Act first when the run covers it, then each other key in `framework_reports`) and one finding per requirement row. Identifiers are derived from the system id, the commit reference and the path, and the document holds no clock reading of its own, so the same artifact gives the same bytes.
 
 | Row status | OSCAL target state |
 |---|---|
 | `met` | `satisfied` |
 | anything else (`partial`, `missing`, `unverified`) | `not-satisfied` |
 
-The exact status stays in the `opencomplai-status` property of each finding, next to the requirement id, the source, the confidence label and the evidence reference. Rows that do not apply, or that are excluded, are listed under `exclude-controls` with their reason and get no finding.
+The exact status stays in the `opencomplai-status` property of each finding, next to the requirement id, the source, the confidence label and the evidence reference. Rows that do not apply, or that are excluded, are listed under `exclude-controls` and get no finding. Their reasons are in the `remarks` of the same selection, because OSCAL has no reason field on a single control. An empty property is left out, and a property with several lines is written on one line.
 
 ### What stays for you
 
-The document carries no assessment plan (`import-ap` points at `#no-assessment-plan`). A binary OSCAL state cannot express Partial, so read the property when the difference matters.
+The document carries no assessment plan. OSCAL requires a reference to one, so `import-ap` points at a `back-matter` resource with the title "No assessment plan". The control ids come from our requirement ids, not from a published OSCAL catalog. A binary OSCAL state cannot express Partial, so read the property when the difference matters.
 
 ## generate common-controls
 

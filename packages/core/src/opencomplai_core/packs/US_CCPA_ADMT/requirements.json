@@ -19,7 +19,7 @@
   },
   "US_CCPA_ADMT:7220": {
     "title": "Pre-use notice",
-    "note": "Evidence that consumers get, before their data goes into the tool, a plain-language notice of its specific purpose, how it works, their rights to opt out and to access, and the alternative process.",
+    "note": "Evidence that consumers get, before their data goes into the tool, a plain-language notice of its specific purpose, how it works, their rights to opt out and to access, that they will not be retaliated against, and the alternative process.",
     "default_ttl_days": 180,
     "sources": [
       {
@@ -32,7 +32,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 13", "Art. 50"],
+    "eu_ai_act": ["Art. 26", "Art. 50"],
     "source": "California Privacy Protection Agency, CCPA regulations on risk assessments and automated decisionmaking technology (approved by OAL on 22 Sep 2025, in effect 1 Jan 2026), 11 CCR 7220, https://cppa.ca.gov/regulations/ccpa_updates.html (approved text read on 30 Nov 2026; title and note are the project's own wording, not regulation text)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -54,7 +54,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 14"],
+    "eu_ai_act": ["Art. 14", "Art. 26"],
     "source": "California Privacy Protection Agency, CCPA regulations on risk assessments and automated decisionmaking technology (approved by OAL on 22 Sep 2025, in effect 1 Jan 2026), 11 CCR 7221(a), (b)(1) and (c) to (i), https://cppa.ca.gov/regulations/ccpa_updates.html (approved text read on 30 Nov 2026; title and note are the project's own wording, not regulation text)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -63,7 +63,7 @@
   },
   "US_CCPA_ADMT:7221(b)(2)-(3)": {
     "title": "Evidence the tool works and does not discriminate",
-    "note": "Evidence that, where a hiring, admission or work-allocation tool relies on the exception to opt-out, it has been shown to work for its purpose and not to discriminate unlawfully against protected groups.",
+    "note": "Evidence that, where a hiring, admission, work-allocation or pay tool relies on the exception to opt-out, it is used only for that decision and has been shown to work for its purpose and not to discriminate unlawfully against protected groups.",
     "default_ttl_days": 180,
     "sources": [
       {
@@ -103,7 +103,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 13"],
+    "eu_ai_act": ["Art. 26"],
     "source": "California Privacy Protection Agency, CCPA regulations on risk assessments and automated decisionmaking technology (approved by OAL on 22 Sep 2025, in effect 1 Jan 2026), 11 CCR 7222, https://cppa.ca.gov/regulations/ccpa_updates.html (approved text read on 30 Nov 2026; title and note are the project's own wording, not regulation text)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -161,7 +161,7 @@
   },
   "US_CCPA_ADMT:7155": {
     "title": "Risk assessment review, update and retention",
-    "note": "Evidence that assessments are reviewed at least every three years, updated within 45 days of a material change, kept for five years or as long as the processing continues, and done by the end of 2027 for processing already under way.",
+    "note": "Evidence that assessments are reviewed at least every three years, updated within 45 days of a material change, kept for five years or as long as the processing continues, whichever is longer, and done by the end of 2027 for processing already under way.",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -169,7 +169,7 @@
         "ref": "US_CCPA_ADMT:7155"
       }
     ],
-    "eu_ai_act": ["Art. 9", "Art. 72"],
+    "eu_ai_act": ["Art. 9", "Art. 27"],
     "source": "California Privacy Protection Agency, CCPA regulations on risk assessments and automated decisionmaking technology (approved by OAL on 22 Sep 2025, in effect 1 Jan 2026), 11 CCR 7155, https://cppa.ca.gov/regulations/ccpa_updates.html (approved text read on 30 Nov 2026; title and note are the project's own wording, not regulation text)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -179,7 +179,7 @@
   },
   "US_CCPA_ADMT:7157": {
     "title": "Risk assessment submission to the Agency",
-    "note": "Evidence that the required summary information about assessments is sent to the Agency by 1 April after each year in which they were done, and by 1 April 2028 for assessments done in 2026 and 2027.",
+    "note": "Evidence that the required summary information about assessments, with an executive's attestation, is sent to the Agency by 1 April after each year in which they were done, and by 1 April 2028 for assessments done in 2026 and 2027.",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -187,7 +187,7 @@
         "ref": "US_CCPA_ADMT:7157"
       }
     ],
-    "eu_ai_act": ["Art. 9"],
+    "eu_ai_act": ["Art. 27"],
     "source": "California Privacy Protection Agency, CCPA regulations on risk assessments and automated decisionmaking technology (approved by OAL on 22 Sep 2025, in effect 1 Jan 2026), 11 CCR 7157, https://cppa.ca.gov/regulations/ccpa_updates.html (approved text read on 30 Nov 2026; title and note are the project's own wording, not regulation text)",
     "confidence": "low",
     "needs_founder_review": true,

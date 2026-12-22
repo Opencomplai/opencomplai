@@ -443,7 +443,7 @@
               }
             }
           ],
-          "version": "0.21.0"
+          "version": "0.22.0"
         }
       },
       "results": [
@@ -945,7 +945,7 @@
           "ruleId": "ISO_IEC_27001:A.5.35",
           "level": "error",
           "message": {
-            "text": "Outside review of the security programme: No conventional documentation/code probe matched for 'internal_audit_report'. Add the expected file or construct, then re-run gaps."
+            "text": "Independent review of the security programme: No conventional documentation/code probe matched for 'internal_audit_report'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {

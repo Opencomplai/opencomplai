@@ -1,0 +1,1534 @@
+{
+ "vectors": [
+  {
+   "name": "validity_at_floor",
+   "evaluator": "EVAL_VALIDITY_V1",
+   "outcome": "pass",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      100
+     ]
+    ],
+    "labels": [
+     [
+      1.0,
+      80
+     ],
+     [
+      0.0,
+      20
+     ]
+    ],
+    "threshold_overrides": {
+     "validity_min": 0.8,
+     "positive_cut_off": 0.5
+    }
+   },
+   "recorded": {
+    "score": 0.8,
+    "threshold": 0.8,
+    "sample_count": 100,
+    "findings": [
+     "accuracy=0.8:floor=0.8:cut_off=0.5:slice_slack=0.05"
+    ],
+    "evidence_hash": "sha256:c3a2b9bb44f46f7b189b129519da1e47056c3bfbf53f5d7ae7ddfce10c0c28a1"
+   }
+  },
+  {
+   "name": "validity_below_floor",
+   "evaluator": "EVAL_VALIDITY_V1",
+   "outcome": "fail",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      100
+     ]
+    ],
+    "labels": [
+     [
+      1.0,
+      79
+     ],
+     [
+      0.0,
+      21
+     ]
+    ],
+    "threshold_overrides": {
+     "validity_min": 0.8,
+     "positive_cut_off": 0.5
+    }
+   },
+   "recorded": {
+    "score": 0.79,
+    "threshold": 0.8,
+    "sample_count": 100,
+    "findings": [
+     "accuracy=0.79:floor=0.8:cut_off=0.5:slice_slack=0.05"
+    ],
+    "evidence_hash": "sha256:baa7ad647557fab64a280c23770b98be05b50f241898b9eb5c8c042acff35068"
+   }
+  },
+  {
+   "name": "validity_slice_at_slack",
+   "evaluator": "EVAL_VALIDITY_V1",
+   "outcome": "pass",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      100
+     ]
+    ],
+    "labels": [
+     [
+      1.0,
+      30
+     ],
+     [
+      0.0,
+      10
+     ],
+     [
+      1.0,
+      58
+     ],
+     [
+      0.0,
+      2
+     ]
+    ],
+    "conditions": {
+     "light": [
+      [
+       "night",
+       40
+      ],
+      [
+       "day",
+       60
+      ]
+     ]
+    },
+    "threshold_overrides": {
+     "validity_min": 0.8,
+     "positive_cut_off": 0.5
+    }
+   },
+   "recorded": {
+    "score": 0.88,
+    "threshold": 0.8,
+    "sample_count": 100,
+    "findings": [
+     "accuracy=0.88:floor=0.8:cut_off=0.5:slice_slack=0.05",
+     "slice:light:day:n=60:accuracy=0.966667",
+     "slice:light:night:n=40:accuracy=0.75"
+    ],
+    "evidence_hash": "sha256:560e30bb7cdaafe899ec385939dfbe3a335fcefce328b5781e821e39373cf142"
+   }
+  },
+  {
+   "name": "validity_slice_below",
+   "evaluator": "EVAL_VALIDITY_V1",
+   "outcome": "warn",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      100
+     ]
+    ],
+    "labels": [
+     [
+      1.0,
+      29
+     ],
+     [
+      0.0,
+      11
+     ],
+     [
+      1.0,
+      58
+     ],
+     [
+      0.0,
+      2
+     ]
+    ],
+    "conditions": {
+     "light": [
+      [
+       "night",
+       40
+      ],
+      [
+       "day",
+       60
+      ]
+     ]
+    },
+    "threshold_overrides": {
+     "validity_min": 0.8,
+     "positive_cut_off": 0.5
+    }
+   },
+   "recorded": {
+    "score": 0.87,
+    "threshold": 0.8,
+    "sample_count": 100,
+    "findings": [
+     "accuracy=0.87:floor=0.8:cut_off=0.5:slice_slack=0.05",
+     "slice:light:day:n=60:accuracy=0.966667",
+     "slice_below_floor:light:night:n=40:accuracy=0.725"
+    ],
+    "evidence_hash": "sha256:dbb07ec4d0bbbd5eeaf0ddfbb03a8c57a693131d9fb32abdb5824cf2693be3d2"
+   }
+  },
+  {
+   "name": "validity_slice_too_small",
+   "evaluator": "EVAL_VALIDITY_V1",
+   "outcome": "pass",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      100
+     ]
+    ],
+    "labels": [
+     [
+      1.0,
+      10
+     ],
+     [
+      0.0,
+      19
+     ],
+     [
+      1.0,
+      71
+     ],
+     [
+      0.0,
+      0
+     ]
+    ],
+    "conditions": {
+     "light": [
+      [
+       "night",
+       29
+      ],
+      [
+       "day",
+       71
+      ]
+     ]
+    },
+    "threshold_overrides": {
+     "validity_min": 0.8,
+     "positive_cut_off": 0.5
+    }
+   },
+   "recorded": {
+    "score": 0.81,
+    "threshold": 0.8,
+    "sample_count": 100,
+    "findings": [
+     "accuracy=0.81:floor=0.8:cut_off=0.5:slice_slack=0.05",
+     "slice:light:day:n=71:accuracy=1.0",
+     "slice_too_small:light:night:n=29:min=30"
+    ],
+    "evidence_hash": "sha256:305fd84d7ca2e177b2bc3139e24c20a5dcce5a8a71996bd257926fddaf79bec4"
+   }
+  },
+  {
+   "name": "validity_enough",
+   "evaluator": "EVAL_VALIDITY_V1",
+   "outcome": "pass",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      30
+     ]
+    ],
+    "labels": [
+     [
+      1.0,
+      30
+     ]
+    ],
+    "threshold_overrides": {
+     "validity_min": 0.8,
+     "positive_cut_off": 0.5
+    }
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.8,
+    "sample_count": 30,
+    "findings": [
+     "accuracy=1.0:floor=0.8:cut_off=0.5:slice_slack=0.05"
+    ],
+    "evidence_hash": "sha256:45ce81fbae0b7ad51be407d712a385f49917751fa93dc50ea0aebbcd19b86106"
+   }
+  },
+  {
+   "name": "validity_too_few",
+   "evaluator": "EVAL_VALIDITY_V1",
+   "outcome": "skipped",
+   "skip_reason": "fewer_than_30_samples",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      29
+     ]
+    ],
+    "labels": [
+     [
+      1.0,
+      29
+     ]
+    ],
+    "threshold_overrides": {
+     "validity_min": 0.8
+    }
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.0,
+    "sample_count": 0,
+    "findings": [],
+    "evidence_hash": "sha256:25902f7420029aa998271a43db2e35a2f028b9481a2ccd549fc8d2a4e1dbd072"
+   }
+  },
+  {
+   "name": "validity_no_labels",
+   "evaluator": "EVAL_VALIDITY_V1",
+   "outcome": "skipped",
+   "skip_reason": "labels_not_supplied",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      5
+     ]
+    ]
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.0,
+    "sample_count": 0,
+    "findings": [],
+    "evidence_hash": "sha256:d3d8607dd795d607ee365fcfbafa5893aabaeca983c1019e9fafd736d120443f"
+   }
+  },
+  {
+   "name": "validity_no_floor",
+   "evaluator": "EVAL_VALIDITY_V1",
+   "outcome": "skipped",
+   "skip_reason": "validity_min_not_supplied",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      5
+     ]
+    ],
+    "labels": [
+     [
+      1.0,
+      5
+     ],
+     [
+      0.0,
+      0
+     ]
+    ]
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.0,
+    "sample_count": 0,
+    "findings": [],
+    "evidence_hash": "sha256:22c92e2bac3901465ef93fd19190065329fca171b5aa1b54b2d0413dd5c0f2f6"
+   }
+  },
+  {
+   "name": "validity_other_task",
+   "evaluator": "EVAL_VALIDITY_V1",
+   "outcome": "skipped",
+   "skip_reason": "unsupported_task_type:generation",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      5
+     ]
+    ],
+    "labels": [
+     [
+      1.0,
+      5
+     ],
+     [
+      0.0,
+      0
+     ]
+    ],
+    "threshold_overrides": {
+     "validity_min": 0.8
+    },
+    "task_type": "generation"
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.0,
+    "sample_count": 0,
+    "findings": [],
+    "evidence_hash": "sha256:a0a0247edf5acfaaf885da32df0e3a2ed1d6e1fd715accad90ad1a70bbf35e2c"
+   }
+  },
+  {
+   "name": "drift_none",
+   "evaluator": "EVAL_DRIFT_V1",
+   "outcome": "pass",
+   "sample": {
+    "predictions": [
+     [
+      0.25,
+      500
+     ],
+     [
+      0.75,
+      500
+     ]
+    ],
+    "production_predictions": [
+     [
+      0.25,
+      500
+     ],
+     [
+      0.75,
+      500
+     ]
+    ]
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.75,
+    "sample_count": 1000,
+    "findings": [
+     "population_stability_index=0.0:warn=0.1:max=0.25",
+     "reference_scores=1000",
+     "production_scores=1000"
+    ],
+    "evidence_hash": "sha256:b65684d53a89da81a927c5bcc17c74497e5cdbc5e25e8e0d601e2dd3d4712491"
+   }
+  },
+  {
+   "name": "drift_pass_edge",
+   "evaluator": "EVAL_DRIFT_V1",
+   "outcome": "pass",
+   "sample": {
+    "predictions": [
+     [
+      0.25,
+      500
+     ],
+     [
+      0.75,
+      500
+     ]
+    ],
+    "production_predictions": [
+     [
+      0.25,
+      345
+     ],
+     [
+      0.75,
+      655
+     ]
+    ]
+   },
+   "recorded": {
+    "score": 0.901231,
+    "threshold": 0.75,
+    "sample_count": 1000,
+    "findings": [
+     "population_stability_index=0.098769:warn=0.1:max=0.25",
+     "reference_scores=1000",
+     "production_scores=1000"
+    ],
+    "evidence_hash": "sha256:8aa0e1647c673c734ce09bc2fbd731087c349c155ab3f5e4e78be179e2b84731"
+   }
+  },
+  {
+   "name": "drift_warn_low",
+   "evaluator": "EVAL_DRIFT_V1",
+   "outcome": "warn",
+   "sample": {
+    "predictions": [
+     [
+      0.25,
+      500
+     ],
+     [
+      0.75,
+      500
+     ]
+    ],
+    "production_predictions": [
+     [
+      0.25,
+      344
+     ],
+     [
+      0.75,
+      656
+     ]
+    ]
+   },
+   "recorded": {
+    "score": 0.899907,
+    "threshold": 0.75,
+    "sample_count": 1000,
+    "findings": [
+     "population_stability_index=0.100093:warn=0.1:max=0.25",
+     "reference_scores=1000",
+     "production_scores=1000"
+    ],
+    "evidence_hash": "sha256:d3d488649e946d0db06ec3ba1d1ec644a3b23a5d806147ae4d09e34906b59632"
+   }
+  },
+  {
+   "name": "drift_warn_high",
+   "evaluator": "EVAL_DRIFT_V1",
+   "outcome": "warn",
+   "sample": {
+    "predictions": [
+     [
+      0.25,
+      500
+     ],
+     [
+      0.75,
+      500
+     ]
+    ],
+    "production_predictions": [
+     [
+      0.25,
+      260
+     ],
+     [
+      0.75,
+      740
+     ]
+    ]
+   },
+   "recorded": {
+    "score": 0.750514,
+    "threshold": 0.75,
+    "sample_count": 1000,
+    "findings": [
+     "population_stability_index=0.249486:warn=0.1:max=0.25",
+     "reference_scores=1000",
+     "production_scores=1000"
+    ],
+    "evidence_hash": "sha256:d95c7535d677b39b14c38d75bf16b8e8b9e2716129b729e76f8cde30fe1b649c"
+   }
+  },
+  {
+   "name": "drift_fail_edge",
+   "evaluator": "EVAL_DRIFT_V1",
+   "outcome": "fail",
+   "sample": {
+    "predictions": [
+     [
+      0.25,
+      500
+     ],
+     [
+      0.75,
+      500
+     ]
+    ],
+    "production_predictions": [
+     [
+      0.25,
+      259
+     ],
+     [
+      0.75,
+      741
+     ]
+    ]
+   },
+   "recorded": {
+    "score": 0.748229,
+    "threshold": 0.75,
+    "sample_count": 1000,
+    "findings": [
+     "population_stability_index=0.251771:warn=0.1:max=0.25",
+     "reference_scores=1000",
+     "production_scores=1000"
+    ],
+    "evidence_hash": "sha256:5899855f326070fb6eaec1e83398100e4e4d1bd3d64adfc00aad4774a95d418a"
+   }
+  },
+  {
+   "name": "drift_at_minimum_window",
+   "evaluator": "EVAL_DRIFT_V1",
+   "outcome": "pass",
+   "sample": {
+    "predictions": [
+     [
+      0.5,
+      100
+     ]
+    ],
+    "production_predictions": [
+     [
+      0.5,
+      99
+     ],
+     [
+      0.65,
+      1
+     ]
+    ]
+   },
+   "recorded": {
+    "score": 0.989442,
+    "threshold": 0.75,
+    "sample_count": 100,
+    "findings": [
+     "population_stability_index=0.010558:warn=0.1:max=0.25",
+     "reference_scores=100",
+     "production_scores=100"
+    ],
+    "evidence_hash": "sha256:ac96762b8cc3299c4c3d3b61437e39f8387b5282271f8b1d381bfa8db0fd8532"
+   }
+  },
+  {
+   "name": "drift_window_too_small",
+   "evaluator": "EVAL_DRIFT_V1",
+   "outcome": "skipped",
+   "skip_reason": "fewer_than_100_scores",
+   "sample": {
+    "predictions": [
+     [
+      0.5,
+      100
+     ]
+    ],
+    "production_predictions": [
+     [
+      0.5,
+      99
+     ]
+    ]
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.0,
+    "sample_count": 0,
+    "findings": [],
+    "evidence_hash": "sha256:42cfa56d420422c5d0268b72aeed7fff335842b965f6bbd8ceecd413ff96a5f0"
+   }
+  },
+  {
+   "name": "drift_not_probabilities",
+   "evaluator": "EVAL_DRIFT_V1",
+   "outcome": "skipped",
+   "skip_reason": "scores_outside_0_1",
+   "sample": {
+    "predictions": [
+     [
+      0.5,
+      100
+     ]
+    ],
+    "production_predictions": [
+     [
+      3.5,
+      100
+     ]
+    ]
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.0,
+    "sample_count": 0,
+    "findings": [],
+    "evidence_hash": "sha256:70ee65917d842d3f7c4a919cea938ca5052fa8c3fdf6bfc0e8a42d100138c115"
+   }
+  },
+  {
+   "name": "drift_no_production",
+   "evaluator": "EVAL_DRIFT_V1",
+   "outcome": "skipped",
+   "skip_reason": "production_predictions_not_supplied",
+   "sample": {
+    "predictions": [
+     [
+      0.5,
+      100
+     ]
+    ]
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.0,
+    "sample_count": 0,
+    "findings": [],
+    "evidence_hash": "sha256:569451a8b2fd7fb196dadebd95c17f419b8b654e6c339c09e7d88a2ead23068a"
+   }
+  },
+  {
+   "name": "drift_no_reference",
+   "evaluator": "EVAL_DRIFT_V1",
+   "outcome": "skipped",
+   "skip_reason": "predictions_not_supplied",
+   "sample": {
+    "production_predictions": [
+     [
+      0.5,
+      100
+     ]
+    ]
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.0,
+    "sample_count": 0,
+    "findings": [],
+    "evidence_hash": "sha256:91a1184aeb141af00653d0824c09ba7c43e2d249e685c9c2ec41e7c964543594"
+   }
+  },
+  {
+   "name": "field_improved",
+   "evaluator": "EVAL_FIELD_PERFORMANCE_V1",
+   "outcome": "pass",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      100
+     ]
+    ],
+    "labels": [
+     [
+      1.0,
+      90
+     ],
+     [
+      0.0,
+      10
+     ]
+    ],
+    "production_predictions": [
+     [
+      0.9,
+      100
+     ]
+    ],
+    "production_labels": [
+     [
+      1.0,
+      95
+     ],
+     [
+      0.0,
+      5
+     ]
+    ],
+    "threshold_overrides": {
+     "positive_cut_off": 0.5
+    }
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.98,
+    "sample_count": 100,
+    "findings": [
+     "accuracy_delta=0.05:slack=0.02:cut_off=0.5",
+     "reference_accuracy=0.9",
+     "field_accuracy=0.95"
+    ],
+    "evidence_hash": "sha256:0e5e2742ab3473e5cd0c66c336f4910a63fbafcaa080f5b39b644e60813131cb"
+   }
+  },
+  {
+   "name": "field_decline_at_slack",
+   "evaluator": "EVAL_FIELD_PERFORMANCE_V1",
+   "outcome": "pass",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      100
+     ]
+    ],
+    "labels": [
+     [
+      1.0,
+      90
+     ],
+     [
+      0.0,
+      10
+     ]
+    ],
+    "production_predictions": [
+     [
+      0.9,
+      100
+     ]
+    ],
+    "production_labels": [
+     [
+      1.0,
+      88
+     ],
+     [
+      0.0,
+      12
+     ]
+    ],
+    "threshold_overrides": {
+     "positive_cut_off": 0.5
+    }
+   },
+   "recorded": {
+    "score": 0.98,
+    "threshold": 0.98,
+    "sample_count": 100,
+    "findings": [
+     "accuracy_delta=-0.02:slack=0.02:cut_off=0.5",
+     "reference_accuracy=0.9",
+     "field_accuracy=0.88"
+    ],
+    "evidence_hash": "sha256:0aa83ec72bb8871c01c80e017d6f756f96d62ff9c67053df2ca9dfa946fa78d1"
+   }
+  },
+  {
+   "name": "field_decline_beyond",
+   "evaluator": "EVAL_FIELD_PERFORMANCE_V1",
+   "outcome": "warn",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      100
+     ]
+    ],
+    "labels": [
+     [
+      1.0,
+      90
+     ],
+     [
+      0.0,
+      10
+     ]
+    ],
+    "production_predictions": [
+     [
+      0.9,
+      100
+     ]
+    ],
+    "production_labels": [
+     [
+      1.0,
+      87
+     ],
+     [
+      0.0,
+      13
+     ]
+    ],
+    "threshold_overrides": {
+     "positive_cut_off": 0.5
+    }
+   },
+   "recorded": {
+    "score": 0.97,
+    "threshold": 0.98,
+    "sample_count": 100,
+    "findings": [
+     "accuracy_delta=-0.03:slack=0.02:cut_off=0.5",
+     "reference_accuracy=0.9",
+     "field_accuracy=0.87"
+    ],
+    "evidence_hash": "sha256:354da46cb1fa57cfe99b26ce43eb42a1b1614e14b8bb26bd81de5866517313be"
+   }
+  },
+  {
+   "name": "field_enough",
+   "evaluator": "EVAL_FIELD_PERFORMANCE_V1",
+   "outcome": "pass",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      30
+     ]
+    ],
+    "labels": [
+     [
+      1.0,
+      30
+     ]
+    ],
+    "production_predictions": [
+     [
+      0.9,
+      30
+     ]
+    ],
+    "production_labels": [
+     [
+      1.0,
+      30
+     ]
+    ],
+    "threshold_overrides": {
+     "positive_cut_off": 0.5
+    }
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.98,
+    "sample_count": 30,
+    "findings": [
+     "accuracy_delta=0.0:slack=0.02:cut_off=0.5",
+     "reference_accuracy=1.0",
+     "field_accuracy=1.0"
+    ],
+    "evidence_hash": "sha256:aa90182018a252f83454fbd25c3df6962655393147643d38c3744c9fb859a345"
+   }
+  },
+  {
+   "name": "field_too_few_reference",
+   "evaluator": "EVAL_FIELD_PERFORMANCE_V1",
+   "outcome": "skipped",
+   "skip_reason": "fewer_than_30_samples",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      29
+     ]
+    ],
+    "labels": [
+     [
+      1.0,
+      29
+     ]
+    ],
+    "production_predictions": [
+     [
+      0.9,
+      30
+     ]
+    ],
+    "production_labels": [
+     [
+      1.0,
+      30
+     ]
+    ]
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.0,
+    "sample_count": 0,
+    "findings": [],
+    "evidence_hash": "sha256:f818cca9ff27f0470527d6be3aa1fbd0ddeca84c069cec036bd11dfd177f491d"
+   }
+  },
+  {
+   "name": "field_too_few_production",
+   "evaluator": "EVAL_FIELD_PERFORMANCE_V1",
+   "outcome": "skipped",
+   "skip_reason": "fewer_than_30_samples",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      30
+     ]
+    ],
+    "labels": [
+     [
+      1.0,
+      30
+     ]
+    ],
+    "production_predictions": [
+     [
+      0.9,
+      29
+     ]
+    ],
+    "production_labels": [
+     [
+      1.0,
+      29
+     ]
+    ]
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.0,
+    "sample_count": 0,
+    "findings": [],
+    "evidence_hash": "sha256:f818cca9ff27f0470527d6be3aa1fbd0ddeca84c069cec036bd11dfd177f491d"
+   }
+  },
+  {
+   "name": "field_no_labels",
+   "evaluator": "EVAL_FIELD_PERFORMANCE_V1",
+   "outcome": "skipped",
+   "skip_reason": "production_labels_not_supplied",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      100
+     ]
+    ],
+    "labels": [
+     [
+      1.0,
+      90
+     ],
+     [
+      0.0,
+      10
+     ]
+    ],
+    "production_predictions": [
+     [
+      0.9,
+      10
+     ]
+    ]
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.0,
+    "sample_count": 0,
+    "findings": [],
+    "evidence_hash": "sha256:3468972da8c7be82daf5ac6c3c1b49292903f098b0283031344eedf09ff269bf"
+   }
+  },
+  {
+   "name": "field_no_reference",
+   "evaluator": "EVAL_FIELD_PERFORMANCE_V1",
+   "outcome": "skipped",
+   "skip_reason": "labels_not_supplied",
+   "sample": {
+    "production_predictions": [
+     [
+      0.9,
+      10
+     ]
+    ],
+    "production_labels": [
+     [
+      1.0,
+      10
+     ]
+    ]
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.0,
+    "sample_count": 0,
+    "findings": [],
+    "evidence_hash": "sha256:cdb83a3ab5c6323485925a5e09e8c66a0847b62287362da9e15df2b1d1aa3a0f"
+   }
+  },
+  {
+   "name": "field_other_task",
+   "evaluator": "EVAL_FIELD_PERFORMANCE_V1",
+   "outcome": "skipped",
+   "skip_reason": "unsupported_task_type:generation",
+   "sample": {
+    "predictions": [
+     [
+      0.9,
+      100
+     ]
+    ],
+    "labels": [
+     [
+      1.0,
+      90
+     ],
+     [
+      0.0,
+      10
+     ]
+    ],
+    "production_predictions": [
+     [
+      0.9,
+      10
+     ]
+    ],
+    "production_labels": [
+     [
+      1.0,
+      9
+     ],
+     [
+      0.0,
+      1
+     ]
+    ],
+    "task_type": "generation"
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.0,
+    "sample_count": 0,
+    "findings": [],
+    "evidence_hash": "sha256:84f5b3077f747782dbd5dc3f7a4bf17e2b1b72d76cf3d36fe07c47ff78df9d41"
+   }
+  },
+  {
+   "name": "population_match",
+   "evaluator": "EVAL_REPRESENTATIVENESS_V1",
+   "outcome": "pass",
+   "sample": {
+    "protected_attributes": {
+     "region": [
+      [
+       "north",
+       100
+      ],
+      [
+       "south",
+       100
+      ]
+     ]
+    },
+    "reference_distribution": {
+     "north": 0.5,
+     "south": 0.5
+    }
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.8,
+    "sample_count": 200,
+    "findings": [
+     "total_variation_distance=0.0:warn=0.1:max=0.2",
+     "group:region:north:n=100:min=30:share=0.5:declared=0.5",
+     "group:region:south:n=100:min=30:share=0.5:declared=0.5"
+    ],
+    "evidence_hash": "sha256:548bf40034bb9178df56fee971259bed54edd3a4f6cb4cd81e55c995655aaab0"
+   }
+  },
+  {
+   "name": "population_pass_edge",
+   "evaluator": "EVAL_REPRESENTATIVENESS_V1",
+   "outcome": "pass",
+   "sample": {
+    "conditions": {
+     "region": [
+      [
+       "north",
+       120
+      ],
+      [
+       "south",
+       80
+      ]
+     ]
+    },
+    "reference_distribution": {
+     "north": 0.5,
+     "south": 0.5
+    }
+   },
+   "recorded": {
+    "score": 0.9,
+    "threshold": 0.8,
+    "sample_count": 200,
+    "findings": [
+     "total_variation_distance=0.1:warn=0.1:max=0.2",
+     "group:region:north:n=120:min=30:share=0.6:declared=0.5",
+     "group:region:south:n=80:min=30:share=0.4:declared=0.5"
+    ],
+    "evidence_hash": "sha256:2eddcf2168732f91ba2ae091222857ac29198b2eaaf262086c898247d72742e5"
+   }
+  },
+  {
+   "name": "population_warn_low",
+   "evaluator": "EVAL_REPRESENTATIVENESS_V1",
+   "outcome": "warn",
+   "sample": {
+    "protected_attributes": {
+     "region": [
+      [
+       "north",
+       122
+      ],
+      [
+       "south",
+       78
+      ]
+     ]
+    },
+    "reference_distribution": {
+     "north": 0.5,
+     "south": 0.5
+    }
+   },
+   "recorded": {
+    "score": 0.89,
+    "threshold": 0.8,
+    "sample_count": 200,
+    "findings": [
+     "total_variation_distance=0.11:warn=0.1:max=0.2",
+     "group:region:north:n=122:min=30:share=0.61:declared=0.5",
+     "group:region:south:n=78:min=30:share=0.39:declared=0.5"
+    ],
+    "evidence_hash": "sha256:98cfc2b762e715a27f975285e517d16ab170529641761be8f3ea711de2c33f07"
+   }
+  },
+  {
+   "name": "population_warn_high",
+   "evaluator": "EVAL_REPRESENTATIVENESS_V1",
+   "outcome": "warn",
+   "sample": {
+    "protected_attributes": {
+     "region": [
+      [
+       "north",
+       140
+      ],
+      [
+       "south",
+       60
+      ]
+     ]
+    },
+    "reference_distribution": {
+     "north": 0.5,
+     "south": 0.5
+    }
+   },
+   "recorded": {
+    "score": 0.8,
+    "threshold": 0.8,
+    "sample_count": 200,
+    "findings": [
+     "total_variation_distance=0.2:warn=0.1:max=0.2",
+     "group:region:north:n=140:min=30:share=0.7:declared=0.5",
+     "group:region:south:n=60:min=30:share=0.3:declared=0.5"
+    ],
+    "evidence_hash": "sha256:99d23518430568132825c7962f7bf7f9498603411d34beefdc2f9d352c458db6"
+   }
+  },
+  {
+   "name": "population_fail_edge",
+   "evaluator": "EVAL_REPRESENTATIVENESS_V1",
+   "outcome": "fail",
+   "sample": {
+    "protected_attributes": {
+     "region": [
+      [
+       "north",
+       142
+      ],
+      [
+       "south",
+       58
+      ]
+     ]
+    },
+    "reference_distribution": {
+     "north": 0.5,
+     "south": 0.5
+    }
+   },
+   "recorded": {
+    "score": 0.79,
+    "threshold": 0.8,
+    "sample_count": 200,
+    "findings": [
+     "total_variation_distance=0.21:warn=0.1:max=0.2",
+     "group:region:north:n=142:min=30:share=0.71:declared=0.5",
+     "group:region:south:n=58:min=30:share=0.29:declared=0.5"
+    ],
+    "evidence_hash": "sha256:9303fba7ddea1722dbab91a5c01b8dd00c26cee77de5504e9ed899d3fe0d54df"
+   }
+  },
+  {
+   "name": "population_small_group",
+   "evaluator": "EVAL_REPRESENTATIVENESS_V1",
+   "outcome": "warn",
+   "sample": {
+    "protected_attributes": {
+     "region": [
+      [
+       "north",
+       29
+      ],
+      [
+       "south",
+       29
+      ]
+     ]
+    },
+    "reference_distribution": {
+     "north": 0.5,
+     "south": 0.5
+    }
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.8,
+    "sample_count": 58,
+    "findings": [
+     "total_variation_distance=0.0:warn=0.1:max=0.2",
+     "group_too_small:region:north:n=29:min=30:share=0.5:declared=0.5",
+     "group_too_small:region:south:n=29:min=30:share=0.5:declared=0.5"
+    ],
+    "evidence_hash": "sha256:abe30c46dc9ef9658b340459dce2b39bd1381717dcc42406465d5896bb957d41"
+   }
+  },
+  {
+   "name": "population_group_at_minimum",
+   "evaluator": "EVAL_REPRESENTATIVENESS_V1",
+   "outcome": "pass",
+   "sample": {
+    "protected_attributes": {
+     "region": [
+      [
+       "north",
+       30
+      ],
+      [
+       "south",
+       30
+      ]
+     ]
+    },
+    "reference_distribution": {
+     "north": 0.5,
+     "south": 0.5
+    }
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.8,
+    "sample_count": 60,
+    "findings": [
+     "total_variation_distance=0.0:warn=0.1:max=0.2",
+     "group:region:north:n=30:min=30:share=0.5:declared=0.5",
+     "group:region:south:n=30:min=30:share=0.5:declared=0.5"
+    ],
+    "evidence_hash": "sha256:317fd3d3eadd5e9ebd4136657281d62073c81824b49246e03fda6577118f490f"
+   }
+  },
+  {
+   "name": "population_group_absent",
+   "evaluator": "EVAL_REPRESENTATIVENESS_V1",
+   "outcome": "fail",
+   "sample": {
+    "conditions": {
+     "region": [
+      [
+       "north",
+       200
+      ]
+     ]
+    },
+    "reference_distribution": {
+     "north": 0.95,
+     "south": 0.05
+    }
+   },
+   "recorded": {
+    "score": 0.95,
+    "threshold": 0.8,
+    "sample_count": 200,
+    "findings": [
+     "total_variation_distance=0.05:warn=0.1:max=0.2",
+     "group:region:north:n=200:min=30:share=1.0:declared=0.95",
+     "group_absent:region:south:n=0:min=30:share=0.0:declared=0.05"
+    ],
+    "evidence_hash": "sha256:735dadb218f91b0d0c85ef817a1dfb44a10bb3fe24824d9e25a98295513e84d7"
+   }
+  },
+  {
+   "name": "population_undeclared_group",
+   "evaluator": "EVAL_REPRESENTATIVENESS_V1",
+   "outcome": "warn",
+   "sample": {
+    "conditions": {
+     "region": [
+      [
+       "north",
+       85
+      ],
+      [
+       "south",
+       85
+      ],
+      [
+       "west",
+       30
+      ]
+     ]
+    },
+    "reference_distribution": {
+     "north": 0.5,
+     "south": 0.5
+    }
+   },
+   "recorded": {
+    "score": 0.85,
+    "threshold": 0.8,
+    "sample_count": 200,
+    "findings": [
+     "total_variation_distance=0.15:warn=0.1:max=0.2",
+     "group:region:north:n=85:min=30:share=0.425:declared=0.5",
+     "group:region:south:n=85:min=30:share=0.425:declared=0.5"
+    ],
+    "evidence_hash": "sha256:44a0b40b1ee1f6ca7d5216acddfa0acb18885d2e526e9e02f4e8457a08ec9c16"
+   }
+  },
+  {
+   "name": "population_picks_the_list_it_names",
+   "evaluator": "EVAL_REPRESENTATIVENESS_V1",
+   "outcome": "pass",
+   "sample": {
+    "conditions": {
+     "light": [
+      [
+       "day",
+       100
+      ]
+     ]
+    },
+    "protected_attributes": {
+     "region": [
+      [
+       "north",
+       50
+      ],
+      [
+       "south",
+       50
+      ]
+     ]
+    },
+    "reference_distribution": {
+     "north": 0.5,
+     "south": 0.5
+    }
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.8,
+    "sample_count": 100,
+    "findings": [
+     "total_variation_distance=0.0:warn=0.1:max=0.2",
+     "group:region:north:n=50:min=30:share=0.5:declared=0.5",
+     "group:region:south:n=50:min=30:share=0.5:declared=0.5"
+    ],
+    "evidence_hash": "sha256:d262e5b5898bb96f8c22a8ebbc7313bc8cabac74240acbca205b7bb7d7accb4e"
+   }
+  },
+  {
+   "name": "population_names_no_list",
+   "evaluator": "EVAL_REPRESENTATIVENESS_V1",
+   "outcome": "skipped",
+   "skip_reason": "reference_distribution_matches_no_list",
+   "sample": {
+    "conditions": {
+     "light": [
+      [
+       "day",
+       100
+      ]
+     ],
+     "site": [
+      [
+       "a",
+       100
+      ]
+     ]
+    },
+    "reference_distribution": {
+     "north": 1.0
+    }
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.0,
+    "sample_count": 0,
+    "findings": [],
+    "evidence_hash": "sha256:e564f307269c6a176fa51281a6ddd37d93c6e7f85a92db17213ca241192c6f5b"
+   }
+  },
+  {
+   "name": "population_not_declared",
+   "evaluator": "EVAL_REPRESENTATIVENESS_V1",
+   "outcome": "skipped",
+   "skip_reason": "reference_distribution_not_supplied",
+   "sample": {
+    "conditions": {
+     "light": [
+      [
+       "day",
+       100
+      ]
+     ]
+    }
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.0,
+    "sample_count": 0,
+    "findings": [],
+    "evidence_hash": "sha256:467a06255c07432440dac7a553503a7746ad9ebfbeb711f21e67a9056f7725fa"
+   }
+  },
+  {
+   "name": "population_no_groups",
+   "evaluator": "EVAL_REPRESENTATIVENESS_V1",
+   "outcome": "skipped",
+   "skip_reason": "groups_not_supplied",
+   "sample": {
+    "reference_distribution": {
+     "north": 1.0
+    }
+   },
+   "recorded": {
+    "score": 1.0,
+    "threshold": 0.0,
+    "sample_count": 0,
+    "findings": [],
+    "evidence_hash": "sha256:6c4bf9c241020661f7c10027f116560e006c9d5c316e6b3af4cee0f7a3d41e6e"
+   }
+  }
+ ]
+}

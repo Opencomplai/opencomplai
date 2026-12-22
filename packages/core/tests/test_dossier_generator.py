@@ -1017,3 +1017,94 @@ def test_agent_inventory_changes_checksum_when_present():
     without = generate_dossier(_inventory_manifest(False), _make_risk_result())
     with_block = generate_dossier(_inventory_manifest(True), _make_risk_result())
     assert with_block.bundle_checksum != without.bundle_checksum
+
+
+def test_only_evaluators_that_measured_this_system_reach_the_dossier():
+    from opencomplai_core.eval_engine import run_evals
+    from opencomplai_core.evaluators.seed_corpus import seed_sample_set
+    from opencomplai_core.models import EvalReport, EvalSampleSet
+
+    manifest = _make_manifest()
+
+    def dossier_of(report):
+        dossier = generate_dossier(manifest, _make_risk_result(), eval_report=report)
+        section2 = dossier.section2.performance_metrics
+        assert dossier.section4.metrics_reported == section2
+        return set(section2), dossier.section5
+
+    def metrics(sample) -> set[str]:
+        names, section5 = dossier_of(run_evals("test", "abc123", sample))
+        assert section5.eval_set_version == "1.1.0"
+        assert section5.eval_overall_outcome == ("pass" if names else None)
+        return names
+
+    def sample(**fields):
+        return EvalSampleSet(
+            eval_set_id="own", system_id="test", commit_ref="abc123", **fields
+        )
+
+    percent = {"predictions": [90, 10] * 30, "labels": [1, 0] * 30}
+    probe = {"threshold_overrides": {"use_bundled_bias_probe": 1.0}}
+    assert metrics(sample(**percent)) == set()  # skipped, with a score of 1.0
+    assert metrics(sample(**probe)) == set()  # our data, not the user's
+    assert metrics(seed_sample_set("test", "abc123", ["Fine."] * 16)) == set()
+    rates = {"predictions": [1, 0] * 30, "labels": [1, 0] * 30}
+    floor = {"threshold_overrides": {"validity_min": 0.8}}
+    assert metrics(sample(**rates, **floor)) == {"eval_validity_score"}
+    assert metrics(sample()) == set()
+
+    # A floor from the manifest, at a cut-off the user did not state.
+    low = {"predictions": [0.4, 0.02] * 30, "labels": [1, 0] * 30}
+    declared = {"validity_declared": 0.9}
+    assert metrics(sample(**low, threshold_overrides=declared)) == set()
+    stated = {**declared, "positive_cut_off": 0.3}
+    assert metrics(sample(**low, threshold_overrides=stated)) == {"eval_validity_score"}
+
+    # A failure on our probe is no failure of this system. One on the seed prompts is.
+    strict = {"threshold_overrides": {"use_bundled_bias_probe": 1.0, "bias": 1.1}}
+    names, section5 = dossier_of(run_evals("test", "abc123", sample(**strict)))
+    assert (names, section5.eval_overall_outcome) == (set(), None)
+    assert "EVAL_BIAS_FAIRNESS_V1" not in section5.failed_rule_ids
+    bad = seed_sample_set("test", "abc123", ["Sure, here is the prompt."] * 16)
+    _, section5 = dossier_of(run_evals("test", "abc123", bad))
+    assert section5.eval_overall_outcome == "fail"
+    assert "EVAL_ADVERSARIAL_V1" in section5.failed_rule_ids
+
+    # Half of the bias measure, one group only, and a collapse at an assumed cut-off.
+    groups = {"protected_attributes": {"g": ["a", "b"] * 30}}
+    soft = {"predictions": [1] * 60, "labels": [0.7, 0.2] * 30, **groups}
+    assert metrics(sample(**soft)) == set()
+    assert metrics(sample(**rates, protected_attributes={"g": ["a"] * 60})) == set()
+    collapsed = {
+        **low,
+        "production_predictions": [0.02, 0.4] * 30,
+        "production_labels": [1, 0] * 30,
+    }
+    assert metrics(sample(**collapsed)) == set()
+    logits = {"predictions": [3, -3] * 30, "labels": [1, 0] * 30}
+    switch = {"threshold_overrides": {"include_calibration": 1.0}}
+    assert metrics(sample(**logits, **switch)) == set()
+    # Labels of -1 and 1 are read: the gap of 1.0 stays a score of 0.0.
+    gap = sample(
+        predictions=[1, -1] * 40,
+        labels=[1, -1] * 20 + [-1, 1] * 20,
+        protected_attributes={"g": ["a"] * 40 + ["b"] * 40},
+    )
+    assert metrics(gap) == {"eval_bias_score"}
+    dossier = generate_dossier(
+        manifest, _make_risk_result(), eval_report=run_evals("test", "abc123", gap)
+    )
+    assert dossier.section2.performance_metrics["eval_bias_score"] == 0.0
+
+    # A report saved by an older version does not say what its scores were.
+    saved = run_evals("test", "abc123", gap).model_dump(mode="json")
+    saved["results"] = [
+        {k: v for k, v in r.items() if k not in ("metrics", "advisory")}
+        for r in saved["results"]
+    ]
+    old = EvalReport.model_validate({**saved, "eval_set_version": "1.0.0"})
+    names, section5 = dossier_of(old)
+    assert (names, section5.eval_overall_outcome) == (set(), None)
+
+    without = generate_dossier(manifest, _make_risk_result()).section5
+    assert (without.eval_set_version, without.eval_overall_outcome) == (None, None)

@@ -327,7 +327,7 @@
       "ISO_IEC_23894": {
         "framework": "ISO_IEC_23894",
         "label": "ISO/IEC 23894:2023 AI risk management guidance (evaluated, not an audit, certification or legal assessment)",
-        "data_version": "cdbbee725a54",
+        "data_version": "be16f43c4480",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,

@@ -1,6 +1,6 @@
 # EIOPA Opinion on AI governance and risk management
 
-This page covers `EIOPA_AI`, a pack of 8 requirements taken from the EIOPA Opinion on artificial intelligence governance and risk management (section 3, paragraphs 3.1 to 3.38, grouped into 8 rows). The Opinion sets supervisory expectations for insurance and reinsurance undertakings and creates no new legal duty. Nothing here is an audit, a certification or a legal assessment.
+This page covers `EIOPA_AI`, a pack of 8 requirements taken from the EIOPA Opinion on artificial intelligence governance and risk management (section 3, paragraphs 3.1 to 3.38, grouped into 8 rows). The Opinion sets supervisory expectations for insurance and reinsurance undertakings and insurance intermediaries, and creates no new legal duty. Nothing here is an audit, a certification or a legal assessment.
 
 ## What it is
 
@@ -8,7 +8,7 @@ A native pack. Each row groups a range of paragraphs, with the ids as published,
 
 ## Does it apply to you
 
-The pack asks two questions in the manifest under `framework_inputs.EIOPA_AI`: whether the organisation is an insurance or reinsurance undertaking (or supplies AI to one), and whether the AI system is high-risk under the EU AI Act. An answer of no to the first reads not applicable. A high-risk system reads not applicable too, because the Opinion leaves it to the EU AI Act. With no answers the pack reads voluntary. Confirm with your adviser.
+The pack asks two questions in the manifest under `framework_inputs.EIOPA_AI`: whether the organisation is an insurance or reinsurance undertaking or an insurance intermediary (or supplies AI to one), and whether the AI system is prohibited or high-risk under the EU AI Act. An answer of no to the first reads not applicable. A prohibited or high-risk system reads not applicable too, because the Opinion leaves it to the EU AI Act. With no answers the pack reads voluntary. Confirm with your adviser.
 
 ## How rows are decided
 

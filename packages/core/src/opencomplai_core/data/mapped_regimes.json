@@ -1,7 +1,7 @@
 {
   "_meta": {
     "description": "Mapped-only citations from EU AI Act articles to DORA and EBA texts. A MAPPING, not a verdict: no status is computed, no probes exist, and DORA/EBA are not compliance targets.",
-    "researched_at": "2026-10-07",
+    "researched_at": "2026-12-22",
     "sources": {
       "DORA": "Regulation (EU) 2022/2554",
       "EBA": "EBA Guidelines on ICT and security risk management (EBA/GL/2019/04); on outsourcing arrangements (EBA/GL/2019/02); on loan origination and monitoring (EBA/GL/2020/06)"
@@ -12,8 +12,7 @@
     "not_covered": {
       "Art. 47": "No DORA/EBA counterpart identified for the EU declaration of conformity.",
       "Art. 48": "No DORA/EBA counterpart identified for CE marking.",
-      "Art. 15 (EBA)": "No EBA row for accuracy, robustness and cybersecurity. EBA/GL/2025/02 deleted sections 3.1-3.7 of EBA/GL/2019/04 now that DORA applies, so the guideline no longer covers ICT security risk; the DORA column is the counterpart.",
-      "Art. 72/73": "Art. 72 and Art. 73 are in control_catalog. No DORA/EBA row is mapped yet: DORA Chapter III (ICT-related incident management) is a plausible counterpart for Art. 73 serious-incident reporting but is unverified, so it needs founder review before a low-confidence row is added."
+      "Art. 72": "No DORA/EBA row is mapped."
     }
   },
   "rows": [
@@ -25,7 +24,7 @@
       "source": "Regulation (EU) 2022/2554 (DORA)",
       "confidence": "low",
       "needs_founder_review": true,
-      "notes": "Topical correspondence with the AI risk management system. Unverified identifier from general knowledge, not checked against the primary text."
+      "notes": "Topical correspondence with the AI risk management system. Chapter and article range checked against Regulation (EU) 2022/2554 on 22 Dec 2026. The match is by topic only."
     },
     {
       "eu_ai_act_article": "Art. 17",
@@ -35,17 +34,17 @@
       "source": "Regulation (EU) 2022/2554 (DORA)",
       "confidence": "low",
       "needs_founder_review": true,
-      "notes": "Topical correspondence with the quality management system. Unverified identifier from general knowledge, not checked against the primary text."
+      "notes": "Topical correspondence with the quality management system. Chapter and article range checked against Regulation (EU) 2022/2554 on 22 Dec 2026. The match is by topic only."
     },
     {
       "eu_ai_act_article": "Art. 12",
       "regime": "DORA",
-      "citation": "DORA Chapter III (Arts 17-23)",
-      "topic": "ICT-related incident management",
+      "citation": "DORA Art. 10",
+      "topic": "Detection of anomalous activities (logging detail is in Art. 12 of Delegated Regulation (EU) 2024/1774)",
       "source": "Regulation (EU) 2022/2554 (DORA)",
       "confidence": "low",
       "needs_founder_review": true,
-      "notes": "Topical correspondence with logging and record-keeping. Unverified identifier from general knowledge, not checked against the primary text."
+      "notes": "Topical correspondence with logging and record-keeping. Chapter and article range checked against Regulation (EU) 2022/2554 on 22 Dec 2026. The match is by topic only."
     },
     {
       "eu_ai_act_article": "Art. 15",
@@ -55,7 +54,17 @@
       "source": "Regulation (EU) 2022/2554 (DORA)",
       "confidence": "low",
       "needs_founder_review": true,
-      "notes": "Unverified identifier from general knowledge, not checked against the primary text."
+      "notes": "Chapter and article range checked against Regulation (EU) 2022/2554 on 22 Dec 2026. The match is by topic only."
+    },
+    {
+      "eu_ai_act_article": "Art. 15",
+      "regime": "DORA",
+      "citation": "DORA Arts 7 and 9-12",
+      "topic": "Protection, detection, response, recovery and backup",
+      "source": "Regulation (EU) 2022/2554 (DORA)",
+      "confidence": "low",
+      "needs_founder_review": true,
+      "notes": "Chapter and article range checked against Regulation (EU) 2022/2554 on 22 Dec 2026. The match is by topic only."
     },
     {
       "eu_ai_act_article": "Art. 25",
@@ -65,7 +74,17 @@
       "source": "Regulation (EU) 2022/2554 (DORA)",
       "confidence": "low",
       "needs_founder_review": true,
-      "notes": "Unverified identifier from general knowledge, not checked against the primary text."
+      "notes": "Chapter and article range checked against Regulation (EU) 2022/2554 on 22 Dec 2026. The match is by topic only."
+    },
+    {
+      "eu_ai_act_article": "Art. 73",
+      "regime": "DORA",
+      "citation": "DORA Chapter III (Arts 17-23)",
+      "topic": "ICT-related incident management and reporting",
+      "source": "Regulation (EU) 2022/2554 (DORA)",
+      "confidence": "low",
+      "needs_founder_review": true,
+      "notes": "Art. 73 binds the provider; a deployer reports under AI Act Art. 26(5). Chapter and article range checked against Regulation (EU) 2022/2554 on 22 Dec 2026. The match is by topic only."
     },
     {
       "eu_ai_act_article": "Art. 25",
@@ -86,6 +105,16 @@
       "confidence": "low",
       "needs_founder_review": true,
       "notes": "Unverified identifier from general knowledge, not checked against the primary text."
+    },
+    {
+      "eu_ai_act_article": "Art. 15",
+      "regime": "EBA",
+      "citation": "EBA/GL/2020/06, Sections 4.3.3 and 4.3.4",
+      "topic": "Robustness, resilience and security of models used for credit granting",
+      "source": "EBA Guidelines on loan origination and monitoring (EBA/GL/2020/06)",
+      "confidence": "low",
+      "needs_founder_review": true,
+      "notes": "Credit models only. EBA/GL/2019/04 no longer covers ICT security; DORA is the general counterpart."
     }
   ]
 }

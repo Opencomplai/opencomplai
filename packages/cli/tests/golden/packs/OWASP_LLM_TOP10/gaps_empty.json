@@ -327,7 +327,7 @@
       "OWASP_LLM_TOP10": {
         "framework": "OWASP_LLM_TOP10",
         "label": "OWASP Top 10 for LLM Applications (2025) (beta, not an audit, certification or legal assessment)",
-        "data_version": "bdaca9ba435b",
+        "data_version": "1b6c796e9b73",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,

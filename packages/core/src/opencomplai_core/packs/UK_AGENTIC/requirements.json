@@ -160,7 +160,7 @@
         "ref": "uk_agentic"
       }
     ],
-    "eu_ai_act": ["Art. 9", "Art. 13", "Art. 26"],
+    "eu_ai_act": ["Art. 9", "Art. 26"],
     "source": "Project design from fca-action-plan-v2.md section 4.2 (pure reuse of check_inventory, cross_check, expired_mandates, expiring_mandates).",
     "confidence": "low",
     "needs_founder_review": true,
@@ -258,9 +258,9 @@
       },
       {
         "label": "rule_anchor",
-        "title": "Business continuity (SYSC 4.1.6R, 4.1.7R)",
-        "ref": "SYSC 4.1.6R, SYSC 4.1.7R",
-        "condition": "Rule for common platform firms; guidance for other firms"
+        "title": "Business continuity (SYSC 4.1.6R, 4.1.1-AR(3))",
+        "ref": "SYSC 4.1.6R, SYSC 4.1.1-AR(3)",
+        "condition": "Rule for common platform firms; SYSC 4.1.6R is guidance for other firms"
       },
       {
         "label": "fca_publication",
@@ -280,7 +280,7 @@
         "ref": "uk_agentic"
       }
     ],
-    "eu_ai_act": ["Art. 50", "Art. 13"],
+    "eu_ai_act": ["Art. 50"],
     "source": "Project design from fca-action-plan-v2.md section 4.2. FCA page statement on disclaimers checked live 27 Nov 2026. PRIN 2A.5 guidance to avoid unnecessary disclaimers noted as a counter-weight.",
     "confidence": "low",
     "needs_founder_review": true,
@@ -341,7 +341,7 @@
         "ref": "uk_agentic"
       }
     ],
-    "eu_ai_act": ["Art. 26", "Art. 4", "Art. 17"],
+    "eu_ai_act": ["Art. 26", "Art. 17"],
     "source": "Project design from fca-action-plan-v2.md section 4.2. SYSC 24.2.6R checked 27 Nov 2026: there is no FCA-prescribed responsibility for AI.",
     "confidence": "low",
     "needs_founder_review": true,
@@ -415,7 +415,7 @@
         "ref": "uk_agentic"
       }
     ],
-    "eu_ai_act": ["Art. 15", "Art. 25"],
+    "eu_ai_act": ["Art. 15", "Art. 17"],
     "source": "Project design from fca-action-plan-v2.md section 4.2; 'single provider' rule is a heuristic.",
     "confidence": "low",
     "needs_founder_review": true,
@@ -433,7 +433,8 @@
       {
         "label": "rule_anchor",
         "title": "Outsourcing: avoid undue operational risk (SYSC 8.1.1R)",
-        "ref": "SYSC 8.1.1R"
+        "ref": "SYSC 8.1.1R",
+        "condition": "Rule for common platform firms; guidance for other firms"
       },
       {
         "label": "rule_anchor",

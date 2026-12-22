@@ -11,14 +11,20 @@ from __future__ import annotations
 from collections.abc import Mapping
 from datetime import date, datetime
 from enum import StrEnum
+from math import isfinite
 from typing import Annotated, Any, Final, Literal
 
 from pydantic import (
     BaseModel,
     ConfigDict,
     Field,
+    FiniteFloat,
+    ModelWrapValidatorHandler,
+    PrivateAttr,
     SerializationInfo,
     SerializerFunctionWrapHandler,
+    TypeAdapter,
+    ValidationError,
     field_validator,
     model_serializer,
     model_validator,
@@ -26,7 +32,12 @@ from pydantic import (
 
 from opencomplai_core.agent_inventory import AgentInventory
 from opencomplai_core.incident import IncidentContact
-from opencomplai_core.serialization import OMIT_EMPTY, OMIT_NONE, omit_by_table
+from opencomplai_core.serialization import (
+    OMIT_DEFAULT,
+    OMIT_EMPTY,
+    OMIT_NONE,
+    omit_by_table,
+)
 from opencomplai_core.summaries import ArtifactSummaries
 
 # ---------------------------------------------------------------------------
@@ -1079,6 +1090,10 @@ class EvaluatorCategory(StrEnum):
     DATA_LEAKAGE = "data_leakage"
     ADVERSARIAL = "adversarial"
     CALIBRATION = "calibration"
+    VALIDITY = "validity"
+    DRIFT = "drift"
+    FIELD_PERFORMANCE = "field_performance"
+    REPRESENTATIVENESS = "representativeness"
 
 
 class EvaluatorOutcome(StrEnum):
@@ -1086,6 +1101,77 @@ class EvaluatorOutcome(StrEnum):
     WARN = "warn"
     FAIL = "fail"
     SKIPPED = "skipped"
+
+
+# Add a row here to omit a new optional field when it is unset.
+_EVAL_SAMPLE_SET_OMIT = {
+    "conditions": OMIT_EMPTY,
+    "production_predictions": OMIT_EMPTY,
+    "production_labels": OMIT_EMPTY,
+    "reference_distribution": OMIT_EMPTY,
+}
+
+_OPTIONAL_INPUTS: dict[str, TypeAdapter[Any]] = {
+    "conditions": TypeAdapter(dict[str, list[str]]),
+    "production_predictions": TypeAdapter(list[FiniteFloat]),
+    "production_labels": TypeAdapter(list[FiniteFloat]),
+    "reference_distribution": TypeAdapter(dict[str, FiniteFloat]),
+}
+
+# threshold_overrides keys that hold a rate: above 0, at most 1.
+_RATES = ("validity_min", "validity_declared", "positive_cut_off")
+
+
+def _without_malformed_inputs(raw: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
+    """`raw` without the unusable values of the optional inputs, and what was dropped.
+
+    A set may have carried a key with one of these names before it meant anything, so
+    a value the evaluators cannot use is ignored with a warning, never an error."""
+    from opencomplai_core.evaluators.measurements import DEFAULT_LIMITS
+
+    data, ignored = dict(raw), []
+
+    def drop(name: str, why: str) -> None:
+        data.pop(name, None)
+        ignored.append(f"{name} ({why})")
+
+    for name, adapter in _OPTIONAL_INPUTS.items():
+        if name in data:
+            try:
+                data[name] = adapter.validate_python(data[name])
+            except ValidationError:
+                drop(name, "wrong type, or a number that is not finite")
+    shares = data.get("reference_distribution")
+    if shares and not (
+        min(shares.values()) > 0 and abs(sum(shares.values()) - 1) <= 0.01
+    ):
+        drop("reference_distribution", "shares must be above 0 and sum to 1")
+    labels = data.get("production_labels")
+    if labels and len(labels) != len(data.get("production_predictions") or ()):
+        drop("production_labels", "not one label per production prediction")
+    if conditions := data.get("conditions"):
+        # Without predictions, the lists only have to agree with each other.
+        predictions = data.get("predictions")
+        n = len(predictions) if isinstance(predictions, list) else 0
+        n = n or max(map(len, conditions.values()))
+        data["conditions"] = {k: v for k, v in conditions.items() if len(v) == n}
+        ignored += [
+            f"conditions.{k} (not one label per sample)"
+            for k in conditions.keys() - data["conditions"].keys()
+        ]
+    overrides = data.get("threshold_overrides")
+    if isinstance(overrides, dict):
+        data["threshold_overrides"] = kept = dict(overrides)
+        for key in {*DEFAULT_LIMITS, *_RATES} & overrides.keys():
+            try:
+                value = float(overrides[key])
+            except (TypeError, ValueError):
+                continue  # refused below, like any override that is not a number
+            if not (0 < value <= 1 if key in _RATES else isfinite(value)):
+                del kept[key]
+                rule = "above 0 and at most 1" if key in _RATES else "finite"
+                ignored.append(f"threshold_overrides.{key} (must be {rule})")
+    return data, sorted(ignored)
 
 
 class EvalSampleSet(BaseModel):
@@ -1102,6 +1188,55 @@ class EvalSampleSet(BaseModel):
     protected_attributes: dict[str, list[str]] = Field(default_factory=dict)
     declared_output_fields: list[str] = Field(default_factory=list)
     threshold_overrides: dict[str, float] = Field(default_factory=dict)
+    # Optional inputs of the validity, drift, field-performance and
+    # representativeness evaluators. Left out of the serialised set when unset.
+    conditions: dict[str, list[str]] = Field(
+        default_factory=dict,
+        description="Condition name -> one label per sample, e.g. lighting or channel.",
+    )
+    production_predictions: list[float] = Field(
+        default_factory=list, description="Scores recorded in production."
+    )
+    production_labels: list[float] = Field(
+        default_factory=list,
+        description="Outcomes for production_predictions, same length.",
+    )
+    reference_distribution: dict[str, float] = Field(
+        default_factory=dict,
+        description="Group name -> declared share of the population; shares sum to 1.",
+    )
+
+    _ignored_inputs: list[str] = PrivateAttr(default_factory=list)
+
+    @property
+    def ignored_inputs(self) -> list[str]:
+        """The optional inputs that were given and could not be used, and why."""
+        return self._ignored_inputs
+
+    @model_validator(mode="wrap")
+    @classmethod
+    def _ignore_malformed(
+        cls, data: Any, handler: ModelWrapValidatorHandler[EvalSampleSet]
+    ) -> EvalSampleSet:
+        if not isinstance(data, dict):
+            return handler(data)
+        data, ignored = _without_malformed_inputs(data)
+        sample_set = handler(data)
+        sample_set._ignored_inputs = ignored
+        return sample_set
+
+    @model_serializer(mode="wrap")
+    def _omit_unset(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        return omit_by_table(self, handler(self), _EVAL_SAMPLE_SET_OMIT)
+
+
+SEED_EVAL_SET_ID = "SEED_PROMPT_INJECTION_V1"
+
+# Why a metric was not measured, when the data is ours (`EvaluatorResult.metrics`).
+BUNDLED_PROBE = "it ran on the bundled synthetic probe, not on data of this system"
+BUNDLED_PROMPTS = "it ran on the bundled seed corpus, which is too small to show that a system is safe"
+
+_EVALUATOR_RESULT_OMIT = {"metrics": OMIT_EMPTY, "advisory": OMIT_DEFAULT}
 
 
 class EvaluatorResult(BaseModel):
@@ -1116,6 +1251,61 @@ class EvaluatorResult(BaseModel):
     findings: list[str] = Field(default_factory=list)
     reference: str
     evidence_hash: str
+    metrics: dict[str, str | None] = Field(
+        default_factory=dict,
+        description=(
+            "Metric -> None when it was measured on the user's own data under a stated "
+            "rule, else why it was not. Empty when the evaluator had no input. The only "
+            "statement of what was measured: the score, the dossier, the overall "
+            "outcome and the gap row read it."
+        ),
+    )
+    advisory: bool = Field(
+        default=False,
+        description=(
+            "The user gave no input made for this evaluator. Such a result never fails, "
+            "and takes a gap row to Unverified at worst."
+        ),
+    )
+
+    @property
+    def measured(self) -> bool:
+        """Every metric was measured: only then do the score and a pass count."""
+        return bool(self.metrics) and not any(self.metrics.values())
+
+    @property
+    def on_bundled_probe(self) -> bool:
+        """Even a failure says nothing about the user's system."""
+        return BUNDLED_PROBE in self.metrics.values()
+
+    @property
+    def not_measured(self) -> str:
+        """What was not measured and why, in plain words; empty when there is nothing."""
+        by_reason: dict[str, list[str]] = {}
+        for metric, why in self.metrics.items():
+            if why:
+                name, _, part = metric.partition(":")
+                name = name.removesuffix("_complement").replace("_", " ")
+                by_reason.setdefault(why, []).append(
+                    f"{name} ({part})" if part else name
+                )
+        return "; ".join(
+            f"{', '.join(names)}: {why}" for why, names in by_reason.items()
+        )
+
+    @model_serializer(mode="wrap")
+    def _omit_unset(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        return omit_by_table(self, handler(self), _EVALUATOR_RESULT_OMIT)
+
+
+# These state their metrics themselves. A report without the statement was written by a
+# version that never checked what its scores were.
+_STATES_METRICS = ("EVAL_BIAS_FAIRNESS_V1", "EVAL_CALIBRATION_V1")
+_TEXT_CATEGORIES = (
+    EvaluatorCategory.SAFETY,
+    EvaluatorCategory.DATA_LEAKAGE,
+    EvaluatorCategory.ADVERSARIAL,
+)
 
 
 class EvalReport(BaseModel):
@@ -1130,6 +1320,26 @@ class EvalReport(BaseModel):
     evaluators_skipped: int
     overall_outcome: EvaluatorOutcome
     generated_at: str
+
+    @model_validator(mode="after")
+    def _state_metrics(self) -> EvalReport:
+        """Fill `metrics` where an evaluator that ran did not state it."""
+        for r in self.results:
+            if r.metrics or r.outcome is EvaluatorOutcome.SKIPPED:
+                continue
+            why = None
+            if r.evaluator_id in _STATES_METRICS:
+                why = "the report does not say, so run the evaluation again"
+            elif (
+                self.eval_set_id == SEED_EVAL_SET_ID
+                and r.outcome is EvaluatorOutcome.PASS
+                and r.category in _TEXT_CATEGORIES
+            ):
+                why = (
+                    BUNDLED_PROMPTS  # a failure is the system's own output, and counts
+                )
+            r.metrics = {r.metric_name: why}
+        return self
 
 
 class EvalSummary(BaseModel):

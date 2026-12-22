@@ -1,13 +1,15 @@
-"""Gap candidates read from declarations in the manifest (no I/O).
+"""Gap candidates of kind `manifest`: declarations, and the context checks.
 
 A declaration is the provider's own statement, never verified here, so a
 manifest row is PARTIAL at most and is never MET. The one exception is the Art. 14
 oversight declaration when the caller supplies complete human review records
-(`oversight_evidence.py`).
+(`oversight_evidence.py`). The context checks (`context_checks.py`) also read the run's
+reports and files, and say themselves what Met needs.
 """
 
 from __future__ import annotations
 
+from opencomplai_core.context_checks import CONTEXT_CHECKS, RunInputs
 from opencomplai_core.models import (
     ArticleGapSource,
     ArticleGapStatus,
@@ -23,6 +25,7 @@ MANIFEST_SOURCE_REFS: frozenset[str] = frozenset(
         "human_oversight_declaration",
         "record_keeping_declaration",
         "imported_provider_pack",
+        *CONTEXT_CHECKS,
     }
 )
 
@@ -65,6 +68,18 @@ NEEDS_REVIEW_NOTES: dict[str, dict] = {
             "ceiling and the row wording need approval."
         ),
     },
+    **{
+        ref: {
+            "source": (
+                "heuristic (no legal source): the project's own deterministic check, "
+                "not a NIST method"
+            ),
+            "confidence": "low",
+            "needs_founder_review": True,
+            "note": "Backs NIST AI RMF rows; awaits the external mapping review.",
+        }
+        for ref in CONTEXT_CHECKS
+    },
 }
 
 
@@ -84,7 +99,7 @@ def _oversight_row(
         "only; not verified against the system."
     )
     if not can:
-        rationale += " No declared role can intervene."
+        rationale += " No role is declared as able to intervene."
     if can and oversight is not None and oversight.complete:
         # The one MET: signed human review records for every approval-gated action.
         return ArticleGapStatus(  # type: ignore[call-arg]
@@ -135,11 +150,17 @@ def _imported_pack_row(manifest: SystemManifest) -> ArticleGapStatus | None:
 
 
 def manifest_gap_status(
-    ref: str, manifest: SystemManifest, oversight: OversightCoverage | None = None
+    ref: str,
+    manifest: SystemManifest,
+    oversight: OversightCoverage | None = None,
+    run: RunInputs | None = None,
 ) -> ArticleGapStatus | None:
     """The row for a manifest source ref, or None (unknown ref or not declared).
 
-    `oversight` (off unless supplied) lets the Art. 14 declaration read MET."""
+    `oversight` (off unless supplied) lets the Art. 14 declaration read MET.
+    `run` is what the context checks read besides the manifest."""
+    if ref in CONTEXT_CHECKS:
+        return CONTEXT_CHECKS[ref](manifest, run or RunInputs())
     if ref == "record_keeping_declaration":
         from opencomplai_core.dossier_generator import record_keeping_gap_status
 

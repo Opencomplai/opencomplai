@@ -193,19 +193,15 @@
       {
         "kind": "attestation",
         "ref": "ETSI_EN_304_223:5.1.2-4"
-      },
-      {
-        "kind": "artifact",
-        "ref": "ai_supply_chain_pins",
-        "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 25"],
+    "eu_ai_act": ["Art. 9", "Art. 25"],
     "iso_27001": ["A.5.19", "A.5.21"],
     "source": "ETSI EN 304 223 V2.1.1 (2025-12), clause 5 provision numbers and principle names as printed; the short provision headings are the project's own; EU AI Act and ISO 27001 links are the project's own judgement; the note is the project's own wording, not standard text",
     "confidence": "low",
     "needs_founder_review": true,
-    "evidence_class": "hybrid"
+    "evidence_class": "organisational",
+    "why_attestation": "Only a person can vouch that each third-party component got a security review; pinned versions do not show it."
   },
   "ETSI_EN_304_223:5.1.2-5": {
     "title": "P2 Secure design: Use fits data sensitivity",
@@ -668,11 +664,6 @@
       {
         "kind": "attestation",
         "ref": "ETSI_EN_304_223:5.2.1-4.2"
-      },
-      {
-        "kind": "artifact",
-        "ref": "secret_scanning_config",
-        "role": "corroborating"
       }
     ],
     "eu_ai_act": ["Art. 15"],
@@ -680,7 +671,8 @@
     "source": "ETSI EN 304 223 V2.1.1 (2025-12), clause 5 provision numbers and principle names as printed; the short provision headings are the project's own; EU AI Act and ISO 27001 links are the project's own judgement; the note is the project's own wording, not standard text",
     "confidence": "low",
     "needs_founder_review": true,
-    "evidence_class": "hybrid"
+    "evidence_class": "organisational",
+    "why_attestation": "Only a person can vouch that datasets and model weights are really protected; a secret scanner does not look at them."
   },
   "ETSI_EN_304_223:5.2.2-1": {
     "title": "P6 Infrastructure: Access control for APIs, models and data",
@@ -839,7 +831,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 25"],
+    "eu_ai_act": ["Art. 15", "Art. 25"],
     "iso_27001": ["A.5.21"],
     "source": "ETSI EN 304 223 V2.1.1 (2025-12), clause 5 provision numbers and principle names as printed; the short provision headings are the project's own; EU AI Act and ISO 27001 links are the project's own judgement; the note is the project's own wording, not standard text",
     "confidence": "low",
@@ -854,11 +846,6 @@
       {
         "kind": "attestation",
         "ref": "ETSI_EN_304_223:5.2.3-2"
-      },
-      {
-        "kind": "artifact",
-        "ref": "ai_supply_chain_pins",
-        "role": "corroborating"
       }
     ],
     "eu_ai_act": ["Art. 25"],
@@ -866,7 +853,8 @@
     "source": "ETSI EN 304 223 V2.1.1 (2025-12), clause 5 provision numbers and principle names as printed; the short provision headings are the project's own; EU AI Act and ISO 27001 links are the project's own judgement; the note is the project's own wording, not standard text",
     "confidence": "low",
     "needs_founder_review": true,
-    "evidence_class": "hybrid"
+    "evidence_class": "organisational",
+    "why_attestation": "Only a person can vouch that the reasons for accepting a weakly documented component were written down."
   },
   "ETSI_EN_304_223:5.2.3-2.1": {
     "title": "P7 Supply chain: Mitigations for such components",
@@ -1071,11 +1059,6 @@
       {
         "kind": "attestation",
         "ref": "ETSI_EN_304_223:5.2.4-3"
-      },
-      {
-        "kind": "artifact",
-        "ref": "event_log_evidence",
-        "role": "corroborating"
       }
     ],
     "eu_ai_act": ["Art. 11"],
@@ -1083,8 +1066,9 @@
     "source": "ETSI EN 304 223 V2.1.1 (2025-12), clause 5 provision numbers and principle names as printed; the short provision headings are the project's own; EU AI Act and ISO 27001 links are the project's own judgement; the note is the project's own wording, not standard text",
     "confidence": "low",
     "needs_founder_review": true,
-    "evidence_class": "hybrid",
-    "own_wording": true
+    "evidence_class": "organisational",
+    "own_wording": true,
+    "why_attestation": "Only a person can vouch that prompt and configuration edits are logged; run-time event logs do not show them."
   },
   "ETSI_EN_304_223:5.2.5-1": {
     "title": "P9 Testing: Security assessment before release",
@@ -1234,7 +1218,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 13"],
+    "eu_ai_act": [],
     "iso_27001": ["A.5.34"],
     "source": "ETSI EN 304 223 V2.1.1 (2025-12), clause 5 provision numbers and principle names as printed; the short provision headings are the project's own; EU AI Act and ISO 27001 links are the project's own judgement; the note is the project's own wording, not standard text",
     "confidence": "low",

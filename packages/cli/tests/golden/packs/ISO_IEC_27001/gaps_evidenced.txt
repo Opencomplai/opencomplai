@@ -249,7 +249,7 @@ ISO/IEC 27001:2022 information security management (evaluated, not an audit, cer
 │                            │                                                   │            │             │                                       │ data categories and recipients or retention).    │
 │                            │                                                   │            │             │                                       │ Heuristic only — not a full obligation           │
 │                            │                                                   │            │             │                                       │ assessment.                                      │
-│ ISO_IEC_27001:A.5.35       │ Outside review of the security programme          │ PARTIAL    │ artifact    │ docs/internal-audit.md                │ Found candidate artifact/signal for              │
+│ ISO_IEC_27001:A.5.35       │ Independent review of the security programme      │ PARTIAL    │ artifact    │ docs/internal-audit.md                │ Found candidate artifact/signal for              │
 │                            │                                                   │            │             │                                       │ 'internal_audit_report' (1 path(s), 0 code       │
 │                            │                                                   │            │             │                                       │ hint(s)) with content markers found (an audit    │
 │                            │                                                   │            │             │                                       │ with findings and an auditor, scope or date).    │

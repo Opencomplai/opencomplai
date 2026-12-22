@@ -337,10 +337,9 @@
           "confidence_label": "heuristic_estimate",
           "source_eu_ai_act_articles": [
             "Art. 5",
-            "Art. 6",
             "Art. 16"
           ],
-          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 5 -> unverified (source=obligation, evidence=prohibited); Art. 6 -> met (source=rule, evidence=EU_AIA_ART6_HIGH_RISK); Art. 16 -> missing (source=artifact, evidence=provider_qms_bundle). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 16.",
+          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 5 -> unverified (source=obligation, evidence=prohibited); Art. 16 -> missing (source=artifact, evidence=provider_qms_bundle). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 16. Left out, because a passed classification rule is no evidence for another framework: Art. 6.",
           "needs_founder_review": true,
           "disclaimer_ref": "DISCLAIMER_V1"
         },
@@ -572,10 +571,9 @@
           "mapping_confidence": "low",
           "confidence_label": "heuristic_estimate",
           "source_eu_ai_act_articles": [
-            "Art. 25",
             "Art. 53"
           ],
-          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 25 -> met (source=rule, evidence=EU_AIA_ART25_MODIFICATION_TRAP); Art. 53 -> unverified (source=obligation, evidence=gpai_provider).",
+          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 53 -> unverified (source=obligation, evidence=gpai_provider). Left out, because a passed classification rule is no evidence for another framework: Art. 25.",
           "needs_founder_review": true,
           "disclaimer_ref": "DISCLAIMER_V1"
         },
@@ -583,13 +581,11 @@
           "subcategory": "GOVERN 6.2",
           "function": "GOVERN",
           "category": "GOVERN 6",
-          "status": "met",
-          "mapping_confidence": "low",
-          "confidence_label": "heuristic_estimate",
-          "source_eu_ai_act_articles": [
-            "Art. 25"
-          ],
-          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 25 -> met (source=rule, evidence=EU_AIA_ART25_MODIFICATION_TRAP).",
+          "status": "unverified",
+          "mapping_confidence": null,
+          "confidence_label": "not_assessed",
+          "source_eu_ai_act_articles": [],
+          "rationale": "None of the EU AI Act articles mapped to GOVERN 6.2 gives evidence in this run (a passed classification rule: Art. 25). Add an attestation under framework_inputs.NIST_AI_RMF.attested in the manifest.",
           "needs_founder_review": true,
           "disclaimer_ref": "DISCLAIMER_V1"
         },
@@ -601,11 +597,10 @@
           "mapping_confidence": "low",
           "confidence_label": "heuristic_estimate",
           "source_eu_ai_act_articles": [
-            "Art. 6",
             "Art. 11",
             "Art. 13"
           ],
-          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 6 -> met (source=rule, evidence=EU_AIA_ART6_HIGH_RISK); Art. 11 -> missing (source=artifact, evidence=technical_documentation_dossier); Art. 13 -> missing (source=artifact, evidence=deployer_instructions). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 11, Art. 13.",
+          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 11 -> missing (source=artifact, evidence=technical_documentation_dossier); Art. 13 -> missing (source=artifact, evidence=deployer_instructions). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 11, Art. 13. Left out, because a passed classification rule is no evidence for another framework: Art. 6.",
           "needs_founder_review": true,
           "disclaimer_ref": "DISCLAIMER_V1"
         },
@@ -750,10 +745,9 @@
           "mapping_confidence": "low",
           "confidence_label": "heuristic_estimate",
           "source_eu_ai_act_articles": [
-            "Art. 6",
             "Art. 13"
           ],
-          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 6 -> met (source=rule, evidence=EU_AIA_ART6_HIGH_RISK); Art. 13 -> missing (source=artifact, evidence=deployer_instructions). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 13.",
+          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 13 -> missing (source=artifact, evidence=deployer_instructions). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 13. Left out, because a passed classification rule is no evidence for another framework: Art. 6.",
           "needs_founder_review": true,
           "disclaimer_ref": "DISCLAIMER_V1"
         },
@@ -793,10 +787,9 @@
           "mapping_confidence": "low",
           "confidence_label": "heuristic_estimate",
           "source_eu_ai_act_articles": [
-            "Art. 25",
             "Art. 53"
           ],
-          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 25 -> met (source=rule, evidence=EU_AIA_ART25_MODIFICATION_TRAP); Art. 53 -> unverified (source=obligation, evidence=gpai_provider).",
+          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 53 -> unverified (source=obligation, evidence=gpai_provider). Left out, because a passed classification rule is no evidence for another framework: Art. 25.",
           "needs_founder_review": true,
           "disclaimer_ref": "DISCLAIMER_V1"
         },
@@ -808,10 +801,9 @@
           "mapping_confidence": "low",
           "confidence_label": "heuristic_estimate",
           "source_eu_ai_act_articles": [
-            "Art. 9",
-            "Art. 25"
+            "Art. 9"
           ],
-          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 9 -> missing (source=artifact, evidence=risk_register); Art. 25 -> met (source=rule, evidence=EU_AIA_ART25_MODIFICATION_TRAP). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 9.",
+          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 9 -> missing (source=artifact, evidence=risk_register). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 9. Left out, because a passed classification rule is no evidence for another framework: Art. 25.",
           "needs_founder_review": true,
           "disclaimer_ref": "DISCLAIMER_V1"
         },
@@ -1252,12 +1244,13 @@
           "function": "MANAGE",
           "category": "MANAGE 2",
           "status": "missing",
-          "mapping_confidence": "medium",
+          "mapping_confidence": "low",
           "confidence_label": "heuristic_estimate",
           "source_eu_ai_act_articles": [
-            "Art. 14"
+            "Art. 14",
+            "Art. 26"
           ],
-          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=medium) from existing EU AI Act evidence: Art. 14 -> missing (source=artifact, evidence=human_oversight_construct). Set aside, because an attestation decides it and is no evidence for another framework: Art. 20.",
+          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 14 -> missing (source=artifact, evidence=human_oversight_construct); Art. 26 -> missing (source=artifact, evidence=deployer_use_records). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 26. Set aside, because an attestation decides it and is no evidence for another framework: Art. 20.",
           "needs_founder_review": true,
           "disclaimer_ref": "DISCLAIMER_V1"
         },
@@ -1265,13 +1258,11 @@
           "subcategory": "MANAGE 3.1",
           "function": "MANAGE",
           "category": "MANAGE 3",
-          "status": "met",
-          "mapping_confidence": "low",
-          "confidence_label": "heuristic_estimate",
-          "source_eu_ai_act_articles": [
-            "Art. 25"
-          ],
-          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 25 -> met (source=rule, evidence=EU_AIA_ART25_MODIFICATION_TRAP).",
+          "status": "unverified",
+          "mapping_confidence": null,
+          "confidence_label": "not_assessed",
+          "source_eu_ai_act_articles": [],
+          "rationale": "None of the EU AI Act articles mapped to MANAGE 3.1 gives evidence in this run (a passed classification rule: Art. 25). Add an attestation under framework_inputs.NIST_AI_RMF.attested in the manifest.",
           "needs_founder_review": true,
           "disclaimer_ref": "DISCLAIMER_V1"
         },
@@ -1298,7 +1289,7 @@
             "Art. 72",
             "Art. 73"
           ],
-          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 72 -> missing (source=artifact, evidence=post_market_monitoring_plan); Art. 73 -> missing (source=artifact, evidence=serious_incident_log). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 73.",
+          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 72 -> missing (source=artifact, evidence=post_market_monitoring_plan); Art. 73 -> missing (source=artifact, evidence=serious_incident_log). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 73. Set aside, because an attestation decides it and is no evidence for another framework: Art. 20.",
           "needs_founder_review": true,
           "disclaimer_ref": "DISCLAIMER_V1"
         },
@@ -1327,7 +1318,7 @@
           "source_eu_ai_act_articles": [
             "Art. 73"
           ],
-          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=medium) from existing EU AI Act evidence: Art. 73 -> missing (source=artifact, evidence=serious_incident_log).",
+          "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=medium) from existing EU AI Act evidence: Art. 73 -> missing (source=artifact, evidence=serious_incident_log). Set aside, because an attestation decides it and is no evidence for another framework: Art. 20.",
           "needs_founder_review": true,
           "disclaimer_ref": "DISCLAIMER_V1"
         }
@@ -1337,7 +1328,7 @@
       "NIST_AI_RMF": {
         "framework": "NIST_AI_RMF",
         "label": "NIST AI RMF 1.0 (evaluated, own evidence plus EU AI Act evidence, not a certification)",
-        "data_version": "ebfaa75b3001",
+        "data_version": "5081a8d38fd4",
         "derived_from": "EU_AI_ACT",
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,
@@ -1362,8 +1353,8 @@
               "article": "NIST_AI_RMF:GOVERN 1.1",
               "status": "unverified",
               "source": "crosswalk",
-              "evidence_ref": "Art. 5, Art. 6, Art. 16",
-              "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 5 -> unverified (source=obligation, evidence=prohibited); Art. 6 -> met (source=rule, evidence=EU_AIA_ART6_HIGH_RISK); Art. 16 -> missing (source=artifact, evidence=provider_qms_bundle). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 16.",
+              "evidence_ref": "Art. 5, Art. 16",
+              "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 5 -> unverified (source=obligation, evidence=prohibited); Art. 16 -> missing (source=artifact, evidence=provider_qms_bundle). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 16. Left out, because a passed classification rule is no evidence for another framework: Art. 6.",
               "confidence": null,
               "confidence_label": "heuristic_estimate",
               "disclaimer_ref": "DISCLAIMER_V2",
@@ -1549,8 +1540,8 @@
               "article": "NIST_AI_RMF:MAP 1.1",
               "status": "unverified",
               "source": "crosswalk",
-              "evidence_ref": "Art. 6, Art. 11, Art. 13",
-              "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 6 -> met (source=rule, evidence=EU_AIA_ART6_HIGH_RISK); Art. 11 -> missing (source=artifact, evidence=technical_documentation_dossier); Art. 13 -> missing (source=artifact, evidence=deployer_instructions). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 11, Art. 13.",
+              "evidence_ref": "Art. 11, Art. 13",
+              "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 11 -> missing (source=artifact, evidence=technical_documentation_dossier); Art. 13 -> missing (source=artifact, evidence=deployer_instructions). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 11, Art. 13. Left out, because a passed classification rule is no evidence for another framework: Art. 6.",
               "confidence": null,
               "confidence_label": "heuristic_estimate",
               "disclaimer_ref": "DISCLAIMER_V2",
@@ -1670,8 +1661,8 @@
               "article": "NIST_AI_RMF:MAP 3.3",
               "status": "unverified",
               "source": "crosswalk",
-              "evidence_ref": "Art. 6, Art. 13",
-              "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 6 -> met (source=rule, evidence=EU_AIA_ART6_HIGH_RISK); Art. 13 -> missing (source=artifact, evidence=deployer_instructions). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 13.",
+              "evidence_ref": "Art. 13",
+              "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 13 -> missing (source=artifact, evidence=deployer_instructions). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 13. Left out, because a passed classification rule is no evidence for another framework: Art. 6.",
               "confidence": null,
               "confidence_label": "heuristic_estimate",
               "disclaimer_ref": "DISCLAIMER_V2",
@@ -2044,8 +2035,8 @@
               "article": "NIST_AI_RMF:MANAGE 2.4",
               "status": "missing",
               "source": "crosswalk",
-              "evidence_ref": "Art. 14",
-              "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=medium) from existing EU AI Act evidence: Art. 14 -> missing (source=artifact, evidence=human_oversight_construct). Set aside, because an attestation decides it and is no evidence for another framework: Art. 20.",
+              "evidence_ref": "Art. 14, Art. 26",
+              "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 14 -> missing (source=artifact, evidence=human_oversight_construct); Art. 26 -> missing (source=artifact, evidence=deployer_use_records). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 26. Set aside, because an attestation decides it and is no evidence for another framework: Art. 20.",
               "confidence": null,
               "confidence_label": "heuristic_estimate",
               "disclaimer_ref": "DISCLAIMER_V2",
@@ -2056,7 +2047,7 @@
               "status": "missing",
               "source": "crosswalk",
               "evidence_ref": "Art. 72, Art. 73",
-              "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 72 -> missing (source=artifact, evidence=post_market_monitoring_plan); Art. 73 -> missing (source=artifact, evidence=serious_incident_log). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 73.",
+              "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 72 -> missing (source=artifact, evidence=post_market_monitoring_plan); Art. 73 -> missing (source=artifact, evidence=serious_incident_log). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 73. Set aside, because an attestation decides it and is no evidence for another framework: Art. 20.",
               "confidence": null,
               "confidence_label": "heuristic_estimate",
               "disclaimer_ref": "DISCLAIMER_V2",
@@ -2078,7 +2069,7 @@
               "status": "missing",
               "source": "crosswalk",
               "evidence_ref": "Art. 73",
-              "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=medium) from existing EU AI Act evidence: Art. 73 -> missing (source=artifact, evidence=serious_incident_log).",
+              "rationale": "Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=medium) from existing EU AI Act evidence: Art. 73 -> missing (source=artifact, evidence=serious_incident_log). Set aside, because an attestation decides it and is no evidence for another framework: Art. 20.",
               "confidence": null,
               "confidence_label": "heuristic_estimate",
               "disclaimer_ref": "DISCLAIMER_V2",

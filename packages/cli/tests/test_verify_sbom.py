@@ -74,6 +74,25 @@ def test_full_reference_and_release_repo_override(tmp_path: Path) -> None:
         assert line.endswith(" ghcr.io/acme/x/gateway-api:1")
 
 
+@needs_bash
+@pytest.mark.parametrize(("present", "missing"), [("jq", "cosign"), ("cosign", "jq")])
+def test_missing_tool_stops_with_a_clear_message(present: str, missing: str) -> None:
+    res = subprocess.run(
+        [
+            BASH,
+            "-c",
+            f"{present}() {{ :; }}; export -f {present}; "
+            'PATH=/nonexistent "$BASH" sync/verify-sbom.sh gateway-api:1.2.3',
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert res.returncode == 2, res.stdout + res.stderr
+    assert f"{missing} is not installed" in res.stderr
+    assert res.stdout == ""
+
+
 def test_image_docs_point_at_the_release_repo() -> None:
     docs = (
         "SECURITY.md",

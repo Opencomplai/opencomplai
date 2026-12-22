@@ -44,13 +44,6 @@
               }
             },
             {
-              "id": "ETSI_EN_304_223:5.1.2-4",
-              "name": "ETSI_EN_304_223:5.1.2-4",
-              "shortDescription": {
-                "text": "Failed requirement ETSI_EN_304_223:5.1.2-4"
-              }
-            },
-            {
               "id": "ETSI_EN_304_223:5.1.2-7",
               "name": "ETSI_EN_304_223:5.1.2-7",
               "shortDescription": {
@@ -135,13 +128,6 @@
               }
             },
             {
-              "id": "ETSI_EN_304_223:5.2.1-4.2",
-              "name": "ETSI_EN_304_223:5.2.1-4.2",
-              "shortDescription": {
-                "text": "Failed requirement ETSI_EN_304_223:5.2.1-4.2"
-              }
-            },
-            {
               "id": "ETSI_EN_304_223:5.2.2-2",
               "name": "ETSI_EN_304_223:5.2.2-2",
               "shortDescription": {
@@ -184,13 +170,6 @@
               }
             },
             {
-              "id": "ETSI_EN_304_223:5.2.3-2",
-              "name": "ETSI_EN_304_223:5.2.3-2",
-              "shortDescription": {
-                "text": "Failed requirement ETSI_EN_304_223:5.2.3-2"
-              }
-            },
-            {
               "id": "ETSI_EN_304_223:5.2.3-3",
               "name": "ETSI_EN_304_223:5.2.3-3",
               "shortDescription": {
@@ -216,13 +195,6 @@
               "name": "ETSI_EN_304_223:5.2.4-1.2",
               "shortDescription": {
                 "text": "Failed requirement ETSI_EN_304_223:5.2.4-1.2"
-              }
-            },
-            {
-              "id": "ETSI_EN_304_223:5.2.4-3",
-              "name": "ETSI_EN_304_223:5.2.4-3",
-              "shortDescription": {
-                "text": "Failed requirement ETSI_EN_304_223:5.2.4-3"
               }
             },
             {
@@ -464,7 +436,7 @@
               }
             }
           ],
-          "version": "0.21.0"
+          "version": "0.22.0"
         }
       },
       "results": [
@@ -549,25 +521,6 @@
           "level": "error",
           "message": {
             "text": "P2 Secure design: Audit trail of models, data and prompts: No conventional documentation/code probe matched for 'etsi_en_304_223.ai_asset_inventory'. Add the expected file or construct, then re-run gaps."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "system-manifest.json"
-                },
-                "region": {
-                  "startLine": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "ETSI_EN_304_223:5.1.2-4",
-          "level": "error",
-          "message": {
-            "text": "P2 Secure design: Risk assessment of external components: No conventional documentation/code probe matched for 'ai_supply_chain_pins'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {
@@ -811,25 +764,6 @@
           ]
         },
         {
-          "ruleId": "ETSI_EN_304_223:5.2.1-4.2",
-          "level": "error",
-          "message": {
-            "text": "P5 Assets: Protect confidential data and weights: No conventional documentation/code probe matched for 'secret_scanning_config'. Add the expected file or construct, then re-run gaps."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "system-manifest.json"
-                },
-                "region": {
-                  "startLine": 1
-                }
-              }
-            }
-          ]
-        },
-        {
           "ruleId": "ETSI_EN_304_223:5.2.2-2",
           "level": "error",
           "message": {
@@ -944,25 +878,6 @@
           ]
         },
         {
-          "ruleId": "ETSI_EN_304_223:5.2.3-2",
-          "level": "error",
-          "message": {
-            "text": "P7 Supply chain: Justify weakly documented components: No conventional documentation/code probe matched for 'ai_supply_chain_pins'. Add the expected file or construct, then re-run gaps."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "system-manifest.json"
-                },
-                "region": {
-                  "startLine": 1
-                }
-              }
-            }
-          ]
-        },
-        {
           "ruleId": "ETSI_EN_304_223:5.2.3-3",
           "level": "error",
           "message": {
@@ -1024,25 +939,6 @@
           "level": "error",
           "message": {
             "text": "P8 Documentation: Hashes for released model components: No conventional documentation/code probe matched for 'ai_supply_chain_pins'. Add the expected file or construct, then re-run gaps."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "system-manifest.json"
-                },
-                "region": {
-                  "startLine": 1
-                }
-              }
-            }
-          ]
-        },
-        {
-          "ruleId": "ETSI_EN_304_223:5.2.4-3",
-          "level": "error",
-          "message": {
-            "text": "P8 Documentation: Log of prompt and configuration changes: No conventional documentation/code probe matched for 'event_log_evidence'. Add the expected file or construct, then re-run gaps."
           },
           "locations": [
             {

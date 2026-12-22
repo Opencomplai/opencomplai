@@ -35,9 +35,9 @@ ETSI EN 304 223 baseline cyber security for AI (evaluated, not an audit, certifi
 │                           │ prompts                                              │            │             │                                 │ contains 21 unfilled scaffold placeholder(s) ('_fill │
 │                           │                                                      │            │             │                                 │ in_') — a scaffold is not a filled AI asset          │
 │                           │                                                      │            │             │                                 │ inventory.                                           │
-│ ETSI_EN_304_223:5.1.2-4   │ P2 Secure design: Risk assessment of external        │ MISSING    │ artifact    │ ai_supply_chain_pins            │ No conventional documentation/code probe matched for │
-│                           │ components                                           │            │             │                                 │ 'ai_supply_chain_pins'. Add the expected file or     │
-│                           │                                                      │            │             │                                 │ construct, then re-run gaps.                         │
+│ ETSI_EN_304_223:5.1.2-4   │ P2 Secure design: Risk assessment of external        │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under               │
+│                           │ components                                           │            │             │                                 │ framework_inputs.ETSI_EN_304_223.attested in the     │
+│                           │                                                      │            │             │                                 │ manifest.                                            │
 │ ETSI_EN_304_223:5.1.2-5   │ P2 Secure design: Use fits data sensitivity          │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under               │
 │                           │                                                      │            │             │                                 │ framework_inputs.ETSI_EN_304_223.attested in the     │
 │                           │                                                      │            │             │                                 │ manifest.                                            │
@@ -102,9 +102,9 @@ ETSI EN 304 223 baseline cyber security for AI (evaluated, not an audit, certifi
 │ ETSI_EN_304_223:5.2.1-4.1 │ P5 Assets: Check and sanitise data and inputs        │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under               │
 │                           │                                                      │            │             │                                 │ framework_inputs.ETSI_EN_304_223.attested in the     │
 │                           │                                                      │            │             │                                 │ manifest.                                            │
-│ ETSI_EN_304_223:5.2.1-4.2 │ P5 Assets: Protect confidential data and weights     │ MISSING    │ artifact    │ secret_scanning_config          │ No conventional documentation/code probe matched for │
-│                           │                                                      │            │             │                                 │ 'secret_scanning_config'. Add the expected file or   │
-│                           │                                                      │            │             │                                 │ construct, then re-run gaps.                         │
+│ ETSI_EN_304_223:5.2.1-4.2 │ P5 Assets: Protect confidential data and weights     │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under               │
+│                           │                                                      │            │             │                                 │ framework_inputs.ETSI_EN_304_223.attested in the     │
+│                           │                                                      │            │             │                                 │ manifest.                                            │
 │ ETSI_EN_304_223:5.2.2-1   │ P6 Infrastructure: Access control for APIs, models   │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under               │
 │                           │ and data                                             │            │             │                                 │ framework_inputs.ETSI_EN_304_223.attested in the     │
 │                           │                                                      │            │             │                                 │ manifest.                                            │
@@ -127,9 +127,9 @@ ETSI EN 304 223 baseline cyber security for AI (evaluated, not an audit, certifi
 │ ETSI_EN_304_223:5.2.3-1   │ P7 Supply chain: Secure software supply-chain        │ MISSING    │ artifact    │ ai_supply_chain_pins            │ No conventional documentation/code probe matched for │
 │                           │ process                                              │            │             │                                 │ 'ai_supply_chain_pins'. Add the expected file or     │
 │                           │                                                      │            │             │                                 │ construct, then re-run gaps.                         │
-│ ETSI_EN_304_223:5.2.3-2   │ P7 Supply chain: Justify weakly documented           │ MISSING    │ artifact    │ ai_supply_chain_pins            │ No conventional documentation/code probe matched for │
-│                           │ components                                           │            │             │                                 │ 'ai_supply_chain_pins'. Add the expected file or     │
-│                           │                                                      │            │             │                                 │ construct, then re-run gaps.                         │
+│ ETSI_EN_304_223:5.2.3-2   │ P7 Supply chain: Justify weakly documented           │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under               │
+│                           │ components                                           │            │             │                                 │ framework_inputs.ETSI_EN_304_223.attested in the     │
+│                           │                                                      │            │             │                                 │ manifest.                                            │
 │ ETSI_EN_304_223:5.2.3-2.1 │ P7 Supply chain: Mitigations for such components     │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under               │
 │                           │                                                      │            │             │                                 │ framework_inputs.ETSI_EN_304_223.attested in the     │
 │                           │                                                      │            │             │                                 │ manifest.                                            │
@@ -152,9 +152,9 @@ ETSI EN 304 223 baseline cyber security for AI (evaluated, not an audit, certifi
 │ ETSI_EN_304_223:5.2.4-1.2 │ P8 Documentation: Hashes for released model          │ MISSING    │ artifact    │ ai_supply_chain_pins            │ No conventional documentation/code probe matched for │
 │                           │ components                                           │            │             │                                 │ 'ai_supply_chain_pins'. Add the expected file or     │
 │                           │                                                      │            │             │                                 │ construct, then re-run gaps.                         │
-│ ETSI_EN_304_223:5.2.4-3   │ P8 Documentation: Log of prompt and configuration    │ MISSING    │ artifact    │ event_log_evidence              │ No conventional documentation/code probe matched for │
-│                           │ changes                                              │            │             │                                 │ 'event_log_evidence'. Add the expected file or       │
-│                           │                                                      │            │             │                                 │ construct, then re-run gaps.                         │
+│ ETSI_EN_304_223:5.2.4-3   │ P8 Documentation: Log of prompt and configuration    │ UNVERIFIED │ attestation │ none                            │ No attestation recorded. Add one under               │
+│                           │ changes                                              │            │             │                                 │ framework_inputs.ETSI_EN_304_223.attested in the     │
+│                           │                                                      │            │             │                                 │ manifest.                                            │
 │ ETSI_EN_304_223:5.2.5-1   │ P9 Testing: Security assessment before release       │ PARTIAL    │ artifact    │ docs/red-team-report.md         │ Found 'docs/red-team-report.md' but it still         │
 │                           │                                                      │            │             │                                 │ contains 13 unfilled scaffold placeholder(s) ('_fill │
 │                           │                                                      │            │             │                                 │ in_') — a scaffold is not a filled red-team report.  │

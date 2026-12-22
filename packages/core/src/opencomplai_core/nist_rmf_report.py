@@ -27,6 +27,12 @@ An EU AI Act row whose status comes from an attestation counts as no evidence
 for NIST. Otherwise an attestation of Art. 4, which maps to GOVERN 2.2 and MAP
 3.4, would read as a Met NIST subcategory nobody attested (ADR-framework-packs
 2026-11c).
+
+A Met row of Art. 6 or Art. 25 is no evidence for NIST either. Those rows say how
+the system is classified (not high-risk, no substantial modification declared),
+which holds in an empty project too, and not that a NIST outcome is reached. The
+article is left out, like one that does not apply, and a subcategory left with no
+other article takes an attestation. A row of theirs that is not Met still counts.
 """
 
 from __future__ import annotations
@@ -58,6 +64,8 @@ from opencomplai_core.nist_ai_rmf_subcategories import (
 
 _CONFIDENCE_RANK = {"low": 0, "medium": 1, "high": 2}
 _PREFIX = "NIST_AI_RMF:"
+# Articles whose Met row only classifies the system: no evidence for NIST.
+_CLASSIFICATION_ARTICLES = frozenset({"Art. 6", "Art. 25"})
 
 
 def _attestation_only_articles() -> set[str]:
@@ -80,13 +88,26 @@ def _conditional_articles() -> set[str]:
     }
 
 
+def _classification_passes(gap_report: GapReport) -> list[str]:
+    """The classification articles that read Met in this run."""
+    return [
+        row.article
+        for row in gap_report.articles
+        if row.article in _CLASSIFICATION_ARTICLES and row.status is GapStatus.MET
+    ]
+
+
 def attestable_subcategories() -> set[str]:
     """Prefixed ids of the subcategories that can take an attestation: those the
     EU AI Act evidence may hold nothing for, because no article maps to them,
-    or every article that does is decided by an attestation itself or may be
-    not applicable. A static superset: whether an attestation counts in a given
+    or every article that does is decided by an attestation itself, may be
+    not applicable or only classifies the system. A static superset: whether an attestation counts in a given
     run is `_takes_attestation`."""
-    covered = _attestation_only_articles() | _conditional_articles()
+    covered = (
+        _attestation_only_articles()
+        | _conditional_articles()
+        | _CLASSIFICATION_ARTICLES
+    )
     return {
         f"{_PREFIX}{subcat_id}"
         for subcat_id, entry in get_subcategories().items()
@@ -94,17 +115,17 @@ def attestable_subcategories() -> set[str]:
     }
 
 
-def _takes_attestation(
-    entry: RmfSubcategoryEntry, not_applicable: Mapping[str, str]
-) -> bool:
+def _takes_attestation(entry: RmfSubcategoryEntry, gap_report: GapReport) -> bool:
     """True when no EU AI Act article gives evidence for this subcategory in
-    this run: every mapped article is decided by an attestation or is not
-    applicable (vacuously true when none is mapped)."""
-    attestation_only = _attestation_only_articles()
-    return all(
-        article in attestation_only or article in not_applicable
-        for article, _ in entry.eu_ai_act
+    this run: every mapped article is decided by an attestation, is not
+    applicable or is a classification pass (vacuously true when none is
+    mapped)."""
+    no_evidence = (
+        _attestation_only_articles()
+        | gap_report.not_applicable.keys()
+        | set(_classification_passes(gap_report))
     )
+    return all(article in no_evidence for article, _ in entry.eu_ai_act)
 
 
 def _unassessed(
@@ -141,8 +162,8 @@ def build_nist_rmf_report(
     UNVERIFIED with `confidence_label=NOT_ASSESSED`. `attested` is the
     manifest's `framework_inputs.NIST_AI_RMF.attested`; it is read only for the
     subcategories `_takes_attestation` says no article gives evidence for in
-    this run (mapped articles all decided by an attestation or listed in
-    `gap_report.not_applicable`). On any other row it is not used, and the
+    this run (mapped articles all decided by an attestation, listed in
+    `gap_report.not_applicable` or a classification pass). On any other row it is not used, and the
     rationale says so. An article whose row comes
     from an attestation is no evidence here: it is left out of every
     re-projection and holds the row at Unverified at best, attested or not.
@@ -156,7 +177,10 @@ def build_nist_rmf_report(
     effective_today = today if today is not None else datetime.now(UTC).date()
     status_by_article: dict[str, ArticleGapStatus] = {}
     set_aside: set[str] = set()
+    passes = _classification_passes(gap_report)
     for row in gap_report.articles:
+        if row.article in passes:
+            continue
         if row.source is ArticleGapSource.ATTESTATION:
             set_aside.add(row.article)
         else:
@@ -165,7 +189,8 @@ def build_nist_rmf_report(
     rows: list[RmfSubcategoryStatus] = []
     for subcat_id, entry in get_subcategories().items():
         key = f"{_PREFIX}{subcat_id}"
-        if _takes_attestation(entry, gap_report.not_applicable):
+        left_out = [article for article, _ in entry.eu_ai_act if article in passes]
+        if _takes_attestation(entry, gap_report):
             attestation = attested.get(key)
             expired = (
                 attestation_expiry_text(attestation, "NIST_AI_RMF", effective_today)
@@ -182,11 +207,18 @@ def build_nist_rmf_report(
                     for article, _ in entry.eu_ai_act
                     if article in gap_report.not_applicable
                 ]
-                if not_applicable:
+                if not_applicable or left_out:
+                    reasons = [
+                        f"{what}: {', '.join(articles)}"
+                        for what, articles in (
+                            ("not applicable", not_applicable),
+                            ("a passed classification rule", left_out),
+                        )
+                        if articles
+                    ]
                     unattested = (
                         f"None of the EU AI Act articles mapped to {subcat_id} "
-                        "gives evidence in this run (not applicable: "
-                        f"{', '.join(not_applicable)}). Add an attestation under "
+                        f"gives evidence in this run ({'; '.join(reasons)}). Add an attestation under "
                         "framework_inputs.NIST_AI_RMF.attested in the manifest."
                     )
                 else:
@@ -225,8 +257,8 @@ def build_nist_rmf_report(
         # not used; say so, so nobody reads the row as attested.
         unused_note = (
             " The attestation recorded for this subcategory is not used: it "
-            "counts only when every mapped article is not applicable or decided "
-            "by an attestation."
+            "counts only when every mapped article is not applicable, decided "
+            "by an attestation or a passed classification rule."
             if key in attested
             else ""
         )
@@ -237,6 +269,11 @@ def build_nist_rmf_report(
             if ignored
             else ""
         )
+        if left_out:
+            ignored_note += (
+                " Left out, because a passed classification rule is no evidence "
+                f"for another framework: {', '.join(left_out)}."
+            )
 
         if not present:
             mapped = [article for article, _ in entry.eu_ai_act]
@@ -346,9 +383,7 @@ def nist_rmf_as_gap_report(
         rid = f"{_PREFIX}{row.subcategory}"
         attestation = (
             attested.get(rid)
-            if _takes_attestation(
-                subcategories[row.subcategory], gap_report.not_applicable
-            )
+            if _takes_attestation(subcategories[row.subcategory], gap_report)
             else None
         )
         if attestation is not None:

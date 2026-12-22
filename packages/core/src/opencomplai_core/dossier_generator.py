@@ -38,12 +38,15 @@ from opencomplai_core.dossier import (
     CybersecurityEntry,
     CybersecurityExclusion,
 )
+from opencomplai_core.eval_engine import overall_outcome
 from opencomplai_core.frameworks import ISO_27090, requirement_title
 from opencomplai_core.models import (
     ArticleGapSource,
     ArticleGapStatus,
     ConfidenceLabel,
     CorroborationReport,
+    EvalReport,
+    EvaluatorOutcome,
     FrameworkReport,
     GapStatus,
     HumanOversight,
@@ -460,18 +463,6 @@ def _build_cybersecurity(
     )
 
 
-def _performance_metrics_with_evals(
-    base: dict[str, float], eval_report: object | None
-) -> dict[str, float]:
-    from opencomplai_core.models import EvalReport
-
-    perf = dict(base)
-    if isinstance(eval_report, EvalReport):
-        for r in eval_report.results:
-            perf[f"eval_{r.category.value}_score"] = r.score
-    return perf
-
-
 def generate_dossier(
     manifest: SystemManifest,
     risk_result: RiskResult,
@@ -504,19 +495,23 @@ def generate_dossier(
     dossier_id = str(uuid.uuid4())
     generated_at = datetime.now(UTC).isoformat()
 
-    from opencomplai_core.evaluators.registry import EVAL_SET_VERSION
-    from opencomplai_core.models import EvalReport
-
     failed_rule_ids = [r.rule_id for r in risk_result.rule_results if not r.passed]
     eval_evidence_hashes: list[str] = []
     eval_overall: str | None = None
     eval_set_version: str | None = None
+    metrics = dict(manifest.performance_metrics)
     if isinstance(eval_report, EvalReport):
         eval_set_version = eval_report.eval_set_version
-        eval_overall = eval_report.overall_outcome.value
         eval_evidence_hashes = [r.evidence_hash for r in eval_report.results]
-        for r in eval_report.results:
-            if r.outcome.value == "fail":
+        # A failure on our own probe is no failure of this system.
+        own = [r for r in eval_report.results if not r.on_bundled_probe]
+        outcome = overall_outcome(own)
+        if outcome is not EvaluatorOutcome.SKIPPED:
+            eval_overall = outcome.value
+        for r in own:
+            if r.measured:
+                metrics[f"eval_{r.category.value}_score"] = r.score
+            if r.outcome is EvaluatorOutcome.FAIL:
                 failed_rule_ids.append(r.evaluator_id)
 
     rationale = json.dumps(
@@ -598,16 +593,12 @@ def generate_dossier(
             model_architecture=(
                 manifest.model_architecture or "Not specified in this release."
             ),
-            performance_metrics=_performance_metrics_with_evals(
-                manifest.performance_metrics, eval_report
-            ),
+            performance_metrics=metrics,
             known_limitations=list(manifest.known_limitations),
         ),
         section3=section3,
         section4=AnnexIVSection4(
-            metrics_reported=_performance_metrics_with_evals(
-                manifest.performance_metrics, eval_report
-            ),
+            metrics_reported=dict(metrics),
             appropriateness_rationale=_manifest_str(
                 manifest, "metrics_appropriateness_rationale"
             )
@@ -635,7 +626,7 @@ def generate_dossier(
             rules_failed=risk_result.rules_failed,
             failed_rule_ids=failed_rule_ids,
             rationale_hash=rationale_hash,
-            eval_set_version=eval_set_version or EVAL_SET_VERSION,
+            eval_set_version=eval_set_version,
             eval_overall_outcome=eval_overall,
             eval_evidence_hashes=eval_evidence_hashes,
             scanner_version=(

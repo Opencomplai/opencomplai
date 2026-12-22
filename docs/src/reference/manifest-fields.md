@@ -61,7 +61,7 @@ table of which point each field fills.
 |---|---|---|
 | `training_data_description` | string | Section 2: training data sources, provenance and curation. A watched field. |
 | `model_architecture` | string | Section 2: the model and its core design. A watched field. |
-| `performance_metrics` | map of name to number | Sections 2 and 4: named metrics. Merged with scores from an eval report. |
+| `performance_metrics` | map of name to number | Sections 2 and 4: named metrics. Merged with scores from an eval report, except those that were [not measured](../concepts/evaluators.md#what-was-measured). |
 | `known_limitations` | list of strings | Section 2: known limitations and failure modes. |
 | `human_oversight_measures` | list of strings | Section 3: concrete human-in-the-loop controls. |
 | `monitoring_approach` | string | Section 3: how the system is monitored in production. |
@@ -146,7 +146,7 @@ A statement, never verified.
 
 | Key | Type | Meaning |
 |---|---|---|
-| `roles` | list, at least one | Each role has `role` (required, unique ignoring case), `authority`, `can_intervene` (default `false`), `conditions` (list), `training_ref` (a pointer, never opened). |
+| `roles` | list, at least one | Each role has `role` (required, unique ignoring case), `authority`, `can_intervene` (default `false`; left out, NIST AI RMF MANAGE 2.4 reads it as unknown), `conditions` (list), `training_ref` (a pointer, never opened). |
 | `escalation` | string | The escalation path. |
 | `evidence_refs` | list of strings | Paths or URLs, never opened or checked. |
 

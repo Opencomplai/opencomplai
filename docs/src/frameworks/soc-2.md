@@ -30,7 +30,7 @@ Every row takes a provider attestation. 32 of 61 requirements checked from evide
 | SOC_2:CC1.3 | Structures, reporting lines and responsibilities | organisational | attestation: SOC_2:CC1.3 | 365 | mapping not yet reviewed |
 | SOC_2:CC1.4 | Attracting, developing and retaining competent people | hybrid | attestation: SOC_2:CC1.4; artifact: competence_training_record (corroborating) | 365 | mapping not yet reviewed |
 | SOC_2:CC1.5 | Accountability for internal control duties | organisational | attestation: SOC_2:CC1.5 | 365 | mapping not yet reviewed |
-| SOC_2:CC2.1 | Quality information to support internal control | hybrid | attestation: SOC_2:CC2.1; artifact: soc_2.system_description#commitments (corroborating) | 730 | mapping not yet reviewed |
+| SOC_2:CC2.1 | Quality information to support internal control | hybrid | attestation: SOC_2:CC2.1; artifact: soc_2.system_description#components (corroborating) | 730 | mapping not yet reviewed |
 | SOC_2:CC2.2 | Internal communication of objectives and duties | hybrid | attestation: SOC_2:CC2.2; artifact: policy_information_security (corroborating) | 365 | mapping not yet reviewed |
 | SOC_2:CC2.3 | Communication with external parties | hybrid | attestation: SOC_2:CC2.3; artifact: security_policy_file (corroborating) | 365 | mapping not yet reviewed |
 | SOC_2:CC3.1 | Clear objectives so risks can be assessed | hybrid | attestation: SOC_2:CC3.1; artifact: objectives_record (corroborating) | 365 | mapping not yet reviewed |

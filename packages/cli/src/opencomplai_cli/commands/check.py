@@ -35,6 +35,7 @@ from opencomplai_core.gap_report import no_session_hint
 from opencomplai_core.models import (
     AssessmentInput,
     CorroborationReport,
+    EvalReport,
     EvalSummary,
     ModelMetadata,
     RiskLevel,
@@ -930,7 +931,7 @@ def check_cmd(
     if output == OutputFormat.json:
         _m.console.print_json(artifact.model_dump_json(indent=2))
     else:
-        _m._print_artifact_human(artifact, str(artifact_path))
+        _m._print_artifact_human(artifact, str(artifact_path), eval_report=eval_report)
         if scan_report is not None:
             leads.render_leads(_m.console, scan_report, _m._INTENT_AREA_LABELS)
             for line in coverage_notice.notice_lines(scan_report):
@@ -1336,8 +1337,10 @@ def _print_artifact_human(
     artifact: ScanStatusArtifact,
     written_to: str = "compliance-artifact.json",
     today: date | None = None,
+    eval_report: EvalReport | None = None,
 ) -> None:
     from opencomplai_cli import main as _m
+    from opencomplai_cli.commands.evals import print_not_measured
 
     result_color = "green" if artifact.result == ScanResult.PASS else "red"
     _m.console.print("\n[bold]Opencomplai Compliance Check[/bold]")
@@ -1360,6 +1363,7 @@ def _print_artifact_human(
         _m.console.print(
             f"  eval_outcome:      {artifact.eval_summary.overall_outcome.value}"
         )
+        print_not_measured(artifact.eval_summary, eval_report)
     if artifact.scan_summary:
         _m.console.print(f"  scan_severity:     {artifact.scan_summary.severity.value}")
         if artifact.scan_summary.discrepancies:

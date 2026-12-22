@@ -18,7 +18,7 @@ from typing import TYPE_CHECKING, Any
 
 from opencomplai_core.agent_sources import AGENT_SOURCE_REF, agent_gap_status
 from opencomplai_core.compliance_checker.catalog import load_obligations
-from opencomplai_core.evaluators.seed_corpus import SEED_EVAL_SET_ID
+from opencomplai_core.context_checks import RunInputs
 from opencomplai_core.exemption_gap import exemption_record_status
 from opencomplai_core.gap_probes import (
     STUB_SOURCE_REFS,
@@ -28,12 +28,14 @@ from opencomplai_core.gap_probes import (
 )
 from opencomplai_core.manifest_sources import manifest_gap_status
 from opencomplai_core.models import (
+    SEED_EVAL_SET_ID,
     ArticleGapSource,
     ArticleGapStatus,
     Attestation,
     ConfidenceLabel,
     CorroborationReport,
     EvalReport,
+    EvaluatorResult,
     GapReport,
     GapStatus,
     RiskResult,
@@ -207,46 +209,62 @@ def _scan_status(
     )
 
 
+def _evaluator_result(
+    evaluator_id: str, eval_report: EvalReport
+) -> EvaluatorResult | None:
+    return next(
+        (r for r in eval_report.results if r.evaluator_id == evaluator_id), None
+    )
+
+
 def _evaluator_status(
     evaluator_id: str, eval_report: EvalReport
 ) -> ArticleGapStatus | None:
-    for result in eval_report.results:
-        if result.evaluator_id == evaluator_id:
-            if result.outcome.value == "pass":
-                status = GapStatus.MET
-            elif result.outcome.value == "skipped":
-                status = GapStatus.UNVERIFIED
-            else:
-                status = (
-                    GapStatus.MISSING
-                    if result.outcome.value == "fail"
-                    else GapStatus.PARTIAL
-                )
-            label = (
-                ConfidenceLabel.NOT_ASSESSED
-                if result.outcome.value == "skipped"
-                else ConfidenceLabel.MEASURED
-            )
-            rationale = f"{evaluator_id} ({result.reference}): {result.outcome.value}."
-            if (
-                eval_report.eval_set_id == SEED_EVAL_SET_ID
-                and result.outcome.value == "pass"
-            ):
-                # The bundled seed corpus is heuristic evidence, never a MET basis.
-                status = GapStatus.PARTIAL
-                rationale += " (heuristic seed corpus; not a MET basis)"
-            return _with_honesty(
-                ArticleGapStatus(
-                    article="",
-                    status=status,
-                    source=ArticleGapSource.EVALUATOR,
-                    evidence_ref=result.evidence_hash,
-                    rationale=rationale,
-                ),
-                confidence=result.score if result.outcome.value != "skipped" else None,
-                label=label,
-            )
-    return None
+    """The row of one evaluator: Met only when every metric was measured.
+
+    A pass that does not count reads Unverified, because it read Met in older versions
+    and a gate can fail on Partial. Under the id of the seed corpus it never read Met,
+    so there it stays Partial, unless nobody asked for the evaluator.
+    """
+    result = _evaluator_result(evaluator_id, eval_report)
+    if result is None or (result.skip_reason or "").endswith("_not_supplied"):
+        # The second is an optional input nobody gave (only the evaluators in
+        # measurements.py say so): the row reads as if it had not run.
+        return None
+    outcome = result.outcome.value
+    rationale = f"{evaluator_id} ({result.reference}): {outcome}."
+    if result.not_measured:
+        rationale += f" Not measured: {result.not_measured}."
+    if outcome == "pass" and result.measured:
+        status = GapStatus.MET
+    elif (
+        outcome == "pass"
+        and eval_report.eval_set_id == SEED_EVAL_SET_ID
+        and not result.advisory
+    ):
+        status = GapStatus.PARTIAL
+    elif outcome in ("pass", "skipped") or result.on_bundled_probe:
+        status = GapStatus.UNVERIFIED
+    elif result.advisory:
+        status = GapStatus.UNVERIFIED
+        rationale += (
+            f" {'; '.join(result.findings)}. A warning only: the sample set asks for no "
+            "such limit."
+        )
+    else:
+        status = GapStatus.MISSING if outcome == "fail" else GapStatus.PARTIAL
+    unsure = status is GapStatus.UNVERIFIED
+    return _with_honesty(
+        ArticleGapStatus(
+            article="",
+            status=status,
+            source=ArticleGapSource.EVALUATOR,
+            evidence_ref=result.evidence_hash,
+            rationale=rationale,
+        ),
+        confidence=result.score if result.measured and not unsure else None,
+        label=ConfidenceLabel.NOT_ASSESSED if unsure else ConfidenceLabel.MEASURED,
+    )
 
 
 def attestation_evidence_ref(attestation: Attestation) -> str:
@@ -402,6 +420,8 @@ def _not_applicable_reason(
     return f"{reason} (operator role: {', '.join(roles)})" if roles else reason
 
 
+# `manifest` sources corroborate too, under a stricter rule of their own: see
+# `_apply_manifest_check`.
 _CORROBORATING_KINDS = frozenset({"artifact", "evaluator", "scan"})
 
 
@@ -426,6 +446,8 @@ def _compose_corroboration(
     attestation_row: ArticleGapStatus | None,
     probes: list[tuple[str, ArticleGapStatus, bool]],
     required: frozenset[str] = frozenset(),
+    *,
+    uncounted: Mapping[str, str] | None = None,
 ) -> ArticleGapStatus | None:
     """One candidate for a row with corroborating sources (see `build_gap_report`).
 
@@ -433,7 +455,14 @@ def _compose_corroboration(
     Any one evidenced source corroborates, unless some sources are `required`
     (a source with `"required": true`): then every required source has to be
     evidenced, or an attested row reads Partial.
+
+    `uncounted` holds the evaluators whose pass does not count, and why. Such a pass
+    backed the row in older versions, so in its place the row reads Unverified, not
+    Partial, and names every other check that is not met. It is the only softening: a
+    warning, a skip or a seed corpus result leaves the row where the other checks put it.
+    `corroborated` stays unset, because a gate on `unverified` fails on False.
     """
+    uncounted = uncounted or {}
     worst: tuple[str, ArticleGapStatus, bool] | None = None
     for item in probes:
         if (
@@ -456,7 +485,14 @@ def _compose_corroboration(
                 "rationale": (NO_CHECK_RAN + " " + attestation_row.rationale).strip(),
             }
         )
-    unmet = next((item for item in probes if item[0] in required and not item[2]), None)
+    unmet = next(
+        (
+            item
+            for item in probes
+            if item[0] in required and not item[2] and item[0] not in uncounted
+        ),
+        None,
+    )
     if unmet is not None:
         return attestation_row.model_copy(
             update={
@@ -468,13 +504,29 @@ def _compose_corroboration(
         )
     pool = [item for item in probes if item[0] in required] or probes
     evidenced = next((item for item in pool if item[2]), None)
-    if evidenced is not None:
+    if evidenced is not None and not required & uncounted.keys():
         ref, hit, _ = evidenced
         return attestation_row.model_copy(
             update={
                 "corroborated": True,
                 "rationale": f"{attestation_row.rationale} Corroborated by "
                 f"{hit.evidence_ref} ({ref}).",
+            }
+        )
+    if uncounted:
+        failed = [item for item in probes if not item[2] and item[0] not in uncounted]
+        parts = [
+            attestation_row.rationale,
+            *(
+                f"{ref} does not back it. Not measured: {why}."
+                for ref, why in uncounted.items()
+            ),
+            *(f"Not met: {ref}. {row.rationale}" for ref, row, _ in failed),
+        ]
+        return attestation_row.model_copy(
+            update={
+                "status": GapStatus.UNVERIFIED,
+                "rationale": " ".join(parts),
             }
         )
     if worst[1].status != GapStatus.MISSING:
@@ -489,6 +541,54 @@ def _compose_corroboration(
             "rationale": rationale,
         }
     )
+
+
+def _apply_manifest_check(
+    row: ArticleGapStatus | None,
+    ref: str,
+    check: ArticleGapStatus | None,
+    *,
+    required: bool = False,
+) -> ArticleGapStatus | None:
+    """The row after one `manifest` source of a framework pack.
+
+    The check supports a row and never decides it. It starts from a scan (a heuristic)
+    or from fields a manifest may have held for years, so it never makes a row Partial:
+    a gate can fail on that, and a user who changed nothing must keep passing. An
+    undecided row stays Unverified and says what the check found. A Met row stays Met,
+    except that a check that reads Unverified takes it to Unverified, and so does a
+    `required` one (set once an evaluator of the row ran) that is not Met. Partial and
+    Missing rows do not move.
+    """
+    unsure: dict[str, object] = {
+        "status": GapStatus.UNVERIFIED,
+        "confidence": None,
+        "confidence_label": ConfidenceLabel.NOT_ASSESSED,
+    }
+    if row is None:
+        return check.model_copy(update=unsure) if check is not None else None
+    if row.status == GapStatus.UNVERIFIED and check is not None:
+        return row.model_copy(
+            update={"rationale": f"{row.rationale} {check.rationale}".strip()}
+        )
+    if row.status != GapStatus.MET or (check is None and not required):
+        return row
+    holds = check is not None and check.status == GapStatus.MET
+    found = check.rationale if check is not None else "It had nothing to read."
+    if check is not None and check.status == GapStatus.PARTIAL and not required:
+        # A declaration: it neither backs the row nor speaks against it.
+        return row.model_copy(update={"rationale": f"{row.rationale} {found}"})
+    update: dict[str, object] = (
+        {"rationale": f"{row.rationale} Corroborated by {check.evidence_ref} ({ref})."}
+        if check is not None and holds
+        else {
+            **unsure,
+            "rationale": f"{row.rationale} The check '{ref}' is not met. {found}",
+        }
+    )
+    if row.source == ArticleGapSource.ATTESTATION:
+        update["corroborated"] = holds
+    return row.model_copy(update=update)
 
 
 def build_gap_report(
@@ -534,6 +634,10 @@ def build_gap_report(
     A `manifest` source with ref `uk_agentic` runs the UK_AGENTIC checks
     (`uk_agentic.py`, which reads `agent_log` when given); a check with nothing
     in scope moves its row to `not_applicable`.
+    Any other `manifest` source of a pack (a declaration, or a context check, which
+    also reads the reports and files of this run: `context_checks.py`) supports a row
+    and never decides it, with or without `"role": "corroborating"`
+    (`_apply_manifest_check`). In the EU AI Act map a declaration fills an undecided row.
     `oversight_evidence` (off unless supplied) lets the Art. 14 agent row read MET
     when human review records cover every approval-gated action (`oversight_evidence.py`).
     """
@@ -544,6 +648,7 @@ def build_gap_report(
     supporting_hits: dict[str, ArticleGapStatus | None] = {}  # one probe run per ref
     corroboration_hits: dict[str, tuple[ArticleGapStatus, bool] | None] = {}
     uk_cache: dict[str, Any] = {}  # the UK_AGENTIC checks run once per report
+    run_inputs = RunInputs(repo_root, eval_report, corroboration_report)
 
     for article, config in article_map.items():
         reason = _not_applicable_reason(article, config, manifest, checker_session)
@@ -563,6 +668,10 @@ def build_gap_report(
             for s in sources
         )
         corroborating_probes: list[tuple[str, ArticleGapStatus, bool]] = []
+        manifest_checks: list[tuple[str, ArticleGapStatus | None, bool]] = []
+        evaluated = False  # a deciding evaluator gave this row a candidate
+        uncounted: dict[str, str] = {}  # corroborating passes that do not count
+        unmeasured: dict[str, str] = {}  # any evaluator of the row, whatever it decides
         required_refs: set[str] = set()
         attestation_row: ArticleGapStatus | None = None
         crosswalk_decides = False
@@ -576,6 +685,13 @@ def build_gap_report(
                 continue
             if ref in STUB_SOURCE_REFS.get(kind, frozenset()):
                 continue  # placeholder slot: never a candidate
+            result = (
+                _evaluator_result(ref, eval_report)
+                if kind == "evaluator" and eval_report is not None
+                else None
+            )
+            if result is not None and result.not_measured:
+                unmeasured[ref] = result.not_measured
             if corroborating and kind == "attestation":
                 if attestation_row is None:
                     attestation_row = _attestation_status(
@@ -598,6 +714,13 @@ def build_gap_report(
                         probe_row = _scan_status(ref, corroboration_report)
                     elif kind == "evaluator" and eval_report is not None:
                         probe_row = _evaluator_status(ref, eval_report)
+                        if (
+                            result is not None
+                            and result.outcome.value == "pass"
+                            and probe_row is not None
+                            and probe_row.status is GapStatus.UNVERIFIED
+                        ):
+                            uncounted[ref] = unmeasured[ref]
                     evidenced = (
                         probe_row is not None and probe_row.status == GapStatus.MET
                     )
@@ -613,6 +736,18 @@ def build_gap_report(
                 if supporting_hit is not None:
                     supporting.append((ref, supporting_hit))
                 continue  # resolved after the other sources, below
+            if (
+                kind == "manifest"
+                and requirements is not None
+                and ref not in (AGENT_SOURCE_REF, UK_AGENTIC_SOURCE_REF)
+            ):
+                check = (
+                    manifest_gap_status(ref, manifest, oversight_evidence, run_inputs)
+                    if manifest is not None
+                    else None
+                )
+                manifest_checks.append((ref, check, source.get("required") is True))
+                continue  # applied after the deciding sources, below
             candidate: ArticleGapStatus | None = None
 
             if kind == "rule" and risk_result is not None:
@@ -623,6 +758,7 @@ def build_gap_report(
                 candidate = _scan_status(ref, corroboration_report)
             elif kind == "evaluator" and eval_report is not None:
                 candidate = _evaluator_status(ref, eval_report)
+                evaluated = evaluated or candidate is not None
             elif kind == "artifact":
                 candidate = artifact_gap_status(ref, repo_root)
             elif kind == "record" and manifest is not None and repo_root is not None:
@@ -704,7 +840,10 @@ def build_gap_report(
 
         if corroborating:
             composed = _compose_corroboration(
-                attestation_row, corroborating_probes, frozenset(required_refs)
+                attestation_row,
+                corroborating_probes,
+                frozenset(required_refs),
+                uncounted=uncounted,
             )
             if composed is not None and (
                 row is None
@@ -735,6 +874,21 @@ def build_gap_report(
                 or STATUS_SEVERITY[manifest_row.status] > STATUS_SEVERITY[row.status]
             ):
                 row = manifest_row
+
+        if row is not None:
+            # Another source can decide the row: what was not measured is said anyway.
+            unsaid = " ".join(
+                f"{ref} did not measure {why}."
+                for ref, why in unmeasured.items()
+                if why not in row.rationale
+            )
+            if unsaid:
+                row = row.model_copy(update={"rationale": f"{row.rationale} {unsaid}"})
+
+        for ref, check, required in manifest_checks:
+            row = _apply_manifest_check(
+                row, ref, check, required=required and evaluated
+            )
 
         # Supporting evidence only points at a file: it lifts nothing to Met and
         # lowers nothing. Missing and Partial rows are left as they are.

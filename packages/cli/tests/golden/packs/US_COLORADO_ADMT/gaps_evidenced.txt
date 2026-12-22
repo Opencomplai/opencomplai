@@ -37,8 +37,8 @@ Colorado ADMT Act (SB 26-189, C.R.S. 6-1-1701 to 6-1-1709) (beta, not an audit, 
 │                                     │ outcome                                             │            │             │                         │ 'human_oversight_construct' (1 path(s), 0 code      │
 │                                     │                                                     │            │             │                         │ hint(s)). Heuristic only — not a full obligation    │
 │                                     │                                                     │            │             │                         │ assessment.                                         │
-│ US_COLORADO_ADMT:6-1-1707           │ Contract terms between developer and deployer       │ UNVERIFIED │ attestation │ none                    │ No attestation recorded. Add one under              │
-│                                     │                                                     │            │             │                         │ framework_inputs.US_COLORADO_ADMT.attested in the   │
+│ US_COLORADO_ADMT:6-1-1707           │ Liability and indemnity between developer and       │ UNVERIFIED │ attestation │ none                    │ No attestation recorded. Add one under              │
+│                                     │ deployer                                            │            │             │                         │ framework_inputs.US_COLORADO_ADMT.attested in the   │
 │                                     │                                                     │            │             │                         │ manifest.                                           │
 └─────────────────────────────────────┴─────────────────────────────────────────────────────┴────────────┴─────────────┴─────────────────────────┴─────────────────────────────────────────────────────┘
 

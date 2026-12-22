@@ -224,7 +224,7 @@ def test_warnings_when_no_role_can_intervene():
         "human_oversight: no declared role can intervene"
     ]
     row = manifest_gap_status("human_oversight_declaration", manifest)
-    assert "No declared role can intervene." in row.rationale
+    assert "No role is declared as able to intervene." in row.rationale
     untrained = {"roles": [{"role": "A", "can_intervene": True}]}
     assert oversight_warnings(_manifest(human_oversight=untrained)) == [
         "human_oversight: role 'A' has no training_ref"

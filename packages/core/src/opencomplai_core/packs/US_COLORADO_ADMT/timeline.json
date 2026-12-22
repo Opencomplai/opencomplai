@@ -12,11 +12,11 @@
     },
     {
       "id": "us_colorado_admt.ag_rules",
-      "title": "Attorney General rules due",
-      "applies_from": "2027-01-01",
+      "title": "Attorney General rules take effect",
+      "applies_from": "2027-01-14",
       "requirements": ["US_COLORADO_ADMT:6-1-1704(3)", "US_COLORADO_ADMT:6-1-1705(1)(a)(I)", "US_COLORADO_ADMT:6-1-1705(1)(a)(II)"],
-      "scope_note": "The Attorney General must adopt rules on adverse-outcome disclosures and consumer rights by this date (6-1-1704(4)(b), 6-1-1705(3)). Rules (4 CCR 904-6) were proposed on 11 Aug 2026; adoption was not confirmed on 30 Nov 2026.",
-      "source": "SB26-189 (Chapter 131, Session Laws 2026), section 5, https://leg.colorado.gov/bills/sb26-189 (signed act read on 30 Nov 2026)",
+      "scope_note": "The Act told the Attorney General to adopt rules on adverse-outcome disclosures and consumer rights by 1 January 2027 (6-1-1704(4)(b), 6-1-1705(3)). Rules (4 CCR 904-6) were proposed on 11 Aug 2026, adopted on 19 Nov 2026 and take effect on 14 Jan 2027. The Attorney General says there will be no enforcement for the first three months.",
+      "source": "SB26-189 (Chapter 131, Session Laws 2026), section 5, https://leg.colorado.gov/bills/sb26-189 (signed act read on 30 Nov 2026); adopted rules 4 CCR 904-6, https://coag.gov/ai/ (read on 22 Dec 2026)",
       "confidence": "low",
       "needs_founder_review": true
     },

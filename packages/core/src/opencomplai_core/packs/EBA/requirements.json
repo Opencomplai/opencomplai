@@ -22,7 +22,7 @@
   },
   "EBA:GL/2019/02 Section 3": {
     "title": "Outsourcing (Title II, assessment of arrangements)",
-    "note": "Evidence that third-party arrangements are tested against the outsourcing definition (a function performed on a recurrent or ongoing basis), including multi-function arrangements, and that the listed exclusions are applied consistently.",
+    "note": "Evidence that third-party arrangements are tested against the outsourcing definition (work the institution would otherwise do itself), considering whether the function is recurrent or ongoing and is one it would or could realistically perform, including multi-function arrangements, and that the listed exclusions are applied consistently.",
     "default_ttl_days": 730,
     "sources": [
       {
@@ -188,7 +188,7 @@
   },
   "EBA:GL/2019/02 Section 12.1": {
     "title": "Supervisory conditions for outsourcing",
-    "note": "Evidence that functions needing authorisation (banking activities or payment services) go only to providers that are authorised, registered or otherwise allowed, and that third-country providers meet the supervision and cooperation conditions.",
+    "note": "Evidence that banking activities or payment services needing authorisation or registration are outsourced only to EU providers that are authorised, registered or otherwise allowed under national law, or to third-country providers that are authorised or registered and supervised there, with a suitable cooperation agreement between the supervisors.",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -224,7 +224,7 @@
   },
   "EBA:GL/2019/02 Section 12.3": {
     "title": "Due diligence",
-    "note": "Evidence of due diligence showing the provider is suitable, with the reputation, capacity, expertise, controls and data protection measures needed, especially for critical or important functions.",
+    "note": "Evidence of due diligence before outsourcing showing the provider is suitable; for critical or important functions, that it has the reputation, abilities, expertise, capacity, resources, structure and any required authorisation; and, where personal or confidential data is processed, that it has suitable measures to protect the data.",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -264,7 +264,7 @@
   },
   "EBA:GL/2019/02 Section 13.1": {
     "title": "Sub-outsourcing of critical or important functions",
-    "note": "Evidence that the agreement states whether and how critical functions may be sub-outsourced, with conditions, exclusions, flow-down duties and a right to object to material changes.",
+    "note": "Evidence that the agreement states whether critical or important functions, or material parts of them, may be sub-outsourced and, if so, sets conditions, exclusions, provider oversight, advance notice and, where appropriate, a right to object to or approve planned sub-outsourcing and material changes; and that sub-contractors accept the applicable duties and grant the same access and audit rights.",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -300,7 +300,7 @@
   },
   "EBA:GL/2019/02 Section 13.3": {
     "title": "Access, information and audit rights",
-    "note": "Evidence that agreements guarantee access, information and audit rights for the institution, its auditors and authorities, and that audits are planned on a risk basis, with pooled audits or certifications used only where adequate.",
+    "note": "Evidence that agreements for critical or important functions give the institution, its authorities and those they appoint full access, information and audit rights, and other agreements do so on a risk basis; that agreements refer to the authorities' statutory powers whatever the function; and that audits are risk-based. Pooled audits may be used; certifications and provider-supplied audit reports only if the listed conditions are met and, for critical or important functions, not as the sole assurance over time.",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -322,7 +322,7 @@
   },
   "EBA:GL/2019/02 Section 13.4": {
     "title": "Termination rights",
-    "note": "Evidence that agreements allow termination in defined situations, such as breach, changed circumstances or loss of supervisory access, and support moving the function to another provider or back in-house.",
+    "note": "Evidence that agreements allow termination in defined situations, such as breach, changed circumstances or an instruction from the supervisor (for example when it can no longer supervise the institution effectively), and support moving the function to another provider or back in-house.",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -413,7 +413,7 @@
         "ref": "EBA:GL/2020/06 4.3.3"
       }
     ],
-    "eu_ai_act": ["Art. 9", "Art. 10", "Art. 13", "Art. 14", "Art. 15"],
+    "eu_ai_act": ["Art. 9", "Art. 10", "Art. 13", "Art. 14", "Art. 15", "Art. 26"],
     "iso_27001": [],
     "source": "EBA Guidelines on loan origination and monitoring (EBA/GL/2020/06, Final Report of 29 May 2020, applicable since 30 Jun 2021, in force on eba.europa.eu on 3 Nov 2026); section id and heading as printed in the guidelines; the note is the project's own wording",
     "confidence": "low",
@@ -443,7 +443,7 @@
         "ref": "EVAL_BIAS_FAIRNESS_V1"
       }
     ],
-    "eu_ai_act": ["Art. 6", "Art. 10", "Art. 11", "Art. 12", "Art. 14", "Art. 15"],
+    "eu_ai_act": ["Art. 6", "Art. 10", "Art. 11", "Art. 12", "Art. 14", "Art. 15", "Art. 26"],
     "iso_27001": [],
     "source": "EBA Guidelines on loan origination and monitoring (EBA/GL/2020/06, Final Report of 29 May 2020, applicable since 30 Jun 2021, in force on eba.europa.eu on 3 Nov 2026); section id and heading as printed in the guidelines; the note is the project's own wording",
     "confidence": "low",
@@ -488,7 +488,7 @@
         "ref": "EBA:GL/2020/06 5.1"
       }
     ],
-    "eu_ai_act": ["Art. 10"],
+    "eu_ai_act": ["Art. 10", "Art. 26"],
     "iso_27001": ["A.5.33", "A.5.34"],
     "source": "EBA Guidelines on loan origination and monitoring (EBA/GL/2020/06, Final Report of 29 May 2020, applicable since 30 Jun 2021, in force on eba.europa.eu on 3 Nov 2026); section id and heading as printed in the guidelines; the note is the project's own wording",
     "confidence": "low",

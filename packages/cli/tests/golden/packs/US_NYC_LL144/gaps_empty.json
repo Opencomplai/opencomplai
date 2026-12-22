@@ -327,7 +327,7 @@
       "US_NYC_LL144": {
         "framework": "US_NYC_LL144",
         "label": "NYC Local Law 144 of 2021, automated employment decision tools (beta, not an audit, certification or legal assessment)",
-        "data_version": "4c2f2af98b44",
+        "data_version": "32d048a6e367",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,

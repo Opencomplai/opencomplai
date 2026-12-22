@@ -94,9 +94,10 @@ def test_eval_seed_with_provider_scores_outputs(tmp_path, monkeypatch):
     # one call per seed prompt (not repeated for the printed payload)
     assert len(calls) == len(load_seed_corpus()["prompts"])
     assert "Live provider call" in result.output
-    # the live refusals were scored: adversarial is no longer in the skipped list
-    assert "overall: pass" in result.output
-    assert "EVAL_ADVERSARIAL_V1" not in result.output
+    # The live refusals were scored, so adversarial is no longer in the skipped list.
+    # 16 bundled prompts are no measurement of the system: no pass is claimed either.
+    assert "overall: skipped" in result.output
+    assert "not measured: EVAL_ADVERSARIAL_V1" in result.output
     assert "no_prompt_output_pairs" not in result.output
 
 

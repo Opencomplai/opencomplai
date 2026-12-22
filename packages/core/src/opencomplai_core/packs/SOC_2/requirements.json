@@ -71,7 +71,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 4"],
+    "eu_ai_act": [],
     "iso_27001": ["A.6.1", "A.6.3"],
     "source": "AICPA 2017 Trust Services Criteria with revised points of focus (2022): criterion id as numbered by AICPA, ids cross-checked against public libraries (the AICPA PDF is behind a free-account login and was not read); title and note are the project's own wording; iso_27001 and eu_ai_act links are the project's own judgement, not the AICPA crosswalk",
     "confidence": "low",
@@ -109,7 +109,7 @@
       },
       {
         "kind": "artifact",
-        "ref": "soc_2.system_description#commitments",
+        "ref": "soc_2.system_description#components",
         "role": "corroborating"
       }
     ],
@@ -313,7 +313,7 @@
       }
     ],
     "eu_ai_act": [],
-    "iso_27001": ["A.5.1", "A.5.37"],
+    "iso_27001": ["A.5.1", "A.5.3", "A.5.37"],
     "source": "AICPA 2017 Trust Services Criteria with revised points of focus (2022): criterion id as numbered by AICPA, ids cross-checked against public libraries (the AICPA PDF is behind a free-account login and was not read); title and note are the project's own wording; iso_27001 and eu_ai_act links are the project's own judgement, not the AICPA crosswalk",
     "confidence": "low",
     "needs_founder_review": true,
@@ -378,7 +378,7 @@
       }
     ],
     "eu_ai_act": ["Art. 15"],
-    "iso_27001": ["A.5.12", "A.5.15", "A.5.16", "A.5.17", "A.8.2", "A.8.3", "A.8.5", "A.8.24"],
+    "iso_27001": ["A.5.9", "A.5.12", "A.5.15", "A.5.16", "A.5.17", "A.8.2", "A.8.3", "A.8.5", "A.8.24"],
     "source": "AICPA 2017 Trust Services Criteria with revised points of focus (2022): criterion id as numbered by AICPA, ids cross-checked against public libraries (the AICPA PDF is behind a free-account login and was not read); title and note are the project's own wording; iso_27001 and eu_ai_act links are the project's own judgement, not the AICPA crosswalk",
     "confidence": "low",
     "needs_founder_review": true,
@@ -396,7 +396,7 @@
       }
     ],
     "eu_ai_act": [],
-    "iso_27001": ["A.5.16", "A.5.18"],
+    "iso_27001": ["A.5.16", "A.5.17", "A.5.18"],
     "source": "AICPA 2017 Trust Services Criteria with revised points of focus (2022): criterion id as numbered by AICPA, ids cross-checked against public libraries (the AICPA PDF is behind a free-account login and was not read); title and note are the project's own wording; iso_27001 and eu_ai_act links are the project's own judgement, not the AICPA crosswalk",
     "confidence": "low",
     "needs_founder_review": true,
@@ -565,7 +565,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 12", "Art. 72"],
+    "eu_ai_act": ["Art. 12", "Art. 15", "Art. 72"],
     "iso_27001": ["A.8.15", "A.8.16"],
     "source": "AICPA 2017 Trust Services Criteria with revised points of focus (2022): criterion id as numbered by AICPA, ids cross-checked against public libraries (the AICPA PDF is behind a free-account login and was not read); title and note are the project's own wording; iso_27001 and eu_ai_act links are the project's own judgement, not the AICPA crosswalk",
     "confidence": "low",
@@ -634,7 +634,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 73"],
+    "eu_ai_act": ["Art. 15", "Art. 73"],
     "iso_27001": ["A.5.26", "A.5.29", "A.5.30", "A.8.13"],
     "source": "AICPA 2017 Trust Services Criteria with revised points of focus (2022): criterion id as numbered by AICPA, ids cross-checked against public libraries (the AICPA PDF is behind a free-account login and was not read); title and note are the project's own wording; iso_27001 and eu_ai_act links are the project's own judgement, not the AICPA crosswalk",
     "confidence": "low",

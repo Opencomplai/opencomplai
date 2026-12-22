@@ -2,7 +2,7 @@
   "entries": [
     {
       "id": "eba.gl_2019_04_sections_withdrawn",
-      "title": "Sections 3.1 to 3.7 of the 2019/04 guideline reported as deleted",
+      "title": "Sections 3.1 to 3.7 of the 2019/04 guideline deleted",
       "applies_from": null,
       "requirements": [
         "EBA:GL/2019/04 3.8"
@@ -11,11 +11,11 @@
       "source": "EBA/GL/2019/04; EBA/GL/2025/02",
       "confidence": "low",
       "needs_founder_review": true,
-      "note": "Sections 3.1 to 3.7 of that guideline are reported as deleted upstream since DORA applies. Status to be confirmed on the authority's website."
+      "note": "Checked 22 Dec 2026: EBA/GL/2025/02 deleted sections 3.1 to 3.7. That change has applied since 20 May 2025."
     },
     {
       "id": "eba.gl_2019_02_repeal_pending",
-      "title": "Repeal of the 2019/02 outsourcing guideline reported as pending",
+      "title": "Repeal of the 2019/02 outsourcing guideline pending",
       "applies_from": null,
       "requirements": [
         "EBA:GL/2019/02 Section 3",
@@ -42,7 +42,7 @@
       "source": "EBA/GL/2019/02",
       "confidence": "low",
       "needs_founder_review": true,
-      "note": "Repeal of that guideline is reported as pending. Status to be confirmed on the authority's website."
+      "note": "Checked 22 Dec 2026: the guideline still applies. New guidelines on third-party risk for non-ICT services were finalised on 18 September 2026 and will repeal it once they apply; no date is set yet."
     }
   ]
 }

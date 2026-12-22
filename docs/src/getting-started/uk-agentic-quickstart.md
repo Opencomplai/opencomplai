@@ -7,7 +7,7 @@ review.
 ## 1. Install
 
 ```bash
-pip install --upgrade "opencomplai==0.21.0"
+pip install --upgrade "opencomplai==0.22.0"
 opencomplai --version
 ```
 

@@ -13,7 +13,7 @@
 | Requirement | Title | Status | Evidence |
 |-------------|-------|--------|----------|
 | SOC_2:CC1.4 | Attracting, developing and retaining competent people | missing | competence_training_record |
-| SOC_2:CC2.1 | Quality information to support internal control | missing | soc_2.system_description#commitments |
+| SOC_2:CC2.1 | Quality information to support internal control | missing | soc_2.system_description#components |
 | SOC_2:CC2.2 | Internal communication of objectives and duties | missing | policy_information_security |
 | SOC_2:CC2.3 | Communication with external parties | missing | security_policy_file |
 | SOC_2:CC3.1 | Clear objectives so risks can be assessed | missing | objectives_record |

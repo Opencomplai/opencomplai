@@ -20,6 +20,8 @@ def evaluator_evidence_hash(
         "findings": sorted(result.findings),
         "skip_reason": result.skip_reason,
     }
+    if result.not_measured and not result.skip_reason:
+        canonical["not_measured"] = result.not_measured
     digest = hashlib.sha256(
         json.dumps(canonical, sort_keys=True).encode("utf-8")
     ).hexdigest()

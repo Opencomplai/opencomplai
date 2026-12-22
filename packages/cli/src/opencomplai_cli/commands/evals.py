@@ -18,6 +18,7 @@ from opencomplai_core.models import (
     SystemManifest,
 )
 from opencomplai_core.output_envelope import wrap_scan_output
+from rich.markup import escape
 
 from opencomplai_cli import __version__
 from opencomplai_cli.commands._types import OutputFormat
@@ -70,6 +71,19 @@ def _run_pipeline_evals(
         r.evaluator_id for r in report.results if r.outcome == EvaluatorOutcome.FAIL
     ]
     return summary, failed, extra_hashes, report
+
+
+def print_not_measured(summary: EvalSummary, report: EvalReport | None) -> None:
+    """The skipped evaluators and what the others could not measure, for a person."""
+    from opencomplai_cli import main as _m
+
+    if summary.skipped_evaluators:
+        _m.console.print(f"  skipped: {summary.skipped_evaluators}")
+    for r in report.results if report else ():
+        if r.not_measured and r.evaluator_id not in summary.skipped_evaluators:
+            _m.console.print(
+                f"  not measured: {r.evaluator_id}: {escape(r.not_measured)}"
+            )
 
 
 def eval_cmd(
@@ -273,7 +287,7 @@ def eval_cmd(
             )
 
     api_available = bool(os.environ.get("OPENCOMPLAI_API_URL", "").strip())
-    summary, _failed, _, _report = _run_pipeline_evals(
+    summary, _failed, _, report = _run_pipeline_evals(
         manifest, commit_ref, sample_set, api_available
     )
     assert summary is not None
@@ -285,8 +299,7 @@ def eval_cmd(
         _m.console.print(f"  overall: {summary.overall_outcome.value}")
         if summary.failed_evaluator_ids:
             _m.console.print(f"  failed:  {', '.join(summary.failed_evaluator_ids)}")
-        if summary.skipped_evaluators:
-            _m.console.print(f"  skipped: {summary.skipped_evaluators}")
+        print_not_measured(summary, report)
 
     if completions is not None:
         provider_payload = {

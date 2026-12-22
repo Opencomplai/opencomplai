@@ -102,26 +102,10 @@ Look for an existing file on the same topic before you add a new one; most featu
 
 ## Writing tests for a new rule
 
-When you add a rule, add tests to `packages/core/tests/test_engine.py`. Use the `_make_input` helper pattern. This example checks the existing `EU_AIA_ART6_HIGH_RISK` rule; use your own rule id:
+When you add a rule, add tests to `packages/core/tests/test_engine.py`. The file already imports
+`assess` and defines a `_make_input(use_case, answers=None)` helper, so paste only the test functions. This example checks the existing `EU_AIA_ART6_HIGH_RISK` rule; use your own rule id:
 
 ```python
-from opencomplai_core.engine import assess
-from opencomplai_core.models import AssessmentInput, ModelMetadata
-
-
-def _make_input(use_case: str, answers: dict | None = None) -> AssessmentInput:
-    return AssessmentInput(
-        model=ModelMetadata(
-            name="test-model",
-            version="1.0",
-            modality="text",
-            use_case=use_case,
-            deployment_context="test",
-        ),
-        answers=answers or {},
-    )
-
-
 def test_my_rule_passes():
     result = assess(_make_input("customer support chatbot"))
     rule = next(r for r in result.rule_results if r.rule_id == "EU_AIA_ART6_HIGH_RISK")

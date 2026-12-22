@@ -93,7 +93,7 @@ KINDS = {
     "crosswalk",
 }
 ROLES = {"supporting", "corroborating"}
-CORROBORATING_KINDS = {"artifact", "evaluator", "scan"}
+CORROBORATING_KINDS = {"artifact", "evaluator", "scan", "manifest"}
 CLASSES = {"machine", "hybrid", "organisational"}
 DOC_SUFFIXES = (".md", ".txt", ".pdf", ".docx")
 WHY_MAX = 160
@@ -407,7 +407,8 @@ def _source_problems(key, rid, row, evaluators, attestable=True) -> list[str]:
                 )
             elif role == "corroborating" and kind not in CORROBORATING_KINDS:
                 errs.append(
-                    f"{rid}: corroborating role only on artifact, evaluator or scan: {s}"
+                    f"{rid}: corroborating role only on artifact, evaluator, "
+                    f"scan or manifest: {s}"
                 )
         if "required" in s and not (s["required"] is True and role == "corroborating"):
             errs.append(

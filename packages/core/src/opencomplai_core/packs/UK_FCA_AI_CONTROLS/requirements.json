@@ -14,7 +14,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 50", "Art. 13"],
+    "eu_ai_act": ["Art. 50"],
     "source": "FCA Handbook PRIN 2A.5.3R, PRIN 2A.2.1R and PRIN 2A.6.2R, https://handbook.fca.org.uk/handbook/prin2a/prin2as5, https://handbook.fca.org.uk/handbook/prin2a/prin2as2, https://handbook.fca.org.uk/handbook/prin2a/prin2as6 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -34,7 +34,7 @@
         "ref": "UK_FCA_AI_CONTROLS:CON-01"
       }
     ],
-    "eu_ai_act": ["Art. 13", "Art. 14"],
+    "eu_ai_act": [],
     "source": "FCA Handbook PRIN 2A.5.3R and PRIN 2A.2.1R, with the Payment Services Regulations 2017 reg. 67 for payment tools, https://handbook.fca.org.uk/handbook/prin2a/prin2as5, https://handbook.fca.org.uk/handbook/prin2a/prin2as2 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -76,8 +76,8 @@
         "ref": "UK_FCA_AI_CONTROLS:PRM-01"
       }
     ],
-    "eu_ai_act": ["Art. 50", "Art. 14"],
-    "source": "FCA Handbook COBS 4.2.1R and COBS 4.10.1G, https://handbook.fca.org.uk/handbook/cobs4/cobs4s2, https://handbook.fca.org.uk/handbook/cobs4/cobs4s10 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "eu_ai_act": ["Art. 14"],
+    "source": "FCA Handbook COBS 4.2.1R, COBS 4.10.1G and COBS 4.10.2R (4.10.2R only when approving a promotion for an unauthorised person), https://handbook.fca.org.uk/handbook/cobs4/cobs4s2, https://handbook.fca.org.uk/handbook/cobs4/cobs4s10 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); anchors corrected on 22 Dec 2026; title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
     "confidence": "low",
     "needs_founder_review": true,
     "own_wording": true,
@@ -97,7 +97,7 @@
         "ref": "UK_FCA_AI_CONTROLS:PRM-02"
       }
     ],
-    "eu_ai_act": ["Art. 50", "Art. 15"],
+    "eu_ai_act": ["Art. 15"],
     "source": "FCA Handbook PRIN 2A.5.3R and COBS 4.2.1R, https://handbook.fca.org.uk/handbook/prin2a/prin2as5, https://handbook.fca.org.uk/handbook/cobs4/cobs4s2 (references already used by DIS-01 and PRM-01 in this pack; not re-checked for this row; title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -123,7 +123,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 14"],
+    "eu_ai_act": ["Art. 14", "Art. 26"],
     "source": "FCA Handbook PRIN 2.1.1R (Principle 3), SYSC 4.1.1R and PRIN 2A.2.8R, https://handbook.fca.org.uk/handbook/prin2/prin2s1, https://handbook.fca.org.uk/handbook/sysc4/sysc4s1, https://handbook.fca.org.uk/handbook/prin2a/prin2as2 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -132,7 +132,7 @@
   },
   "UK_FCA_AI_CONTROLS:OVR-02": {
     "title": "Stop control that has been tried",
-    "note": "Evidence that the AI system can be paused or stopped quickly, who may do it, and that the stop was tested in the last 90 days.",
+    "note": "Evidence that the AI system can be paused or stopped quickly, who may do it, and that the stop was tested in the last 90 days (our own interval; the FCA sets none).",
     "default_ttl_days": 90,
     "sources": [
       {
@@ -226,7 +226,7 @@
       }
     ],
     "eu_ai_act": ["Art. 73", "Art. 26"],
-    "source": "FCA Handbook PRIN 2A.2.5R, SYSC 4.1.6R and SYSC 4.1.7R, https://handbook.fca.org.uk/handbook/prin2a/prin2as2, https://handbook.fca.org.uk/handbook/sysc4/sysc4s1 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "source": "FCA Handbook PRIN 2A.2.5R (where the Consumer Duty applies), SYSC 4.1.6R and SYSC 4.1.1-AR(3) (rules for common platform firms), SYSC 4.1.7R (rule for CRR firms and management companies); SYSC 4.1.6R and 4.1.7R are guidance for other firms, https://handbook.fca.org.uk/handbook/prin2a/prin2as2, https://handbook.fca.org.uk/handbook/sysc4/sysc4s1 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); anchors corrected on 22 Dec 2026; title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
     "confidence": "low",
     "needs_founder_review": true,
     "own_wording": true,
@@ -264,7 +264,7 @@
       }
     ],
     "eu_ai_act": ["Art. 26", "Art. 12"],
-    "source": "FCA Handbook DISP 1.3.1R and DISP 1.3.3R, https://handbook.fca.org.uk/handbook/disp1 (references already used by INC-02 in this pack; not re-checked for this row; title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "source": "FCA Handbook PRIN 2A.2.5R and PRIN 2A.10.2R (where the Consumer Duty applies), DISP 1.3.1R and DISP 1.3.3R, https://handbook.fca.org.uk/handbook/disp1, https://handbook.fca.org.uk/handbook/prin2a/prin2as2, https://handbook.fca.org.uk/handbook/prin2a/prin2as10 (references already used by INC-02 in this pack; not re-checked for this row; anchors corrected on 22 Dec 2026; title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
     "confidence": "low",
     "needs_founder_review": true,
     "own_wording": true,
@@ -324,7 +324,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 15", "Art. 25"],
+    "eu_ai_act": ["Art. 15", "Art. 17"],
     "source": "FCA Handbook SYSC 8.1.8R(11) and (12), SYSC 15A.5.3R, https://handbook.fca.org.uk/handbook/sysc8/sysc8s1, https://handbook.fca.org.uk/handbook/sysc15a (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -360,7 +360,7 @@
       }
     ],
     "eu_ai_act": ["Art. 25", "Art. 26"],
-    "source": "FCA Handbook SYSC 8.1.1R and SYSC 8.1.8R(5), https://handbook.fca.org.uk/handbook/sysc8/sysc8s1 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "source": "FCA Handbook SYSC 8.1.1R, SYSC 8.1.8R(5) and SYSC 8.1.9R (rules for common platform firms; guidance for other firms), https://handbook.fca.org.uk/handbook/sysc8/sysc8s1 (read on handbook.fca.org.uk on 30 Nov 2026 (references shared with UK_AGENTIC were checked there on 27 Nov 2026); anchors corrected on 22 Dec 2026; title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
     "confidence": "low",
     "needs_founder_review": true,
     "own_wording": true,
@@ -472,7 +472,7 @@
       }
     ],
     "eu_ai_act": ["Art. 72", "Art. 26"],
-    "source": "FCA Handbook PRIN 2A.8 and PRIN 2A.2.5R, https://handbook.fca.org.uk/handbook/prin2a/prin2as8, https://handbook.fca.org.uk/handbook/prin2a/prin2as2 (references already used by AUD-02, GOV-01 and INC-01 in this pack; not re-checked for this row; title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
+    "source": "FCA Handbook PRIN 2A.9.8R to 2A.9.12R, PRIN 2A.8.3R and 2A.8.4R, and PRIN 2A.2.5R (where the Consumer Duty applies), https://handbook.fca.org.uk/handbook/prin2a/prin2as8, https://handbook.fca.org.uk/handbook/prin2a/prin2as9, https://handbook.fca.org.uk/handbook/prin2a/prin2as2 (references already used by AUD-02, GOV-01 and INC-01 in this pack; not re-checked for this row; anchors corrected on 22 Dec 2026; title and note are the project's own wording, not rule text; EU AI Act links are the project's own judgement)",
     "confidence": "low",
     "needs_founder_review": true,
     "own_wording": true,

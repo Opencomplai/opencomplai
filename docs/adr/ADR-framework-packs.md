@@ -267,7 +267,10 @@ the derived NIST pack reads. Native packs are untouched. In plain words:
   articles are each attestation-only or conditional, which is a static superset: whether an
   attestation counts is decided in the run, and one on a row that evidence decides is not
   used and the rationale says so. Only a subcategory mapped to an always-applicable article
-  still refuses an attestation. Making not applicable follow manifest roles without a checker
+  still refuses an attestation, unless that article is a classification rule: a passed Art. 6
+  or Art. 25 rule says which duties apply, not that an outcome is reached, so it is left out
+  of the rollup like an article that does not apply. A failed one still counts. Making not
+  applicable follow manifest roles without a checker
   session is out of scope.
 - **Art. 20 is an attestation-led EU row.** From 0.16.0 the EU AI Act pack has a
   second article that no code can show, Art. 20 (corrective actions and the duty of
@@ -306,7 +309,9 @@ pack; the limit sat in the conformance test and in this record. In plain words:
   too; a gated row of any other pack fails the gate with exit code 1.
 - **Roles.** A source may carry `role`: `supporting`, `corroborating` or none. `supporting`
   is valid on `artifact` only and never lowers a row; it names evidence it found.
-  `corroborating` is valid on `artifact`, `evaluator` and `scan` only, and a row that has
+  `corroborating` is valid on `artifact`, `evaluator` and `scan` only (since 14 Dec 2026 also
+  on `manifest`, under a stricter rule: it supports a row and never decides it, see
+  [ADR-nist-ai-rmf-native-evaluators](ADR-nist-ai-rmf-native-evaluators.md)), and a row that has
   one always keeps a source without a role beside it. A corroborating source may add
   `"required": true`: with attestation, the row is then Met only while every required
   source is evidenced (otherwise Partial, and the rationale names it); without it, any one

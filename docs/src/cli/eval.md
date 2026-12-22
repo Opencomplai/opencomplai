@@ -1,6 +1,6 @@
 # `opencomplai eval`
 
-Run the safety, bias, data-leakage, adversarial, and calibration pipeline evaluators
+Run the safety, bias, data-leakage, adversarial, calibration and measurement pipeline evaluators
 against an `EvalSampleSet` directly, without going through `opencomplai check`.
 
 ## Usage
@@ -52,7 +52,7 @@ opencomplai eval --manifest system-manifest.json
 - Add `--provider` and `--model` and the live completions are scored by the adversarial
   evaluator (see below).
 - Results from the seed corpus are heuristic evidence: even a PASS reads PARTIAL in the
-  gap report, never MET. The corpus is lexical, English only and small. It is not a
+  gap report, never MET, and the overall outcome is `skipped`. The corpus is lexical, English only and small. It is not a
   compliance conclusion.
 - `check` and `gaps` do not use the seed corpus; they still need `--sample-set`.
 
@@ -175,13 +175,13 @@ This bridge is never imported by `opencomplai check`.
 
 ## Output and exit codes
 
-Human output prints `overall:` (`pass`, `warn` or `fail`), then `failed:` with the evaluator ids that
-failed and `skipped:` with the evaluators that had nothing to score. `--output json` prints the eval
+Human output prints `overall:` (`pass`, `warn`, `fail`, or `skipped` when nothing measured your system), then `failed:` with the evaluator ids that
+failed `skipped:` with the evaluators that had nothing to score, and `not measured:` with what a result could not measure and why. `--output json` prints the eval
 summary instead. With `--suite inspect-ai`, one line per task is printed.
 
 | Code | Meaning |
 |---|---|
-| `0` | The overall outcome is `pass` or `warn`. |
+| `0` | The overall outcome is `pass`, `warn` or `skipped`. |
 | `1` | The overall outcome is `fail` (or, with `--suite`, a task failed). |
 | `2` | Bad input: the manifest is missing, `--model` is missing with `--provider` or `--suite`, the API key variable is empty, `--provider-base-url` is invalid or used without `--provider`, the suite is unknown, or the `inspect-bridge` extra is not installed. |
 

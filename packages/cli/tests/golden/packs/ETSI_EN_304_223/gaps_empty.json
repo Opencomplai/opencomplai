@@ -327,7 +327,7 @@
       "ETSI_EN_304_223": {
         "framework": "ETSI_EN_304_223",
         "label": "ETSI EN 304 223 baseline cyber security for AI (evaluated, not an audit, certification or legal assessment)",
-        "data_version": "13f24466c406",
+        "data_version": "3f1891650175",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,
@@ -446,14 +446,14 @@
             },
             {
               "article": "ETSI_EN_304_223:5.1.2-4",
-              "status": "missing",
-              "source": "artifact",
-              "evidence_ref": "ai_supply_chain_pins",
-              "rationale": "No conventional documentation/code probe matched for 'ai_supply_chain_pins'. Add the expected file or construct, then re-run gaps.",
-              "confidence": 0.4,
-              "confidence_label": "heuristic_estimate",
+              "status": "unverified",
+              "source": "attestation",
+              "evidence_ref": "none",
+              "rationale": "No attestation recorded. Add one under framework_inputs.ETSI_EN_304_223.attested in the manifest.",
+              "confidence": null,
+              "confidence_label": "not_assessed",
               "disclaimer_ref": "DISCLAIMER_V2",
-              "evidence_class": "hybrid"
+              "evidence_class": "organisational"
             },
             {
               "article": "ETSI_EN_304_223:5.1.2-5",
@@ -688,14 +688,14 @@
             },
             {
               "article": "ETSI_EN_304_223:5.2.1-4.2",
-              "status": "missing",
-              "source": "artifact",
-              "evidence_ref": "secret_scanning_config",
-              "rationale": "No conventional documentation/code probe matched for 'secret_scanning_config'. Add the expected file or construct, then re-run gaps.",
-              "confidence": 0.4,
-              "confidence_label": "heuristic_estimate",
+              "status": "unverified",
+              "source": "attestation",
+              "evidence_ref": "none",
+              "rationale": "No attestation recorded. Add one under framework_inputs.ETSI_EN_304_223.attested in the manifest.",
+              "confidence": null,
+              "confidence_label": "not_assessed",
               "disclaimer_ref": "DISCLAIMER_V2",
-              "evidence_class": "hybrid"
+              "evidence_class": "organisational"
             },
             {
               "article": "ETSI_EN_304_223:5.2.2-1",
@@ -776,14 +776,14 @@
             },
             {
               "article": "ETSI_EN_304_223:5.2.3-2",
-              "status": "missing",
-              "source": "artifact",
-              "evidence_ref": "ai_supply_chain_pins",
-              "rationale": "No conventional documentation/code probe matched for 'ai_supply_chain_pins'. Add the expected file or construct, then re-run gaps.",
-              "confidence": 0.4,
-              "confidence_label": "heuristic_estimate",
+              "status": "unverified",
+              "source": "attestation",
+              "evidence_ref": "none",
+              "rationale": "No attestation recorded. Add one under framework_inputs.ETSI_EN_304_223.attested in the manifest.",
+              "confidence": null,
+              "confidence_label": "not_assessed",
               "disclaimer_ref": "DISCLAIMER_V2",
-              "evidence_class": "hybrid"
+              "evidence_class": "organisational"
             },
             {
               "article": "ETSI_EN_304_223:5.2.3-2.1",
@@ -864,14 +864,14 @@
             },
             {
               "article": "ETSI_EN_304_223:5.2.4-3",
-              "status": "missing",
-              "source": "artifact",
-              "evidence_ref": "event_log_evidence",
-              "rationale": "No conventional documentation/code probe matched for 'event_log_evidence'. Add the expected file or construct, then re-run gaps.",
-              "confidence": 0.4,
-              "confidence_label": "heuristic_estimate",
+              "status": "unverified",
+              "source": "attestation",
+              "evidence_ref": "none",
+              "rationale": "No attestation recorded. Add one under framework_inputs.ETSI_EN_304_223.attested in the manifest.",
+              "confidence": null,
+              "confidence_label": "not_assessed",
               "disclaimer_ref": "DISCLAIMER_V2",
-              "evidence_class": "hybrid"
+              "evidence_class": "organisational"
             },
             {
               "article": "ETSI_EN_304_223:5.2.5-1",

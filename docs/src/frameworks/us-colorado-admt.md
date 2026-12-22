@@ -24,8 +24,8 @@ before an action in most cases, and there is no new private right of action. The
 <https://leg.colorado.gov/bills/sb26-189>. This pack carries ten rows with short titles and notes of this project's
 own, each citing the section it relates to. It does not reproduce the statute: read it at the link above.
 
-Not modelled: the Attorney General's rules (4 CCR 904-6, proposed in August 2026, adoption not confirmed when this
-page was written) and the separate chatbot law passed in the same session. The sources read for this page did not
+Not modelled: the Attorney General's rules (4 CCR 904-6, adopted on 19 November 2026, in effect from 14 January
+2027; their detail is not modelled) and the separate chatbot law passed in the same session. The sources read for this page did not
 settle whether a reported federal court challenge to the 2024 text, not checked against the court docket, affects the
 2026 Act; check it before relying on the date.
 
@@ -68,7 +68,7 @@ you attest.
 | US_COLORADO_ADMT:6-1-1704(8) | Accessible notices and disclosures | organisational | attestation: US_COLORADO_ADMT:6-1-1704(8) | 365 | mapping not yet reviewed |
 | US_COLORADO_ADMT:6-1-1705(1)(a)(I) | Personal data access and correction route | hybrid | attestation: US_COLORADO_ADMT:6-1-1705(1)(a)(I); artifact: data_subject_request_procedure (corroborating) | 180 | mapping not yet reviewed |
 | US_COLORADO_ADMT:6-1-1705(1)(a)(II) | Human review and reconsideration of an adverse outcome | hybrid | attestation: US_COLORADO_ADMT:6-1-1705(1)(a)(II); artifact: human_oversight_construct (corroborating) | 180 | mapping not yet reviewed |
-| US_COLORADO_ADMT:6-1-1707 | Contract terms between developer and deployer | organisational | attestation: US_COLORADO_ADMT:6-1-1707 | 365 | mapping not yet reviewed |
+| US_COLORADO_ADMT:6-1-1707 | Liability and indemnity between developer and deployer | organisational | attestation: US_COLORADO_ADMT:6-1-1707 | 365 | mapping not yet reviewed |
 <!-- rows:end -->
 
 ## Timeline
@@ -78,7 +78,7 @@ Dates come from the signed act; each entry is marked `mapping not yet reviewed`.
 | Entry | Period |
 |---|---|
 | The Act takes effect and applies to consequential decisions, SB26-189 section 5 | From 1 January 2027 |
-| Attorney General rules due, 6-1-1704(4)(b) and 6-1-1705(3) | From 1 January 2027 |
+| Attorney General rules take effect (4 CCR 904-6), 6-1-1704(4)(b) and 6-1-1705(3) | From 14 January 2027 |
 | Explanation after an adverse outcome, 6-1-1704(3) | Within 30 days after the decision |
 | Compliance records kept, 6-1-1702(4) and 6-1-1703 | At least 3 years |
 

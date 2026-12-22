@@ -327,7 +327,7 @@
       "ETSI_EN_304_223": {
         "framework": "ETSI_EN_304_223",
         "label": "ETSI EN 304 223 baseline cyber security for AI (evaluated, not an audit, certification or legal assessment)",
-        "data_version": "13f24466c406",
+        "data_version": "3f1891650175",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,
@@ -446,14 +446,14 @@
             },
             {
               "article": "ETSI_EN_304_223:5.1.2-4",
-              "status": "partial",
-              "source": "artifact",
-              "evidence_ref": "sbom.json",
-              "rationale": "Found candidate artifact/signal for 'ai_supply_chain_pins' (2 path(s), 0 code hint(s)) with content markers found (an SBOM header, a hash pin or a hub revision pinned to a commit). Heuristic only — not a full obligation assessment.",
-              "confidence": 0.6,
-              "confidence_label": "heuristic_estimate",
+              "status": "unverified",
+              "source": "attestation",
+              "evidence_ref": "none",
+              "rationale": "No attestation recorded. Add one under framework_inputs.ETSI_EN_304_223.attested in the manifest.",
+              "confidence": null,
+              "confidence_label": "not_assessed",
               "disclaimer_ref": "DISCLAIMER_V2",
-              "evidence_class": "hybrid"
+              "evidence_class": "organisational"
             },
             {
               "article": "ETSI_EN_304_223:5.1.2-5",
@@ -688,14 +688,14 @@
             },
             {
               "article": "ETSI_EN_304_223:5.2.1-4.2",
-              "status": "partial",
-              "source": "artifact",
-              "evidence_ref": ".pre-commit-config.yaml",
-              "rationale": "Found candidate artifact/signal for 'secret_scanning_config' (1 path(s), 0 code hint(s)) with content markers found (a secret-scanning tool name). Heuristic only — not a full obligation assessment.",
-              "confidence": 0.6,
-              "confidence_label": "heuristic_estimate",
+              "status": "unverified",
+              "source": "attestation",
+              "evidence_ref": "none",
+              "rationale": "No attestation recorded. Add one under framework_inputs.ETSI_EN_304_223.attested in the manifest.",
+              "confidence": null,
+              "confidence_label": "not_assessed",
               "disclaimer_ref": "DISCLAIMER_V2",
-              "evidence_class": "hybrid"
+              "evidence_class": "organisational"
             },
             {
               "article": "ETSI_EN_304_223:5.2.2-1",
@@ -776,14 +776,14 @@
             },
             {
               "article": "ETSI_EN_304_223:5.2.3-2",
-              "status": "partial",
-              "source": "artifact",
-              "evidence_ref": "sbom.json",
-              "rationale": "Found candidate artifact/signal for 'ai_supply_chain_pins' (2 path(s), 0 code hint(s)) with content markers found (an SBOM header, a hash pin or a hub revision pinned to a commit). Heuristic only — not a full obligation assessment.",
-              "confidence": 0.6,
-              "confidence_label": "heuristic_estimate",
+              "status": "unverified",
+              "source": "attestation",
+              "evidence_ref": "none",
+              "rationale": "No attestation recorded. Add one under framework_inputs.ETSI_EN_304_223.attested in the manifest.",
+              "confidence": null,
+              "confidence_label": "not_assessed",
               "disclaimer_ref": "DISCLAIMER_V2",
-              "evidence_class": "hybrid"
+              "evidence_class": "organisational"
             },
             {
               "article": "ETSI_EN_304_223:5.2.3-2.1",
@@ -864,14 +864,14 @@
             },
             {
               "article": "ETSI_EN_304_223:5.2.4-3",
-              "status": "partial",
-              "source": "artifact",
-              "evidence_ref": "oversight-log.json",
-              "rationale": "Found candidate artifact/signal for 'event_log_evidence' (1 path(s), 0 code hint(s)). Heuristic only — not a full obligation assessment.",
-              "confidence": 0.55,
-              "confidence_label": "heuristic_estimate",
+              "status": "unverified",
+              "source": "attestation",
+              "evidence_ref": "none",
+              "rationale": "No attestation recorded. Add one under framework_inputs.ETSI_EN_304_223.attested in the manifest.",
+              "confidence": null,
+              "confidence_label": "not_assessed",
               "disclaimer_ref": "DISCLAIMER_V2",
-              "evidence_class": "hybrid"
+              "evidence_class": "organisational"
             },
             {
               "article": "ETSI_EN_304_223:5.2.5-1",

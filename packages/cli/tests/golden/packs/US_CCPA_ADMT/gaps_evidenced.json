@@ -327,7 +327,7 @@
       "US_CCPA_ADMT": {
         "framework": "US_CCPA_ADMT",
         "label": "California CCPA regulations on ADMT and risk assessments (CPPA) (beta, not an audit, certification or legal assessment)",
-        "data_version": "918344def9b2",
+        "data_version": "47b5a24d9f1a",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,

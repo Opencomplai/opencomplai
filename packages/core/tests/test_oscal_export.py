@@ -70,7 +70,6 @@ def test_two_results_and_metadata() -> None:
     assert doc["metadata"]["oscal-version"] == "1.1.2"
     assert doc["metadata"]["version"] == "9.9"
     assert doc["metadata"]["last-modified"] == "2026-01-02T03:04:05Z"
-    assert doc["import-ap"] == {"href": "#no-assessment-plan"}
     assert len(doc["results"]) == 2
     for result in doc["results"]:
         for key in ("uuid", "title", "description", "start", "reviewed-controls"):
@@ -112,13 +111,11 @@ def test_state_mapping_and_props() -> None:
 def test_excluded_rows_have_no_finding() -> None:
     results = _doc()["results"]
     eu = results[0]["reviewed-controls"]["control-selections"][0]
-    assert eu["exclude-controls"] == [
-        {"control-id": "art-50", "remarks": "No user-facing interaction."}
-    ]
+    assert eu["exclude-controls"] == [{"control-id": "art-50"}]
+    assert "- Art. 50: No user-facing interaction." in eu["remarks"]
     iso = results[1]["reviewed-controls"]["control-selections"][0]
-    assert iso["exclude-controls"] == [
-        {"control-id": "iso-iec-42001-a-7-1", "remarks": "Out of scope."}
-    ]
+    assert iso["exclude-controls"] == [{"control-id": "iso-iec-42001-a-7-1"}]
+    assert "- ISO_IEC_42001:A.7.1: Out of scope." in iso["remarks"]
     titles = [f["title"] for r in results for f in r["findings"]]
     assert "Art. 50" not in titles
     assert "ISO_IEC_42001:A.7.1" not in titles
@@ -143,3 +140,7 @@ def test_stable_bytes_and_uuids() -> None:
 def test_no_gap_report_raises() -> None:
     with pytest.raises(ValueError, match="no gap report"):
         build_assessment_results({"system_id": "x"})
+    # Framework entries without a report would give an empty results list.
+    damaged = {"timestamp": "2026-01-02T03:04:05Z", "framework_reports": {"X": {}}}
+    with pytest.raises(ValueError, match="no gap report"):
+        build_assessment_results(damaged)

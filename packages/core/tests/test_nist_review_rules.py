@@ -44,7 +44,8 @@ NO_EVIDENCE = (
 )
 UNUSED = (
     " The attestation recorded for this subcategory is not used: it counts only "
-    "when every mapped article is not applicable or decided by an attestation."
+    "when every mapped article is not applicable, decided by an attestation or a "
+    "passed classification rule."
 )
 
 _ATTESTATION = Attestation(
@@ -182,7 +183,7 @@ def test_the_gate_fails_a_medium_missing_row_and_not_a_low_one(tmp_path: Path) -
 
 def test_the_attestable_set_is_computed_from_the_data() -> None:
     attestable = attestable_subcategories()
-    assert len(attestable) == 59
+    assert len(attestable) == 66
     assert {f"{NIST}:MANAGE 1.3", f"{NIST}:MAP 3.4", f"{NIST}:GOVERN 2.1"} <= attestable
     # The four rows that lost their only EU link were attestable before and stay so,
     # as does MANAGE 2.3 beside Art. 20. Arts. 12-14 apply only to high-risk systems

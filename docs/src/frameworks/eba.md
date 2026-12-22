@@ -68,8 +68,8 @@ with the third-party pack. Fill it in; the vendor register probe then finds it.
 
 Both entries are `mapping not yet reviewed`, have no application date and are low confidence.
 
-- `eba.gl_2019_04_sections_withdrawn`: sections 3.1 to 3.7 of GL/2019/04 are reported as deleted upstream since DORA applies. Only section 3.8 stays in this pack. Mapping not yet reviewed.
-- `eba.gl_2019_02_repeal_pending`: repeal of the GL/2019/02 outsourcing guideline is reported as pending. It covers the GL/2019/02 rows in this pack. Mapping not yet reviewed.
+- `eba.gl_2019_04_sections_withdrawn`: EBA/GL/2025/02 deleted sections 3.1 to 3.7 of GL/2019/04. That change has applied since 20 May 2025. Only section 3.8 stays in this pack. Mapping not yet reviewed.
+- `eba.gl_2019_02_repeal_pending`: the GL/2019/02 outsourcing guideline still applies (checked on 22 December 2026). New guidelines on third-party risk for non-ICT services were finalised on 18 September 2026 and will repeal it once they apply; no date is set yet. It covers the GL/2019/02 rows in this pack. Mapping not yet reviewed.
 
 ## Run it
 

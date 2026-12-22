@@ -52,7 +52,7 @@ EU_ONLY_KINDS = {"rule", "obligation"}
 EU_ATTESTABLE = {"Art. 4", "Art. 20"}
 NATIVE_KINDS = {"artifact", "attestation", "scan", "evaluator", "manifest", "record"}
 ROLES = {"supporting", "corroborating"}
-CORROBORATING_KINDS = {"artifact", "evaluator", "scan"}
+CORROBORATING_KINDS = {"artifact", "evaluator", "scan", "manifest"}
 
 
 def _known_refs() -> dict[str, set[str]]:

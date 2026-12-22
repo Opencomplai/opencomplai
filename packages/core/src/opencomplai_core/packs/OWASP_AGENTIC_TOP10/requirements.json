@@ -19,7 +19,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 14", "Art. 15"],
+    "eu_ai_act": ["Art. 15"],
     "source": "OWASP Top 10 for Agentic Applications 2026, ASI01 Agent Goal Hijack, https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -68,7 +68,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 15", "Art. 26"],
+    "eu_ai_act": ["Art. 15"],
     "source": "OWASP Top 10 for Agentic Applications 2026, ASI03 Identity & Privilege Abuse, https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -130,7 +130,7 @@
         "ref": "OWASP_AGENTIC_TOP10:ASI06"
       }
     ],
-    "eu_ai_act": ["Art. 10", "Art. 15"],
+    "eu_ai_act": ["Art. 15"],
     "source": "OWASP Top 10 for Agentic Applications 2026, ASI06 Memory & Context Poisoning, https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
     "confidence": "low",
     "needs_founder_review": true,

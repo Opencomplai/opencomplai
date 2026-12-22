@@ -150,7 +150,7 @@
         "ref": "ISO_IEC_23894:Clause 5.4.5"
       }
     ],
-    "eu_ai_act": [],
+    "eu_ai_act": ["Art. 17"],
     "iso_42001": ["ISO_IEC_42001:Clause 7.4", "ISO_IEC_42001:A.8.5"],
     "source": "ISO/IEC 23894:2023 (clause id and title checked against the table of contents in the iTeh Standards free sample, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",

@@ -24,14 +24,14 @@
     {
       "catalogue": true,
       "copyright": "public_domain",
-      "data_version": "ebfaa75b3001",
+      "data_version": "5081a8d38fd4",
       "has_timeline": false,
-      "hybrid": 2,
+      "hybrid": 4,
       "key": "NIST_AI_RMF",
       "kind": "hybrid",
       "label": "NIST AI RMF 1.0 (evaluated, own evidence plus EU AI Act evidence, not a certification)",
       "legacy_file": "nist_ai_rmf.json",
-      "machine": 54,
+      "machine": 52,
       "name": "NIST AI RMF 1.0",
       "organisational": 16,
       "requirements": "packages/core/src/opencomplai_core/packs/NIST_AI_RMF/requirements.json",
@@ -45,7 +45,7 @@
     {
       "catalogue": true,
       "copyright": "restricted",
-      "data_version": "26f7a22ad37b",
+      "data_version": "f798d88391c2",
       "has_timeline": false,
       "hybrid": 47,
       "key": "ISO_IEC_42001",
@@ -66,7 +66,7 @@
     {
       "catalogue": true,
       "copyright": "restricted",
-      "data_version": "b38379cbc840",
+      "data_version": "722d207fbd46",
       "has_timeline": false,
       "hybrid": 22,
       "key": "ISO_IEC_27090",
@@ -87,7 +87,7 @@
     {
       "catalogue": true,
       "copyright": "restricted",
-      "data_version": "2e7d9863e98b",
+      "data_version": "b3938ba39943",
       "has_timeline": false,
       "hybrid": 43,
       "key": "ISO_IEC_27001",
@@ -108,7 +108,7 @@
     {
       "catalogue": true,
       "copyright": "restricted",
-      "data_version": "3002036e9fe4",
+      "data_version": "6e1cd026f738",
       "has_timeline": false,
       "hybrid": 32,
       "key": "SOC_2",
@@ -129,7 +129,7 @@
     {
       "catalogue": true,
       "copyright": "eu_law",
-      "data_version": "5007398ba5a3",
+      "data_version": "98e62ca4bbe5",
       "has_timeline": true,
       "hybrid": 16,
       "key": "NIS2",
@@ -150,7 +150,7 @@
     {
       "catalogue": true,
       "copyright": "eu_law",
-      "data_version": "902b68f502ca",
+      "data_version": "6960ce78d714",
       "has_timeline": true,
       "hybrid": 24,
       "key": "DORA",
@@ -171,7 +171,7 @@
     {
       "catalogue": true,
       "copyright": "agency",
-      "data_version": "71e4e357db4e",
+      "data_version": "9447d9f4f7dc",
       "has_timeline": true,
       "hybrid": 7,
       "key": "EBA",
@@ -192,7 +192,7 @@
     {
       "catalogue": true,
       "copyright": "agency",
-      "data_version": "7bf29a1039ea",
+      "data_version": "0dc7f244616e",
       "has_timeline": false,
       "hybrid": 6,
       "key": "EIOPA_AI",
@@ -213,7 +213,7 @@
     {
       "catalogue": true,
       "copyright": "eu_law",
-      "data_version": "d9b2c5dd5e7a",
+      "data_version": "dfceeaa038d2",
       "has_timeline": true,
       "hybrid": 18,
       "key": "GDPR",
@@ -234,7 +234,7 @@
     {
       "catalogue": true,
       "copyright": "eu_law",
-      "data_version": "0edbadf9e77b",
+      "data_version": "f3c6008b739a",
       "has_timeline": true,
       "hybrid": 50,
       "key": "CRA",
@@ -255,16 +255,16 @@
     {
       "catalogue": true,
       "copyright": "restricted",
-      "data_version": "13f24466c406",
+      "data_version": "3f1891650175",
       "has_timeline": false,
-      "hybrid": 49,
+      "hybrid": 45,
       "key": "ETSI_EN_304_223",
       "kind": "native",
       "label": "ETSI EN 304 223 baseline cyber security for AI (evaluated, not an audit, certification or legal assessment)",
       "legacy_file": "etsi_en_304_223.json",
       "machine": 0,
       "name": "ETSI EN 304 223 baseline cyber security for AI",
-      "organisational": 23,
+      "organisational": 27,
       "requirements": "packages/core/src/opencomplai_core/packs/ETSI_EN_304_223/requirements.json",
       "rows": 72,
       "scaffolds": 7,
@@ -276,7 +276,7 @@
     {
       "catalogue": true,
       "copyright": "restricted",
-      "data_version": "8d680520734d",
+      "data_version": "fb7f93db3211",
       "has_timeline": false,
       "hybrid": 17,
       "key": "ISO_IEC_42005",
@@ -297,7 +297,7 @@
     {
       "catalogue": true,
       "copyright": "restricted",
-      "data_version": "cdbbee725a54",
+      "data_version": "be16f43c4480",
       "has_timeline": false,
       "hybrid": 15,
       "key": "ISO_IEC_23894",
@@ -318,7 +318,7 @@
     {
       "catalogue": true,
       "copyright": "restricted",
-      "data_version": "68958d049581",
+      "data_version": "746279fe45f6",
       "has_timeline": false,
       "hybrid": 6,
       "key": "UK_AGENTIC",
@@ -339,7 +339,7 @@
     {
       "catalogue": true,
       "copyright": "restricted",
-      "data_version": "bdaca9ba435b",
+      "data_version": "1b6c796e9b73",
       "has_timeline": false,
       "hybrid": 7,
       "key": "OWASP_LLM_TOP10",
@@ -360,7 +360,7 @@
     {
       "catalogue": true,
       "copyright": "restricted",
-      "data_version": "8fc700384fc2",
+      "data_version": "9938f30527cc",
       "has_timeline": false,
       "hybrid": 6,
       "key": "OWASP_AGENTIC_TOP10",
@@ -381,7 +381,7 @@
     {
       "catalogue": true,
       "copyright": "agency",
-      "data_version": "ec8c89d8a289",
+      "data_version": "5854b81b3c79",
       "has_timeline": true,
       "hybrid": 5,
       "key": "US_COLORADO_ADMT",
@@ -402,7 +402,7 @@
     {
       "catalogue": true,
       "copyright": "agency",
-      "data_version": "4c2f2af98b44",
+      "data_version": "32d048a6e367",
       "has_timeline": true,
       "hybrid": 4,
       "key": "US_NYC_LL144",
@@ -423,7 +423,7 @@
     {
       "catalogue": true,
       "copyright": "agency",
-      "data_version": "918344def9b2",
+      "data_version": "47b5a24d9f1a",
       "has_timeline": true,
       "hybrid": 6,
       "key": "US_CCPA_ADMT",
@@ -444,7 +444,7 @@
     {
       "catalogue": true,
       "copyright": "restricted",
-      "data_version": "bc5ca9809209",
+      "data_version": "be7cc747c336",
       "has_timeline": false,
       "hybrid": 28,
       "key": "ISO_27701",
@@ -465,7 +465,7 @@
     {
       "catalogue": true,
       "copyright": "agency",
-      "data_version": "93f26fc2742a",
+      "data_version": "1e4299fcf77b",
       "has_timeline": true,
       "hybrid": 11,
       "key": "US_CCPA",
@@ -486,7 +486,7 @@
     {
       "catalogue": true,
       "copyright": "agency",
-      "data_version": "f7c7bba6079b",
+      "data_version": "460cbbb473e0",
       "has_timeline": false,
       "hybrid": 11,
       "key": "UK_FCA_AI_CONTROLS",

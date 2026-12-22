@@ -15,7 +15,10 @@
     "confidence": "low",
     "needs_founder_review": true,
     "evidence_class": "organisational",
-    "why_attestation": "Only a person can vouch that the management body owns and approves the ICT risk framework."
+    "why_attestation": "Only a person can vouch that the management body owns and approves the ICT risk framework.",
+    "scope_out": [
+      ["full_framework_applies"]
+    ]
   },
   "DORA:Art. 5(3)": {
     "title": "Governance and organisation: ICT third-party oversight role",
@@ -33,7 +36,10 @@
     "confidence": "low",
     "needs_founder_review": true,
     "evidence_class": "organisational",
-    "why_attestation": "Only a person can vouch that the board sets roles and budget for digital resilience."
+    "why_attestation": "Only a person can vouch that the board sets roles and budget for digital resilience.",
+    "scope_out": [
+      ["full_framework_applies"]
+    ]
   },
   "DORA:Art. 5(4)": {
     "title": "Governance and organisation: management body ICT knowledge",
@@ -51,7 +57,10 @@
     "confidence": "low",
     "needs_founder_review": true,
     "evidence_class": "organisational",
-    "why_attestation": "Only a person can vouch that board members keep enough ICT risk knowledge and training."
+    "why_attestation": "Only a person can vouch that board members keep enough ICT risk knowledge and training.",
+    "scope_out": [
+      ["full_framework_applies"]
+    ]
   },
   "DORA:Art. 6(1)-(3)": {
     "title": "ICT risk management framework: framework and asset protection",
@@ -78,7 +87,10 @@
     "source": "Regulation (EU) 2022/2554 (DORA), OJ L 333, 27.12.2022, p. 1 (CELEX 32022R2554, text as published, applies from 17 Jan 2025); id and heading checked against that text and its article/paragraph numbering cross-checked against the CISO Assistant DORA library (ids only); the title is the project's own short label (shortened or paragraph-level); the note is the project's own wording",
     "confidence": "low",
     "needs_founder_review": true,
-    "evidence_class": "hybrid"
+    "evidence_class": "hybrid",
+    "scope_out": [
+      ["full_framework_applies"]
+    ]
   },
   "DORA:Art. 6(4)": {
     "title": "ICT risk management framework: control function and independence",
@@ -96,7 +108,10 @@
     "confidence": "low",
     "needs_founder_review": true,
     "evidence_class": "organisational",
-    "why_attestation": "Only a person can vouch that ICT risk tasks sit with a control function that has independence."
+    "why_attestation": "Only a person can vouch that ICT risk tasks sit with a control function that has independence.",
+    "scope_out": [
+      ["full_framework_applies"]
+    ]
   },
   "DORA:Art. 6(5)": {
     "title": "ICT risk management framework: documentation and review",
@@ -118,11 +133,14 @@
     "source": "Regulation (EU) 2022/2554 (DORA), OJ L 333, 27.12.2022, p. 1 (CELEX 32022R2554, text as published, applies from 17 Jan 2025); id and heading checked against that text and its article/paragraph numbering cross-checked against the CISO Assistant DORA library (ids only); the title is the project's own short label (shortened or paragraph-level); the note is the project's own wording",
     "confidence": "low",
     "needs_founder_review": true,
-    "evidence_class": "hybrid"
+    "evidence_class": "hybrid",
+    "scope_out": [
+      ["full_framework_applies"]
+    ]
   },
   "DORA:Art. 6(6)-(7)": {
     "title": "ICT risk management framework: internal audit and follow-up",
-    "note": "Evidence of regular internal audit of the ICT risk framework by suitably skilled, independent auditors, and a formal process to verify and fix critical audit findings on time.",
+    "note": "Evidence of regular internal audit of the ICT risk framework by suitably skilled, independent auditors, and a formal process to verify and fix critical audit findings on time (entities other than microenterprises).",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -140,7 +158,10 @@
     "source": "Regulation (EU) 2022/2554 (DORA), OJ L 333, 27.12.2022, p. 1 (CELEX 32022R2554, text as published, applies from 17 Jan 2025); id and heading checked against that text and its article/paragraph numbering cross-checked against the CISO Assistant DORA library (ids only); the title is the project's own short label (shortened or paragraph-level); the note is the project's own wording",
     "confidence": "low",
     "needs_founder_review": true,
-    "evidence_class": "hybrid"
+    "evidence_class": "hybrid",
+    "scope_out": [
+      ["full_framework_applies"]
+    ]
   },
   "DORA:Art. 6(8)": {
     "title": "ICT risk management framework: digital operational resilience strategy",
@@ -158,7 +179,10 @@
     "confidence": "low",
     "needs_founder_review": true,
     "evidence_class": "organisational",
-    "why_attestation": "Only a person can vouch that the framework is reviewed and improved after incidents and tests."
+    "why_attestation": "Only a person can vouch that the framework is reviewed and improved after incidents and tests.",
+    "scope_out": [
+      ["full_framework_applies"]
+    ]
   },
   "DORA:Art. 7": {
     "title": "ICT systems, protocols and tools",
@@ -176,7 +200,10 @@
     "confidence": "low",
     "needs_founder_review": true,
     "evidence_class": "organisational",
-    "why_attestation": "Only a person can vouch that ICT systems and tools are reliable, resilient and fit for the load."
+    "why_attestation": "Only a person can vouch that ICT systems and tools are reliable, resilient and fit for the load.",
+    "scope_out": [
+      ["full_framework_applies"]
+    ]
   },
   "DORA:Art. 8": {
     "title": "Identification",
@@ -194,7 +221,10 @@
     "confidence": "low",
     "needs_founder_review": true,
     "evidence_class": "organisational",
-    "why_attestation": "Only a person can vouch that ICT assets and dependencies are identified and kept up to date."
+    "why_attestation": "Only a person can vouch that ICT assets and dependencies are identified and kept up to date.",
+    "scope_out": [
+      ["full_framework_applies"]
+    ]
   },
   "DORA:Art. 9": {
     "title": "Protection and prevention",
@@ -221,7 +251,10 @@
     "source": "Regulation (EU) 2022/2554 (DORA), OJ L 333, 27.12.2022, p. 1 (CELEX 32022R2554, text as published, applies from 17 Jan 2025); id and heading checked against that text and its article/paragraph numbering cross-checked against the CISO Assistant DORA library (ids only); the note is the project's own wording",
     "confidence": "low",
     "needs_founder_review": true,
-    "evidence_class": "hybrid"
+    "evidence_class": "hybrid",
+    "scope_out": [
+      ["full_framework_applies"]
+    ]
   },
   "DORA:Art. 10": {
     "title": "Detection",
@@ -238,12 +271,15 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 12"],
+    "eu_ai_act": ["Art. 12", "Art. 15"],
     "iso_27001": ["A.8.15", "A.8.16"],
     "source": "Regulation (EU) 2022/2554 (DORA), OJ L 333, 27.12.2022, p. 1 (CELEX 32022R2554, text as published, applies from 17 Jan 2025); id and heading checked against that text and its article/paragraph numbering cross-checked against the CISO Assistant DORA library (ids only); the note is the project's own wording",
     "confidence": "low",
     "needs_founder_review": true,
-    "evidence_class": "hybrid"
+    "evidence_class": "hybrid",
+    "scope_out": [
+      ["full_framework_applies"]
+    ]
   },
   "DORA:Art. 11": {
     "title": "Response and recovery",
@@ -270,7 +306,10 @@
     "source": "Regulation (EU) 2022/2554 (DORA), OJ L 333, 27.12.2022, p. 1 (CELEX 32022R2554, text as published, applies from 17 Jan 2025); id and heading checked against that text and its article/paragraph numbering cross-checked against the CISO Assistant DORA library (ids only); the note is the project's own wording",
     "confidence": "low",
     "needs_founder_review": true,
-    "evidence_class": "hybrid"
+    "evidence_class": "hybrid",
+    "scope_out": [
+      ["full_framework_applies"]
+    ]
   },
   "DORA:Art. 12": {
     "title": "Backup policies and procedures, restoration and recovery procedures and methods",
@@ -297,7 +336,10 @@
     "source": "Regulation (EU) 2022/2554 (DORA), OJ L 333, 27.12.2022, p. 1 (CELEX 32022R2554, text as published, applies from 17 Jan 2025); id and heading checked against that text and its article/paragraph numbering cross-checked against the CISO Assistant DORA library (ids only); the note is the project's own wording",
     "confidence": "low",
     "needs_founder_review": true,
-    "evidence_class": "hybrid"
+    "evidence_class": "hybrid",
+    "scope_out": [
+      ["full_framework_applies"]
+    ]
   },
   "DORA:Art. 13": {
     "title": "Learning and evolving",
@@ -319,7 +361,10 @@
     "source": "Regulation (EU) 2022/2554 (DORA), OJ L 333, 27.12.2022, p. 1 (CELEX 32022R2554, text as published, applies from 17 Jan 2025); id and heading checked against that text and its article/paragraph numbering cross-checked against the CISO Assistant DORA library (ids only); the note is the project's own wording",
     "confidence": "low",
     "needs_founder_review": true,
-    "evidence_class": "hybrid"
+    "evidence_class": "hybrid",
+    "scope_out": [
+      ["full_framework_applies"]
+    ]
   },
   "DORA:Art. 14": {
     "title": "Communication",
@@ -341,7 +386,10 @@
     "source": "Regulation (EU) 2022/2554 (DORA), OJ L 333, 27.12.2022, p. 1 (CELEX 32022R2554, text as published, applies from 17 Jan 2025); id and heading checked against that text and its article/paragraph numbering cross-checked against the CISO Assistant DORA library (ids only); the note is the project's own wording",
     "confidence": "low",
     "needs_founder_review": true,
-    "evidence_class": "hybrid"
+    "evidence_class": "hybrid",
+    "scope_out": [
+      ["full_framework_applies"]
+    ]
   },
   "DORA:Art. 16": {
     "title": "Simplified ICT risk management framework",
@@ -379,7 +427,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 12", "Art. 73"],
+    "eu_ai_act": ["Art. 26", "Art. 73"],
     "iso_27001": ["A.5.24", "A.5.26", "A.5.27", "A.5.28", "A.6.8"],
     "source": "Regulation (EU) 2022/2554 (DORA), OJ L 333, 27.12.2022, p. 1 (CELEX 32022R2554, text as published, applies from 17 Jan 2025); id and heading checked against that text and its article/paragraph numbering cross-checked against the CISO Assistant DORA library (ids only); the note is the project's own wording",
     "confidence": "low",
@@ -423,7 +471,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 73"],
+    "eu_ai_act": ["Art. 26", "Art. 73"],
     "iso_27001": ["A.5.5", "A.5.26", "A.6.8"],
     "source": "Regulation (EU) 2022/2554 (DORA), OJ L 333, 27.12.2022, p. 1 (CELEX 32022R2554, text as published, applies from 17 Jan 2025); id and heading checked against that text and its article/paragraph numbering cross-checked against the CISO Assistant DORA library (ids only); the title is the project's own short label (shortened or paragraph-level); the note is the project's own wording",
     "confidence": "low",
@@ -432,7 +480,7 @@
   },
   "DORA:Art. 19(3)": {
     "title": "Informing clients of major ICT-related incidents",
-    "note": "Evidence that clients affected by a major incident are told promptly what happened and what is being done, and clients exposed to a significant cyber threat are told what protective steps they can take.",
+    "note": "Evidence that where a major incident affects clients' financial interests, those clients are told promptly what happened and what is being done, and clients exposed to a significant cyber threat are told what protective steps they can take.",
     "default_ttl_days": 90,
     "sources": [
       {
@@ -586,7 +634,10 @@
     "source": "Regulation (EU) 2022/2554 (DORA), OJ L 333, 27.12.2022, p. 1 (CELEX 32022R2554, text as published, applies from 17 Jan 2025); id and heading checked against that text and its article/paragraph numbering cross-checked against the CISO Assistant DORA library (ids only); the title is the project's own short label (shortened or paragraph-level); the note is the project's own wording",
     "confidence": "low",
     "needs_founder_review": true,
-    "evidence_class": "hybrid"
+    "evidence_class": "hybrid",
+    "scope_out": [
+      ["full_framework_applies"]
+    ]
   },
   "DORA:Art. 28(3)": {
     "title": "General principles: register of information",

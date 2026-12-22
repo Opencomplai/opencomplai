@@ -40,50 +40,50 @@ Every row takes a provider attestation. 47 of 65 requirements checked from evide
 | ISO_IEC_42001:Clause 4.4 | AI management system | organisational | attestation: ISO_IEC_42001:Clause 4.4 | 365 |  |
 | ISO_IEC_42001:Clause 5.1 | Leadership and commitment | organisational | attestation: ISO_IEC_42001:Clause 5.1 | 365 |  |
 | ISO_IEC_42001:Clause 5.2 | AI policy | hybrid | attestation: ISO_IEC_42001:Clause 5.2; artifact: policy_ai (corroborating) | 365 |  |
-| ISO_IEC_42001:Clause 5.3 | Roles, responsibilities and authorities | hybrid | attestation: ISO_IEC_42001:Clause 5.3; artifact: provider_qms_17_1_m (corroborating) | 365 |  |
+| ISO_IEC_42001:Clause 5.3 | Roles, responsibilities and authorities | hybrid | attestation: ISO_IEC_42001:Clause 5.3; artifact: provider_qms_17_1_m (corroborating) | 365 | mapping not yet reviewed |
 | ISO_IEC_42001:Clause 6.1.1 | General | organisational | attestation: ISO_IEC_42001:Clause 6.1.1 | 365 |  |
 | ISO_IEC_42001:Clause 6.1.2 | AI risk assessment | hybrid | attestation: ISO_IEC_42001:Clause 6.1.2; artifact: risk_register (corroborating) | 365 |  |
 | ISO_IEC_42001:Clause 6.1.3 | AI risk treatment | hybrid | attestation: ISO_IEC_42001:Clause 6.1.3; artifact: risk_register (corroborating); artifact: iso_iec_42001.soa_justification (corroborating) | 365 |  |
-| ISO_IEC_42001:Clause 6.1.4 | AI system impact assessment | hybrid | attestation: ISO_IEC_42001:Clause 6.1.4; artifact: ai_impact_assessment#impacts (corroborating) | 365 |  |
+| ISO_IEC_42001:Clause 6.1.4 | AI system impact assessment | hybrid | attestation: ISO_IEC_42001:Clause 6.1.4; artifact: ai_impact_assessment#impacts (corroborating) | 365 | mapping not yet reviewed |
 | ISO_IEC_42001:Clause 6.2 | AI objectives and planning to achieve them | hybrid | attestation: ISO_IEC_42001:Clause 6.2; artifact: objectives_record (corroborating) | 365 |  |
 | ISO_IEC_42001:Clause 6.3 | Planning of changes | organisational | attestation: ISO_IEC_42001:Clause 6.3 | 365 |  |
-| ISO_IEC_42001:Clause 7.1 | Resources | organisational | attestation: ISO_IEC_42001:Clause 7.1 | 365 |  |
+| ISO_IEC_42001:Clause 7.1 | Resources | organisational | attestation: ISO_IEC_42001:Clause 7.1 | 365 | mapping not yet reviewed |
 | ISO_IEC_42001:Clause 7.2 | Competence | hybrid | attestation: ISO_IEC_42001:Clause 7.2; artifact: competence_training_record (corroborating) | 365 |  |
 | ISO_IEC_42001:Clause 7.3 | Awareness | hybrid | attestation: ISO_IEC_42001:Clause 7.3; artifact: competence_training_record (corroborating) | 365 |  |
 | ISO_IEC_42001:Clause 7.4 | Communication | organisational | attestation: ISO_IEC_42001:Clause 7.4 | 365 | mapping not yet reviewed |
-| ISO_IEC_42001:Clause 7.5 | Documented information | organisational | attestation: ISO_IEC_42001:Clause 7.5 | 365 |  |
+| ISO_IEC_42001:Clause 7.5 | Documented information | organisational | attestation: ISO_IEC_42001:Clause 7.5 | 365 | mapping not yet reviewed |
 | ISO_IEC_42001:Clause 8.1 | Operational planning and control | organisational | attestation: ISO_IEC_42001:Clause 8.1 | 365 |  |
 | ISO_IEC_42001:Clause 8.2 | AI risk assessment | hybrid | attestation: ISO_IEC_42001:Clause 8.2; artifact: risk_register (corroborating) | 365 |  |
 | ISO_IEC_42001:Clause 8.3 | AI risk treatment | hybrid | attestation: ISO_IEC_42001:Clause 8.3; artifact: risk_register (corroborating) | 365 |  |
-| ISO_IEC_42001:Clause 8.4 | AI system impact assessment | hybrid | attestation: ISO_IEC_42001:Clause 8.4; artifact: ai_impact_assessment#mitigations (corroborating) | 365 |  |
+| ISO_IEC_42001:Clause 8.4 | AI system impact assessment | hybrid | attestation: ISO_IEC_42001:Clause 8.4; artifact: ai_impact_assessment#mitigations (corroborating) | 365 | mapping not yet reviewed |
 | ISO_IEC_42001:Clause 9.1 | Monitoring, measurement, analysis and evaluation | hybrid | attestation: ISO_IEC_42001:Clause 9.1; artifact: post_market_monitoring_plan (corroborating) | 365 |  |
 | ISO_IEC_42001:Clause 9.2 | Internal audit | hybrid | attestation: ISO_IEC_42001:Clause 9.2; artifact: internal_audit_report (corroborating) | 365 |  |
 | ISO_IEC_42001:Clause 9.3 | Management review | hybrid | attestation: ISO_IEC_42001:Clause 9.3; artifact: management_review_minutes (corroborating) | 365 |  |
 | ISO_IEC_42001:Clause 10.1 | Continual improvement | hybrid | attestation: ISO_IEC_42001:Clause 10.1; artifact: corrective_action_log (corroborating) | 365 |  |
 | ISO_IEC_42001:Clause 10.2 | Nonconformity and corrective action | hybrid | attestation: ISO_IEC_42001:Clause 10.2; artifact: corrective_action_log (corroborating) | 365 |  |
 | ISO_IEC_42001:A.2.2 | Written AI policy | hybrid | attestation: ISO_IEC_42001:A.2.2; artifact: policy_ai (corroborating) | 365 |  |
-| ISO_IEC_42001:A.2.3 | Fit with other policies | organisational | attestation: ISO_IEC_42001:A.2.3 | 365 |  |
+| ISO_IEC_42001:A.2.3 | Fit with other policies | organisational | attestation: ISO_IEC_42001:A.2.3 | 365 | mapping not yet reviewed |
 | ISO_IEC_42001:A.2.4 | Periodic AI policy review | organisational | attestation: ISO_IEC_42001:A.2.4 | 365 |  |
-| ISO_IEC_42001:A.3.2 | AI roles and duties | hybrid | attestation: ISO_IEC_42001:A.3.2; artifact: provider_qms_17_1_m (corroborating) | 365 |  |
+| ISO_IEC_42001:A.3.2 | AI roles and duties | hybrid | attestation: ISO_IEC_42001:A.3.2; artifact: provider_qms_17_1_m (corroborating) | 365 | mapping not yet reviewed |
 | ISO_IEC_42001:A.3.3 | Raising concerns about AI | organisational | attestation: ISO_IEC_42001:A.3.3 | 365 | mapping not yet reviewed |
 | ISO_IEC_42001:A.4.2 | Documenting resources | hybrid | attestation: ISO_IEC_42001:A.4.2; artifact: technical_documentation_dossier (corroborating) | 365 |  |
 | ISO_IEC_42001:A.4.3 | Data assets | hybrid | attestation: ISO_IEC_42001:A.4.3; artifact: data_provenance_sheet (corroborating) | 365 |  |
 | ISO_IEC_42001:A.4.4 | Tools and tooling | hybrid | attestation: ISO_IEC_42001:A.4.4; artifact: etsi_en_304_223.ai_asset_inventory (corroborating) | 365 |  |
-| ISO_IEC_42001:A.4.5 | Systems and compute | organisational | attestation: ISO_IEC_42001:A.4.5 | 365 |  |
+| ISO_IEC_42001:A.4.5 | Systems and compute | organisational | attestation: ISO_IEC_42001:A.4.5 | 365 | mapping not yet reviewed |
 | ISO_IEC_42001:A.4.6 | People and skills | hybrid | attestation: ISO_IEC_42001:A.4.6; artifact: competence_training_record (corroborating) | 365 |  |
-| ISO_IEC_42001:A.5.2 | Impact assessment process | hybrid | attestation: ISO_IEC_42001:A.5.2; artifact: ai_impact_assessment#purpose (corroborating) | 365 |  |
-| ISO_IEC_42001:A.5.3 | Recording impact assessments | hybrid | attestation: ISO_IEC_42001:A.5.3; artifact: ai_impact_assessment#review (corroborating) | 365 |  |
-| ISO_IEC_42001:A.5.4 | Impact on people and groups | hybrid | attestation: ISO_IEC_42001:A.5.4; artifact: ai_impact_assessment#affected parties (corroborating) | 365 |  |
-| ISO_IEC_42001:A.5.5 | Impact on society | hybrid | attestation: ISO_IEC_42001:A.5.5; artifact: ai_impact_assessment#impacts (corroborating) | 365 |  |
+| ISO_IEC_42001:A.5.2 | Impact assessment process | hybrid | attestation: ISO_IEC_42001:A.5.2; artifact: ai_impact_assessment#purpose (corroborating) | 365 | mapping not yet reviewed |
+| ISO_IEC_42001:A.5.3 | Recording impact assessments | hybrid | attestation: ISO_IEC_42001:A.5.3; artifact: ai_impact_assessment#review (corroborating) | 365 | mapping not yet reviewed |
+| ISO_IEC_42001:A.5.4 | Impact on people and groups | hybrid | attestation: ISO_IEC_42001:A.5.4; artifact: ai_impact_assessment#affected parties (corroborating) | 365 | mapping not yet reviewed |
+| ISO_IEC_42001:A.5.5 | Impact on society | hybrid | attestation: ISO_IEC_42001:A.5.5; artifact: ai_impact_assessment#impacts (corroborating) | 365 | mapping not yet reviewed |
 | ISO_IEC_42001:A.6.1.2 | Goals for responsible AI development | hybrid | attestation: ISO_IEC_42001:A.6.1.2; artifact: objectives_record (corroborating) | 365 |  |
 | ISO_IEC_42001:A.6.1.3 | Responsible design and development process | hybrid | attestation: ISO_IEC_42001:A.6.1.3; artifact: provider_qms_17_1_b (corroborating) | 365 |  |
 | ISO_IEC_42001:A.6.2.2 | Requirements and specifications | hybrid | attestation: ISO_IEC_42001:A.6.2.2; artifact: technical_documentation_dossier (corroborating) | 365 |  |
 | ISO_IEC_42001:A.6.2.3 | Design and development records | hybrid | attestation: ISO_IEC_42001:A.6.2.3; artifact: technical_documentation_dossier (corroborating) | 365 |  |
-| ISO_IEC_42001:A.6.2.4 | Verification and validation | hybrid | attestation: ISO_IEC_42001:A.6.2.4; artifact: evaluation_evidence (corroborating); evaluator: EVAL_ADVERSARIAL_V1 (corroborating) | 180 |  |
+| ISO_IEC_42001:A.6.2.4 | Verification and validation | hybrid | attestation: ISO_IEC_42001:A.6.2.4; artifact: evaluation_evidence (corroborating); evaluator: EVAL_ADVERSARIAL_V1 (corroborating) | 180 | mapping not yet reviewed |
 | ISO_IEC_42001:A.6.2.5 | Releasing the system | organisational | attestation: ISO_IEC_42001:A.6.2.5 | 365 | mapping not yet reviewed |
-| ISO_IEC_42001:A.6.2.6 | Running and monitoring the system | hybrid | attestation: ISO_IEC_42001:A.6.2.6; artifact: post_market_monitoring_plan (corroborating) | 365 |  |
+| ISO_IEC_42001:A.6.2.6 | Running and monitoring the system | hybrid | attestation: ISO_IEC_42001:A.6.2.6; artifact: post_market_monitoring_plan (corroborating) | 365 | mapping not yet reviewed |
 | ISO_IEC_42001:A.6.2.7 | Technical documentation | hybrid | attestation: ISO_IEC_42001:A.6.2.7; artifact: provider_qms_bundle (corroborating) | 180 |  |
-| ISO_IEC_42001:A.6.2.8 | Keeping event logs | hybrid | attestation: ISO_IEC_42001:A.6.2.8; artifact: event_log_evidence (corroborating) | 90 |  |
+| ISO_IEC_42001:A.6.2.8 | Keeping event logs | hybrid | attestation: ISO_IEC_42001:A.6.2.8; artifact: event_log_evidence (corroborating) | 90 | mapping not yet reviewed |
 | ISO_IEC_42001:A.7.2 | Data for building and improving the system | hybrid | attestation: ISO_IEC_42001:A.7.2; artifact: data_provenance_sheet (corroborating) | 365 |  |
 | ISO_IEC_42001:A.7.3 | Obtaining data | hybrid | attestation: ISO_IEC_42001:A.7.3; artifact: data_provenance_sheet (corroborating) | 365 |  |
 | ISO_IEC_42001:A.7.4 | Data quality | hybrid | attestation: ISO_IEC_42001:A.7.4; evaluator: EVAL_BIAS_FAIRNESS_V1 (corroborating) | 180 |  |
@@ -93,11 +93,11 @@ Every row takes a provider attestation. 47 of 65 requirements checked from evide
 | ISO_IEC_42001:A.8.3 | Reporting to outside parties | organisational | attestation: ISO_IEC_42001:A.8.3 | 365 |  |
 | ISO_IEC_42001:A.8.4 | Telling others about incidents | hybrid | attestation: ISO_IEC_42001:A.8.4; artifact: incident_notification_template (corroborating) | 365 |  |
 | ISO_IEC_42001:A.8.5 | Information for stakeholders | hybrid | attestation: ISO_IEC_42001:A.8.5; artifact: model_card (corroborating) | 365 |  |
-| ISO_IEC_42001:A.9.2 | Responsible use process | hybrid | attestation: ISO_IEC_42001:A.9.2; artifact: human_oversight_construct (corroborating) | 365 |  |
-| ISO_IEC_42001:A.9.3 | Goals for responsible use | hybrid | attestation: ISO_IEC_42001:A.9.3; artifact: objectives_record (corroborating) | 365 |  |
+| ISO_IEC_42001:A.9.2 | Responsible use process | hybrid | attestation: ISO_IEC_42001:A.9.2; artifact: human_oversight_construct (corroborating) | 365 | mapping not yet reviewed |
+| ISO_IEC_42001:A.9.3 | Goals for responsible use | hybrid | attestation: ISO_IEC_42001:A.9.3; artifact: objectives_record (corroborating) | 365 | mapping not yet reviewed |
 | ISO_IEC_42001:A.9.4 | Intended-use boundaries | hybrid | attestation: ISO_IEC_42001:A.9.4; artifact: deployer_instructions (corroborating) | 365 |  |
 | ISO_IEC_42001:A.10.2 | Assigning responsibilities | organisational | attestation: ISO_IEC_42001:A.10.2 | 365 |  |
-| ISO_IEC_42001:A.10.3 | Supplier management | hybrid | attestation: ISO_IEC_42001:A.10.3; artifact: vendor_register (corroborating) | 365 |  |
+| ISO_IEC_42001:A.10.3 | Supplier management | hybrid | attestation: ISO_IEC_42001:A.10.3; artifact: vendor_register (corroborating) | 365 | mapping not yet reviewed |
 | ISO_IEC_42001:A.10.4 | Customer obligations | organisational | attestation: ISO_IEC_42001:A.10.4 | 365 |  |
 <!-- rows:end -->
 

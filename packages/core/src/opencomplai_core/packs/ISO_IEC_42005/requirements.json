@@ -14,7 +14,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 27"],
+    "eu_ai_act": ["Art. 9", "Art. 27"],
     "iso_42001": ["ISO_IEC_42001:A.5.2", "ISO_IEC_42001:Clause 6.1.4"],
     "source": "ISO/IEC 42005:2025 (clause id and title checked against the table of contents in the publisher-authorised ANSI webstore preview and the iTeh FDIS sample, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
@@ -79,7 +79,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 27"],
+    "eu_ai_act": ["Art. 9", "Art. 27"],
     "iso_42001": ["ISO_IEC_42001:Clause 6.1.4", "ISO_IEC_42001:A.5.2"],
     "source": "ISO/IEC 42005:2025 (clause id and title checked against the table of contents in the publisher-authorised ANSI webstore preview and the iTeh FDIS sample, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
@@ -186,7 +186,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 27"],
+    "eu_ai_act": ["Art. 9", "Art. 27"],
     "iso_42001": ["ISO_IEC_42001:Clause 7.5", "ISO_IEC_42001:A.5.3"],
     "source": "ISO/IEC 42005:2025 (clause id and title checked against the table of contents in the publisher-authorised ANSI webstore preview and the iTeh FDIS sample, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
@@ -232,7 +232,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 26", "Art. 27"],
+    "eu_ai_act": ["Art. 9", "Art. 26", "Art. 27"],
     "iso_42001": ["ISO_IEC_42001:Clause 8.4", "ISO_IEC_42001:Clause 9.1"],
     "source": "ISO/IEC 42005:2025 (clause id and title checked against the table of contents in the publisher-authorised ANSI webstore preview and the iTeh FDIS sample, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
@@ -255,7 +255,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 27"],
+    "eu_ai_act": ["Art. 9", "Art. 27"],
     "iso_42001": ["ISO_IEC_42001:A.5.3"],
     "source": "ISO/IEC 42005:2025 (clause id and title checked against the table of contents in the publisher-authorised ANSI webstore preview and the iTeh FDIS sample, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
@@ -370,7 +370,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 27"],
+    "eu_ai_act": ["Art. 9", "Art. 27"],
     "iso_42001": ["ISO_IEC_42001:Clause 4.2", "ISO_IEC_42001:A.5.4"],
     "source": "ISO/IEC 42005:2025 (clause id and title checked against the table of contents in the publisher-authorised ANSI webstore preview and the iTeh FDIS sample, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",

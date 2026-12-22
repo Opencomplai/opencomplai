@@ -9,6 +9,130 @@ project follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.22.0] — 2026-12-22
+
+### Added
+
+- Four evaluators that run on optional sample-set fields: `EVAL_VALIDITY_V1` (accuracy against a floor,
+  overall and per condition), `EVAL_DRIFT_V1` (production scores against the reference scores),
+  `EVAL_FIELD_PERFORMANCE_V1` (accuracy in production against the reference) and `EVAL_REPRESENTATIVENESS_V1`
+  (group shares against the population you declare). The new fields are `conditions`, `production_predictions`,
+  `production_labels` and `reference_distribution`. Every limit can be overridden in `threshold_overrides`. With
+  fewer than 30 samples the validity and field-performance evaluators are skipped. They are also skipped when the
+  scores are percentages, logits or class ids, or when the labels do not have two values such as 0 and 1 or -1 and 1. A few
+  odd values in a good set do not skip them: a failure still fails, and a pass does not count. State the score from which your model decides yes
+  as `positive_cut_off` in `threshold_overrides`: without it a pass on scores such as 0.9 reads `Unverified`, because
+  0.5 is then only assumed. Decisions (0 and 1, or -1 and 1) need none; scores such as 0.0004 are not decisions. A
+  condition slice under 30 samples is named as not checked, and a pass then reads `Unverified`. Drift is skipped with
+  `scores_in_one_drift_bin` when every score falls in one bin of width 0.1, where it cannot see a shift.
+- `tools/packs/compare_exit_codes.py` runs the CLI of two versions over old-style inputs and lists every run that
+  passed before and fails now. It also lists every failure that ended, at each gate level, with the text of both
+  versions. `--random N --seed S` does the same over random inputs.
+- Each evaluator result in `eval-report.json` has `metrics`: every metric, and why it was not measured if it was
+  not. `advisory` marks a result nobody asked for: it warns at most. `eval` and `check` print a `not measured:` line for
+  each, and `check` now lists the skipped evaluators with their reasons, as `eval` did.
+- Thirteen NIST AI RMF subcategories gain a check of their own: MAP 2.2, 2.3, 3.5, 4.1 and 4.2, MEASURE 1.2, 2.1,
+  2.4, 2.5 and 4.3, and MANAGE 2.4, 3.1 and 3.2. They read the sample set, the manifest, the scan and the
+  repository. These are the project's own deterministic checks, not a NIST method, and the rows are labelled
+  `mapping not yet reviewed`. A run that gives none of the inputs reads as before, row by row. See
+  [NIST AI RMF](docs/src/concepts/nist-ai-rmf.md#native-checks).
+- Framework packs may give a `manifest` source the role `corroborating`. A `manifest` source of a pack supports a row
+  and never decides it: it makes no row `Met`, `Partial` or `Missing`.
+
+### Changed
+
+- **NIST AI RMF: a passed classification rule no longer makes a row `Met`.** The Art. 6 and Art. 25 rules pass when they
+  find nothing, which says which duties apply and is no evidence of a NIST outcome. In an empty project GOVERN 6.2 and
+  MANAGE 3.1 read `Met` for that reason alone. They now read `Unverified` until you attest them, and GOVERN 6.1, MAP 1.1,
+  3.3, 4.1 and 4.2 can no longer pass that way either. All seven take an attestation. `gaps --gate-fail-on unverified`
+  and `diff --fail-on-regression` against an older report can fail on these rows. A failed rule still counts.
+- Framework mappings: about 180 links, notes and labels are corrected across 22 packs after a check against the
+  sources. The rows stay labelled `mapping not yet reviewed`, and 42 NIST AI RMF, ISO/IEC 42001 and ISO/IEC 27090 rows
+  that a reviewer had confirmed carry that label again until the new text is confirmed. In NIST AI RMF, MANAGE 4.1 and
+  4.3 gain Art. 20 and MANAGE 2.4 gains Art. 26, so MANAGE 4.1 and 4.3 read `Unverified` at best while Art. 20 applies.
+- DORA: a new answer, `full_framework_applies`. Set it to `false` for a small entity under Art. 16(1) and the 17
+  rows of the full framework leave the report. Without the answer nothing changes.
+- ETSI EN 304 223: 5.1.2-4, 5.2.1-4.2, 5.2.3-2 and 5.2.4-3 take an attestation only, because the file they looked for
+  does not show what the row asks. Without an attestation they read `Unverified` where they read `Missing` or
+  `Partial`; an attested row that read `Partial` for want of that file now reads `Met`.
+- `gaps --map-to`: DORA Chapter III moves from Art. 12 to Art. 73, Art. 12 points to DORA Art. 10, and Art. 15 gains DORA
+  Arts 7 and 9-12 and, for credit models, EBA/GL/2020/06.
+- Dates: the Colorado rules (4 CCR 904-6) were adopted and take effect on 14 January 2027, and the two EBA timeline
+  entries say what is confirmed. EIOPA now names insurance intermediaries and prohibited systems.
+- `generate oscal` refuses an artifact without a timestamp that has a UTC offset (exit `2`), writes timestamps in
+  UTC, and points `import-ap` at a "No assessment plan" resource in the same file, as OSCAL requires.
+- **If you change nothing, a run that passed before still passes** with these evaluators and native checks, at every
+  gate level. (The NIST AI RMF correction above is separate and can turn a passing row.) The one exception is a sample
+  set that already held a key with one of the new names (the four new fields, or a new override such as `validity_min`,
+  `positive_cut_off` or `drift_max`), which had no meaning before. A well-formed value now counts as asking for the new
+  check, so a `validity_min` that the accuracy does not meet fails the run. A value that cannot be used is ignored with a
+  warning. Some rows can read
+  `Unverified` where they read `Met`, as described below, and `opencomplai diff --fail-on-regression` against a
+  report from an older version counts that as worse.
+- A sample set with `predictions` and `labels` now also runs `EVAL_VALIDITY_V1` when the manifest's
+  `performance_metrics` declares an `accuracy` between 0 and 1 and the set has 30 samples or more. It needs a `positive_cut_off`, or predictions that are decisions; otherwise it is skipped. Accuracy below it is a warning: it never fails `check`, `eval` or a gate, and MEASURE 2.5 reads `Unverified` at best. To
+  fail a run, put your own `validity_min` in the sample set's `threshold_overrides`.
+- With `--target NIST_AI_RMF` and `--scan`, MAP 4.1, MAP 4.2, MANAGE 3.1 and MANAGE 3.2 say in their rationale which
+  third-party AI components no vendor register, or no SBOM or pin file, names. A row that read `Met` then reads
+  `Unverified`. The scan is a heuristic, so these checks never read `Partial` or `Missing` and never fail
+  `--gate NIST_AI_RMF`. Your own model files are not counted, and an API host or key counts as its provider.
+- A manifest that already declares `human_oversight`, `known_limitations` or `metrics_appropriateness_rationale`
+  can change the rationale of MAP 2.2, MAP 3.5, MEASURE 1.2, MEASURE 2.5 and MANAGE 2.4. A row you attested reads
+  `Unverified` when the rationale does not name every declared metric (MEASURE 1.2), or when no role says it can
+  intervene or no escalation path is declared (MANAGE 2.4). When every role says `"can_intervene": false`, the
+  rationale of MANAGE 2.4 says so.
+- A pass from the bundled bias probe (`use_bundled_bias_probe`) now reads `Unverified`, never `Met`. The probe is
+  synthetic data and says nothing about your system. A failure on it reads
+  `Unverified` in a row it decides, and the run still fails. This changes EU AI Act Art. 10 and the
+  rows of other frameworks that read the bias evaluator. No gate fails on it. A run on your own `predictions` is not affected. The probe's
+  result carries the finding `bundled_bias_probe`, so its evidence hash changes.
+- The bias evaluator says what it could not measure, and the row then reads `Unverified` where it read `Met`. No gate
+  fails on that, and a disparate impact ratio below the limit still fails:
+    - Percentages, logits and class ids were compared with 0.5, so the check passed or failed whatever the numbers were. A
+      pass on them no longer counts. A run that failed on them is skipped with `scores_outside_0_1` and no longer fails.
+    - Up to a quarter of unusable scores (a missing number, a value outside 0 to 1) does not change the kind of data. The
+      rest is measured, so a failure still fails, and a pass does not count. A rounding error such as 1.0000001 is read as 1.
+    - It now reads `positive_cut_off`. Scores such as 0.9 without one give no `Met`, as 0.5 is only assumed. Decisions
+      of 0 and 1 or -1 and 1 need none.
+    - One group only, or fewer than two groups of 20 samples or more, is no comparison: it gives no `Met` and no
+      score. The same holds when no sample is selected in any group. Groups that are too small still give a warning.
+    - When the labels do not have two values, or fewer than two groups have a positive label, the equal
+      opportunity gap is not measured. The ratio still counts.
+- The calibration evaluator follows the same rule. A pass on percentages or logits, which it cut to 0 or 1, no longer
+  counts, and a run that failed on such numbers is skipped with `scores_outside_0_1` or `labels_outside_0_1`. It
+  read a label of -1 as a rate, so a good model failed: use labels of 0 and 1. Predictions of -1 and 1 are read as 0 and
+  1, as before, and an infinite score is still read as 0 or 1. A missing score (`NaN`) stopped the run with an error,
+  a missing label gave a pass with no score, and an infinite label a failure. All three are now skipped with
+  `values_not_finite`.
+- Own `predictions` under the id of the bundled seed corpus are measured like any others, and can read `Met`. A pass on
+  the seed prompts still reads `Partial`, and the rationale now says why.
+- An attested row whose only support was a pass that no longer counts reads `Unverified`, and the rationale names every other
+  check of the row that is not met. In every other case a failed check, such as an empty `SECURITY.md`, keeps the row at
+  `Partial`, whatever the sample set holds.
+- The rationale of a row says what its evaluator could not measure, also when another source decides the row.
+- The Annex IV dossier reports only what measured your system. It no longer lists a score for an evaluator that was
+  skipped (it printed `1.0`), that ran on data bundled with the tool, or that could not measure every metric.
+  `eval_overall_outcome` counts a pass only when it was measured: it stays empty when nothing is left (it printed
+  `pass`). A failure or a warning on your data is always listed. Without an evaluation report `eval_set_version`
+  stays empty too. An `eval-report.json` saved by an older version does not say what its bias and calibration scores
+  measured, so they are left out: run `check` again before you generate the dossier.
+- The overall outcome of an evaluation is `skipped` when no evaluator measured your system: every one was skipped, or
+  all that passed was not measured, such as the bundled probe. It was `pass`. The exit code stays `0`.
+- The evaluator set version is `1.1.0`, so `eval_run_id` changes, and `eval` lists the four new evaluators among the
+  skipped ones when their fields are absent. The NIST AI RMF data version changes. EU AI Act results change only for the bias evaluator, as described above.
+- A sample set whose lists differ in length makes `gaps`, `check`, `eval` and `recommend` exit `2` with a message; it
+  failed with an error before. Values of the new fields and override keys that cannot be used never stop a run: they are ignored, and the command prints a warning that names them.
+
+### Fixed
+
+- `generate oscal` now writes a file that passes the official NIST JSON schema for OSCAL 1.1.2, and the tests
+  check this for every built-in framework pack. Earlier files did not pass it: they held empty lists, empty or
+  multi-line property values, and a `remarks` field on each excluded control, which OSCAL does not allow. The
+  reasons for excluded rows are now in the `remarks` of the control selection.
+- `generate oscal` writes the EU AI Act result once when a run covers several frameworks (it was there twice),
+  and works for a run that does not cover the EU AI Act (it exited `2`). It still refuses an artifact whose
+  framework entries hold no report.
+
 ## [0.21.0] — 2026-12-10
 
 ### Changed
@@ -2072,6 +2196,7 @@ release/publish workflow.
 [0.19.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.19.0
 [0.20.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.20.0
 [0.21.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.21.0
+[0.22.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.22.0
 [0.18.1]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.18.1
 [0.18.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.18.0
 [0.17.0]: https://github.com/Opencomplai/opencomplai/releases/tag/v0.17.0

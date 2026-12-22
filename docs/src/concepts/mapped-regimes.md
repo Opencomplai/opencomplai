@@ -15,9 +15,9 @@ that covers similar subject matter to that EU AI Act article.
 
 ## The review flag
 
-Every row carries `confidence: "low"` and `needs_founder_review: true`, plus a `source`. The identifiers
-(chapter and article ranges, EBA guideline numbers) were written from general knowledge and have not been checked
-against the primary texts; confirm them before relying on a row. A row that cannot be defended is left out rather
+Every row carries `confidence: "low"` and `needs_founder_review: true`, plus a `source`. The DORA
+chapter and article ranges were checked against the Regulation on 22 December 2026, and the match is by topic only. The
+EBA guideline numbers for Art. 10 and Art. 25 were written from general knowledge; confirm them before relying on a row. A row that cannot be defended is left out rather
 than guessed.
 
 ## Rows
@@ -26,17 +26,17 @@ than guessed.
 |---|---|---|
 | Art. 9 | Chapter II (ICT risk management) | |
 | Art. 10 | | EBA/GL/2020/06 (loan origination and monitoring) |
-| Art. 12 | Chapter III (ICT-related incident management) | |
-| Art. 15 | Chapter IV (resilience testing) | |
+| Art. 12 | Art. 10 (detection of anomalous activities) | |
+| Art. 15 | Chapter IV (resilience testing); Arts 7 and 9-12 (protection, detection, response, recovery and backup) | EBA/GL/2020/06, Sections 4.3.3 and 4.3.4 (credit models only) |
 | Art. 17 | Chapter II (ICT risk management) | |
 | Art. 25 | Chapter V (ICT third-party risk) | EBA/GL/2019/02 (outsourcing arrangements) |
+| Art. 73 | Chapter III (ICT-related incident management and reporting) | |
 
 ## Not covered
 
 - Art. 47 and Art. 48: no counterpart identified.
-- Art. 15 and EBA: the guideline on ICT and security risk management (EBA/GL/2019/04) lost its sections 3.1-3.7
-  when EBA/GL/2025/02 took effect, because DORA now covers them, so the DORA column is the only counterpart.
-- Post-market monitoring and serious-incident reporting (Arts 72/73): in the control catalog, but no DORA
-  incident-reporting row is mapped to them yet; DORA Chapter III is a likely counterpart, pending review.
+- Art. 15 and EBA, beyond credit models: the guideline on ICT and security risk management (EBA/GL/2019/04) lost its sections 3.1-3.7
+  when EBA/GL/2025/02 took effect, because DORA now covers them, so the DORA column is the general counterpart.
+- Post-market monitoring (Art. 72): no DORA or EBA row is mapped.
 
 The data lives in `mapped_regimes.json`, separate from `framework_crosswalk.json`. This page is not legal advice.

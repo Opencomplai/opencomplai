@@ -22,6 +22,11 @@
       "false_means": "full framework applies"
     },
     {
+      "key": "full_framework_applies",
+      "text": "Do Arts 5 to 15 apply in full, that is, the entity is not one of the small entities listed in Art. 16(1)?",
+      "false_means": "the simplified framework of Art. 16 applies instead"
+    },
+    {
       "key": "threat_led_testing_required",
       "text": "Has the authority identified it for threat-led penetration testing?",
       "false_means": "not identified for advanced testing"

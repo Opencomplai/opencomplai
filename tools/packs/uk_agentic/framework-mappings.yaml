@@ -63,7 +63,6 @@ eu_ai_act_detail:
   - {article: Art. 26, strength: moderate, note: 26(6) deployer keeps logs at least six months}
   UK_AGENTIC:UKA-03:
   - {article: Art. 9, strength: weak}
-  - {article: Art. 13, strength: moderate, note: information to deployers on capabilities and limitations}
   - {article: Art. 26, strength: weak, note: use per instructions (26(1))}
   UK_AGENTIC:UKA-04:
   - {article: Art. 14, strength: strong, note: '14(4)(e) stop button or similar procedure, halt in a safe state'}
@@ -71,14 +70,12 @@ eu_ai_act_detail:
   - {article: Art. 26, strength: weak, note: deployer monitoring and suspension (26(5))}
   UK_AGENTIC:UKA-05:
   - {article: Art. 50, strength: strong, note: 50(1) inform persons they interact with AI unless obvious; applies from 2 Aug 2026}
-  - {article: Art. 13, strength: weak}
   UK_AGENTIC:UKA-06:
   - {article: Art. 26, strength: moderate, note: 26(2) assign oversight to competent persons}
-  - {article: Art. 4, strength: weak, note: AI literacy}
   - {article: Art. 17, strength: weak, note: QMS accountability framework; sub-point UNVERIFIED}
   UK_AGENTIC:UKA-07:
   - {article: Art. 15, strength: weak, note: robustness; redundancy/fail-safe paragraph number UNVERIFIED}
-  - {article: Art. 25, strength: weak, note: value chain responsibilities}
+  - {article: Art. 17, strength: weak, note: quality management system; resource management including security of supply (17(1)(l))}
   UK_AGENTIC:UKA-08:
   - {article: Art. 14, strength: strong, note: 14(4)(b) automation bias; (d) override}
   - {article: Art. 26, strength: moderate, note: 26(2)}
@@ -142,7 +139,7 @@ rows:
     default_ttl_days: 90
     sources:
     - {kind: manifest, ref: uk_agentic}
-    eu_ai_act: [Art. 9, Art. 13, Art. 26]
+    eu_ai_act: [Art. 9, Art. 26]
     source: Project design from fca-action-plan-v2.md section 4.2 (pure reuse of check_inventory, cross_check, expired_mandates, expiring_mandates).
     confidence: low
     needs_founder_review: true
@@ -181,7 +178,7 @@ rows:
     - {label: rule_anchor, title: 'Principle 3: adequate risk management systems (PRIN 2.1.1R)', ref: PRIN 2.1.1R (Principle 3), applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
     - {label: rule_anchor, title: 'Operational resilience: remain within impact tolerance (SYSC 15A.2.9R)', ref: SYSC 15A.2.9R, condition: Only where SYSC 15A applies and the agent supports an important business service, applies_to: deployer, strength: contextual, verified: true, legal_review: pending, display: {finding_text: never}}
     - {label: rule_anchor, title: 'Operational resilience: scenario testing (SYSC 15A.5.3R)', ref: SYSC 15A.5.3R, condition: Only where SYSC 15A applies and the agent supports an important business service, applies_to: deployer, strength: contextual, verified: true, legal_review: pending, display: {finding_text: never}, note: links to last_tested}
-    - {label: rule_anchor, title: 'Business continuity (SYSC 4.1.6R, 4.1.7R)', ref: 'SYSC 4.1.6R, SYSC 4.1.7R', condition: Rule for common platform firms; guidance for other firms, applies_to: deployer, strength: weak, verified: true, legal_review: pending, display: {finding_text: never}, note: numbers seen in SYSC 4.1 table and SUP 10C.6B.4G}
+    - {label: rule_anchor, title: 'Business continuity (SYSC 4.1.6R, 4.1.1-AR(3))', ref: 'SYSC 4.1.6R, SYSC 4.1.1-AR(3)', condition: Rule for common platform firms; SYSC 4.1.6R is guidance for other firms, applies_to: deployer, strength: weak, verified: true, legal_review: pending, display: {finding_text: never}, note: numbers seen in SYSC 4.1 table and SUP 10C.6B.4G}
     - {label: fca_publication, title: 'FCA AI Update (2024): AI that supports an important business service', ref: FCA AI Update (2024) para 3.14, condition: Only where SYSC 15A applies and the agent supports an important business service, applies_to: deployer, strength: contextual, verified: true, legal_review: pending, display: {finding_text: never}, note: para 3.14}
   UK_AGENTIC:UKA-05:
     title: AI disclosure for consumer-facing agents
@@ -189,7 +186,7 @@ rows:
     default_ttl_days: 90
     sources:
     - {kind: manifest, ref: uk_agentic}
-    eu_ai_act: [Art. 50, Art. 13]
+    eu_ai_act: [Art. 50]
     source: Project design from fca-action-plan-v2.md section 4.2. FCA page statement on disclaimers checked live 27 Nov 2026. PRIN 2A.5 guidance to avoid unnecessary disclaimers noted as a counter-weight.
     confidence: low
     needs_founder_review: true
@@ -213,7 +210,7 @@ rows:
     default_ttl_days: 180
     sources:
     - {kind: manifest, ref: uk_agentic}
-    eu_ai_act: [Art. 26, Art. 4, Art. 17]
+    eu_ai_act: [Art. 26, Art. 17]
     source: 'Project design from fca-action-plan-v2.md section 4.2. SYSC 24.2.6R checked 27 Nov 2026: there is no FCA-prescribed responsibility for AI.'
     confidence: low
     needs_founder_review: true
@@ -239,7 +236,7 @@ rows:
     default_ttl_days: 180
     sources:
     - {kind: manifest, ref: uk_agentic}
-    eu_ai_act: [Art. 15, Art. 25]
+    eu_ai_act: [Art. 15, Art. 17]
     source: Project design from fca-action-plan-v2.md section 4.2; 'single provider' rule is a heuristic.
     confidence: low
     needs_founder_review: true
@@ -250,7 +247,7 @@ rows:
     gate_questions: [uk_t_outsourcing, uk_t_ibs]
     uk_mappings:
     - {label: good_practice, title: 'FCA good practice: reducing single-vendor dependence, fallback and exit plans', ref: 'FCA AI good practice s4.2 single-vendor dependence, fallback and exit; Case studies Q, T', applies_to: deployer, strength: strong, verified: true, legal_review: pending, display: {finding_text: never}, note: 's4.2; Case studies Q, T'}
-    - {label: rule_anchor, title: 'Outsourcing: avoid undue operational risk (SYSC 8.1.1R)', ref: SYSC 8.1.1R, applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
+    - {label: rule_anchor, title: 'Outsourcing: avoid undue operational risk (SYSC 8.1.1R)', ref: SYSC 8.1.1R, condition: Rule for common platform firms; guidance for other firms, applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
     - {label: rule_anchor, title: 'Outsourcing: contingency plans and continuity on termination (SYSC 8.1.8R(11), (12))', ref: 'SYSC 8.1.8R(11),(12)', condition: Rule for common platform firms; guidance for other firms, applies_to: deployer, strength: moderate, verified: true, legal_review: pending, display: {finding_text: never}}
     - {label: rule_anchor, title: 'Operational resilience: mapping important business services (SYSC 15A.4.1R)', ref: SYSC 15A.4.1R, condition: Only where SYSC 15A applies and the agent supports an important business service, applies_to: deployer, strength: contextual, verified: true, legal_review: pending, display: {finding_text: never}}
     - {label: rule_anchor, title: 'Operational resilience: scenario testing, including unavailable third-party services (SYSC 15A.5.3R)', ref: SYSC 15A.5.3R, condition: Only where SYSC 15A applies and the agent supports an important business service, applies_to: deployer, strength: contextual, verified: true, legal_review: pending, display: {finding_text: never}, note: 'was ''SYSC 15A.5 (scenario: unavailability of third party services)'' labelled guidance; relabelled per copy review R-31'}

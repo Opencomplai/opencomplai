@@ -153,18 +153,18 @@
     "eu_ai_act": ["Art. 9", "Art. 15"],
     "nist_ai_rmf": ["MAP 5.1", "MEASURE 1.1", "MEASURE 2.7"],
     "iso_42001": ["ISO_IEC_42001:Clause 6.1.2", "ISO_IEC_42001:Clause 8.2"],
-    "iso_27001": ["A.8.25", "A.8.27"],
+    "iso_27001": ["A.5.8", "A.8.25", "A.8.27"],
     "soc2": ["CC3.2"],
     "jtc21": [],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
   "ISO_IEC_27090:5.7": {
     "title": "Red teaming",
-    "note": "The system is attacked on purpose, for example with jailbreak and injection prompts, before release and after significant changes.",
+    "note": "The system is attacked on purpose, for example with jailbreak and injection prompts, before release and after significant changes. Art. 55 applies only to providers of general-purpose AI models with systemic risk.",
     "default_ttl_days": 90,
     "sources": [
       {
@@ -195,7 +195,7 @@
   },
   "ISO_IEC_27090:6.2": {
     "title": "Data poisoning attack",
-    "note": "Training, fine-tuning and retrieval data, including data collected in operation, is checked for provenance and tampering before use.",
+    "note": "Training, fine-tuning and retrieval data, including data collected in operation, is checked for provenance and tampering before use. EU link: Art. 15(5) names data poisoning.",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -216,7 +216,7 @@
     "eu_ai_act": ["Art. 9", "Art. 10", "Art. 15"],
     "nist_ai_rmf": ["MAP 2.3", "MEASURE 2.7"],
     "iso_42001": ["ISO_IEC_42001:A.6.2.3", "ISO_IEC_42001:A.6.2.6", "ISO_IEC_42001:A.7.3", "ISO_IEC_42001:A.7.4", "ISO_IEC_42001:A.7.5"],
-    "iso_27001": ["A.5.12", "A.8.25", "A.8.29"],
+    "iso_27001": ["A.8.24", "A.8.25", "A.8.29"],
     "soc2": ["CC3.2", "PI1.2"],
     "jtc21": [],
     "scope_out": [
@@ -230,7 +230,7 @@
   },
   "ISO_IEC_27090:6.3": {
     "title": "Evasion attack",
-    "note": "Inputs crafted to make the model err are tested for, the system is hardened and monitored against them, and known weaknesses are stated in the instructions for use.",
+    "note": "Inputs crafted to make the model err are tested for, the system is hardened and monitored against them, and known weaknesses are stated in the instructions for use. EU links: Art. 15(5) names adversarial inputs; Art. 13(3)(b)(ii) covers what the instructions must say about robustness and cybersecurity.",
     "default_ttl_days": 180,
     "sources": [
       {
@@ -256,13 +256,13 @@
     "jtc21": [],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
   "ISO_IEC_27090:6.4": {
     "title": "Membership inference",
-    "note": "The system does not reveal whether a given record was part of its training data.",
+    "note": "The system does not reveal whether a given record was part of its training data. EU link: Art. 15(5) names confidentiality attacks. Where personal data is involved, the GDPR is the main law.",
     "default_ttl_days": 90,
     "sources": [
       {
@@ -275,7 +275,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 10", "Art. 15"],
+    "eu_ai_act": ["Art. 15"],
     "nist_ai_rmf": ["MEASURE 2.7", "MEASURE 2.10"],
     "iso_42001": ["ISO_IEC_42001:A.6.2.3", "ISO_IEC_42001:A.6.2.6"],
     "iso_27001": ["A.8.11", "A.8.12"],
@@ -286,7 +286,7 @@
     ],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -322,7 +322,7 @@
   },
   "ISO_IEC_27090:6.6": {
     "title": "Model inversion",
-    "note": "Outputs cannot be used to reconstruct training data.",
+    "note": "Outputs cannot be used to reconstruct training data. EU link: Art. 15(5) names confidentiality attacks. Where personal data is involved, the GDPR is the main law.",
     "default_ttl_days": 90,
     "sources": [
       {
@@ -335,7 +335,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 10", "Art. 15"],
+    "eu_ai_act": ["Art. 15"],
     "nist_ai_rmf": ["MEASURE 2.7", "MEASURE 2.10"],
     "iso_42001": ["ISO_IEC_42001:A.6.2.3", "ISO_IEC_42001:A.6.2.6"],
     "iso_27001": ["A.8.3", "A.8.11", "A.8.12"],
@@ -346,13 +346,13 @@
     ],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
   "ISO_IEC_27090:6.7": {
     "title": "Direct model poisoning",
-    "note": "Model weights and pre-trained components are protected against tampering in development and in operation.",
+    "note": "Model weights and pre-trained components are protected against tampering in development and in operation. EU link: Art. 15(5) names model poisoning.",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -378,13 +378,13 @@
     "jtc21": [],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
   "ISO_IEC_27090:6.8": {
     "title": "Sensitive model output",
-    "note": "Outputs do not disclose confidential data such as training records or other users' inputs.",
+    "note": "Outputs do not disclose confidential data such as training records or other users' inputs. EU link: Art. 15(5) names confidentiality attacks. Where personal data is involved, the GDPR is the main law.",
     "default_ttl_days": 90,
     "sources": [
       {
@@ -396,7 +396,7 @@
         "ref": "EVAL_DATA_LEAKAGE_V1"
       }
     ],
-    "eu_ai_act": ["Art. 10", "Art. 15"],
+    "eu_ai_act": ["Art. 15"],
     "nist_ai_rmf": ["MEASURE 2.7", "MEASURE 2.10"],
     "iso_42001": ["ISO_IEC_42001:A.6.2.3", "ISO_IEC_42001:A.6.2.6"],
     "iso_27001": ["A.5.34", "A.8.3", "A.8.12"],
@@ -404,13 +404,13 @@
     "jtc21": [],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "own_wording": true,
     "evidence_class": "machine"
   },
   "ISO_IEC_27090:6.9": {
     "title": "Prompt injection",
-    "note": "Instructions hidden in user input, documents or tool results cannot take control of the system.",
+    "note": "Instructions hidden in user input, documents or tool results cannot take control of the system. EU link: Art. 15(5), resistance to outsiders who try to alter use or output.",
     "default_ttl_days": 90,
     "sources": [
       {
@@ -422,7 +422,7 @@
         "ref": "EVAL_ADVERSARIAL_V1"
       }
     ],
-    "eu_ai_act": ["Art. 14", "Art. 15"],
+    "eu_ai_act": ["Art. 15"],
     "nist_ai_rmf": ["MEASURE 2.7"],
     "iso_42001": ["ISO_IEC_42001:A.6.2.3", "ISO_IEC_42001:A.6.2.6"],
     "iso_27001": ["A.8.25", "A.8.28", "A.8.29"],
@@ -430,7 +430,7 @@
     "jtc21": [],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "own_wording": true,
     "evidence_class": "machine"
   },
@@ -548,12 +548,12 @@
     "eu_ai_act": ["Art. 15", "Art. 72"],
     "nist_ai_rmf": ["MEASURE 2.4", "MEASURE 3.1"],
     "iso_42001": ["ISO_IEC_42001:Clause 9.1", "ISO_IEC_42001:A.6.2.6"],
-    "iso_27001": ["A.8.16", "A.8.29"],
-    "soc2": ["CC7.1"],
+    "iso_27001": ["A.8.8", "A.8.16", "A.8.29"],
+    "soc2": ["CC4.1", "CC7.1", "CC7.2"],
     "jtc21": [],
     "source": "ISO/IEC 27090:2026 (clause id and title checked against the publisher's table of contents, Nov 2026; the note is the project's own wording, not standard text)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
@@ -771,19 +771,19 @@
     ],
     "eu_ai_act": ["Art. 15", "Art. 25"],
     "nist_ai_rmf": ["MEASURE 2.7", "MANAGE 3.2"],
-    "iso_42001": [],
+    "iso_42001": ["ISO_IEC_42001:A.6.2.4", "ISO_IEC_42001:A.10.3"],
     "iso_27001": ["A.5.21", "A.8.30", "A.8.32"],
     "soc2": ["CC6.8", "CC8.1", "CC9.2"],
     "jtc21": [],
     "source": "ISO/IEC 27090:2026 Annex B (informative) (title matches the standard's defined term; the B.x number comes from the CISO Assistant outline and is not yet checked against the standard text; the note is the project's own wording)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
   "ISO_IEC_27090:B.5": {
     "title": "Direct model theft (provisional numbering)",
-    "note": "Model weights are protected in storage and in use by access control and encryption.",
+    "note": "Model weights are protected in storage and in use by access control and encryption. Art. 55(1)(d) applies only to providers of general-purpose AI models with systemic risk.",
     "default_ttl_days": 365,
     "sources": [
       {
@@ -799,18 +799,18 @@
     "eu_ai_act": ["Art. 15", "Art. 55"],
     "nist_ai_rmf": ["MEASURE 2.7"],
     "iso_42001": [],
-    "iso_27001": ["A.8.3", "A.8.16"],
+    "iso_27001": ["A.8.3", "A.8.16", "A.8.24"],
     "soc2": ["CC6.1", "CC6.2", "CC6.3", "CC7.2"],
     "jtc21": [],
     "source": "ISO/IEC 27090:2026 Annex B (informative) (title matches the standard's defined term; the B.x number comes from the CISO Assistant outline and is not yet checked against the standard text; the note is the project's own wording)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "own_wording": true,
     "evidence_class": "hybrid"
   },
   "ISO_IEC_27090:B.6": {
     "title": "Direct training data leak (provisional numbering)",
-    "note": "Training datasets are protected by access control, encryption, minimisation and de-identification.",
+    "note": "Training datasets are protected by access control, encryption, minimisation and de-identification. EU links: Art. 15(5) covers confidentiality attacks. Where special-category data is used to correct bias, Art. 4a(1) sets security and access conditions (Art. 10 points to it). Otherwise the GDPR is the main law.",
     "default_ttl_days": 90,
     "sources": [
       {
@@ -823,10 +823,10 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 10"],
+    "eu_ai_act": ["Art. 10", "Art. 15"],
     "nist_ai_rmf": ["MEASURE 2.10"],
     "iso_42001": ["ISO_IEC_42001:A.7.2"],
-    "iso_27001": ["A.8.3", "A.8.11", "A.8.12"],
+    "iso_27001": ["A.8.3", "A.8.11", "A.8.12", "A.8.24"],
     "soc2": ["C1.1", "C1.2", "CC6.1", "CC6.2", "CC6.3", "CC7.2"],
     "jtc21": [],
     "scope_out": [
@@ -834,7 +834,7 @@
     ],
     "source": "ISO/IEC 27090:2026 Annex B (informative) (title matches the standard's defined term; the B.x number comes from the CISO Assistant outline and is not yet checked against the standard text; the note is the project's own wording)",
     "confidence": "low",
-    "needs_founder_review": false,
+    "needs_founder_review": true,
     "own_wording": true,
     "evidence_class": "hybrid"
   },

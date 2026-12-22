@@ -46,7 +46,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 10", "Art. 15"],
+    "eu_ai_act": ["Art. 15"],
     "source": "OWASP Top 10 for LLM Applications 2025, LLM02:2025 Sensitive Information Disclosure, https://genai.owasp.org/llm-top-10/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -145,7 +145,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 14", "Art. 26"],
+    "eu_ai_act": ["Art. 14", "Art. 15", "Art. 26"],
     "source": "OWASP Top 10 for LLM Applications 2025, LLM06:2025 Excessive Agency, https://genai.owasp.org/llm-top-10/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -180,7 +180,7 @@
         "ref": "OWASP_LLM_TOP10:LLM08"
       }
     ],
-    "eu_ai_act": ["Art. 10", "Art. 15"],
+    "eu_ai_act": ["Art. 15"],
     "source": "OWASP Top 10 for LLM Applications 2025, LLM08:2025 Vector and Embedding Weaknesses, https://genai.owasp.org/llm-top-10/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
     "confidence": "low",
     "needs_founder_review": true,
@@ -203,7 +203,7 @@
         "role": "corroborating"
       }
     ],
-    "eu_ai_act": ["Art. 13", "Art. 15"],
+    "eu_ai_act": ["Art. 13", "Art. 14", "Art. 15"],
     "source": "OWASP Top 10 for LLM Applications 2025, LLM09:2025 Misinformation, https://genai.owasp.org/llm-top-10/ (id and name checked against the OWASP page on 30 Nov 2026; title and note are the project's own wording, not OWASP text)",
     "confidence": "low",
     "needs_founder_review": true,

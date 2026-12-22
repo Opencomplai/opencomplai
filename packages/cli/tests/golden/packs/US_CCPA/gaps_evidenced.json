@@ -327,7 +327,7 @@
       "US_CCPA": {
         "framework": "US_CCPA",
         "label": "California CCPA as amended by the CPRA, business duties relevant to AI systems (beta, not an audit, certification or legal assessment)",
-        "data_version": "93f26fc2742a",
+        "data_version": "1e4299fcf77b",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,

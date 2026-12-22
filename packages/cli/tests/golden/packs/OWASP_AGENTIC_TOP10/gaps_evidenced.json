@@ -327,7 +327,7 @@
       "OWASP_AGENTIC_TOP10": {
         "framework": "OWASP_AGENTIC_TOP10",
         "label": "OWASP Top 10 for Agentic Applications (2026) (beta, not an audit, certification or legal assessment)",
-        "data_version": "8fc700384fc2",
+        "data_version": "9938f30527cc",
         "derived_from": null,
         "disclaimer_ref": "DISCLAIMER_V2",
         "gated": false,

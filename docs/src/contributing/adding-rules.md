@@ -9,6 +9,8 @@ Rules are the core extensibility point of Opencomplai. Each rule is a determinis
 | `packages/core/src/opencomplai_core/rules.py` | All rule implementations and `RULE_REGISTRY` |
 | `packages/core/tests/test_engine.py` | Engine tests (add your rule's tests here) |
 | `packages/core/src/opencomplai_core/data/ruleset_history.json` | One entry per `RULE_SET_VERSION`; add yours (see [Step 4](#step-4-bump-the-rule-set-version)) |
+| `packages/cli/tests/golden/` | CLI output snapshots. Every new rule changes some of them (see [Step 6](#step-6-run-the-tests-and-the-cli)) |
+| `docs/src/concepts/rules.md`, `docs/src/concepts/control-codes.md` | The pages that list every rule id (see [Step 7](#step-7-update-the-docs)) |
 
 ## Step 1: Understand `BaseRule`
 
@@ -77,7 +79,8 @@ class TransparencyObligationRule(BaseRule):
 
 ## Step 3: Register the rule
 
-Append an instance to `RULE_REGISTRY` at the bottom of `rules.py`:
+Append an instance to `RULE_REGISTRY` at the bottom of `rules.py`. Your class must be defined above
+the list:
 
 ```python
 RULE_REGISTRY: list[BaseRule] = [
@@ -103,26 +106,11 @@ entry does not equal `RULE_SET_VERSION`, or if an entry lacks any of those field
 
 ## Step 5: Write tests
 
-Add tests to `packages/core/tests/test_engine.py`:
+Add tests at the end of `packages/core/tests/test_engine.py`. The file already imports `assess` and
+defines a `_make_input(use_case, answers=None)` helper, so add only the test functions. A second copy
+of the imports or the helper fails `ruff check`.
 
 ```python
-from opencomplai_core.engine import assess
-from opencomplai_core.models import AssessmentInput, ModelMetadata
-
-
-def _make_input(use_case: str, answers: dict | None = None) -> AssessmentInput:
-    return AssessmentInput(
-        model=ModelMetadata(
-            name="test-model",
-            version="1.0",
-            modality="text",
-            use_case=use_case,
-            deployment_context="test",
-        ),
-        answers=answers or {},
-    )
-
-
 def test_transparency_chatbot_without_disclosure():
     result = assess(_make_input("customer support chatbot"))
     rule = next(r for r in result.rule_results if r.rule_id == "EU_AIA_ART50_TRANSPARENCY")
@@ -141,20 +129,82 @@ def test_transparency_non_chatbot():
     assert rule.passed
 ```
 
-## Step 6: Run the tests
+## Step 6: Run the tests and the CLI
+
+Start with the quick ones: the engine, the version history and the CLI snapshots.
 
 === "macOS / Linux"
     ```bash
+    uv run pytest packages/core/tests/test_engine.py packages/core/tests/test_ruleset_history.py packages/cli/tests/test_golden_eu_output.py -q
+    ```
+
+=== "Windows (PowerShell)"
+    ```powershell
+    uv run pytest packages/core/tests/test_engine.py packages/core/tests/test_ruleset_history.py packages/cli/tests/test_golden_eu_output.py -q
+    ```
+
+Expect `... drifted` failures in `test_golden_eu_output.py`, even if your rule passes on every input
+there. The snapshots hold the rule-set version and `rationale_hash`, a hash of the line "N rules
+passed, M rules failed", and the HTML report prints one row per rule. Update the snapshots:
+
+=== "macOS / Linux"
+    ```bash
+    OPENCOMPLAI_UPDATE_GOLDEN=1 uv run pytest packages/cli/tests/test_golden_eu_output.py -q
+    git diff packages/cli/tests/golden
+    ```
+
+=== "Windows (PowerShell)"
+    ```powershell
+    $env:OPENCOMPLAI_UPDATE_GOLDEN = "1"
+    uv run pytest packages/cli/tests/test_golden_eu_output.py -q
+    Remove-Item Env:OPENCOMPLAI_UPDATE_GOLDEN
+    git diff packages/cli/tests/golden
+    ```
+
+Read the diff before you commit it. For a rule that passes on the snapshot inputs, only
+`rationale_hash`, the rule-set version and one new row in `report.html` change. If `result` or
+`failed_controls` changed too, your rule fails an input it should not, or the change needs a reason
+in the pull request.
+
+Some snapshots, and `data/gap_article_map.json`, are also listed with their checksums in
+`tools/packs/eu_freeze.sha256` and `tools/packs/nist_freeze.sha256`. No test compares them, so name the
+files you changed in the pull request and a maintainer updates the lists.
+
+Then see your rule in a real result:
+
+```bash
+uv run opencomplai risk classify --system-id demo --intended-purpose "a purpose your rule should catch" --output json
+```
+
+Your `rule_id` is in `rule_results` with its `rationale`. The human output gives only the counts.
+
+Last, run the linter and the three suites:
+
+=== "macOS / Linux"
+    ```bash
+    uv run ruff check . && uv run ruff format --check .
     uv run pytest packages/core packages/cli packages/sdk-python -q
     ```
 
 === "Windows (PowerShell)"
     ```powershell
+    uv run ruff check .; uv run ruff format --check .
     uv run pytest packages/core packages/cli packages/sdk-python -q
     ```
 
 All existing tests must still pass. New tests must pass. No regressions. Run the CLI and SDK
-suites too, not only `test_engine.py`: they hold the golden outputs that a new rule can change.
+suites too, not only `test_engine.py`: they hold the golden outputs that a new rule changes. They take
+many minutes. On Windows, run the same suites once before your change: a few tests start shell scripts and
+fail without Git Bash, and that is not your rule.
+
+## Step 7: Update the docs
+
+- Add the `rule_id` to the table in [Rules](../concepts/rules.md#rule-id-naming-convention).
+- Add a section and a quick-reference row to [Control codes](../concepts/control-codes.md), which lists
+  every code the tool can emit.
+- If the rule reads a key of `answers`, add it to the table in
+  [Using `answers`](../examples/advanced-patterns.md#using-answers-for-rule-customisation).
+- Add a line under `[Unreleased]` in `CHANGELOG.md`.
 
 ## What a new rule changes
 
@@ -164,6 +214,16 @@ suites too, not only `test_engine.py`: they hold the golden outputs that a new r
   `_classify_risk` in `engine.py` only knows the built-in ids. Decide whether your rule should
   fail a build, and if it needs its own risk level, change `_classify_risk` and the matching
   tests.
+- **The CLI cannot set your `answers` key.** `check` fills `answers` from `--change-context` only, and only
+  with `substantial_modification` (`_answers_from_change_context` in
+  `packages/cli/src/opencomplai_cli/commands/check.py`). `risk classify` passes no answers. So a rule that
+  fails until `answers["..."]` is set, like the example above, can be satisfied from Python but fails every
+  matching CLI run. Either add a way to declare the answer, or make the rule pass when the answer is missing.
+- **The gap report does not use it.** `opencomplai gaps` decides an article row from the sources in
+  `packages/core/src/opencomplai_core/data/gap_article_map.json`. A new rule changes no row until you add
+  `{ "kind": "rule", "ref": "<your rule_id>" }` there. A rule source reads Met when the rule passes, so add
+  it only if passing the rule is real evidence for the article. After an edit, run
+  `python scripts/generate_principle_docs.py`.
 - **Counts and goldens move.** `assess()` reports `rules_evaluated`, so the docs that say "four
   rules" (the [SDK quickstart](../sdk/quickstart.md), for example) and tests that assert it change.
   A rule that fails for an input an existing test uses changes that test's result. When we added
@@ -181,4 +241,4 @@ suites too, not only `test_engine.py`: they hold the golden outputs that a new r
 - **No side effects:** rules must not write files, make HTTP calls, or import from `cli`.
 - **Informative rationale:** the `rationale` field is user-facing. Write it as a sentence a developer will read in the compliance report.
 - **Accurate reference:** always cite the specific article or clause of the framework the rule belongs to. Every rule today is an EU AI Act rule, cited by article. To assess another framework, write a [framework pack](adding-framework-packs.md) instead of a rule.
-- **Use `answers` for signals you cannot infer:** if a determination requires human input (e.g. "has the system undergone a conformity assessment?"), key it in `AssessmentInput.answers` and document the key in this page.
+- **Use `answers` for signals you cannot infer:** if a determination requires human input (e.g. "has the system undergone a conformity assessment?"), key it in `AssessmentInput.answers` and document the key (see [Step 7](#step-7-update-the-docs)). Read [What a new rule changes](#what-a-new-rule-changes) first: the CLI does not pass new keys.

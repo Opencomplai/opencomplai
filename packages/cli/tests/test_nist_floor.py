@@ -1,6 +1,8 @@
 """The NIST AI RMF row statuses did not move when the pack became hybrid.
 
-`fixtures/nist_floor_statuses.json` holds every row's status before that change.
+`fixtures/nist_floor_statuses.json` holds every row's status before that change, except
+GOVERN 6.2 and MANAGE 3.1: they read Met from a passed Art. 25 rule alone, which is no
+evidence for NIST, and read Unverified since that was corrected.
 The regenerated NIST gaps golden must give the same status for each row, in the
 `nist_rmf_report` block and in the pack's own report.
 """

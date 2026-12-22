@@ -212,7 +212,7 @@
               }
             }
           ],
-          "version": "0.21.0"
+          "version": "0.22.0"
         }
       },
       "results": [
@@ -353,7 +353,7 @@
           "ruleId": "NIST_AI_RMF:MANAGE 2.4",
           "level": "error",
           "message": {
-            "text": "Mechanisms are in place and applied, and responsibilities are assigned and understood, to supersede, disengage, or deactivate AI systems that demonstrate performance or outcomes inconsistent with intended use.: Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=medium) from existing EU AI Act evidence: Art. 14 -> missing (source=artifact, evidence=human_oversight_construct). Set aside, because an attestation decides it and is no evidence for another framework: Art. 20."
+            "text": "Mechanisms are in place and applied, and responsibilities are assigned and understood, to supersede, disengage, or deactivate AI systems that demonstrate performance or outcomes inconsistent with intended use.: Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 14 -> missing (source=artifact, evidence=human_oversight_construct); Art. 26 -> missing (source=artifact, evidence=deployer_use_records). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 26. Set aside, because an attestation decides it and is no evidence for another framework: Art. 20."
           },
           "locations": [
             {
@@ -372,7 +372,7 @@
           "ruleId": "NIST_AI_RMF:MANAGE 4.1",
           "level": "error",
           "message": {
-            "text": "Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant AI actors, appeal and override, decommissioning, incident response, recovery, and change management.: Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 72 -> missing (source=artifact, evidence=post_market_monitoring_plan); Art. 73 -> missing (source=artifact, evidence=serious_incident_log). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 73."
+            "text": "Post-deployment AI system monitoring plans are implemented, including mechanisms for capturing and evaluating input from users and other relevant AI actors, appeal and override, decommissioning, incident response, recovery, and change management.: Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=low) from existing EU AI Act evidence: Art. 72 -> missing (source=artifact, evidence=post_market_monitoring_plan); Art. 73 -> missing (source=artifact, evidence=serious_incident_log). Capped at Unverified, because a low-confidence link cannot make a subcategory Missing or Partial: Art. 73. Set aside, because an attestation decides it and is no evidence for another framework: Art. 20."
           },
           "locations": [
             {
@@ -391,7 +391,7 @@
           "ruleId": "NIST_AI_RMF:MANAGE 4.3",
           "level": "error",
           "message": {
-            "text": "Incidents and errors are communicated to relevant AI actors, including affected communities. Processes for tracking, responding to, and recovering from incidents and errors are followed and documented.: Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=medium) from existing EU AI Act evidence: Art. 73 -> missing (source=artifact, evidence=serious_incident_log)."
+            "text": "Incidents and errors are communicated to relevant AI actors, including affected communities. Processes for tracking, responding to, and recovering from incidents and errors are followed and documented.: Re-projected via data/nist_ai_rmf_subcategories.json (mapping confidence=medium) from existing EU AI Act evidence: Art. 73 -> missing (source=artifact, evidence=serious_incident_log). Set aside, because an attestation decides it and is no evidence for another framework: Art. 20."
           },
           "locations": [
             {

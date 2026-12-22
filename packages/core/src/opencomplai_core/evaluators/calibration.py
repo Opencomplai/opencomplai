@@ -10,8 +10,17 @@ probe: via an explicit `threshold_overrides` flag, never triggered implicitly).
 
 from __future__ import annotations
 
+from math import isfinite, isnan
+
 from opencomplai_core.evaluators._hashing import evaluator_evidence_hash
 from opencomplai_core.evaluators.base import BaseEvaluator
+from opencomplai_core.evaluators.measurements import (
+    NOT_A_NUMBER,
+    read_rates,
+    read_scores,
+    unsigned,
+    worst_reading,
+)
 from opencomplai_core.models import (
     EvalSampleSet,
     EvaluatorCategory,
@@ -22,13 +31,14 @@ from opencomplai_core.models import (
 _DEFAULT_THRESHOLD = 0.9  # 1.0 - max_acceptable_ECE (ECE <= 0.10 passes by default)
 _WARN_BAND = 0.02
 _NUM_BINS = 10
+_METRIC = "expected_calibration_error_complement"
 
 
 def _expected_calibration_error(predictions: list[float], labels: list[float]) -> float:
     """Standard equal-width-bin ECE over confidence scores in [0, 1]."""
     bins: list[list[tuple[float, float]]] = [[] for _ in range(_NUM_BINS)]
     for pred, label in zip(predictions, labels, strict=True):
-        clamped = min(max(pred, 0.0), 1.0)
+        clamped = min(max(pred, 0.0), 1.0)  # an infinite score is read as 0 or 1
         bin_idx = min(int(clamped * _NUM_BINS), _NUM_BINS - 1)
         bins[bin_idx].append((clamped, label))
 
@@ -76,6 +86,16 @@ class CalibrationEvaluator(BaseEvaluator):
                 sample_set, threshold, "missing_or_mismatched_predictions_labels"
             )
 
+        # Logits and percentages are no confidences; a decision of -1 is one of 0. A label
+        # of -1 is no outcome rate. Reading it as 0 would fail runs that passed before.
+        preds = unsigned(preds)
+        unreadable, odd = worst_reading(
+            read_scores(preds, decisions=False), read_rates(labels)
+        )
+        # A missing score stopped the run, and a missing or infinite label made the
+        # error NaN, which passed with no score: neither is measured now.
+        if any(map(isnan, preds)) or not all(map(isfinite, labels)):
+            return self._skipped(sample_set, threshold, NOT_A_NUMBER, odd)
         ece = _expected_calibration_error(preds, labels)
         score = round(1.0 - ece, 6)
 
@@ -86,18 +106,30 @@ class CalibrationEvaluator(BaseEvaluator):
         else:
             outcome = EvaluatorOutcome.PASS
 
+        # As in the bias evaluator: such a failure comes from the kind of numbers.
+        if unreadable and outcome is EvaluatorOutcome.FAIL:
+            return self._skipped(sample_set, threshold, unreadable, odd)
+
         findings = [
             f"expected_calibration_error={round(ece, 6)}",
             f"num_bins={_NUM_BINS}",
         ]
 
-        return self._result(sample_set, threshold, outcome, score, findings)
+        return self._result(
+            sample_set, threshold, outcome, score, findings, {_METRIC: odd}
+        )
 
     def _skipped(
-        self, sample_set: EvalSampleSet, threshold: float, reason: str
+        self,
+        sample_set: EvalSampleSet,
+        threshold: float,
+        reason: str,
+        not_measured: str | None = None,
     ) -> EvaluatorResult:
+        """`not_measured` is given when there was an input and it could not be used."""
+        metrics: dict[str, str | None] = {_METRIC: not_measured} if not_measured else {}
         return self._result(
-            sample_set, threshold, EvaluatorOutcome.SKIPPED, 1.0, [], reason
+            sample_set, threshold, EvaluatorOutcome.SKIPPED, 1.0, [], metrics, reason
         )
 
     def _result(
@@ -107,6 +139,7 @@ class CalibrationEvaluator(BaseEvaluator):
         outcome: EvaluatorOutcome,
         score: float,
         findings: list[str],
+        metrics: dict[str, str | None],
         skip_reason: str | None = None,
     ) -> EvaluatorResult:
         result = EvaluatorResult(
@@ -115,12 +148,13 @@ class CalibrationEvaluator(BaseEvaluator):
             outcome=outcome,
             score=round(score, 6),
             threshold=threshold,
-            metric_name="expected_calibration_error_complement",
+            metric_name=_METRIC,
             sample_count=len(sample_set.predictions),
             skip_reason=skip_reason,
             findings=findings,
             reference=self.reference,
             evidence_hash="",
+            metrics=metrics,
         )
         result.evidence_hash = evaluator_evidence_hash(
             self.evaluator_id, sample_set.eval_set_id, result
